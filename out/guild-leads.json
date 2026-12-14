@@ -1,0 +1,60 @@
+{
+  "dryRun": true,
+  "leads": [
+    {
+      "url": "https://github.com/go-gitea/gitea/issues/1872",
+      "title": "Subgroups in Gitea",
+      "kind": "code_bounty",
+      "reward": "250 USD posted reward",
+      "currency": "USD",
+      "payer": "go-gitea/gitea",
+      "payerScore": 3,
+      "platform": "algora",
+      "notes": "crowd: 0 attempts, 0 open PRs"
+    },
+    {
+      "url": "https://github.com/lablab-ai/community-content/issues/462",
+      "title": "Crafting a Comprehensive Tutorial for Vectara Chat",
+      "kind": "code_bounty",
+      "reward": "60 USD posted reward",
+      "currency": "USD",
+      "payer": "lablab-ai/community-content",
+      "payerScore": 3,
+      "platform": "algora",
+      "notes": "crowd: 0 attempts, 0 open PRs"
+    },
+    {
+      "url": "https://github.com/arakoodev/EdgeChains/issues/290",
+      "title": "BOUNTY: integrate AWS Comprehend as a utility to redact data",
+      "kind": "code_bounty",
+      "reward": "50 USD posted reward",
+      "currency": "USD",
+      "payer": "arakoodev/EdgeChains",
+      "payerScore": 2,
+      "platform": "algora",
+      "notes": "crowd: 0 attempts, 0 open PRs"
+    },
+    {
+      "url": "https://github.com/PG-AGI/toingg-jarvis/issues/13",
+      "title": "[Feature]:  Cross-platform packaging and native installers for Windows, Linux, and macOS",
+      "kind": "code_bounty",
+      "reward": "5 USD posted reward",
+      "currency": "USD",
+      "payer": "PG-AGI/toingg-jarvis",
+      "payerScore": 2,
+      "platform": "algora",
+      "notes": "crowd: 0 attempts, 0 open PRs"
+    },
+    {
+      "url": "https://github.com/tscircuit/pcb-viewer/issues/163",
+      "title": "Remove `disableAutoFocus` in favor of `focusOnHover={false}`",
+      "kind": "code_bounty",
+      "reward": "3 USD posted reward",
+      "currency": "USD",
+      "payer": "tscircuit/pcb-viewer",
+      "payerScore": 3,
+      "platform": "algora",
+      "notes": "crowd: 0 attempts, 0 open PRs"
+    }
+  ]
+}

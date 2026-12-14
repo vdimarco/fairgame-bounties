@@ -1,0 +1,48 @@
+#!/usr/bin/env node
+// Usage:
+//   node src/cli.mjs [--limit 200] [--save-sample data/sample.json] [--sample data/sample.json] [--no-model]
+// Needs GITHUB_TOKEN for GitHub. Needs FIREWORKS_API_KEY for the model step.
+
+import { makeGithub } from "./github.mjs";
+import { makeRanker } from "./rank.mjs";
+import { runScout } from "./scout.mjs";
+
+const args = process.argv.slice(2);
+const opt = (name, fallback) => {
+  const i = args.indexOf(name);
+  return i >= 0 && args[i + 1] && !args[i + 1].startsWith("--") ? args[i + 1] : fallback;
+};
+
+const gh = makeGithub({ log: (m) => console.log("  " + m) });
+const ranker = args.includes("--no-model") ? null : makeRanker();
+if (!args.includes("--no-model") && !ranker.ready) console.log("FIREWORKS_API_KEY is not set, so the model step is skipped.");
+
+const started = Date.now();
+const run = await runScout({
+  gh,
+  ranker,
+  sample: opt("--sample"),
+  saveSample: opt("--save-sample"),
+  limit: Number(opt("--limit", 200)),
+});
+const total = Date.now() - started;
+
+const secs = (ms) => (ms / 1000).toFixed(1) + "s";
+console.log("");
+console.log(`Kept ${run.counts.kept} of ${run.counts.collected} in ${secs(total)}.`);
+console.log(`Time: collect ${secs(run.timingsMs.collect)}, repo checks ${secs(run.timingsMs.repoChecks)}, crowding ${secs(run.timingsMs.crowding)}, model ${secs(run.timingsMs.model)} (${run.model}).`);
+if (run.crowdUnread) console.log(`Comments and pull request links could not be read for ${run.crowdUnread} issues, so crowding is not counted for them.`);
+console.log("");
+console.log("Dropped:");
+for (const [reason, n] of Object.entries(run.dropCounts).sort((a, b) => b[1] - a[1])) console.log(`  ${String(n).padStart(4)}  ${reason}`);
+console.log("");
+console.log("Kept, best first:");
+for (const l of run.kept.slice(0, 15)) {
+  const reward = l.reward ? `${l.reward.amount} ${l.reward.currency}` : "no reward stated";
+  const worth = l.worthPerHour != null ? `, ${l.worthPerHour} USD/h` : "";
+  const crowd = l.crowdKnown === false ? "crowd not read" : `${l.crowd.attempts} trying, ${l.crowd.openPrs} open PRs`;
+  console.log(`  ${reward.padEnd(16)} ${crowd.padEnd(26)}${worth}  ${l.url}`);
+  if (l.verdict?.reason) console.log(`                 ${l.verdict.reason}`);
+}
+console.log("");
+console.log("Wrote out/latest.json and out/guild-leads.json (Guild payload, dryRun true, not sent).");

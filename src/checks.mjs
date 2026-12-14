@@ -1,0 +1,111 @@
+// Cheap checks. Pure functions over GitHub data, so they are easy to test.
+// Each drop keeps a one-line reason.
+
+export const IDLE_DAYS = 180;
+export const PAID_LABEL = "💰 Rewarded";
+export const BOUNTY_LABEL = "💎 Bounty";
+
+const DAY = 86_400_000;
+
+function labelNames(issue) {
+  return (issue?.labels || []).map((l) => (typeof l === "string" ? l : l?.name || "")).filter(Boolean);
+}
+
+// Reward as the issue states it. Looks at labels, then the title, then the body.
+// Returns { amount, currency } or null. Never guesses a figure.
+export function parseReward(issue) {
+  const texts = [...labelNames(issue), issue?.title || "", String(issue?.body || "").slice(0, 4000)];
+  for (const text of texts) {
+    const usd = text.match(/\$\s?(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d{1,2}))?\s*(k\b)?/i);
+    if (usd) {
+      let amount = Number(usd[1].replace(/,/g, "") + (usd[2] ? "." + usd[2] : ""));
+      if (usd[3]) amount *= 1000;
+      if (amount > 0) return { amount, currency: "USD" };
+    }
+    const coded = text.match(/\b(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\s*(USDC|USDT|USD|DAI|EUR|CAD)\b/i);
+    if (coded) {
+      const amount = Number(coded[1].replace(/,/g, "") + (coded[2] ? "." + coded[2] : ""));
+      if (amount > 0) return { amount, currency: coded[3].toUpperCase() };
+    }
+  }
+  return null;
+}
+
+// Repo-level check: is this a real payer?
+// repo is the GitHub repo object (or null if gone); paidCount is the number of 💰 Rewarded issues.
+export function checkRepo(repo, paidCount, now = Date.now()) {
+  if (!repo) return { ok: false, reason: "repo is gone or private" };
+  if (repo.archived) return { ok: false, reason: "archived repo" };
+  if (repo.fork) return { ok: false, reason: `copy of ${repo.parent?.full_name || "another repo"} (fork)` };
+  const pushed = Date.parse(repo.pushed_at || "");
+  if (Number.isFinite(pushed) && now - pushed > IDLE_DAYS * DAY) {
+    return { ok: false, reason: `no code pushed since ${repo.pushed_at.slice(0, 10)}` };
+  }
+  if (!(paidCount > 0)) return { ok: false, reason: "no past paid bounties in the repo" };
+  return { ok: true, paidCount, owner: repo.owner?.login || "", ownerType: repo.owner?.type || "", stars: repo.stargazers_count || 0, language: repo.language || "" };
+}
+
+// Issue-level check from the search result alone: is it still open to a newcomer?
+export function checkIssue(issue) {
+  if (issue?.state && issue.state !== "open") return { ok: false, reason: "issue is closed" };
+  if (issue?.pull_request) return { ok: false, reason: "a pull request, not an issue" };
+  const labels = labelNames(issue);
+  if (labels.includes(PAID_LABEL)) return { ok: false, reason: "bounty already paid (💰 Rewarded label)" };
+  const assignees = (issue?.assignees || []).map((a) => a?.login).filter(Boolean);
+  if (assignees.length) return { ok: false, reason: `assigned to ${assignees.join(", ")}` };
+  return { ok: true };
+}
+
+// Crowding from comments and the timeline.
+// Counts distinct people who posted /attempt or /claim, and open pull requests that link the issue.
+export function countCrowd(comments = [], timeline = []) {
+  const attempts = new Set();
+  const claims = new Set();
+  for (const c of comments || []) {
+    const who = c?.user?.login || "";
+    if (!who || c?.user?.type === "Bot") continue;
+    const body = String(c?.body || "");
+    if (/(^|\s)\/attempt\b/i.test(body)) attempts.add(who);
+    if (/(^|\s)\/claim\b/i.test(body)) claims.add(who);
+  }
+  const prs = new Map();
+  for (const e of timeline || []) {
+    if (e?.event !== "cross-referenced") continue;
+    const src = e?.source?.issue;
+    if (!src?.pull_request) continue;
+    prs.set(src.html_url, { url: src.html_url, state: src.state, merged: Boolean(src.pull_request?.merged_at) });
+  }
+  const list = [...prs.values()];
+  return {
+    attempts: attempts.size,
+    claims: claims.size,
+    openPrs: list.filter((p) => p.state === "open").length,
+    mergedPrs: list.filter((p) => p.merged).length,
+  };
+}
+
+export function checkCrowd(crowd) {
+  if (crowd.mergedPrs > 0) return { ok: false, reason: "a linked pull request is already merged" };
+  return { ok: true };
+}
+
+// Chance that one more agent wins. Each person already trying lowers it.
+export function winChance(crowd) {
+  const rivals = Math.max(crowd.openPrs * 2, 0) + Math.max(crowd.attempts, crowd.claims);
+  return 1 / (1 + rivals);
+}
+
+// Worth-it score in USD per hour. Unpriced currencies stay unscored.
+export const USD_RATE = { USD: 1, USDC: 1, USDT: 1, DAI: 1 };
+export function worthPerHour(reward, crowd, hours) {
+  const rate = USD_RATE[reward?.currency || ""];
+  if (!reward || rate == null || !(hours > 0)) return null;
+  return Math.round(((reward.amount * rate * winChance(crowd)) / hours) * 100) / 100;
+}
+
+// Payer score for the Guild gate (1 to 3).
+export function payerScore(paidCount) {
+  if (paidCount >= 5) return 3;
+  if (paidCount >= 1) return 2;
+  return 1;
+}

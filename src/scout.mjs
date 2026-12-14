@@ -1,0 +1,192 @@
+// The Fair Game pipeline: collect, cheap checks, crowding, model step, rank, Guild payload.
+
+import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { dirname } from "node:path";
+import { repoOfIssue } from "./github.mjs";
+import { IDLE_DAYS, parseReward, checkRepo, checkIssue, countCrowd, checkCrowd, worthPerHour, winChance, PAID_LABEL, BOUNTY_LABEL } from "./checks.mjs";
+import { guildPayload } from "./guild.mjs";
+
+// Algora's 💎 Bounty label first, then the plain "bounty" label to fill the sample.
+// One repo of machine-made tasks is left out to save calls.
+export const DEFAULT_QUERIES = [
+  `label:"${BOUNTY_LABEL}" state:open is:issue -repo:limitlessprojects/Go-Hybrid`,
+  `label:bounty state:open is:issue -repo:limitlessprojects/Go-Hybrid`,
+];
+const CACHE_TTL = 24 * 3_600_000;
+
+async function readJson(path, fallback) {
+  try { return JSON.parse(await readFile(path, "utf8")); } catch { return fallback; }
+}
+async function writeJson(path, value) {
+  await mkdir(dirname(path), { recursive: true });
+  await writeFile(path, JSON.stringify(value, null, 2) + "\n");
+}
+
+export async function collect(gh, { queries = DEFAULT_QUERIES, limit = 200 } = {}) {
+  const seen = new Map();
+  for (const query of queries) {
+    let got = 0;
+    for (let page = 1; seen.size < limit && page <= 10; page += 1) {
+      const res = await gh.searchIssues(query, page, 100);
+      const items = res?.items || [];
+      for (const i of items) if (!seen.has(i.html_url)) seen.set(i.html_url, i);
+      got += items.length;
+      if (!items.length || got >= (res?.total_count || 0)) break;
+    }
+    if (seen.size >= limit) break;
+  }
+  return [...seen.values()].slice(0, limit).map((i) => ({
+    url: i.html_url,
+    repo: repoOfIssue(i),
+    number: i.number,
+    title: i.title,
+    body: String(i.body || "").slice(0, 8000),
+    labels: (i.labels || []).map((l) => l.name),
+    state: i.state,
+    assignees: (i.assignees || []).map((a) => ({ login: a.login })),
+    comments_count: i.comments,
+    updated_at: i.updated_at,
+    created_at: i.created_at,
+  }));
+}
+
+function trimRepo(r) {
+  if (!r) return null;
+  return {
+    full_name: r.full_name, fork: r.fork, archived: r.archived, pushed_at: r.pushed_at,
+    parent: r.parent ? { full_name: r.parent.full_name } : null,
+    owner: { login: r.owner?.login, type: r.owner?.type },
+    stargazers_count: r.stargazers_count, language: r.language,
+  };
+}
+
+// Repo facts come from repository search, several repos per call, so a run needs few calls.
+// Paid count is one issue search per live repo. Results are cached for a day.
+export async function repoFacts(gh, names, cachePath, now = Date.now(), log = () => {}) {
+  const cache = await readJson(cachePath, {});
+  const todo = names.filter((n) => !(cache[n] && now - cache[n].checkedAt < CACHE_TTL));
+  const found = new Map();
+  for (let i = 0; i < todo.length; ) {
+    const batch = [];
+    while (i < todo.length && (batch.join(" ").length + todo[i].length < 200)) batch.push(todo[i++]);
+    if (!batch.length) batch.push(todo[i++]);
+    const res = await gh.searchRepos(batch);
+    for (const r of res?.items || []) found.set(r.full_name.toLowerCase(), trimRepo(r));
+  }
+  let checked = 0;
+  for (const name of todo) {
+    const repo = found.get(name.toLowerCase()) || null;
+    const idle = repo && now - Date.parse(repo.pushed_at || 0) > IDLE_DAYS * 86_400_000;
+    let paidCount = 0;
+    if (repo && !repo.fork && !repo.archived && !idle) {
+      const res = await gh.searchIssues(`repo:${name} label:"${PAID_LABEL}" is:issue`, 1, 1);
+      paidCount = res?.total_count || 0;
+    }
+    cache[name] = { repo, paidCount, checkedAt: now };
+    checked += 1;
+    if (checked % 25 === 0) { await writeJson(cachePath, cache); log(`  ${checked} repos checked so far`); }
+  }
+  await writeJson(cachePath, cache);
+  return { cache, fetched: todo.length };
+}
+
+export async function runScout({ gh, ranker, sample, saveSample, limit, cachePath = "data/repo-cache.json", outDir = "out", log = console.log, now = Date.now() }) {
+  const t = {};
+  const mark = (k, start) => { t[k] = Date.now() - start; };
+
+  let start = Date.now();
+  let issues;
+  if (sample) {
+    issues = (await readJson(sample, null))?.issues;
+    if (!issues) throw new Error(`Could not read the sample at ${sample}`);
+  } else {
+    issues = await collect(gh, { limit });
+    if (saveSample) await writeJson(saveSample, { queries: DEFAULT_QUERIES, savedAt: new Date(now).toISOString(), issues });
+  }
+  mark("collect", start);
+  log(`Collected ${issues.length} open bounty issues${sample ? " from the saved sample" : ""}.`);
+
+  start = Date.now();
+  const names = [...new Set(issues.map((i) => i.repo).filter(Boolean))];
+  const { cache, fetched } = await repoFacts(gh, names, cachePath, now, log);
+  mark("repoChecks", start);
+  log(`Checked ${names.length} repos (${fetched} new, ${names.length - fetched} from cache).`);
+
+  const leads = issues.map((i) => {
+    const facts = cache[i.repo] || { repo: null, paidCount: 0 };
+    const repoCheck = checkRepo(facts.repo, facts.paidCount, now);
+    const issueCheck = checkIssue(i);
+    const drop = !repoCheck.ok ? repoCheck.reason : !issueCheck.ok ? issueCheck.reason : null;
+    return {
+      ...i,
+      paidCount: facts.paidCount,
+      repoFacts: facts.repo ? `${facts.repo.owner?.type || "?"} repo, ${facts.repo.stargazers_count || 0} stars, ${facts.repo.language || "unknown language"}, last push ${String(facts.repo.pushed_at || "").slice(0, 10)}, ${facts.paidCount} paid bounties` : "repo not found",
+      reward: parseReward(i),
+      crowd: { attempts: 0, claims: 0, openPrs: 0, mergedPrs: 0 },
+      dropped: drop,
+      droppedAt: drop ? "cheap checks" : null,
+    };
+  });
+
+  start = Date.now();
+  const survivors = leads.filter((l) => !l.dropped);
+  for (const lead of survivors) {
+    const [comments, timeline] = await Promise.all([gh.comments(lead.repo, lead.number), gh.timeline(lead.repo, lead.number)]);
+    lead.crowdKnown = Array.isArray(comments) && Array.isArray(timeline);
+    lead.crowd = countCrowd(comments || [], timeline || []);
+    if (!lead.reward) for (const c of comments || []) { lead.reward = parseReward({ title: "", body: c?.user?.type === "Bot" ? c.body : "" }); if (lead.reward) break; }
+    lead.comments = (comments || []).filter((c) => c?.user?.type !== "Bot").map((c) => ({ user: c.user?.login || "?", body: String(c.body || "") }));
+    const crowdCheck = checkCrowd(lead.crowd);
+    if (!crowdCheck.ok) { lead.dropped = crowdCheck.reason; lead.droppedAt = "crowding"; }
+  }
+  mark("crowding", start);
+
+  start = Date.now();
+  const crowdUnread = survivors.filter((l) => !l.crowdKnown).length;
+  const toModel = leads.filter((l) => !l.dropped);
+  let modelNote = "skipped";
+  if (ranker?.ready && toModel.length) {
+    const results = await ranker.rankAll(toModel);
+    const servedBy = new Set();
+    toModel.forEach((lead, i) => {
+      const r = results[i];
+      if (r?.servedBy) servedBy.add(r.servedBy);
+      if (!r?.ok) { lead.modelError = r?.error || "no answer"; return; }
+      lead.verdict = r.verdict;
+      if (!lead.reward && r.verdict.reward > 0 && r.verdict.currency) lead.reward = { amount: r.verdict.reward, currency: r.verdict.currency };
+      const no = ["payer_real", "still_open", "agent_can_do"].find((k) => r.verdict[k] === "no");
+      if (no) { lead.dropped = r.verdict.reason; lead.droppedAt = "model"; }
+    });
+    modelNote = `${toModel.length} calls, served by ${[...servedBy].join(", ") || "unknown"}`;
+  }
+  mark("model", start);
+
+  const kept = leads.filter((l) => !l.dropped).map((l) => {
+    const hours = l.verdict?.effort_hours || null;
+    return { ...l, winChance: Math.round(winChance(l.crowd) * 100) / 100, worthPerHour: worthPerHour(l.reward, l.crowd, hours) };
+  });
+  kept.sort((a, b) => (b.worthPerHour ?? -1) - (a.worthPerHour ?? -1) || (b.reward?.amount || 0) * b.winChance - (a.reward?.amount || 0) * a.winChance);
+
+  const dropCounts = {};
+  for (const l of leads.filter((x) => x.dropped)) {
+    const key = l.droppedAt === "model" ? "model: " + (l.verdict ? "judged not worth it" : "error") : l.dropped.replace(/ \d{4}-\d{2}-\d{2}$/, "").replace(/^copy of .*/, "copy of another repo (fork)").replace(/^assigned to .*/, "assigned to someone");
+    dropCounts[key] = (dropCounts[key] || 0) + 1;
+  }
+
+  const stamp = new Date(now).toISOString().replace(/[:.]/g, "-");
+  const run = {
+    ranAt: new Date(now).toISOString(),
+    timingsMs: t,
+    githubCalls: gh.calls(),
+    model: modelNote,
+    crowdUnread,
+    counts: { collected: leads.length, kept: kept.length, dropped: leads.length - kept.length },
+    dropCounts,
+    kept: kept.map(({ body, comments, ...rest }) => rest),
+    dropped: leads.filter((l) => l.dropped).map((l) => ({ url: l.url, title: l.title, reason: l.dropped, stage: l.droppedAt })),
+  };
+  await writeJson(`${outDir}/run-${stamp}.json`, run);
+  await writeJson(`${outDir}/latest.json`, run);
+  await writeJson(`${outDir}/guild-leads.json`, guildPayload(kept));
+  return run;
+}

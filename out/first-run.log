@@ -1,0 +1,33 @@
+Collected 1000 open bounty issues from the saved sample.
+  25 repos checked so far
+  50 repos checked so far
+  75 repos checked so far
+  100 repos checked so far
+  GitHub rate limit on /search/issues, waiting 10s
+  125 repos checked so far
+  150 repos checked so far
+Checked 169 repos (169 new, 0 from cache).
+
+Kept 10 of 1000 in 61.4s.
+Time: collect 0.0s, repo checks 59.4s, crowding 1.8s, model 0.0s (skipped).
+
+Dropped:
+   836  no past paid bounties in the repo
+    87  no code pushed since
+    46  archived repo
+    12  bounty already paid (💰 Rewarded label)
+     9  copy of another repo (fork)
+
+Kept, best first:
+  250 USD        0 trying, 0 open PRs  https://github.com/go-gitea/gitea/issues/1872
+  60 USD         0 trying, 0 open PRs  https://github.com/lablab-ai/community-content/issues/462
+  50 USD         0 trying, 0 open PRs  https://github.com/arakoodev/EdgeChains/issues/290
+  5 USD          0 trying, 0 open PRs  https://github.com/PG-AGI/toingg-jarvis/issues/13
+  3 USD          0 trying, 0 open PRs  https://github.com/tscircuit/pcb-viewer/issues/163
+  no reward stated 0 trying, 0 open PRs  https://github.com/onyx-dot-app/onyx/issues/2281
+  no reward stated 0 trying, 0 open PRs  https://github.com/arakoodev/EdgeChains/issues/279
+  no reward stated 0 trying, 0 open PRs  https://github.com/highlight/highlight/issues/8032
+  no reward stated 0 trying, 0 open PRs  https://github.com/arakoodev/EdgeChains/issues/273
+  no reward stated 0 trying, 0 open PRs  https://github.com/go-gitea/gitea/issues/4898
+
+Wrote out/latest.json and out/guild-leads.json (Guild payload, dryRun true, not sent).

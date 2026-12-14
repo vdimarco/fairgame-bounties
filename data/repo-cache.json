@@ -1,0 +1,2875 @@
+{
+  "speakers-in-tech/conference-data": {
+    "repo": {
+      "full_name": "speakers-in-tech/conference-data",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2024-07-31T22:40:03Z",
+      "parent": null,
+      "owner": {
+        "login": "speakers-in-tech",
+        "type": "Organization"
+      },
+      "stargazers_count": 19,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "flydelabs/flyde": {
+    "repo": {
+      "full_name": "flydelabs/flyde",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2025-07-27T18:35:39Z",
+      "parent": null,
+      "owner": {
+        "login": "flydelabs",
+        "type": "Organization"
+      },
+      "stargazers_count": 3507,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "arakoodev/EdgeChains": {
+    "repo": {
+      "full_name": "arakoodev/EdgeChains",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-11-27T17:17:55Z",
+      "parent": null,
+      "owner": {
+        "login": "arakoodev",
+        "type": "Organization"
+      },
+      "stargazers_count": 435,
+      "language": "JavaScript"
+    },
+    "paidCount": 3,
+    "checkedAt": 1797274639866
+  },
+  "PG-AGI/toingg-jarvis": {
+    "repo": {
+      "full_name": "PG-AGI/toingg-jarvis",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-07-02T12:20:00Z",
+      "parent": null,
+      "owner": {
+        "login": "PG-AGI",
+        "type": "Organization"
+      },
+      "stargazers_count": 27,
+      "language": "Python"
+    },
+    "paidCount": 1,
+    "checkedAt": 1797274639866
+  },
+  "onyx-dot-app/onyx": {
+    "repo": {
+      "full_name": "onyx-dot-app/onyx",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T18:56:49Z",
+      "parent": null,
+      "owner": {
+        "login": "onyx-dot-app",
+        "type": "Organization"
+      },
+      "stargazers_count": 33789,
+      "language": "Python"
+    },
+    "paidCount": 4,
+    "checkedAt": 1797274639866
+  },
+  "SecureBananaLabs/bug-bounty": {
+    "repo": {
+      "full_name": "SecureBananaLabs/bug-bounty",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-11-30T13:51:15Z",
+      "parent": null,
+      "owner": {
+        "login": "SecureBananaLabs",
+        "type": "Organization"
+      },
+      "stargazers_count": 346,
+      "language": "JavaScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "UnsafeLabs/Bounty-Hunters": {
+    "repo": {
+      "full_name": "UnsafeLabs/Bounty-Hunters",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-03T15:26:46Z",
+      "parent": null,
+      "owner": {
+        "login": "UnsafeLabs",
+        "type": "Organization"
+      },
+      "stargazers_count": 59,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "ClankerNation/OpenAgents": {
+    "repo": {
+      "full_name": "ClankerNation/OpenAgents",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-02T09:42:24Z",
+      "parent": null,
+      "owner": {
+        "login": "ClankerNation",
+        "type": "Organization"
+      },
+      "stargazers_count": 16,
+      "language": "Solidity"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "getdozer/dozer": {
+    "repo": {
+      "full_name": "getdozer/dozer",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2024-06-18T22:23:39Z",
+      "parent": null,
+      "owner": {
+        "login": "getdozer",
+        "type": "Organization"
+      },
+      "stargazers_count": 1574,
+      "language": "Rust"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "tryabby/abby": {
+    "repo": {
+      "full_name": "tryabby/abby",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2025-07-24T12:59:53Z",
+      "parent": null,
+      "owner": {
+        "login": "tryabby",
+        "type": "Organization"
+      },
+      "stargazers_count": 166,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "revertinc/revert": {
+    "repo": {
+      "full_name": "revertinc/revert",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2025-04-07T06:37:36Z",
+      "parent": null,
+      "owner": {
+        "login": "revertinc",
+        "type": "Organization"
+      },
+      "stargazers_count": 1016,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "highlight/highlight": {
+    "repo": {
+      "full_name": "highlight/highlight",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-10T17:55:50Z",
+      "parent": null,
+      "owner": {
+        "login": "highlight",
+        "type": "Organization"
+      },
+      "stargazers_count": 9399,
+      "language": "TypeScript"
+    },
+    "paidCount": 29,
+    "checkedAt": 1797274639866
+  },
+  "WillSmithTE/qdrant-qdrant": {
+    "repo": {
+      "full_name": "WillSmithTE/qdrant-qdrant",
+      "fork": true,
+      "archived": false,
+      "pushed_at": "2026-06-11T04:44:17Z",
+      "parent": null,
+      "owner": {
+        "login": "WillSmithTE",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "caley-io/marketing": {
+    "repo": {
+      "full_name": "caley-io/marketing",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2024-02-08T16:22:20Z",
+      "parent": null,
+      "owner": {
+        "login": "caley-io",
+        "type": "Organization"
+      },
+      "stargazers_count": 71,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "lablab-ai/community-content": {
+    "repo": {
+      "full_name": "lablab-ai/community-content",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-10-12T08:37:38Z",
+      "parent": null,
+      "owner": {
+        "login": "lablab-ai",
+        "type": "Organization"
+      },
+      "stargazers_count": 69,
+      "language": "MDX"
+    },
+    "paidCount": 55,
+    "checkedAt": 1797274639866
+  },
+  "BAWES-Universe/workadventure-universe": {
+    "repo": {
+      "full_name": "BAWES-Universe/workadventure-universe",
+      "fork": true,
+      "archived": false,
+      "pushed_at": "2026-12-11T20:24:29Z",
+      "parent": null,
+      "owner": {
+        "login": "BAWES-Universe",
+        "type": "Organization"
+      },
+      "stargazers_count": 1,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "javelin-anticheat/py-workedtask": {
+    "repo": {
+      "full_name": "javelin-anticheat/py-workedtask",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2025-08-18T19:38:14Z",
+      "parent": null,
+      "owner": {
+        "login": "javelin-anticheat",
+        "type": "Organization"
+      },
+      "stargazers_count": 1,
+      "language": "C++"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "madin-ll/bounty-pipeline-e2e-verify": {
+    "repo": {
+      "full_name": "madin-ll/bounty-pipeline-e2e-verify",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-11-24T14:04:45Z",
+      "parent": null,
+      "owner": {
+        "login": "madin-ll",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "tine1117/oss-hunter-livefire": {
+    "repo": {
+      "full_name": "tine1117/oss-hunter-livefire",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-06-18T13:08:49Z",
+      "parent": null,
+      "owner": {
+        "login": "tine1117",
+        "type": "User"
+      },
+      "stargazers_count": 26,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "scratchdata/scratchdata": {
+    "repo": {
+      "full_name": "scratchdata/scratchdata",
+      "fork": false,
+      "archived": true,
+      "pushed_at": "2024-07-19T17:29:04Z",
+      "parent": null,
+      "owner": {
+        "login": "scratchdata",
+        "type": "Organization"
+      },
+      "stargazers_count": 1117,
+      "language": "Go"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "go-gitea/gitea": {
+    "repo": {
+      "full_name": "go-gitea/gitea",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T18:34:30Z",
+      "parent": null,
+      "owner": {
+        "login": "go-gitea",
+        "type": "Organization"
+      },
+      "stargazers_count": 59632,
+      "language": "Go"
+    },
+    "paidCount": 5,
+    "checkedAt": 1797274639866
+  },
+  "kolotikwoan/robot-001": {
+    "repo": {
+      "full_name": "kolotikwoan/robot-001",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2024-08-16T14:43:01Z",
+      "parent": null,
+      "owner": {
+        "login": "kolotikwoan",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "outerbase/starbasedb": {
+    "repo": {
+      "full_name": "outerbase/starbasedb",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-06-22T20:27:46Z",
+      "parent": null,
+      "owner": {
+        "login": "outerbase",
+        "type": "Organization"
+      },
+      "stargazers_count": 1171,
+      "language": "TypeScript"
+    },
+    "paidCount": 1,
+    "checkedAt": 1797274639866
+  },
+  "TheSolaAI/sola-application": {
+    "repo": {
+      "full_name": "TheSolaAI/sola-application",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2025-12-11T11:30:48Z",
+      "parent": null,
+      "owner": {
+        "login": "TheSolaAI",
+        "type": "Organization"
+      },
+      "stargazers_count": 53,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "tscircuit/pcb-viewer": {
+    "repo": {
+      "full_name": "tscircuit/pcb-viewer",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-12T06:59:50Z",
+      "parent": null,
+      "owner": {
+        "login": "tscircuit",
+        "type": "Organization"
+      },
+      "stargazers_count": 23,
+      "language": "TypeScript"
+    },
+    "paidCount": 20,
+    "checkedAt": 1797274639866
+  },
+  "tscircuit/template-api-fake": {
+    "repo": {
+      "full_name": "tscircuit/template-api-fake",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2025-05-22T11:41:58Z",
+      "parent": null,
+      "owner": {
+        "login": "tscircuit",
+        "type": "Organization"
+      },
+      "stargazers_count": 2,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "tscircuit/file-server": {
+    "repo": {
+      "full_name": "tscircuit/file-server",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-08T17:54:37Z",
+      "parent": null,
+      "owner": {
+        "login": "tscircuit",
+        "type": "Organization"
+      },
+      "stargazers_count": 1,
+      "language": "TypeScript"
+    },
+    "paidCount": 1,
+    "checkedAt": 1797274639866
+  },
+  "mohan-bee/curve": {
+    "repo": {
+      "full_name": "mohan-bee/curve",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2025-11-26T10:35:48Z",
+      "parent": null,
+      "owner": {
+        "login": "mohan-bee",
+        "type": "User"
+      },
+      "stargazers_count": 2,
+      "language": "JavaScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "ApexOpsStudio/ai-gitops-test-target": {
+    "repo": {
+      "full_name": "ApexOpsStudio/ai-gitops-test-target",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2025-11-28T01:37:18Z",
+      "parent": null,
+      "owner": {
+        "login": "ApexOpsStudio",
+        "type": "Organization"
+      },
+      "stargazers_count": 0,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "Bu1ldTh3Futur3/bounty-hunter-test": {
+    "repo": {
+      "full_name": "Bu1ldTh3Futur3/bounty-hunter-test",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-03-30T16:18:58Z",
+      "parent": null,
+      "owner": {
+        "login": "Bu1ldTh3Futur3",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "JavaScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "daytona/content": {
+    "repo": {
+      "full_name": "daytona/content",
+      "fork": false,
+      "archived": true,
+      "pushed_at": "2026-07-24T13:00:00Z",
+      "parent": null,
+      "owner": {
+        "login": "daytona",
+        "type": "Organization"
+      },
+      "stargazers_count": 125,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "UnsafeLabs/RFC-5322": {
+    "repo": {
+      "full_name": "UnsafeLabs/RFC-5322",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-09-16T09:29:11Z",
+      "parent": null,
+      "owner": {
+        "login": "UnsafeLabs",
+        "type": "Organization"
+      },
+      "stargazers_count": 1,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "Fahad-Dezloper/ProjectHunt": {
+    "repo": {
+      "full_name": "Fahad-Dezloper/ProjectHunt",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2025-06-11T12:00:28Z",
+      "parent": null,
+      "owner": {
+        "login": "Fahad-Dezloper",
+        "type": "User"
+      },
+      "stargazers_count": 1,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "UnsafeLabs/Coolify-Rust-v4": {
+    "repo": {
+      "full_name": "UnsafeLabs/Coolify-Rust-v4",
+      "fork": true,
+      "archived": false,
+      "pushed_at": "2026-05-11T21:54:39Z",
+      "parent": null,
+      "owner": {
+        "login": "UnsafeLabs",
+        "type": "Organization"
+      },
+      "stargazers_count": 0,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "rohitdash08/FinMind": {
+    "repo": {
+      "full_name": "rohitdash08/FinMind",
+      "fork": false,
+      "archived": true,
+      "pushed_at": "2026-02-21T12:18:21Z",
+      "parent": null,
+      "owner": {
+        "login": "rohitdash08",
+        "type": "User"
+      },
+      "stargazers_count": 8,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "organization2025/Project": {
+    "repo": {
+      "full_name": "organization2025/Project",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2025-02-10T18:11:47Z",
+      "parent": null,
+      "owner": {
+        "login": "organization2025",
+        "type": "Organization"
+      },
+      "stargazers_count": 0,
+      "language": "JavaScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "ProKelly/mychart": {
+    "repo": {
+      "full_name": "ProKelly/mychart",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2023-10-31T11:49:25Z",
+      "parent": null,
+      "owner": {
+        "login": "ProKelly",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "Fahad-Dezloper/Crowdify": {
+    "repo": {
+      "full_name": "Fahad-Dezloper/Crowdify",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2025-06-07T10:49:13Z",
+      "parent": null,
+      "owner": {
+        "login": "Fahad-Dezloper",
+        "type": "User"
+      },
+      "stargazers_count": 22,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "samdev-ctrl/test2": {
+    "repo": {
+      "full_name": "samdev-ctrl/test2",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-02-18T00:57:33Z",
+      "parent": null,
+      "owner": {
+        "login": "samdev-ctrl",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "192600/fishwww": {
+    "repo": {
+      "full_name": "192600/fishwww",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2025-02-05T16:38:03Z",
+      "parent": null,
+      "owner": {
+        "login": "192600",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "18605041367/gogo": {
+    "repo": {
+      "full_name": "18605041367/gogo",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2025-01-22T15:08:49Z",
+      "parent": null,
+      "owner": {
+        "login": "18605041367",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "18540233512/gggg": {
+    "repo": {
+      "full_name": "18540233512/gggg",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2025-01-26T09:03:04Z",
+      "parent": null,
+      "owner": {
+        "login": "18540233512",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "19224421664/robot": {
+    "repo": {
+      "full_name": "19224421664/robot",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2025-02-04T15:19:37Z",
+      "parent": null,
+      "owner": {
+        "login": "19224421664",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "gerderanvogdsde5587/gggg": {
+    "repo": {
+      "full_name": "gerderanvogdsde5587/gggg",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2025-02-05T15:19:30Z",
+      "parent": null,
+      "owner": {
+        "login": "gerderanvogdsde5587",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "ccgjjnsvatk/fly": {
+    "repo": {
+      "full_name": "ccgjjnsvatk/fly",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2024-09-07T16:13:41Z",
+      "parent": null,
+      "owner": {
+        "login": "ccgjjnsvatk",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "sudhakarbaghel/test": {
+    "repo": {
+      "full_name": "sudhakarbaghel/test",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2024-08-29T20:18:39Z",
+      "parent": null,
+      "owner": {
+        "login": "sudhakarbaghel",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "reorproject/reor": {
+    "repo": {
+      "full_name": "reorproject/reor",
+      "fork": false,
+      "archived": true,
+      "pushed_at": "2025-05-13T21:28:59Z",
+      "parent": null,
+      "owner": {
+        "login": "reorproject",
+        "type": "Organization"
+      },
+      "stargazers_count": 8526,
+      "language": "JavaScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "CaravanaCloud/ubi-java": {
+    "repo": {
+      "full_name": "CaravanaCloud/ubi-java",
+      "fork": false,
+      "archived": true,
+      "pushed_at": "2024-01-28T11:24:09Z",
+      "parent": null,
+      "owner": {
+        "login": "CaravanaCloud",
+        "type": "Organization"
+      },
+      "stargazers_count": 0,
+      "language": "Dockerfile"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "ylc8037/ylc8037": {
+    "repo": {
+      "full_name": "ylc8037/ylc8037",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2025-01-23T15:28:50Z",
+      "parent": null,
+      "owner": {
+        "login": "ylc8037",
+        "type": "Organization"
+      },
+      "stargazers_count": 0,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "tscircuit/docs-old": {
+    "repo": {
+      "full_name": "tscircuit/docs-old",
+      "fork": false,
+      "archived": true,
+      "pushed_at": "2025-01-22T22:02:33Z",
+      "parent": null,
+      "owner": {
+        "login": "tscircuit",
+        "type": "Organization"
+      },
+      "stargazers_count": 7,
+      "language": "MDX"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "tscircuit/autorouting": {
+    "repo": {
+      "full_name": "tscircuit/autorouting",
+      "fork": false,
+      "archived": true,
+      "pushed_at": "2025-08-15T20:57:57Z",
+      "parent": null,
+      "owner": {
+        "login": "tscircuit",
+        "type": "Organization"
+      },
+      "stargazers_count": 51,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "CaravanaCloud/blink": {
+    "repo": {
+      "full_name": "CaravanaCloud/blink",
+      "fork": false,
+      "archived": true,
+      "pushed_at": "2024-03-04T13:15:33Z",
+      "parent": null,
+      "owner": {
+        "login": "CaravanaCloud",
+        "type": "Organization"
+      },
+      "stargazers_count": 3,
+      "language": "HTML"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "CaravanaCloud/sitting-ducks": {
+    "repo": {
+      "full_name": "CaravanaCloud/sitting-ducks",
+      "fork": false,
+      "archived": true,
+      "pushed_at": "2024-01-17T11:42:09Z",
+      "parent": null,
+      "owner": {
+        "login": "CaravanaCloud",
+        "type": "Organization"
+      },
+      "stargazers_count": 1,
+      "language": "Java"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "ituoga/php-invproject": {
+    "repo": {
+      "full_name": "ituoga/php-invproject",
+      "fork": false,
+      "archived": true,
+      "pushed_at": "2025-08-19T00:51:02Z",
+      "parent": null,
+      "owner": {
+        "login": "ituoga",
+        "type": "Organization"
+      },
+      "stargazers_count": 2,
+      "language": "CSS"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "tailcallhq/graphql-benchmarks": {
+    "repo": {
+      "full_name": "tailcallhq/graphql-benchmarks",
+      "fork": false,
+      "archived": true,
+      "pushed_at": "2025-03-12T11:19:38Z",
+      "parent": null,
+      "owner": {
+        "login": "tailcallhq",
+        "type": "Organization"
+      },
+      "stargazers_count": 44,
+      "language": "Shell"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "xeymxmkf/aaa": {
+    "repo": {
+      "full_name": "xeymxmkf/aaa",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2024-08-05T09:12:58Z",
+      "parent": null,
+      "owner": {
+        "login": "xeymxmkf",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "zio-archive/zio-jdbc": {
+    "repo": {
+      "full_name": "zio-archive/zio-jdbc",
+      "fork": false,
+      "archived": true,
+      "pushed_at": "2024-04-16T20:13:00Z",
+      "parent": null,
+      "owner": {
+        "login": "zio-archive",
+        "type": "Organization"
+      },
+      "stargazers_count": 82,
+      "language": "Scala"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "CaravanaCloud/pet-feeder": {
+    "repo": {
+      "full_name": "CaravanaCloud/pet-feeder",
+      "fork": false,
+      "archived": true,
+      "pushed_at": "2024-01-15T20:36:44Z",
+      "parent": null,
+      "owner": {
+        "login": "CaravanaCloud",
+        "type": "Organization"
+      },
+      "stargazers_count": 0,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "CaravanaCloud/ecomarkets": {
+    "repo": {
+      "full_name": "CaravanaCloud/ecomarkets",
+      "fork": false,
+      "archived": true,
+      "pushed_at": "2024-07-10T23:09:02Z",
+      "parent": null,
+      "owner": {
+        "login": "CaravanaCloud",
+        "type": "Organization"
+      },
+      "stargazers_count": 12,
+      "language": "HTML"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "CaravanaCloud/.github": {
+    "repo": {
+      "full_name": "CaravanaCloud/.github",
+      "fork": false,
+      "archived": true,
+      "pushed_at": "2024-04-13T18:05:17Z",
+      "parent": null,
+      "owner": {
+        "login": "CaravanaCloud",
+        "type": "Organization"
+      },
+      "stargazers_count": 5,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "smallcloudai/refact-sublime": {
+    "repo": {
+      "full_name": "smallcloudai/refact-sublime",
+      "fork": false,
+      "archived": true,
+      "pushed_at": "2024-07-24T04:11:56Z",
+      "parent": null,
+      "owner": {
+        "login": "smallcloudai",
+        "type": "Organization"
+      },
+      "stargazers_count": 3,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "respace-labs/bot-test": {
+    "repo": {
+      "full_name": "respace-labs/bot-test",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2024-03-02T15:32:28Z",
+      "parent": null,
+      "owner": {
+        "login": "respace-labs",
+        "type": "Organization"
+      },
+      "stargazers_count": 0,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "CaravanaCloud/rinha-de-backend-2024-q1-impl": {
+    "repo": {
+      "full_name": "CaravanaCloud/rinha-de-backend-2024-q1-impl",
+      "fork": false,
+      "archived": true,
+      "pushed_at": "2024-03-12T09:26:47Z",
+      "parent": null,
+      "owner": {
+        "login": "CaravanaCloud",
+        "type": "Organization"
+      },
+      "stargazers_count": 12,
+      "language": "HTML"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "zbdpay/zbd-node": {
+    "repo": {
+      "full_name": "zbdpay/zbd-node",
+      "fork": false,
+      "archived": true,
+      "pushed_at": "2025-04-18T17:21:37Z",
+      "parent": null,
+      "owner": {
+        "login": "zbdpay",
+        "type": "Organization"
+      },
+      "stargazers_count": 24,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "zio-archive/zio-nio": {
+    "repo": {
+      "full_name": "zio-archive/zio-nio",
+      "fork": false,
+      "archived": true,
+      "pushed_at": "2024-08-20T01:45:03Z",
+      "parent": null,
+      "owner": {
+        "login": "zio-archive",
+        "type": "Organization"
+      },
+      "stargazers_count": 188,
+      "language": "Scala"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "bshelby88/raen-bounties": {
+    "repo": {
+      "full_name": "bshelby88/raen-bounties",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-11-17T03:00:19Z",
+      "parent": null,
+      "owner": {
+        "login": "bshelby88",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "Spectral-Finance/lux": {
+    "repo": {
+      "full_name": "Spectral-Finance/lux",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2025-12-15T00:13:27Z",
+      "parent": null,
+      "owner": {
+        "login": "Spectral-Finance",
+        "type": "Organization"
+      },
+      "stargazers_count": 143,
+      "language": "Elixir"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "BrianSeong99/journeyman": {
+    "repo": {
+      "full_name": "BrianSeong99/journeyman",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T16:53:46Z",
+      "parent": null,
+      "owner": {
+        "login": "BrianSeong99",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "claude-builders-bounty/claude-builders-bounty": {
+    "repo": {
+      "full_name": "claude-builders-bounty/claude-builders-bounty",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-03-27T15:57:49Z",
+      "parent": null,
+      "owner": {
+        "login": "claude-builders-bounty",
+        "type": "Organization"
+      },
+      "stargazers_count": 19,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "opencodeiiita/lumen-browser": {
+    "repo": {
+      "full_name": "opencodeiiita/lumen-browser",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T06:39:30Z",
+      "parent": null,
+      "owner": {
+        "login": "opencodeiiita",
+        "type": "Organization"
+      },
+      "stargazers_count": 4,
+      "language": "Rust"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "siccfo/sic-escrow": {
+    "repo": {
+      "full_name": "siccfo/sic-escrow",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T16:48:46Z",
+      "parent": null,
+      "owner": {
+        "login": "siccfo",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "Solidity"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "incidere/solana-agent-bounties": {
+    "repo": {
+      "full_name": "incidere/solana-agent-bounties",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-11-25T00:41:42Z",
+      "parent": null,
+      "owner": {
+        "login": "incidere",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "JavaScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "JuliaPlots/Plots.jl": {
+    "repo": {
+      "full_name": "JuliaPlots/Plots.jl",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T18:51:22Z",
+      "parent": null,
+      "owner": {
+        "login": "JuliaPlots",
+        "type": "Organization"
+      },
+      "stargazers_count": 1967,
+      "language": "Julia"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "janzeerOrg/janzeer-docs": {
+    "repo": {
+      "full_name": "janzeerOrg/janzeer-docs",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-10T13:41:22Z",
+      "parent": null,
+      "owner": {
+        "login": "janzeerOrg",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "Scottcjn/rustchain-bounties": {
+    "repo": {
+      "full_name": "Scottcjn/rustchain-bounties",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-11T18:17:48Z",
+      "parent": null,
+      "owner": {
+        "login": "Scottcjn",
+        "type": "User"
+      },
+      "stargazers_count": 280,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "zoo-apps/papers": {
+    "repo": {
+      "full_name": "zoo-apps/papers",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-11-10T22:13:06Z",
+      "parent": null,
+      "owner": {
+        "login": "zoo-apps",
+        "type": "Organization"
+      },
+      "stargazers_count": 0,
+      "language": "TeX"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "HHS/simpler-grants-gov": {
+    "repo": {
+      "full_name": "HHS/simpler-grants-gov",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T18:57:15Z",
+      "parent": null,
+      "owner": {
+        "login": "HHS",
+        "type": "Organization"
+      },
+      "stargazers_count": 224,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "lizTheDeveloper/privacy-the-game": {
+    "repo": {
+      "full_name": "lizTheDeveloper/privacy-the-game",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-13T10:12:10Z",
+      "parent": null,
+      "owner": {
+        "login": "lizTheDeveloper",
+        "type": "User"
+      },
+      "stargazers_count": 25,
+      "language": "JavaScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "tradermarketcap/tradermarketcap-open": {
+    "repo": {
+      "full_name": "tradermarketcap/tradermarketcap-open",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-06T03:22:16Z",
+      "parent": null,
+      "owner": {
+        "login": "tradermarketcap",
+        "type": "Organization"
+      },
+      "stargazers_count": 1,
+      "language": "JavaScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "Mantitup-Org/vista": {
+    "repo": {
+      "full_name": "Mantitup-Org/vista",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T18:30:39Z",
+      "parent": null,
+      "owner": {
+        "login": "Mantitup-Org",
+        "type": "Organization"
+      },
+      "stargazers_count": 2279,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "relayhop/sn-monetization-runtime": {
+    "repo": {
+      "full_name": "relayhop/sn-monetization-runtime",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T14:38:41Z",
+      "parent": null,
+      "owner": {
+        "login": "relayhop",
+        "type": "User"
+      },
+      "stargazers_count": 5,
+      "language": "JavaScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "hanzoai/research": {
+    "repo": {
+      "full_name": "hanzoai/research",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-10T20:53:48Z",
+      "parent": null,
+      "owner": {
+        "login": "hanzoai",
+        "type": "Organization"
+      },
+      "stargazers_count": 4,
+      "language": "Go"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "hanzoai/benchmarks": {
+    "repo": {
+      "full_name": "hanzoai/benchmarks",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-10T20:53:35Z",
+      "parent": null,
+      "owner": {
+        "login": "hanzoai",
+        "type": "Organization"
+      },
+      "stargazers_count": 3,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "Ikalus1988/MisakaNet": {
+    "repo": {
+      "full_name": "Ikalus1988/MisakaNet",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T18:41:22Z",
+      "parent": null,
+      "owner": {
+        "login": "Ikalus1988",
+        "type": "User"
+      },
+      "stargazers_count": 569,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "sharmiaalono/go-github": {
+    "repo": {
+      "full_name": "sharmiaalono/go-github",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-09-17T08:58:13Z",
+      "parent": null,
+      "owner": {
+        "login": "sharmiaalono",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "tadanobutubutu/screeps": {
+    "repo": {
+      "full_name": "tadanobutubutu/screeps",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T13:35:55Z",
+      "parent": null,
+      "owner": {
+        "login": "tadanobutubutu",
+        "type": "User"
+      },
+      "stargazers_count": 2,
+      "language": "JavaScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "microg/GmsCore": {
+    "repo": {
+      "full_name": "microg/GmsCore",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-02T07:50:54Z",
+      "parent": null,
+      "owner": {
+        "login": "microg",
+        "type": "Organization"
+      },
+      "stargazers_count": 15746,
+      "language": "Java"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "hanzoai/cloud": {
+    "repo": {
+      "full_name": "hanzoai/cloud",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T18:52:49Z",
+      "parent": null,
+      "owner": {
+        "login": "hanzoai",
+        "type": "Organization"
+      },
+      "stargazers_count": 29,
+      "language": "Go"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "mergeos-bounties/mergeos": {
+    "repo": {
+      "full_name": "mergeos-bounties/mergeos",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-07-21T01:44:29Z",
+      "parent": null,
+      "owner": {
+        "login": "mergeos-bounties",
+        "type": "Organization"
+      },
+      "stargazers_count": 141,
+      "language": "Vue"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "mergeos-bounties/NeraJob": {
+    "repo": {
+      "full_name": "mergeos-bounties/NeraJob",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-07-21T07:15:54Z",
+      "parent": null,
+      "owner": {
+        "login": "mergeos-bounties",
+        "type": "Organization"
+      },
+      "stargazers_count": 20,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "FreezingMoon/AncientBeast": {
+    "repo": {
+      "full_name": "FreezingMoon/AncientBeast",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-04T07:05:15Z",
+      "parent": null,
+      "owner": {
+        "login": "FreezingMoon",
+        "type": "Organization"
+      },
+      "stargazers_count": 1897,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "hanzoai/engine": {
+    "repo": {
+      "full_name": "hanzoai/engine",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T06:35:46Z",
+      "parent": null,
+      "owner": {
+        "login": "hanzoai",
+        "type": "Organization"
+      },
+      "stargazers_count": 24,
+      "language": "Rust"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "Fishers-Founders-United/Swapatron5000": {
+    "repo": {
+      "full_name": "Fishers-Founders-United/Swapatron5000",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-11-22T16:11:36Z",
+      "parent": null,
+      "owner": {
+        "login": "Fishers-Founders-United",
+        "type": "Organization"
+      },
+      "stargazers_count": 1,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "quicksilverj2/openbuild-gallery": {
+    "repo": {
+      "full_name": "quicksilverj2/openbuild-gallery",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-08-06T14:43:52Z",
+      "parent": null,
+      "owner": {
+        "login": "quicksilverj2",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "OphirPay/OphirPay": {
+    "repo": {
+      "full_name": "OphirPay/OphirPay",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-10T19:24:22Z",
+      "parent": null,
+      "owner": {
+        "login": "OphirPay",
+        "type": "Organization"
+      },
+      "stargazers_count": 6,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "janzeerOrg/janzeer-node": {
+    "repo": {
+      "full_name": "janzeerOrg/janzeer-node",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-09T15:14:44Z",
+      "parent": null,
+      "owner": {
+        "login": "janzeerOrg",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "Dockerfile"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "hanzoai/extension": {
+    "repo": {
+      "full_name": "hanzoai/extension",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-10T20:51:16Z",
+      "parent": null,
+      "owner": {
+        "login": "hanzoai",
+        "type": "Organization"
+      },
+      "stargazers_count": 8,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "alfrexo95/bounty-bot": {
+    "repo": {
+      "full_name": "alfrexo95/bounty-bot",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T09:16:48Z",
+      "parent": null,
+      "owner": {
+        "login": "alfrexo95",
+        "type": "User"
+      },
+      "stargazers_count": 1,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "hanzoai/mcp": {
+    "repo": {
+      "full_name": "hanzoai/mcp",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-13T09:23:47Z",
+      "parent": null,
+      "owner": {
+        "login": "hanzoai",
+        "type": "Organization"
+      },
+      "stargazers_count": 29,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "hanzoai/vfs": {
+    "repo": {
+      "full_name": "hanzoai/vfs",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-10T20:53:27Z",
+      "parent": null,
+      "owner": {
+        "login": "hanzoai",
+        "type": "Organization"
+      },
+      "stargazers_count": 6,
+      "language": "Go"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "tenstorrent/tt-metal": {
+    "repo": {
+      "full_name": "tenstorrent/tt-metal",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T18:57:02Z",
+      "parent": null,
+      "owner": {
+        "login": "tenstorrent",
+        "type": "Organization"
+      },
+      "stargazers_count": 178,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "zhangjiayang6835-cyber/bounty-plaza": {
+    "repo": {
+      "full_name": "zhangjiayang6835-cyber/bounty-plaza",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-13T15:25:28Z",
+      "parent": null,
+      "owner": {
+        "login": "zhangjiayang6835-cyber",
+        "type": "User"
+      },
+      "stargazers_count": 13,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "SPLURT-Station/S.P.L.U.R.T-tg": {
+    "repo": {
+      "full_name": "SPLURT-Station/S.P.L.U.R.T-tg",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-13T04:54:01Z",
+      "parent": null,
+      "owner": {
+        "login": "SPLURT-Station",
+        "type": "Organization"
+      },
+      "stargazers_count": 65,
+      "language": "DM"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "hanzoai/ci": {
+    "repo": {
+      "full_name": "hanzoai/ci",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T15:57:51Z",
+      "parent": null,
+      "owner": {
+        "login": "hanzoai",
+        "type": "Organization"
+      },
+      "stargazers_count": 6,
+      "language": "Shell"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "QubesOS/qubes-issues": {
+    "repo": {
+      "full_name": "QubesOS/qubes-issues",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T15:19:16Z",
+      "parent": null,
+      "owner": {
+        "login": "QubesOS",
+        "type": "Organization"
+      },
+      "stargazers_count": 624,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "janzeerOrg/janzeer-cli": {
+    "repo": {
+      "full_name": "janzeerOrg/janzeer-cli",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-11-19T18:11:42Z",
+      "parent": null,
+      "owner": {
+        "login": "janzeerOrg",
+        "type": "User"
+      },
+      "stargazers_count": 5,
+      "language": "Kotlin"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "copperheadhq/copperhead": {
+    "repo": {
+      "full_name": "copperheadhq/copperhead",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T17:55:30Z",
+      "parent": null,
+      "owner": {
+        "login": "copperheadhq",
+        "type": "Organization"
+      },
+      "stargazers_count": 782,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "commaai/opendbc": {
+    "repo": {
+      "full_name": "commaai/opendbc",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T17:49:05Z",
+      "parent": null,
+      "owner": {
+        "login": "commaai",
+        "type": "Organization"
+      },
+      "stargazers_count": 3647,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "WholeTroutMedia/protocol-conformance-relay": {
+    "repo": {
+      "full_name": "WholeTroutMedia/protocol-conformance-relay",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-09T11:37:38Z",
+      "parent": null,
+      "owner": {
+        "login": "WholeTroutMedia",
+        "type": "Organization"
+      },
+      "stargazers_count": 1,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "WholeTroutMedia/agent-conformance-quarantine": {
+    "repo": {
+      "full_name": "WholeTroutMedia/agent-conformance-quarantine",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-09T11:37:40Z",
+      "parent": null,
+      "owner": {
+        "login": "WholeTroutMedia",
+        "type": "Organization"
+      },
+      "stargazers_count": 1,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "janzeerOrg/janzeer-sdk-python": {
+    "repo": {
+      "full_name": "janzeerOrg/janzeer-sdk-python",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-10T13:45:31Z",
+      "parent": null,
+      "owner": {
+        "login": "janzeerOrg",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "hanzoai/agents": {
+    "repo": {
+      "full_name": "hanzoai/agents",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-11-27T16:59:03Z",
+      "parent": null,
+      "owner": {
+        "login": "hanzoai",
+        "type": "Organization"
+      },
+      "stargazers_count": 9,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "jenkinsci/build-monitor-plugin": {
+    "repo": {
+      "full_name": "jenkinsci/build-monitor-plugin",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-02T17:54:50Z",
+      "parent": null,
+      "owner": {
+        "login": "jenkinsci",
+        "type": "Organization"
+      },
+      "stargazers_count": 728,
+      "language": "Java"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "hanzoai/bot": {
+    "repo": {
+      "full_name": "hanzoai/bot",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-10T17:17:19Z",
+      "parent": null,
+      "owner": {
+        "login": "hanzoai",
+        "type": "Organization"
+      },
+      "stargazers_count": 10,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "hanzoai/base": {
+    "repo": {
+      "full_name": "hanzoai/base",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-04T02:26:59Z",
+      "parent": null,
+      "owner": {
+        "login": "hanzoai",
+        "type": "Organization"
+      },
+      "stargazers_count": 4,
+      "language": "Go"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "blake-guthrie/GLASS": {
+    "repo": {
+      "full_name": "blake-guthrie/GLASS",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-10-24T20:45:54Z",
+      "parent": null,
+      "owner": {
+        "login": "blake-guthrie",
+        "type": "User"
+      },
+      "stargazers_count": 1,
+      "language": "JavaScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "PhanKhoa95/oss-bot-trap-benchmark": {
+    "repo": {
+      "full_name": "PhanKhoa95/oss-bot-trap-benchmark",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-11-18T13:55:36Z",
+      "parent": null,
+      "owner": {
+        "login": "PhanKhoa95",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "shanalikhan/code-settings-sync": {
+    "repo": {
+      "full_name": "shanalikhan/code-settings-sync",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2024-12-13T11:15:20Z",
+      "parent": null,
+      "owner": {
+        "login": "shanalikhan",
+        "type": "User"
+      },
+      "stargazers_count": 4094,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "ajv-validator/ajv": {
+    "repo": {
+      "full_name": "ajv-validator/ajv",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-09-06T19:59:32Z",
+      "parent": null,
+      "owner": {
+        "login": "ajv-validator",
+        "type": "Organization"
+      },
+      "stargazers_count": 14902,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "alwaystrueio/devx-bounties": {
+    "repo": {
+      "full_name": "alwaystrueio/devx-bounties",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-08T18:40:38Z",
+      "parent": null,
+      "owner": {
+        "login": "alwaystrueio",
+        "type": "Organization"
+      },
+      "stargazers_count": 0,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "stride3d/stride": {
+    "repo": {
+      "full_name": "stride3d/stride",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T15:49:50Z",
+      "parent": null,
+      "owner": {
+        "login": "stride3d",
+        "type": "Organization"
+      },
+      "stargazers_count": 8001,
+      "language": "C#"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "prasenjeet-symon/shipli-ai": {
+    "repo": {
+      "full_name": "prasenjeet-symon/shipli-ai",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-04-22T05:12:28Z",
+      "parent": null,
+      "owner": {
+        "login": "prasenjeet-symon",
+        "type": "User"
+      },
+      "stargazers_count": 4,
+      "language": "JavaScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "Vikingr2023/awesome-agent-bounties": {
+    "repo": {
+      "full_name": "Vikingr2023/awesome-agent-bounties",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-07-12T17:43:51Z",
+      "parent": null,
+      "owner": {
+        "login": "Vikingr2023",
+        "type": "User"
+      },
+      "stargazers_count": 4,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "dionyziz/Automata": {
+    "repo": {
+      "full_name": "dionyziz/Automata",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2021-06-03T10:39:51Z",
+      "parent": null,
+      "owner": {
+        "login": "dionyziz",
+        "type": "User"
+      },
+      "stargazers_count": 50,
+      "language": "JavaScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "dmarzzz/bounty-tmplpath": {
+    "repo": {
+      "full_name": "dmarzzz/bounty-tmplpath",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-08T21:05:39Z",
+      "parent": null,
+      "owner": {
+        "login": "dmarzzz",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "sybil-solutions/local-ai-registry": {
+    "repo": {
+      "full_name": "sybil-solutions/local-ai-registry",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T10:52:27Z",
+      "parent": null,
+      "owner": {
+        "login": "sybil-solutions",
+        "type": "Organization"
+      },
+      "stargazers_count": 553,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "decentralpark1/bounty-tmplseek": {
+    "repo": {
+      "full_name": "decentralpark1/bounty-tmplseek",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-08T21:04:35Z",
+      "parent": null,
+      "owner": {
+        "login": "decentralpark1",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "janzeerOrg/janzeer-sdk-ts": {
+    "repo": {
+      "full_name": "janzeerOrg/janzeer-sdk-ts",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-10T14:00:34Z",
+      "parent": null,
+      "owner": {
+        "login": "janzeerOrg",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "coreguard-global/CoreGuard": {
+    "repo": {
+      "full_name": "coreguard-global/CoreGuard",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T08:29:24Z",
+      "parent": null,
+      "owner": {
+        "login": "coreguard-global",
+        "type": "Organization"
+      },
+      "stargazers_count": 4,
+      "language": "JavaScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "hanzoai/hips": {
+    "repo": {
+      "full_name": "hanzoai/hips",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T00:34:08Z",
+      "parent": null,
+      "owner": {
+        "login": "hanzoai",
+        "type": "Organization"
+      },
+      "stargazers_count": 5,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "iii123iii/Crystal-PDF": {
+    "repo": {
+      "full_name": "iii123iii/Crystal-PDF",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-03-29T07:26:25Z",
+      "parent": null,
+      "owner": {
+        "login": "iii123iii",
+        "type": "User"
+      },
+      "stargazers_count": 3,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "hanzoai/cyber": {
+    "repo": {
+      "full_name": "hanzoai/cyber",
+      "fork": true,
+      "archived": false,
+      "pushed_at": "2026-11-29T02:08:36Z",
+      "parent": null,
+      "owner": {
+        "login": "hanzoai",
+        "type": "Organization"
+      },
+      "stargazers_count": 0,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "hanzoai/ml": {
+    "repo": {
+      "full_name": "hanzoai/ml",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-13T23:51:26Z",
+      "parent": null,
+      "owner": {
+        "login": "hanzoai",
+        "type": "Organization"
+      },
+      "stargazers_count": 12,
+      "language": "Rust"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "hanzoai/index": {
+    "repo": {
+      "full_name": "hanzoai/index",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-11-29T19:58:38Z",
+      "parent": null,
+      "owner": {
+        "login": "hanzoai",
+        "type": "Organization"
+      },
+      "stargazers_count": 5,
+      "language": "Rust"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "hanzoai/enso": {
+    "repo": {
+      "full_name": "hanzoai/enso",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-04T03:41:40Z",
+      "parent": null,
+      "owner": {
+        "login": "hanzoai",
+        "type": "Organization"
+      },
+      "stargazers_count": 3,
+      "language": "Rust"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "warpspeedopen-source/warpspeed-bounties": {
+    "repo": {
+      "full_name": "warpspeedopen-source/warpspeed-bounties",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-05-28T18:56:42Z",
+      "parent": null,
+      "owner": {
+        "login": "warpspeedopen-source",
+        "type": "User"
+      },
+      "stargazers_count": 4,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "daydreamsai/agent-bounties": {
+    "repo": {
+      "full_name": "daydreamsai/agent-bounties",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2025-10-30T04:46:22Z",
+      "parent": null,
+      "owner": {
+        "login": "daydreamsai",
+        "type": "Organization"
+      },
+      "stargazers_count": 19,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "hanzoai/gen": {
+    "repo": {
+      "full_name": "hanzoai/gen",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T03:55:59Z",
+      "parent": null,
+      "owner": {
+        "login": "hanzoai",
+        "type": "Organization"
+      },
+      "stargazers_count": 6,
+      "language": "Rust"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "INDIGOAZUL/la-tanda-web": {
+    "repo": {
+      "full_name": "INDIGOAZUL/la-tanda-web",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-06T01:24:42Z",
+      "parent": null,
+      "owner": {
+        "login": "INDIGOAZUL",
+        "type": "User"
+      },
+      "stargazers_count": 6,
+      "language": "HTML"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "weilixiong/TentOfTrials": {
+    "repo": {
+      "full_name": "weilixiong/TentOfTrials",
+      "fork": true,
+      "archived": false,
+      "pushed_at": "2026-06-19T04:37:07Z",
+      "parent": null,
+      "owner": {
+        "login": "weilixiong",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "blitzcrieg1/agentmetry-guard": {
+    "repo": {
+      "full_name": "blitzcrieg1/agentmetry-guard",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-06T16:04:12Z",
+      "parent": null,
+      "owner": {
+        "login": "blitzcrieg1",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "Rust"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "CornelParsch21/client-go": {
+    "repo": {
+      "full_name": "CornelParsch21/client-go",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-08-11T03:46:59Z",
+      "parent": null,
+      "owner": {
+        "login": "CornelParsch21",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "Go"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "aLexzzz430/Cognitive-OS": {
+    "repo": {
+      "full_name": "aLexzzz430/Cognitive-OS",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-04-30T01:19:51Z",
+      "parent": null,
+      "owner": {
+        "login": "aLexzzz430",
+        "type": "User"
+      },
+      "stargazers_count": 3,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "jarvismorphe/jarvis-patches": {
+    "repo": {
+      "full_name": "jarvismorphe/jarvis-patches",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T18:44:57Z",
+      "parent": null,
+      "owner": {
+        "login": "jarvismorphe",
+        "type": "User"
+      },
+      "stargazers_count": 1,
+      "language": "Kotlin"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "stabilitydao/inception-contracts": {
+    "repo": {
+      "full_name": "stabilitydao/inception-contracts",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2022-06-08T19:40:59Z",
+      "parent": null,
+      "owner": {
+        "login": "stabilitydao",
+        "type": "Organization"
+      },
+      "stargazers_count": 12,
+      "language": "Solidity"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "SharedStake/Contracts": {
+    "repo": {
+      "full_name": "SharedStake/Contracts",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2021-08-18T15:18:47Z",
+      "parent": null,
+      "owner": {
+        "login": "SharedStake",
+        "type": "Organization"
+      },
+      "stargazers_count": 10,
+      "language": "Solidity"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "Galxe/galxe-contracts": {
+    "repo": {
+      "full_name": "Galxe/galxe-contracts",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2024-06-05T18:44:36Z",
+      "parent": null,
+      "owner": {
+        "login": "Galxe",
+        "type": "Organization"
+      },
+      "stargazers_count": 163,
+      "language": "Solidity"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "hanzoai/vm": {
+    "repo": {
+      "full_name": "hanzoai/vm",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-02T02:07:59Z",
+      "parent": null,
+      "owner": {
+        "login": "hanzoai",
+        "type": "Organization"
+      },
+      "stargazers_count": 4,
+      "language": "Rust"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "Fractal-Neurons/pacta": {
+    "repo": {
+      "full_name": "Fractal-Neurons/pacta",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-09T15:40:11Z",
+      "parent": null,
+      "owner": {
+        "login": "Fractal-Neurons",
+        "type": "Organization"
+      },
+      "stargazers_count": 6,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "stashapp/stash": {
+    "repo": {
+      "full_name": "stashapp/stash",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T01:24:03Z",
+      "parent": null,
+      "owner": {
+        "login": "stashapp",
+        "type": "Organization"
+      },
+      "stargazers_count": 13575,
+      "language": "Go"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "theselfish/SlopStation13": {
+    "repo": {
+      "full_name": "theselfish/SlopStation13",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-08-02T04:32:07Z",
+      "parent": null,
+      "owner": {
+        "login": "theselfish",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "DM"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "Scottcjn/trashclaw": {
+    "repo": {
+      "full_name": "Scottcjn/trashclaw",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-09-26T23:26:04Z",
+      "parent": null,
+      "owner": {
+        "login": "Scottcjn",
+        "type": "User"
+      },
+      "stargazers_count": 73,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "jakaramelod/go-git": {
+    "repo": {
+      "full_name": "jakaramelod/go-git",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-08-06T08:28:23Z",
+      "parent": null,
+      "owner": {
+        "login": "jakaramelod",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "Go"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "Scottcjn/Rustchain": {
+    "repo": {
+      "full_name": "Scottcjn/Rustchain",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-11T16:25:49Z",
+      "parent": null,
+      "owner": {
+        "login": "Scottcjn",
+        "type": "User"
+      },
+      "stargazers_count": 653,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "livepeer/go-livepeer": {
+    "repo": {
+      "full_name": "livepeer/go-livepeer",
+      "fork": false,
+      "archived": true,
+      "pushed_at": "2026-12-03T18:12:30Z",
+      "parent": null,
+      "owner": {
+        "login": "livepeer",
+        "type": "Organization"
+      },
+      "stargazers_count": 589,
+      "language": "Go"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "Opty-Fi/defi-adapters": {
+    "repo": {
+      "full_name": "Opty-Fi/defi-adapters",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2022-10-18T20:14:32Z",
+      "parent": null,
+      "owner": {
+        "login": "Opty-Fi",
+        "type": "Organization"
+      },
+      "stargazers_count": 12,
+      "language": "Solidity"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "AstralDeep/AstralProjection": {
+    "repo": {
+      "full_name": "AstralDeep/AstralProjection",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-07T18:26:30Z",
+      "parent": null,
+      "owner": {
+        "login": "AstralDeep",
+        "type": "Organization"
+      },
+      "stargazers_count": 0,
+      "language": "Swift"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "blitzcrieg1/agentmetry": {
+    "repo": {
+      "full_name": "blitzcrieg1/agentmetry",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T05:19:34Z",
+      "parent": null,
+      "owner": {
+        "login": "blitzcrieg1",
+        "type": "User"
+      },
+      "stargazers_count": 53,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "sorosave-protocol/frontend": {
+    "repo": {
+      "full_name": "sorosave-protocol/frontend",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-02-23T20:37:38Z",
+      "parent": null,
+      "owner": {
+        "login": "sorosave-protocol",
+        "type": "Organization"
+      },
+      "stargazers_count": 5,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "ergoplatform/ergo": {
+    "repo": {
+      "full_name": "ergoplatform/ergo",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T15:50:41Z",
+      "parent": null,
+      "owner": {
+        "login": "ergoplatform",
+        "type": "Organization"
+      },
+      "stargazers_count": 518,
+      "language": "Scala"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "Reqrefusion/FreeCAD-Documentation-Project": {
+    "repo": {
+      "full_name": "Reqrefusion/FreeCAD-Documentation-Project",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-11-27T18:53:28Z",
+      "parent": null,
+      "owner": {
+        "login": "Reqrefusion",
+        "type": "User"
+      },
+      "stargazers_count": 18,
+      "language": "PHP"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "hanzoai/iam": {
+    "repo": {
+      "full_name": "hanzoai/iam",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-13T07:09:48Z",
+      "parent": null,
+      "owner": {
+        "login": "hanzoai",
+        "type": "Organization"
+      },
+      "stargazers_count": 8,
+      "language": "Go"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "odiseo159-beep/mergit-demo": {
+    "repo": {
+      "full_name": "odiseo159-beep/mergit-demo",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-07T22:12:28Z",
+      "parent": null,
+      "owner": {
+        "login": "odiseo159-beep",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "JavaScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "hanzoai/chat": {
+    "repo": {
+      "full_name": "hanzoai/chat",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-11-29T22:02:33Z",
+      "parent": null,
+      "owner": {
+        "login": "hanzoai",
+        "type": "Organization"
+      },
+      "stargazers_count": 3,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "hanzoai/app": {
+    "repo": {
+      "full_name": "hanzoai/app",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T03:16:28Z",
+      "parent": null,
+      "owner": {
+        "login": "hanzoai",
+        "type": "Organization"
+      },
+      "stargazers_count": 4,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "maitebloger111/Apache-Arrow": {
+    "repo": {
+      "full_name": "maitebloger111/Apache-Arrow",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-06-06T06:58:26Z",
+      "parent": null,
+      "owner": {
+        "login": "maitebloger111",
+        "type": "User"
+      },
+      "stargazers_count": 1,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "hanzoai/mobile": {
+    "repo": {
+      "full_name": "hanzoai/mobile",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-12T21:36:25Z",
+      "parent": null,
+      "owner": {
+        "login": "hanzoai",
+        "type": "Organization"
+      },
+      "stargazers_count": 6,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "tari-project/universe": {
+    "repo": {
+      "full_name": "tari-project/universe",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T11:16:53Z",
+      "parent": null,
+      "owner": {
+        "login": "tari-project",
+        "type": "Organization"
+      },
+      "stargazers_count": 46,
+      "language": "Rust"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  },
+  "mjg-foundation/passport2-monero": {
+    "repo": {
+      "full_name": "mjg-foundation/passport2-monero",
+      "fork": true,
+      "archived": false,
+      "pushed_at": "2025-07-22T07:05:35Z",
+      "parent": null,
+      "owner": {
+        "login": "mjg-foundation",
+        "type": "User"
+      },
+      "stargazers_count": 29,
+      "language": "C"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797274639866
+  }
+}
