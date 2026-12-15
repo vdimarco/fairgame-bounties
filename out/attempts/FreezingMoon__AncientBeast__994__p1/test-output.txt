@@ -1,0 +1,21 @@
+===== baseline, before any change: bun run test -- src/__tests__/display/cursor.test.ts (exit 1, 11.4 s, network none)
+$ echo '🧪 Full test suite: typecheck, lint, build, then Jest' && tsc --noEmit --project tsconfig.typecheck.json && eslint --fix "src/**/*.{js,ts}" && vite build && jest src/__tests__/display/cursor.test.ts
+🧪 Full test suite: typecheck, lint, build, then Jest
+vite v8.3.1 building client environment for production...
+✓ 0 modules transformed.
+✗ Build failed in 11ms
+error during build:
+Build failed with 1 error:
+
+[plugin phaser-asset-manifest]
+Error: EACCES: permission denied, open '/work/assets/index.ts'
+    at async generateManifest (/work/node_modules/.vite-temp/vite.config.mts.timestamp-1797349563422-ae6432838bff6.mjs:88:18)
+    at async buildStart (/work/node_modules/.vite-temp/vite.config.mts.timestamp-1797349563422-ae6432838bff6.mjs:93:10)
+    at async <anonymous> (/work/node_modules/rolldown/dist/shared/bindingify-input-options-XrReX_BJ.mjs:1447:17)
+    at async <anonymous> (/work/node_modules/rolldown/dist/shared/bindingify-input-options-XrReX_BJ.mjs:2130:18)
+    at aggregateBindingErrorsIntoJsError (/work/node_modules/rolldown/dist/shared/error-C7pxws0W.mjs:48:22)
+    at unwrapBindingResult (/work/node_modules/rolldown/dist/shared/error-C7pxws0W.mjs:18:128)
+    at #build (/work/node_modules/rolldown/dist/shared/rolldown-CgWItHdG.mjs:133:34) {
+  errors: [Getter/Setter]
+}
+error: script "test" exited with code 1

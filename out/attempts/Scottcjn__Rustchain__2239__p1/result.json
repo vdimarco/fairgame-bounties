@@ -1,0 +1,82 @@
+{
+  "lead": "https://github.com/Scottcjn/Rustchain/issues/2239",
+  "from": "near miss (failed agent can do it: Huge multi-phase protocol spec paid in a project's own RTC token with no confirmed real value, already crowded with claims and a linked PR; far too broad for a single coding agent.)",
+  "model": "auto",
+  "label": "p1",
+  "startedAt": "2026-12-15T15:39:37.194Z",
+  "limitMinutes": 20,
+  "commit": "e1f3d5e331ebb4b5fafe135a49b90de9c8fa605b",
+  "stack": {
+    "name": "python",
+    "image": "python:3.12-bookworm",
+    "install": "(pip install -e '.[test]' || pip install -e '.[dev]' || pip install -e . || true) && pip install -r requirements.txt && pip install pytest",
+    "test": "python -m pytest -q"
+  },
+  "install": {
+    "ok": true,
+    "exit": 0,
+    "timedOut": false,
+    "envNames": [
+      "HOME",
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+      "PIP_DISABLE_PIP_VERSION_CHECK",
+      "NO_COLOR",
+      "TERM",
+      "CI",
+      "PATH",
+      "LANG",
+      "GPG_KEY",
+      "PYTHON_VERSION",
+      "PYTHON_SHA256"
+    ],
+    "ms": 137001
+  },
+  "plan": "Inspect the existing tip bot, wallet/transaction, Beacon identity, and RIP-309 interfaces to reuse them rather than duplicating ledger or identity logic. Then add a small social-mining module/configuration for the pool wallet and a tip handler that validates Beacon IDs, enforces the 0.01 RTC minimum, applies the configurable 8% fee, records idempotent transfers, and exposes pool accounting. Add focused pytest coverage for fee rounding, conservation, identity/minimum/self-tip rejection, duplicate handling, and fee bounds, then run the new suite.",
+  "testCommand": "python -m pytest tests/test_social_mining.py -q",
+  "baseline": {
+    "exit": 4,
+    "timedOut": false,
+    "network": "none",
+    "envNames": [
+      "CI",
+      "HOME",
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+      "PIP_DISABLE_PIP_VERSION_CHECK",
+      "NO_COLOR",
+      "TERM",
+      "PATH",
+      "LANG",
+      "GPG_KEY",
+      "PYTHON_VERSION",
+      "PYTHON_SHA256"
+    ]
+  },
+  "baselineExit": 4,
+  "status": "baseline tests fail",
+  "totalMs": 167841,
+  "timings": {
+    "brief": 4842,
+    "clone": 14937,
+    "install": 137001,
+    "baselineTests": 1432
+  },
+  "modelCalls": [
+    {
+      "what": "brief",
+      "ms": 3231,
+      "servedBy": "deepseek-v4p1-flash-1017-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0096
+    },
+    {
+      "what": "plan",
+      "ms": 3937,
+      "servedBy": "deepseek-v4p1-flash-1017-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.051
+    }
+  ],
+  "costUsd": 0.051
+}

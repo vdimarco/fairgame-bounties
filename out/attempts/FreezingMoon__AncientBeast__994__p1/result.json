@@ -1,0 +1,78 @@
+{
+  "lead": "https://github.com/FreezingMoon/AncientBeast/issues/994",
+  "from": "near miss (failed still open: Real game repo with bounty history, but an open linked PR already attempts the cursor recolor.)",
+  "model": "auto",
+  "label": "p1",
+  "startedAt": "2026-12-15T15:39:37.197Z",
+  "limitMinutes": 20,
+  "commit": "12946c2446ac680112aaadcaf67907e7c5bef349",
+  "stack": {
+    "name": "bun",
+    "image": "oven/bun:1",
+    "install": "bun install",
+    "test": "bun run test"
+  },
+  "install": {
+    "ok": true,
+    "exit": 0,
+    "timedOut": false,
+    "envNames": [
+      "HOME",
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+      "PIP_DISABLE_PIP_VERSION_CHECK",
+      "NO_COLOR",
+      "TERM",
+      "CI",
+      "PATH",
+      "BUN_RUNTIME_TRANSPILER_CACHE_PATH",
+      "BUN_INSTALL_BIN"
+    ],
+    "ms": 286315
+  },
+  "plan": "Inspect the existing cursor rendering path, player color definitions, and test setup to identify where interface/cursor.png is loaded and how player colors are represented. Then implement a cached per-player cursor texture generator that recolors only the circle region, with a safe fallback for missing/invalid colors, and add focused Jest tests for distinct variants, caching, unchanged non-circle pixels, fallback, and multi-player assignment.",
+  "testCommand": "bun run test -- src/__tests__/display/cursor.test.ts",
+  "baseline": {
+    "exit": 1,
+    "timedOut": false,
+    "network": "none",
+    "envNames": [
+      "CI",
+      "HOME",
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+      "PIP_DISABLE_PIP_VERSION_CHECK",
+      "NO_COLOR",
+      "TERM",
+      "PATH",
+      "BUN_RUNTIME_TRANSPILER_CACHE_PATH",
+      "BUN_INSTALL_BIN"
+    ]
+  },
+  "baselineExit": 1,
+  "status": "baseline tests fail",
+  "totalMs": 387624,
+  "timings": {
+    "brief": 4239,
+    "clone": 64563,
+    "install": 286315,
+    "baselineTests": 12165
+  },
+  "modelCalls": [
+    {
+      "what": "brief",
+      "ms": 2583,
+      "servedBy": "deepseek-v4p1-flash-1017-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.006
+    },
+    {
+      "what": "plan",
+      "ms": 2089,
+      "servedBy": "deepseek-v4p1-flash-1017-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0223
+    }
+  ],
+  "costUsd": 0.0223
+}

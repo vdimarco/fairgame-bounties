@@ -1,0 +1,45 @@
+===== baseline, before any change: python -m pytest tests/test_social_mining.py -q (exit 4, 0.6 s, network none)
+2026-12-15 15:42:24,581 [ANTI-DOUBLE-MINING] ERROR: RustChain x402 migration failed: unable to open database file
+2026-12-15 15:42:24,582 [ANTI-DOUBLE-MINING] INFO: RustChain x402 module initialized
+2026-12-15 15:42:24,583 [ANTI-DOUBLE-MINING] ERROR: Beacon x402 migration failed: unable to open database file
+2026-12-15 15:42:24,584 [ANTI-DOUBLE-MINING] INFO: Beacon Atlas x402 module initialized
+2026-12-15 15:42:24,585 [ANTI-DOUBLE-MINING] INFO: Airdrop V2 database initialized
+2026-12-15 15:42:24,594 [ANTI-DOUBLE-MINING] INFO: RIP-302 Agent Economy tables initialized
+2026-12-15 15:42:24,594 [ANTI-DOUBLE-MINING] ERROR: RIP-302-SEC migration ALTER failed: no such table: agent_jobs (agent-economy posts may fail; rest of node unaffected)
+2026-12-15 15:42:24,594 [ANTI-DOUBLE-MINING] ERROR: RIP-302-SEC: require_signed_settlement column missing after migration; signed-settlement posts will fail until resolved (legacy unaffected).
+2026-12-15 15:42:24,595 [ANTI-DOUBLE-MINING] INFO: RIP-302 Agent Economy endpoints registered: /agent/jobs, /agent/reputation, /agent/stats
+2026-12-15 15:42:24,620 [ANTI-DOUBLE-MINING] INFO: [BoTTube Feed] RSS/Atom feed routes registered
+2026-12-15 15:42:24,656 [ANTI-DOUBLE-MINING] WARNING: [P2P] RC_P2P_KEY not set: legacy block-sync auth is disabled (all signed P2P requests rejected, sync loop idle).
+2026-12-15 15:42:24,656 [ANTI-DOUBLE-MINING] INFO: [OK] Secure P2P initialized with all security features
+2026-12-15 15:42:24,656 [ANTI-DOUBLE-MINING] INFO:    - HMAC request signing (RC-P2P-SYNC-v1, nonce + target bound)
+2026-12-15 15:42:24,656 [ANTI-DOUBLE-MINING] INFO:    - Rate limiting and DoS protection
+2026-12-15 15:42:24,656 [ANTI-DOUBLE-MINING] INFO:    - Block validation with signatures
+2026-12-15 15:42:24,656 [ANTI-DOUBLE-MINING] INFO:    - Sybil attack protection (max 50 peers)
+[HW_BIND_V2] Initialized hardware_bindings_v2 table
+[RIP-201] Fleet immune system not available: No module named 'fleet_immune_system'
+[INIT] [OK] Hardware proof validation module loaded
+[INIT] [OK] Warthog dual-mining verification loaded
+[RIP-305] Airdrop V2 module loaded
+[RIP-0305 Track C] Bridge API + Lock Ledger modules loaded
+[FEDERATION] Bridge federation read-only routes loaded
+[FEDERATION] Bridge reconciliation snapshots loaded (Layer 2)
+[BoTTube Feed] RSS/Atom feed module loaded
+[REPLAY_DEFENSE] Initialized replay attack defense schema
+[ISSUE #2276] Hardware fingerprint replay defense loaded
+[INIT] Hall of Rust blueprint registered
+[x402] RustChain wallet endpoints loaded
+[x402] Beacon premium endpoints loaded
+[RIP-305] Airdrop V2 endpoints registered
+[RIP-0305 Track C] Bridge API + Lock Ledger endpoints registered
+[FEDERATION] Bridge federation read-only endpoints registered
+[FEDERATION] Bridge reconciliation endpoints registered
+[RIP-302] Agent Economy endpoints registered
+[ANCHOR] Ergo anchor module not available: cannot import name 'canonical_json' from 'tests.mock_crypto' (/work/tests/mock_crypto.py)
+[api/v1] Canonical read API registered
+[P2P] [OK] Endpoints registered successfully
+[P2P] [OK] Block sync not started: not enabled (opt in with RUSTCHAIN_ENABLE_P2P_BLOCK_SYNC=1)
+[UTXO] Endpoints registered at /utxo/* (dual_write=OFF)
+
+no tests ran in 0.00s
+ERROR: file or directory not found: tests/test_social_mining.py
+

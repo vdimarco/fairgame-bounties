@@ -163,5 +163,136 @@
     "costUsd": 0.0096,
     "baselineExit": null,
     "ranAt": "2026-12-15T15:04:11.342Z"
+  },
+  {
+    "lead": "https://github.com/Scottcjn/Rustchain/issues/2239",
+    "from": "near miss (failed agent can do it: Huge multi-phase protocol spec paid in a project's own RTC token with no confirmed real value, already crowded with claims and a linked PR; far too broad for a single coding agent.)",
+    "model": "auto",
+    "servedBy": [
+      "deepseek-v4p1-flash-1017-ultrafast"
+    ],
+    "label": "p1",
+    "status": "baseline tests fail",
+    "totalMs": 167841,
+    "timings": {
+      "brief": 4842,
+      "clone": 14937,
+      "install": 137001,
+      "baselineTests": 1432
+    },
+    "costUsd": 0.051,
+    "testCommand": "python -m pytest tests/test_social_mining.py -q",
+    "baselineExit": 4,
+    "ranAt": "2026-12-15T15:39:37.194Z"
+  },
+  {
+    "lead": "https://github.com/FreezingMoon/AncientBeast/issues/2704",
+    "from": "near miss (failed still open: Real repo bounty, but the issue has active design work and an open linked PR, so a newcomer cannot take it; snapshot-based undo is feasible for an agent.)",
+    "model": "auto",
+    "servedBy": [
+      "deepseek-v4p1-flash-1017-ultrafast"
+    ],
+    "label": "p1",
+    "status": "baseline tests fail",
+    "totalMs": 384453,
+    "timings": {
+      "brief": 3404,
+      "clone": 33714,
+      "install": 324660,
+      "baselineTests": 789
+    },
+    "costUsd": 0.0249,
+    "testCommand": "bun test src/__tests__/snapshot-roundtrip.test.ts",
+    "baselineExit": 1,
+    "ranAt": "2026-12-15T15:39:37.195Z"
+  },
+  {
+    "lead": "https://github.com/FreezingMoon/AncientBeast/issues/994",
+    "from": "near miss (failed still open: Real game repo with bounty history, but an open linked PR already attempts the cursor recolor.)",
+    "model": "auto",
+    "servedBy": [
+      "deepseek-v4p1-flash-1017-ultrafast"
+    ],
+    "label": "p1",
+    "status": "baseline tests fail",
+    "totalMs": 387624,
+    "timings": {
+      "brief": 4239,
+      "clone": 64563,
+      "install": 286315,
+      "baselineTests": 12165
+    },
+    "costUsd": 0.0223,
+    "testCommand": "bun run test -- src/__tests__/display/cursor.test.ts",
+    "baselineExit": 1,
+    "ranAt": "2026-12-15T15:39:37.197Z"
+  },
+  {
+    "lead": "https://github.com/Expensify/App/issues/103875",
+    "from": "watch",
+    "model": "auto",
+    "servedBy": [
+      "deepseek-v4p1-flash-1017-ultrafast",
+      "glm-5p3"
+    ],
+    "label": "watch",
+    "status": "baseline tests fail",
+    "totalMs": 70115,
+    "timings": {
+      "brief": 2552,
+      "clone": 51519,
+      "install": 4068,
+      "baselineTests": 2477
+    },
+    "costUsd": 0.0752,
+    "testCommand": "npm test -- src/components/Composer",
+    "baselineExit": 127,
+    "ranAt": "2026-12-15T16:05:18.507Z"
+  },
+  {
+    "lead": "https://github.com/Expensify/App/issues/103875",
+    "from": "watch",
+    "model": "auto",
+    "servedBy": [
+      "deepseek-v4p1-flash-1017-ultrafast"
+    ],
+    "label": "watch2",
+    "status": "install failed",
+    "totalMs": 456483,
+    "timings": {
+      "brief": 3168,
+      "clone": 44988,
+      "install": 336893
+    },
+    "costUsd": 0.0743,
+    "baselineExit": null,
+    "ranAt": "2026-12-15T16:09:02.780Z"
+  },
+  {
+    "lead": "https://github.com/cartiq-ai/cartiq-mcp/issues/12",
+    "from": "watch",
+    "model": "auto",
+    "servedBy": [
+      "glm-5p3",
+      "deepseek-v4p1-flash-1017-ultrafast"
+    ],
+    "label": "watch",
+    "status": "tests pass",
+    "totalMs": 201144,
+    "timings": {
+      "brief": 6349,
+      "clone": 1088,
+      "install": 57594,
+      "baselineTests": 588,
+      "testsRound2": 445
+    },
+    "costUsd": 0.0192,
+    "testCommand": "cargo test --offline",
+    "baselineExit": 0,
+    "changedFiles": [
+      "CONTRIBUTING.md",
+      "deny.toml"
+    ],
+    "ranAt": "2026-12-15T16:14:25.920Z"
   }
 ]

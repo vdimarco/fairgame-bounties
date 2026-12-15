@@ -1,0 +1,109 @@
+From 795b799c2be6b64687fe28ba6d0e0c7543747885 Mon Sep 17 00:00:00 2001
+From: Vaughn DiMarco <v@ug.hn>
+Date: Tue, 15 Dec 2026 11:20:48 -0500
+Subject: [PATCH] Check advisories, licences and sources with cargo-deny in CI
+
+Adds deny.toml (advisories, licences, sources, bans), a deny job in the
+workflow pinned to cargo-deny-action v2.1.5 by commit SHA, a weekly schedule
+so new RustSec advisories surface without a code change, and a CONTRIBUTING
+line next to fmt/clippy/test.
+---
+ .github/workflows/ci.yml | 11 +++++++++++
+ CONTRIBUTING.md          |  3 ++-
+ deny.toml                | 42 ++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 55 insertions(+), 1 deletion(-)
+ create mode 100644 deny.toml
+
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 4bd7d10..6a63947 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -4,6 +4,8 @@ on:
+   push:
+     branches: [main]
+   pull_request:
++  schedule:
++    - cron: "0 6 * * 1"
+ 
+ permissions:
+   contents: read
+@@ -34,3 +36,12 @@ jobs:
+       - run: rustup toolchain install  # reads rust-toolchain.toml
+       - uses: Swatinem/rust-cache@v2
+       - run: cargo test --locked
++
++  deny:
++    name: advisories, licences and sources
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@v7
++      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
++        with:
++          command: check
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+index 381cc56..4e5962e 100644
+--- a/CONTRIBUTING.md
++++ b/CONTRIBUTING.md
+@@ -19,9 +19,10 @@ cargo build
+ cargo fmt --all --check
+ cargo clippy --all-targets -- -D warnings
+ cargo test
++cargo deny check
+ ```
+ 
+-CI runs exactly these three checks, and a pull request must pass all of them.
++CI runs exactly these four checks, and a pull request must pass all of them.
+ 
+ The tests never touch the network: protocol handling is tested against a fake upstream, and
+ the end-to-end tests in `crates/cartiq-mcp/tests/` run the real binary against a mock HTTP
+diff --git a/deny.toml b/deny.toml
+new file mode 100644
+index 0000000..8e841a2
+--- /dev/null
++++ b/deny.toml
+@@ -0,0 +1,42 @@
++# cargo-deny configuration. Checked in CI on every pull request and weekly, so new
++# RustSec advisories surface even without a code change. Run locally with
++# `cargo deny check`.
++
++[advisories]
++version = 2
++# Deny vulnerable and unmaintained crates. Any advisory we knowingly accept is
++# listed here with a reason and (where applicable) an expiry.
++yanked = "deny"
++ignore = [
++    # { id = "RUSTSEC-0000-0000", reason = "..." },
++]
++
++[licenses]
++version = 2
++# The binary ships under MIT, so every dependency licence must be MIT-compatible.
++allow = [
++    "MIT",
++    "Apache-2.0",
++    "Apache-2.0 WITH LLVM-exception",
++    "BSD-2-Clause",
++    "BSD-3-Clause",
++    "ISC",
++    "Unicode-3.0",
++    "Unicode-DFS-2016",
++    "Zlib",
++    "CDLA-Permissive-2.0",
++    "MPL-2.0",
++]
++
++[bans]
++# Duplicate versions are common in a reqwest/rustls tree; warn rather than fail
++# so the check stays useful.
++multiple-versions = "warn"
++wildcards = "deny"
++highlight = "all"
++
++[sources]
++# Only crates.io is a trusted registry; git and unknown registries are denied.
++unknown-registry = "deny"
++unknown-git = "deny"
++allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+-- 
+2.56.1
+

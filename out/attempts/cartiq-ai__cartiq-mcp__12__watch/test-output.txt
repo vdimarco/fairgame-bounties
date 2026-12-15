@@ -1,0 +1,90 @@
+===== baseline, before any change: cargo test --offline (exit 0, 0.3 s, network none)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running unittests src/main.rs (target/debug/deps/cartiq_mcp-5f6976ce8a52f51f)
+
+running 8 tests
+test tests::a_notification_is_never_answered ... ok
+test tests::a_refusal_reaches_the_agent_as_a_tool_error_with_its_code ... ok
+test tests::a_call_is_the_http_tool_route_with_its_arguments_as_the_query ... ok
+test tests::a_call_that_cannot_be_made_is_a_protocol_error ... ok
+test tests::an_unreachable_server_and_a_foreign_error_page_are_named_as_such ... ok
+test tests::the_key_goes_only_to_https_unless_plain_http_is_announced ... ok
+test tests::the_tool_list_is_the_markets_own_describe_less_what_it_refuses ... ok
+test tests::the_real_client_sends_the_key_as_a_bearer_token_to_the_market_route ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/stdio.rs (target/debug/deps/stdio-f8dbf83df7d02d06)
+
+running 5 tests
+test a_missing_key_stops_the_server_with_a_message_on_stderr ... ok
+test an_invalid_call_is_refused_without_reaching_the_api ... ok
+test a_describe_failure_is_a_json_rpc_error_on_tools_list ... ok
+test an_api_refusal_reaches_the_agent_as_a_tool_error_carrying_its_code ... ok
+test a_session_initializes_lists_tools_from_describe_and_calls_one ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/cartiq_mcp_wire-bd93aede3aa39c3c)
+
+running 5 tests
+test tests::a_batch_past_the_cap_is_refused_whole_and_one_at_the_cap_is_not ... ok
+test tests::a_call_is_a_tool_name_and_its_arguments_as_query_pairs ... ok
+test tests::requests_notifications_and_responses_are_told_apart ... ok
+test tests::the_clients_revision_is_answered_when_spoken_and_ours_otherwise ... ok
+test tests::a_refusal_carries_the_api_body_as_data ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests cartiq_mcp_wire
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+
+===== after round 2: cargo test --offline (exit 0, 0.3 s, network none)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running unittests src/main.rs (target/debug/deps/cartiq_mcp-5f6976ce8a52f51f)
+
+running 8 tests
+test tests::a_refusal_reaches_the_agent_as_a_tool_error_with_its_code ... ok
+test tests::a_call_is_the_http_tool_route_with_its_arguments_as_the_query ... ok
+test tests::the_tool_list_is_the_markets_own_describe_less_what_it_refuses ... ok
+test tests::a_call_that_cannot_be_made_is_a_protocol_error ... ok
+test tests::the_key_goes_only_to_https_unless_plain_http_is_announced ... ok
+test tests::a_notification_is_never_answered ... ok
+test tests::an_unreachable_server_and_a_foreign_error_page_are_named_as_such ... ok
+test tests::the_real_client_sends_the_key_as_a_bearer_token_to_the_market_route ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/stdio.rs (target/debug/deps/stdio-f8dbf83df7d02d06)
+
+running 5 tests
+test a_missing_key_stops_the_server_with_a_message_on_stderr ... ok
+test an_invalid_call_is_refused_without_reaching_the_api ... ok
+test an_api_refusal_reaches_the_agent_as_a_tool_error_carrying_its_code ... ok
+test a_describe_failure_is_a_json_rpc_error_on_tools_list ... ok
+test a_session_initializes_lists_tools_from_describe_and_calls_one ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/cartiq_mcp_wire-bd93aede3aa39c3c)
+
+running 5 tests
+test tests::a_batch_past_the_cap_is_refused_whole_and_one_at_the_cap_is_not ... ok
+test tests::a_call_is_a_tool_name_and_its_arguments_as_query_pairs ... ok
+test tests::a_refusal_carries_the_api_body_as_data ... ok
+test tests::requests_notifications_and_responses_are_told_apart ... ok
+test tests::the_clients_revision_is_answered_when_spoken_and_ours_otherwise ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests cartiq_mcp_wire
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

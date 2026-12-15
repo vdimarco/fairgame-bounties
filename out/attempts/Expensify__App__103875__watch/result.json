@@ -1,0 +1,78 @@
+{
+  "lead": "https://github.com/Expensify/App/issues/103875",
+  "from": "watch",
+  "model": "auto",
+  "label": "watch",
+  "startedAt": "2026-12-15T16:05:18.507Z",
+  "limitMinutes": 20,
+  "commit": "a06ec050a4daa6b2444fb5ef9f2396e12997aedc",
+  "stack": {
+    "name": "node-npm",
+    "image": "node:22-bookworm",
+    "install": "npm ci || npm install",
+    "test": "npm test"
+  },
+  "install": {
+    "ok": true,
+    "exit": 1,
+    "timedOut": false,
+    "envNames": [
+      "CI",
+      "HOME",
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+      "PIP_DISABLE_PIP_VERSION_CHECK",
+      "NO_COLOR",
+      "TERM",
+      "PATH",
+      "NODE_VERSION",
+      "YARN_VERSION"
+    ],
+    "ms": 4068
+  },
+  "plan": "The root cause lives in @expensify/react-native-live-markdown's web selection/deletion path, but that library is a dependency, so the fix must land in App's composer wrapper (src/components/Composer/implementation/index.tsx and related web selection handling). I'll inspect the composer implementation, the live-markdown mock, and any existing web selection utilities to determine where the deletion range is derived, then fix the falsy endIndex check, element-anchored range handling, and negative slicing, and add unit tests covering selection deletion cases.",
+  "testCommand": "npm test -- src/components/Composer",
+  "baseline": {
+    "exit": 127,
+    "timedOut": false,
+    "network": "none",
+    "envNames": [
+      "TERM",
+      "CI",
+      "HOME",
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+      "PIP_DISABLE_PIP_VERSION_CHECK",
+      "NO_COLOR",
+      "PATH",
+      "NODE_VERSION",
+      "YARN_VERSION"
+    ]
+  },
+  "baselineExit": 127,
+  "status": "baseline tests fail",
+  "totalMs": 70115,
+  "timings": {
+    "brief": 2552,
+    "clone": 51519,
+    "install": 4068,
+    "baselineTests": 2477
+  },
+  "modelCalls": [
+    {
+      "what": "brief",
+      "ms": 1633,
+      "servedBy": "deepseek-v4p1-flash-1017-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0083
+    },
+    {
+      "what": "plan",
+      "ms": 5390,
+      "servedBy": "glm-5p3",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0752
+    }
+  ],
+  "costUsd": 0.0752
+}

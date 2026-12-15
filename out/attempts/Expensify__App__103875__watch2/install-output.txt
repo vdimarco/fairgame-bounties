@@ -1,0 +1,11 @@
+[0.02ms] ".env.production"
+bun install v1.4.5 (a7733435c)
+[10.20ms] migrated lockfile from package-lock.json
+error: Integrity check failed for tarball: react-native-image-size
+error: Integrity check failed for tarball: react-native-onyx
+error: Integrity check failed for tarball: simply-deferred
+error: IntegrityCheckFailed extracting tarball from react-native-image-size
+
+error: IntegrityCheckFailed extracting tarball from react-native-onyx
+
+error: IntegrityCheckFailed extracting tarball from simply-deferred

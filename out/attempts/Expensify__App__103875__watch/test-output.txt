@@ -1,0 +1,6 @@
+===== baseline, before any change: npm test -- src/components/Composer (exit 127, 0.2 s, network none)
+
+> new.expensify@9.5.64-3 test
+> TZ=utc NODE_OPTIONS="--experimental-vm-modules --max_old_space_size=8192" jest src/components/Composer
+
+sh: 1: jest: not found

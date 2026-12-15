@@ -1,0 +1,32 @@
+===== baseline, before any change: bun test src/__tests__/snapshot-roundtrip.test.ts (exit 1, 0.2 s, network none)
+bun test v1.4.5 (a7733435c)
+
+src/__tests__/snapshot-roundtrip.test.ts:
+error: Cannot find module '../assets/index' from '/work/src/assets.ts'
+(fail) snapshot round-trips supported game state [18.31ms]
+(fail) snapshot export refuses unregistered executable effect or trap callbacks [0.17ms]
+error: Cannot find module '../assets/index' from '/work/src/game.ts'
+(fail) loadSnapshot restores per-player plasma through setup [4.24ms]
+(fail) snapshot rehydrates Gumble's Gooey Body effect and BRB trap behavior [7.95ms]
+(fail) snapshot rehydrates Swampler Natural Habitat bonuses and home hex [0.69ms]
+(fail) snapshot rehydrates Contagion spreading and end-phase poison [0.16ms]
+(fail) snapshot rehydrates Infernal scorched-ground damage and owner immunity [0.71ms]
+(fail) snapshot rehydrates Miss Creeper attraction and Tendril Feet upgrade suppression [0.68ms]
+(fail) snapshot rehydrates Impaler Poisonous Vine and its lethal-damage cleanup [0.87ms]
+(fail) snapshot rehydrates Abolished Bonfire Spring damage and trap cleanup [0.59ms]
+(fail) snapshot rehydrates Nutcase Tentacle Bush and Hammered callbacks [0.64ms]
+(fail) snapshot rehydrates Asher Heat Haze, Glowing Eye, and Covert Strike callbacks [0.91ms]
+(fail) snapshot rehydrates Swine Thug Mud Bath movement penalty [0.47ms]
+(fail) snapshot export refuses pending executable queue events and in-flight actions [0.08ms]
+(fail) snapshot restores newly materialized creatures with stable ids and movement pools [0.64ms]
+(fail) snapshot round-trips Horn Head Life Support tracker effect [1.85ms]
+(fail) snapshot round-trips Horn Head Meat Sickle restriction effect [0.10ms]
+(fail) snapshot round-trips Horn Head Meat Sickle movement drain effect [0.07ms]
+(fail) snapshot round-trips Scavenger Deadly Toxin poison effect [0.07ms]
+(fail) snapshot round-trips Stomper Earth Shaker effect [0.97ms]
+(fail) snapshot round-trips Uncle Fungus one-shot Offense Bonus cleanup effect [0.58ms]
+(fail) snapshot round-trips Golden Wyrm one-shot Momentum cleanup effect [0.46ms]
+
+ 0 pass
+ 22 fail
+Ran 22 tests across 1 file. [53.00ms]

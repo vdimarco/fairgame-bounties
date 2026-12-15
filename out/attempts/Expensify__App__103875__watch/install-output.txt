@@ -1,0 +1,14 @@
+npm error code EBADENGINE
+npm error engine Unsupported engine
+npm error engine Not compatible with your version of node/npm: new.expensify@9.5.64-3
+npm error notsup Not compatible with your version of node/npm: new.expensify@9.5.64-3
+npm error notsup Required: {"bun":"1.4.4","node":"26.12.1","npm":"11.20.0"}
+npm error notsup Actual:   {"npm":"10.9.9","node":"v22.24.0"}
+npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-15T16_06_14_648Z-debug-0.log
+npm error code EBADENGINE
+npm error engine Unsupported engine
+npm error engine Not compatible with your version of node/npm: new.expensify@9.5.64-3
+npm error notsup Not compatible with your version of node/npm: new.expensify@9.5.64-3
+npm error notsup Required: {"bun":"1.4.4","node":"26.12.1","npm":"11.20.0"}
+npm error notsup Actual:   {"npm":"10.9.9","node":"v22.24.0"}
+npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-15T16_06_17_173Z-debug-0.log

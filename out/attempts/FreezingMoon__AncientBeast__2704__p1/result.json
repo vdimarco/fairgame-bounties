@@ -1,0 +1,78 @@
+{
+  "lead": "https://github.com/FreezingMoon/AncientBeast/issues/2704",
+  "from": "near miss (failed still open: Real repo bounty, but the issue has active design work and an open linked PR, so a newcomer cannot take it; snapshot-based undo is feasible for an agent.)",
+  "model": "auto",
+  "label": "p1",
+  "startedAt": "2026-12-15T15:39:37.195Z",
+  "limitMinutes": 20,
+  "commit": "12946c2446ac680112aaadcaf67907e7c5bef349",
+  "stack": {
+    "name": "bun",
+    "image": "oven/bun:1",
+    "install": "bun install",
+    "test": "bun run test"
+  },
+  "install": {
+    "ok": true,
+    "exit": 0,
+    "timedOut": false,
+    "envNames": [
+      "HOME",
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+      "PIP_DISABLE_PIP_VERSION_CHECK",
+      "NO_COLOR",
+      "TERM",
+      "CI",
+      "PATH",
+      "BUN_RUNTIME_TRANSPILER_CACHE_PATH",
+      "BUN_INSTALL_BIN"
+    ],
+    "ms": 324660
+  },
+  "plan": "Implement undo on the existing snapshot path: capture a snapshot at the start of the active human unit's turn, expose Game.undoMove() that restores it only while that unit is still active and only once per round, and drop the slot on turn handoff. Wire Ctrl+Z and the Delay/Undo button in the UI, then add focused tests for move rollback, once-per-round reset, handoff rejection, bot exclusion, and button state.",
+  "testCommand": "bun test src/__tests__/snapshot-roundtrip.test.ts",
+  "baseline": {
+    "exit": 1,
+    "timedOut": false,
+    "network": "none",
+    "envNames": [
+      "PIP_DISABLE_PIP_VERSION_CHECK",
+      "NO_COLOR",
+      "TERM",
+      "CI",
+      "HOME",
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+      "PATH",
+      "BUN_RUNTIME_TRANSPILER_CACHE_PATH",
+      "BUN_INSTALL_BIN"
+    ]
+  },
+  "baselineExit": 1,
+  "status": "baseline tests fail",
+  "totalMs": 384453,
+  "timings": {
+    "brief": 3404,
+    "clone": 33714,
+    "install": 324660,
+    "baselineTests": 789
+  },
+  "modelCalls": [
+    {
+      "what": "brief",
+      "ms": 1675,
+      "servedBy": "deepseek-v4p1-flash-1017-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0072
+    },
+    {
+      "what": "plan",
+      "ms": 3036,
+      "servedBy": "deepseek-v4p1-flash-1017-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0249
+    }
+  ],
+  "costUsd": 0.0249
+}
