@@ -294,7 +294,11 @@ if (import.meta.url === pathToFileURL(process.argv[1] || "").href) {
   let prior = [];
   try { prior = JSON.parse(await readFile("out/attempts/index.json", "utf8")); } catch {}
   const solved = new Set(prior.filter((x) => x.status === "tests pass").map((x) => x.lead));
-  const wanted = leadUrl ? pool.filter((l) => l.url === leadUrl) : pool.slice(0, Number(opt("--top", 3)));
+  const all = [
+    ...(latest.kept || []).map((l) => ({ ...l, from: "kept lead" })),
+    ...(latest.nearMisses?.all || latest.nearMisses?.top || []).map((n) => ({ ...n, from: `near miss (failed ${n.check}: ${n.reason})` })),
+  ];
+  const wanted = leadUrl ? all.filter((l) => l.url === leadUrl) : pool.slice(0, Number(opt("--top", 3)));
   const leads = opt("--redo", null) ? wanted : wanted.filter((l) => !solved.has(l.url));
   if (!leads.length) { console.log("No lead to attempt."); process.exit(1); }
   console.log(`Docker ${docker}. Model ${model}. ${leads.length} attempt(s), 20 minutes each at most.`);
