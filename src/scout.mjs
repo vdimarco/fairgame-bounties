@@ -7,6 +7,7 @@ import { IDLE_DAYS, parseReward, checkRepo, checkIssue, countCrowd, checkCrowd, 
 import { guildPayload } from "./guild.mjs";
 import { mapPool } from "./pool.mjs";
 import { writeBriefs } from "./briefs.mjs";
+import { nearMisses, secondPassCandidates } from "./nearmiss.mjs";
 
 // Algora's 💎 Bounty label first, then the plain "bounty" label to fill the sample.
 // One repo of machine-made tasks is left out to save calls.
@@ -108,7 +109,20 @@ export async function repoFacts(gh, names, cachePath, now = Date.now(), log = ()
   return { cache, fetched: todo.length };
 }
 
-export async function runScout({ gh, ranker, sample, saveSample, limit, crowdConcurrency = 8, briefTop = 5, cachePath = "data/repo-cache.json", outDir = "out", log = console.log, now = Date.now() }) {
+// Comments and timeline of one issue: who is trying, linked pull requests, and a reward the bounty bot states.
+async function readCrowd(gh, lead) {
+  const [comments, timeline] = await Promise.all([
+    gh.comments(lead.repo, lead.number).catch(() => null),
+    gh.timeline(lead.repo, lead.number).catch(() => null),
+  ]);
+  lead.crowdKnown = Array.isArray(comments) && Array.isArray(timeline);
+  lead.crowd = countCrowd(comments || [], timeline || []);
+  if (!lead.reward) for (const c of comments || []) { lead.reward = parseReward({ title: "", body: c?.user?.type === "Bot" ? c.body : "" }); if (lead.reward) break; }
+  lead.comments = (comments || []).filter((c) => c?.user?.type !== "Bot").map((c) => ({ user: c.user?.login || "?", body: String(c.body || "") }));
+  lead.botComments = (comments || []).filter((c) => c?.user?.type === "Bot").map((c) => ({ user: c.user?.login || "?", body: String(c.body || "") }));
+}
+
+export async function runScout({ gh, ranker, sample, saveSample, limit, crowdConcurrency = 8, briefTop = 5, nearMissPass = 40, cachePath = "data/repo-cache.json", outDir = "out", log = console.log, now = Date.now() }) {
   const t = {};
   const mark = (k, start) => { t[k] = Date.now() - start; };
 
@@ -141,6 +155,9 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, crowdCon
     return {
       ...i,
       source: i.source || "github-search",
+      repoFound: Boolean(facts.repo),
+      repoFail: repoCheck.ok ? null : repoCheck.reason,
+      issueFail: issueCheck.ok ? null : issueCheck.reason,
       paidCount: facts.paidCount,
       doneCount: facts.doneCount || 0,
       repoFacts: facts.repo ? `${facts.repo.owner?.type || "?"} repo, ${facts.repo.stargazers_count || 0} stars, ${facts.repo.language || "unknown language"}, last push ${String(facts.repo.pushed_at || "").slice(0, 10)}, ${facts.paidCount} paid bounties (💰 Rewarded), ${facts.doneCount || 0} bounty issues closed as completed with a linked PR` : "repo not found",
@@ -155,15 +172,7 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, crowdCon
   start = Date.now();
   const survivors = leads.filter((l) => !l.dropped);
   await mapPool(survivors, async (lead) => {
-    const [comments, timeline] = await Promise.all([
-      gh.comments(lead.repo, lead.number).catch(() => null),
-      gh.timeline(lead.repo, lead.number).catch(() => null),
-    ]);
-    lead.crowdKnown = Array.isArray(comments) && Array.isArray(timeline);
-    lead.crowd = countCrowd(comments || [], timeline || []);
-    if (!lead.reward) for (const c of comments || []) { lead.reward = parseReward({ title: "", body: c?.user?.type === "Bot" ? c.body : "" }); if (lead.reward) break; }
-    lead.comments = (comments || []).filter((c) => c?.user?.type !== "Bot").map((c) => ({ user: c.user?.login || "?", body: String(c.body || "") }));
-    lead.botComments = (comments || []).filter((c) => c?.user?.type === "Bot").map((c) => ({ user: c.user?.login || "?", body: String(c.body || "") }));
+    await readCrowd(gh, lead);
     const crowdCheck = checkCrowd(lead.crowd);
     if (!crowdCheck.ok) { lead.dropped = crowdCheck.reason; lead.dropCheck = "open"; lead.droppedAt = "crowding"; }
   }, crowdConcurrency);
@@ -218,6 +227,26 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, crowdCon
     checkCounts[CHECKS[l.dropCheck]] += 1;
   }
 
+  // Near misses. Leads dropped early get their other checks in a second pass, so "failed exactly one
+  // check" is measured, not assumed. The pass only records facts; it never changes what was kept.
+  start = Date.now();
+  const second = ranker?.ready && nearMissPass > 0 ? secondPassCandidates(leads, nearMissPass) : [];
+  const needCrowd = second.filter((l) => l.crowdKnown == null);
+  await mapPool(needCrowd, (lead) => readCrowd(gh, lead), crowdConcurrency);
+  const needModel = second.filter((l) => !l.verdict && l.crowdKnown);
+  if (needModel.length) {
+    const results = await ranker.rankAll(needModel);
+    needModel.forEach((lead, i) => {
+      const r = results[i];
+      if (!r?.ok) { lead.modelError = r?.error || "no answer"; return; }
+      lead.verdict = r.verdict;
+      if (!lead.reward && r.verdict.reward > 0 && r.verdict.currency) lead.reward = { amount: r.verdict.reward, currency: r.verdict.currency };
+    });
+  }
+  const near = nearMisses(leads.filter((l) => l.dropped), 10);
+  mark("nearMiss", start);
+  log(`Near misses: ${near.count} leads failed exactly one check (second pass: ${needCrowd.length} crowd reads, ${needModel.length} model calls).`);
+
   start = Date.now();
   const briefs = briefTop > 0 ? await writeBriefs({ leads: kept, gh, ranker, outDir, top: briefTop, log }) : [];
   mark("briefs", start);
@@ -236,6 +265,7 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, crowdCon
     checkCounts,
     dropCounts,
     briefs,
+    nearMisses: { count: near.count, secondPass: { crowdReads: needCrowd.length, modelCalls: needModel.length }, top: near.top },
     kept: kept.map(({ body, comments, botComments, ...rest }) => rest),
     dropped: droppedLeads.map((l) => ({ url: l.url, title: l.title, source: l.source, check: CHECKS[l.dropCheck], reason: l.dropped, stage: l.droppedAt })),
   };

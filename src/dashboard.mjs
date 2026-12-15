@@ -8,7 +8,7 @@ import { pathToFileURL } from "node:url";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const secs = (ms) => ((ms || 0) / 1000).toFixed(1) + " s";
-const STAGES = [["collect", "Collect"], ["repoChecks", "Repo checks"], ["crowding", "Crowding"], ["model", "Model step"], ["briefs", "Briefs"]];
+const STAGES = [["collect", "Collect"], ["repoChecks", "Repo checks"], ["crowding", "Crowding"], ["model", "Model step"], ["nearMiss", "Near-miss pass"], ["briefs", "Briefs"]];
 
 // Extra sections, each read from its own file next to latest.json when it exists.
 function guildSection(g) {
@@ -17,6 +17,17 @@ function guildSection(g) {
   return `<h2>Guild dry run, on this computer</h2>
 <p class="t">out/guild-leads.json fed to the vendored Clanksmith Guild import code (commit ${esc(String(g.guildSourceCommit || "").slice(0, 7))}) with an empty job store. Nothing was sent. ${g.counts?.accepted ?? 0} accepted, ${g.counts?.refused ?? 0} refused. Run at ${esc(g.ranAt)}.</p>
 <table><thead><tr><th>Guild</th><th>Lead</th><th>Reason</th><th class="n">Payer score</th><th>Escrow</th></tr></thead><tbody>${rows || `<tr><td colspan="5">No leads in the payload.</td></tr>`}</tbody></table>`;
+}
+
+function nearMissSection(nm) {
+  if (!nm) return "";
+  const rows = (nm.top || []).map((n, i) => {
+    const reward = n.reward ? `${n.reward.amount} ${n.reward.currency}` : "not stated";
+    return `<tr><td class="n">${i + 1}</td><td><a href="${esc(n.url)}">${esc(n.repo)}#${esc(n.number)}</a><div class="t">${esc(n.title)}</div></td><td class="n">${esc(reward)}</td><td>${esc(n.check)}</td><td>${esc(n.reason)}</td><td class="n">${n.worthPerHour ?? "–"}</td></tr>`;
+  }).join("\n");
+  return `<h2>Near misses: failed exactly one check</h2>
+<p class="t">${nm.count} dropped leads failed exactly one of the four checks, with all four checked. Leads dropped early got a second pass (${nm.secondPass?.crowdReads ?? 0} crowd reads, ${nm.secondPass?.modelCalls ?? 0} model calls) before they could count. The best 10:</p>
+<table><thead><tr><th class="n">#</th><th>Issue</th><th class="n">Reward</th><th>Failed check</th><th>Reason</th><th class="n">USD/h</th></tr></thead><tbody>${rows || `<tr><td colspan="6">No lead failed exactly one check.</td></tr>`}</tbody></table>`;
 }
 
 export function renderDashboard(run, extra = {}) {
@@ -83,6 +94,8 @@ footer{color:var(--mute);font-size:13px;margin-top:36px}
 <section><h2>Time per stage</h2><table><tbody>${stageRows}</tbody></table>
 <p class="t">Model step: ${esc(run.model)}. GitHub calls: ${esc(run.githubCalls)}.</p></section>
 </div>
+
+${nearMissSection(run.nearMisses)}
 
 ${guildSection(extra.guild)}
 

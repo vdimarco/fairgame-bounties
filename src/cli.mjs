@@ -32,7 +32,7 @@ const secs = (ms) => (ms / 1000).toFixed(1) + "s";
 console.log("");
 console.log(`Kept ${run.counts.kept} of ${run.counts.collected} in ${secs(total)}.`);
 console.log("Time per stage:");
-const stages = [["collect", "collect"], ["repoChecks", "repo checks"], ["crowding", "crowding"], ["model", "model step"], ["briefs", "briefs"]];
+const stages = [["collect", "collect"], ["repoChecks", "repo checks"], ["crowding", "crowding"], ["model", "model step"], ["nearMiss", "near misses"], ["briefs", "briefs"]];
 for (const [k, name] of stages) console.log(`  ${name.padEnd(12)} ${secs(run.timingsMs[k] || 0).padStart(7)}`);
 console.log(`  ${"total".padEnd(12)} ${secs(total).padStart(7)}`);
 console.log(`Model step: ${run.model}.`);
@@ -52,6 +52,13 @@ for (const l of run.kept.slice(0, 15)) {
   const crowd = l.crowdKnown === false ? "crowd not read" : `${l.crowd.attempts} trying, ${l.crowd.openPrs} open PRs`;
   console.log(`  ${reward.padEnd(16)} ${crowd.padEnd(26)}${worth}  ${l.url}`);
   if (l.verdict?.reason) console.log(`                 ${l.verdict.reason}`);
+}
+console.log("");
+console.log(`Near misses, failed exactly one check: ${run.nearMisses?.count ?? 0}. Best 10:`);
+for (const n of run.nearMisses?.top || []) {
+  const reward = n.reward ? `${n.reward.amount} ${n.reward.currency}` : "no reward";
+  console.log(`  ${reward.padEnd(16)} ${n.check.padEnd(16)} ${n.url}`);
+  console.log(`                 ${n.reason}`);
 }
 console.log("");
 await writeDashboard("out/latest.json", "out/index.html");
