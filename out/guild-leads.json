@@ -10,18 +10,29 @@
       "payer": "go-gitea/gitea",
       "payerScore": 3,
       "platform": "algora",
-      "notes": "crowd: 0 attempts, 0 open PRs"
+      "notes": "crowd: 2 attempts, 0 open PRs"
     },
     {
-      "url": "https://github.com/lablab-ai/community-content/issues/462",
-      "title": "Crafting a Comprehensive Tutorial for Vectara Chat",
+      "url": "https://github.com/go-gitea/gitea/issues/4898",
+      "title": "Add inline comments on commits",
       "kind": "code_bounty",
-      "reward": "60 USD posted reward",
+      "reward": "300 USD posted reward",
       "currency": "USD",
-      "payer": "lablab-ai/community-content",
+      "payer": "go-gitea/gitea",
       "payerScore": 3,
       "platform": "algora",
-      "notes": "crowd: 0 attempts, 0 open PRs"
+      "notes": "crowd: 3 attempts, 0 open PRs"
+    },
+    {
+      "url": "https://github.com/onyx-dot-app/onyx/issues/2281",
+      "title": "Jira Service Management Connector",
+      "kind": "code_bounty",
+      "reward": "250 USD posted reward",
+      "currency": "USD",
+      "payer": "onyx-dot-app/onyx",
+      "payerScore": 2,
+      "platform": "algora",
+      "notes": "crowd: 39 attempts, 1 open PRs"
     },
     {
       "url": "https://github.com/arakoodev/EdgeChains/issues/290",
@@ -32,7 +43,40 @@
       "payer": "arakoodev/EdgeChains",
       "payerScore": 2,
       "platform": "algora",
-      "notes": "crowd: 0 attempts, 0 open PRs"
+      "notes": "crowd: 53 attempts, 9 open PRs"
+    },
+    {
+      "url": "https://github.com/arakoodev/EdgeChains/issues/279",
+      "title": "BOUNTY: add support for Google Palm2 API in javascript/typescript",
+      "kind": "code_bounty",
+      "reward": "25 USD posted reward",
+      "currency": "USD",
+      "payer": "arakoodev/EdgeChains",
+      "payerScore": 2,
+      "platform": "algora",
+      "notes": "crowd: 34 attempts, 6 open PRs"
+    },
+    {
+      "url": "https://github.com/arakoodev/EdgeChains/issues/273",
+      "title": "BOUNTY: add support for qdrant vector database in javascript sdk",
+      "kind": "code_bounty",
+      "reward": "30 USD posted reward",
+      "currency": "USD",
+      "payer": "arakoodev/EdgeChains",
+      "payerScore": 2,
+      "platform": "algora",
+      "notes": "crowd: 57 attempts, 14 open PRs"
+    },
+    {
+      "url": "https://github.com/highlight/highlight/issues/8032",
+      "title": "document sveltekit backend instrumentation",
+      "kind": "code_bounty",
+      "reward": "20 USD posted reward",
+      "currency": "USD",
+      "payer": "highlight/highlight",
+      "payerScore": 3,
+      "platform": "algora",
+      "notes": "crowd: 57 attempts, 9 open PRs"
     },
     {
       "url": "https://github.com/PG-AGI/toingg-jarvis/issues/13",
@@ -43,7 +87,7 @@
       "payer": "PG-AGI/toingg-jarvis",
       "payerScore": 2,
       "platform": "algora",
-      "notes": "crowd: 0 attempts, 0 open PRs"
+      "notes": "crowd: 21 attempts, 15 open PRs"
     },
     {
       "url": "https://github.com/tscircuit/pcb-viewer/issues/163",
@@ -54,7 +98,7 @@
       "payer": "tscircuit/pcb-viewer",
       "payerScore": 3,
       "platform": "algora",
-      "notes": "crowd: 0 attempts, 0 open PRs"
+      "notes": "crowd: 57 attempts, 12 open PRs"
     }
   ]
 }

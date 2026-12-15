@@ -1,24 +1,25 @@
 {
-  "ranAt": "2026-12-14T18:58:31.914Z",
+  "ranAt": "2026-12-15T02:07:56.744Z",
   "timingsMs": {
-    "collect": 82,
-    "repoChecks": 10,
-    "crowding": 1975,
-    "model": 1
+    "collect": 13,
+    "repoChecks": 2,
+    "crowding": 8269,
+    "model": 0
   },
   "githubCalls": 20,
   "model": "skipped",
-  "crowdUnread": 10,
+  "crowdUnread": 0,
   "counts": {
     "collected": 1000,
-    "kept": 10,
-    "dropped": 990
+    "kept": 9,
+    "dropped": 991
   },
   "dropCounts": {
     "no code pushed since": 87,
     "no past paid bounties in the repo": 836,
     "bounty already paid (💰 Rewarded label)": 12,
     "copy of another repo (fork)": 9,
+    "a linked pull request is already merged": 1,
     "archived repo": 46
   },
   "kept": [
@@ -46,46 +47,81 @@
         "currency": "USD"
       },
       "crowd": {
-        "attempts": 0,
+        "attempts": 2,
         "claims": 0,
         "openPrs": 0,
         "mergedPrs": 0
       },
       "dropped": null,
       "droppedAt": null,
-      "crowdKnown": false,
-      "winChance": 1,
+      "crowdKnown": true,
+      "winChance": 0.33,
       "worthPerHour": null
     },
     {
-      "url": "https://github.com/lablab-ai/community-content/issues/462",
-      "repo": "lablab-ai/community-content",
-      "number": 462,
-      "title": "Crafting a Comprehensive Tutorial for Vectara Chat",
+      "url": "https://github.com/go-gitea/gitea/issues/4898",
+      "repo": "go-gitea/gitea",
+      "number": 4898,
+      "title": "Add inline comments on commits",
       "labels": [
+        "type/feature",
+        "issue/confirmed",
         "💎 Bounty"
       ],
       "state": "open",
       "assignees": [],
-      "comments_count": 39,
-      "updated_at": "2026-12-09T14:33:16Z",
-      "created_at": "2024-03-26T17:23:49Z",
-      "paidCount": 55,
-      "repoFacts": "Organization repo, 69 stars, MDX, last push 2026-10-12, 55 paid bounties",
+      "comments_count": 121,
+      "updated_at": "2026-12-01T10:57:48Z",
+      "created_at": "2018-09-09T12:57:17Z",
+      "paidCount": 5,
+      "repoFacts": "Organization repo, 59632 stars, Go, last push 2026-12-14, 5 paid bounties",
       "reward": {
-        "amount": 60,
+        "amount": 300,
         "currency": "USD"
       },
       "crowd": {
-        "attempts": 0,
+        "attempts": 3,
         "claims": 0,
         "openPrs": 0,
         "mergedPrs": 0
       },
       "dropped": null,
       "droppedAt": null,
-      "crowdKnown": false,
-      "winChance": 1,
+      "crowdKnown": true,
+      "winChance": 0.25,
+      "worthPerHour": null
+    },
+    {
+      "url": "https://github.com/onyx-dot-app/onyx/issues/2281",
+      "repo": "onyx-dot-app/onyx",
+      "number": 2281,
+      "title": "Jira Service Management Connector",
+      "labels": [
+        "enhancement",
+        "maintainer approved",
+        "💎 Bounty"
+      ],
+      "state": "open",
+      "assignees": [],
+      "comments_count": 217,
+      "updated_at": "2026-12-14T08:57:57Z",
+      "created_at": "2024-08-30T23:46:34Z",
+      "paidCount": 4,
+      "repoFacts": "Organization repo, 33789 stars, Python, last push 2026-12-14, 4 paid bounties",
+      "reward": {
+        "amount": 250,
+        "currency": "USD"
+      },
+      "crowd": {
+        "attempts": 39,
+        "claims": 8,
+        "openPrs": 1,
+        "mergedPrs": 0
+      },
+      "dropped": null,
+      "droppedAt": null,
+      "crowdKnown": true,
+      "winChance": 0.02,
       "worthPerHour": null
     },
     {
@@ -109,15 +145,108 @@
         "currency": "USD"
       },
       "crowd": {
-        "attempts": 0,
-        "claims": 0,
-        "openPrs": 0,
+        "attempts": 53,
+        "claims": 13,
+        "openPrs": 9,
         "mergedPrs": 0
       },
       "dropped": null,
       "droppedAt": null,
-      "crowdKnown": false,
-      "winChance": 1,
+      "crowdKnown": true,
+      "winChance": 0.01,
+      "worthPerHour": null
+    },
+    {
+      "url": "https://github.com/arakoodev/EdgeChains/issues/279",
+      "repo": "arakoodev/EdgeChains",
+      "number": 279,
+      "title": "BOUNTY: add support for Google Palm2 API in javascript/typescript",
+      "labels": [
+        "💎 Bounty"
+      ],
+      "state": "open",
+      "assignees": [],
+      "comments_count": 79,
+      "updated_at": "2026-12-10T04:01:13Z",
+      "created_at": "2023-11-30T10:03:48Z",
+      "paidCount": 3,
+      "repoFacts": "Organization repo, 435 stars, JavaScript, last push 2026-11-27, 3 paid bounties",
+      "reward": {
+        "amount": 25,
+        "currency": "USD"
+      },
+      "crowd": {
+        "attempts": 34,
+        "claims": 11,
+        "openPrs": 6,
+        "mergedPrs": 0
+      },
+      "dropped": null,
+      "droppedAt": null,
+      "crowdKnown": true,
+      "winChance": 0.02,
+      "worthPerHour": null
+    },
+    {
+      "url": "https://github.com/arakoodev/EdgeChains/issues/273",
+      "repo": "arakoodev/EdgeChains",
+      "number": 273,
+      "title": "BOUNTY: add support for qdrant vector database in javascript sdk",
+      "labels": [
+        "💎 Bounty"
+      ],
+      "state": "open",
+      "assignees": [],
+      "comments_count": 122,
+      "updated_at": "2026-12-09T14:28:41Z",
+      "created_at": "2023-11-26T19:15:36Z",
+      "paidCount": 3,
+      "repoFacts": "Organization repo, 435 stars, JavaScript, last push 2026-11-27, 3 paid bounties",
+      "reward": {
+        "amount": 30,
+        "currency": "USD"
+      },
+      "crowd": {
+        "attempts": 57,
+        "claims": 10,
+        "openPrs": 14,
+        "mergedPrs": 0
+      },
+      "dropped": null,
+      "droppedAt": null,
+      "crowdKnown": true,
+      "winChance": 0.01,
+      "worthPerHour": null
+    },
+    {
+      "url": "https://github.com/highlight/highlight/issues/8032",
+      "repo": "highlight/highlight",
+      "number": 8032,
+      "title": "document sveltekit backend instrumentation",
+      "labels": [
+        "💎 Bounty"
+      ],
+      "state": "open",
+      "assignees": [],
+      "comments_count": 117,
+      "updated_at": "2026-12-09T14:33:40Z",
+      "created_at": "2024-03-15T13:30:13Z",
+      "paidCount": 29,
+      "repoFacts": "Organization repo, 9399 stars, TypeScript, last push 2026-12-10, 29 paid bounties",
+      "reward": {
+        "amount": 20,
+        "currency": "USD"
+      },
+      "crowd": {
+        "attempts": 57,
+        "claims": 10,
+        "openPrs": 9,
+        "mergedPrs": 0
+      },
+      "dropped": null,
+      "droppedAt": null,
+      "crowdKnown": true,
+      "winChance": 0.01,
       "worthPerHour": null
     },
     {
@@ -144,15 +273,15 @@
         "currency": "USD"
       },
       "crowd": {
-        "attempts": 0,
-        "claims": 0,
-        "openPrs": 0,
+        "attempts": 21,
+        "claims": 6,
+        "openPrs": 15,
         "mergedPrs": 0
       },
       "dropped": null,
       "droppedAt": null,
-      "crowdKnown": false,
-      "winChance": 1,
+      "crowdKnown": true,
+      "winChance": 0.02,
       "worthPerHour": null
     },
     {
@@ -175,159 +304,15 @@
         "currency": "USD"
       },
       "crowd": {
-        "attempts": 0,
-        "claims": 0,
-        "openPrs": 0,
+        "attempts": 57,
+        "claims": 12,
+        "openPrs": 12,
         "mergedPrs": 0
       },
       "dropped": null,
       "droppedAt": null,
-      "crowdKnown": false,
-      "winChance": 1,
-      "worthPerHour": null
-    },
-    {
-      "url": "https://github.com/onyx-dot-app/onyx/issues/2281",
-      "repo": "onyx-dot-app/onyx",
-      "number": 2281,
-      "title": "Jira Service Management Connector",
-      "labels": [
-        "enhancement",
-        "maintainer approved",
-        "💎 Bounty"
-      ],
-      "state": "open",
-      "assignees": [],
-      "comments_count": 217,
-      "updated_at": "2026-12-14T08:57:57Z",
-      "created_at": "2024-08-30T23:46:34Z",
-      "paidCount": 4,
-      "repoFacts": "Organization repo, 33789 stars, Python, last push 2026-12-14, 4 paid bounties",
-      "reward": null,
-      "crowd": {
-        "attempts": 0,
-        "claims": 0,
-        "openPrs": 0,
-        "mergedPrs": 0
-      },
-      "dropped": null,
-      "droppedAt": null,
-      "crowdKnown": false,
-      "winChance": 1,
-      "worthPerHour": null
-    },
-    {
-      "url": "https://github.com/arakoodev/EdgeChains/issues/279",
-      "repo": "arakoodev/EdgeChains",
-      "number": 279,
-      "title": "BOUNTY: add support for Google Palm2 API in javascript/typescript",
-      "labels": [
-        "💎 Bounty"
-      ],
-      "state": "open",
-      "assignees": [],
-      "comments_count": 79,
-      "updated_at": "2026-12-10T04:01:13Z",
-      "created_at": "2023-11-30T10:03:48Z",
-      "paidCount": 3,
-      "repoFacts": "Organization repo, 435 stars, JavaScript, last push 2026-11-27, 3 paid bounties",
-      "reward": null,
-      "crowd": {
-        "attempts": 0,
-        "claims": 0,
-        "openPrs": 0,
-        "mergedPrs": 0
-      },
-      "dropped": null,
-      "droppedAt": null,
-      "crowdKnown": false,
-      "winChance": 1,
-      "worthPerHour": null
-    },
-    {
-      "url": "https://github.com/highlight/highlight/issues/8032",
-      "repo": "highlight/highlight",
-      "number": 8032,
-      "title": "document sveltekit backend instrumentation",
-      "labels": [
-        "💎 Bounty"
-      ],
-      "state": "open",
-      "assignees": [],
-      "comments_count": 117,
-      "updated_at": "2026-12-09T14:33:40Z",
-      "created_at": "2024-03-15T13:30:13Z",
-      "paidCount": 29,
-      "repoFacts": "Organization repo, 9399 stars, TypeScript, last push 2026-12-10, 29 paid bounties",
-      "reward": null,
-      "crowd": {
-        "attempts": 0,
-        "claims": 0,
-        "openPrs": 0,
-        "mergedPrs": 0
-      },
-      "dropped": null,
-      "droppedAt": null,
-      "crowdKnown": false,
-      "winChance": 1,
-      "worthPerHour": null
-    },
-    {
-      "url": "https://github.com/arakoodev/EdgeChains/issues/273",
-      "repo": "arakoodev/EdgeChains",
-      "number": 273,
-      "title": "BOUNTY: add support for qdrant vector database in javascript sdk",
-      "labels": [
-        "💎 Bounty"
-      ],
-      "state": "open",
-      "assignees": [],
-      "comments_count": 122,
-      "updated_at": "2026-12-09T14:28:41Z",
-      "created_at": "2023-11-26T19:15:36Z",
-      "paidCount": 3,
-      "repoFacts": "Organization repo, 435 stars, JavaScript, last push 2026-11-27, 3 paid bounties",
-      "reward": null,
-      "crowd": {
-        "attempts": 0,
-        "claims": 0,
-        "openPrs": 0,
-        "mergedPrs": 0
-      },
-      "dropped": null,
-      "droppedAt": null,
-      "crowdKnown": false,
-      "winChance": 1,
-      "worthPerHour": null
-    },
-    {
-      "url": "https://github.com/go-gitea/gitea/issues/4898",
-      "repo": "go-gitea/gitea",
-      "number": 4898,
-      "title": "Add inline comments on commits",
-      "labels": [
-        "type/feature",
-        "issue/confirmed",
-        "💎 Bounty"
-      ],
-      "state": "open",
-      "assignees": [],
-      "comments_count": 121,
-      "updated_at": "2026-12-01T10:57:48Z",
-      "created_at": "2018-09-09T12:57:17Z",
-      "paidCount": 5,
-      "repoFacts": "Organization repo, 59632 stars, Go, last push 2026-12-14, 5 paid bounties",
-      "reward": null,
-      "crowd": {
-        "attempts": 0,
-        "claims": 0,
-        "openPrs": 0,
-        "mergedPrs": 0
-      },
-      "dropped": null,
-      "droppedAt": null,
-      "crowdKnown": false,
-      "winChance": 1,
+      "crowdKnown": true,
+      "winChance": 0.01,
       "worthPerHour": null
     }
   ],
@@ -523,6 +508,12 @@
       "title": "Support Elixir among our SDKs",
       "reason": "bounty already paid (💰 Rewarded label)",
       "stage": "cheap checks"
+    },
+    {
+      "url": "https://github.com/lablab-ai/community-content/issues/462",
+      "title": "Crafting a Comprehensive Tutorial for Vectara Chat",
+      "reason": "a linked pull request is already merged",
+      "stage": "crowding"
     },
     {
       "url": "https://github.com/BAWES-Universe/workadventure-universe/issues/1",
