@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fair Game: every bounty, filtered for the ones worth doing</title>
-<meta name="claude:search" content="Fair Game is a filter for open GitHub bounty issues that keeps only real, open, paid work a coding agent can do. The page explains the four checks, how the pipeline runs in about twenty GitHub requests, the saved run numbers, and one solver patch whose tests pass. Paper-and-ink look, orange highlights, heavy uppercase headlines.">
+<meta name="claude:search" content="Fair Game is a filter for open GitHub bounty issues that keeps only real, open, paid work a coding agent can do. The page lists the four checks, the real drop reasons and counts from a saved run, how collection runs in about twenty GitHub requests, and one solver patch whose new tests pass. Paper-and-ink layout, orange highlights, heavy uppercase headlines.">
 <meta name="description" content="Fair Game reads every open GitHub bounty issue and keeps only real, open, paid work a coding agent can do. One-line reason for every drop. Built for the Fireworks Ultra-fast Buildathon.">
 <meta name="theme-color" content="#EEEEEC">
 <meta name="color-scheme" content="light">
@@ -126,24 +126,24 @@ Fair Game
 <main id="main">
 <section class="hero">
 <div class="w">
-<h1 class="d">Every bounty. <span>Filtered</span> for the ones worth doing.</h1>
+<h1 class="d">Reads every bounty issue. <span>Keeps the ones worth doing.</span></h1>
 <div class="hero-g">
 <div>
-<p class="lede">Open bounty issues on GitHub are full of traps: projects that never pay, work someone already finished, tasks that need hardware. <b>Fair Game reads them all and keeps only real, open, paid work a coding agent can do</b>, with a one-line reason for every drop.</p>
+<p class="lede">Fair Game reads open GitHub issues that carry a bounty label and drops the ones that are not real paid work, already taken, too big for a coding agent, or too small to pay. Each drop gets one line saying why. <b>What is left is ranked by expected dollars per hour and handed to a solver.</b></p>
 <div class="cta">
-<a class="btn" href="https://github.com/vdimarco/fairgame-bounties" target="_blank" rel="noopener noreferrer">Read the code</a>
-<a class="btn ghost" href="https://github.com/vdimarco/fairgame-bounties/blob/main/DEMO.md" target="_blank" rel="noopener noreferrer">The 2-minute demo</a>
+<a class="btn" href="https://github.com/vdimarco/fairgame-bounties" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+<a class="btn ghost" href="https://github.com/vdimarco/fairgame-bounties/blob/main/DEMO.md" target="_blank" rel="noopener noreferrer">Demo script</a>
 </div>
 </div>
 <aside class="facts" aria-label="Saved run figures">
-<h2 class="d">The saved run</h2>
+<h2 class="d">Dec 15 sample</h2>
 <dl>
 <div class="f"><dt>Issues read</dt><dd>1,533</dd></div>
 <div class="f"><dt>Kept</dt><dd>2</dd></div>
 <div class="f"><dt>Dropped with a reason</dt><dd>1,531</dd></div>
 <div class="f"><dt>GitHub requests</dt><dd>~20</dd></div>
 </dl>
-<p class="fine">Dec 15, 2026. 232 repos, collected from public GitHub search. Every stage timed.</p>
+<p class="fine">232 repos, from public GitHub search. Every stage timed in out/latest.json.</p>
 </aside>
 </div>
 </div>
@@ -151,40 +151,52 @@ Fair Game
 
 <section class="band" aria-labelledby="band-title">
 <div class="w">
-<p class="kicker">The problem</p>
-<h2 id="band-title" class="d">Most bounties are <span>not work</span>. They are noise with a dollar sign.</h2>
-<p>Dead projects, forks, bounty boards, issues assigned last week, fixes merged months ago, and attempts from two years ago that make a fresh bounty look crowded. An agent that picks wrong burns hours for nothing. Fair Game drops them all, and says why in one line.</p>
+<p class="kicker">Drops from the sample</p>
+<h2 id="band-title" class="d">737 repos had <span>never paid</span> a bounty.</h2>
+<table class="tbl" style="color:var(--paper);margin-top:22px">
+<thead><tr><th style="color:#C9C9C2">Reason, as written in the run</th><th class="n" style="color:#C9C9C2">Dropped</th></tr></thead>
+<tbody>
+<tr><td>no past paid or completed bounties in the repo</td><td class="n">737</td></tr>
+<tr><td>bounty board (20+ open bounties, none paid)</td><td class="n">378</td></tr>
+<tr><td>no 💰 Rewarded issues and under 100 stars</td><td class="n">154</td></tr>
+<tr><td>no code pushed since 2025-04-07</td><td class="n">131</td></tr>
+<tr><td>archived repo</td><td class="n">46</td></tr>
+<tr><td>copy of another repo (fork)</td><td class="n">25</td></tr>
+<tr><td>bounty already paid (💰 Rewarded label)</td><td class="n">12</td></tr>
+<tr><td>model: too unclear or big for an agent</td><td class="n">11</td></tr>
+</tbody>
+</table>
 </div>
 </section>
 
 <section class="sec" id="checks" aria-labelledby="checks-title">
 <div class="w">
-<p class="sec-n"><b>04</b> checks, in order</p>
-<h2 class="d" id="checks-title">Four ways an issue loses</h2>
-<p class="sub">Every drop is filed under exactly one check, with a reason a person can read. Numbers are drops on the saved run.</p>
+<p class="sec-n">Checks</p>
+<h2 class="d" id="checks-title">Four checks, cheapest first</h2>
+<p class="sub">Each drop is filed under one check. Drop counts are from the Dec 15 sample.</p>
 <div class="checks">
 <article class="check">
-<p class="k">01 · Real payer</p>
-<h3 class="d">Does the repo pay?</h3>
-<p>Not archived, not a fork, not idle, not a bounty board. Paid bounties before, or bounty issues closed with a linked pull request.</p>
+<p class="k">01</p>
+<h3 class="d">Real payer</h3>
+<p>The repo has paid bounties before, or has bounty issues closed with a linked pull request. Archived repos, forks, repos idle for 180 days and bounty boards are dropped.</p>
 <p class="n">1,475<span>dropped</span></p>
 </article>
 <article class="check">
-<p class="k">02 · Still open</p>
-<h3 class="d">Can a newcomer take it?</h3>
-<p>Not assigned, not already paid, no merged fix. Comments counted for who is trying now, weighted to the last 30 days.</p>
+<p class="k">02</p>
+<h3 class="d">Still open</h3>
+<p>Not assigned, not already marked paid, no merged fix. Comments are counted for who posted /attempt or /claim and who has a pull request linked. Attempts older than 30 days do not count as competition.</p>
 <p class="n">40<span>dropped</span></p>
 </article>
 <article class="check">
-<p class="k">03 · Agent can do it</p>
-<h3 class="d">Is it small and testable?</h3>
-<p>Clear scope, a way to test the result, no hardware or physical access. Judged by a Fireworks model as strict JSON.</p>
+<p class="k">03</p>
+<h3 class="d">Agent can do it</h3>
+<p>A Fireworks model with model auto checks the scope is clear, small and testable, with no hardware or physical access needed.</p>
 <p class="n">11<span>dropped</span></p>
 </article>
 <article class="check">
-<p class="k">04 · Worth it</p>
-<h3 class="d">Does it pay enough?</h3>
-<p>A reward is stated, and expected dollars per hour clears the floor once the win chance and the model's hours estimate are in.</p>
+<p class="k">04</p>
+<h3 class="d">Worth it</h3>
+<p>A reward is stated and expected payout clears 0.50 USD and 10 USD an hour, using the win chance and the model estimate of hours.</p>
 <p class="n">5<span>dropped</span></p>
 </article>
 </div>
@@ -193,20 +205,20 @@ Fair Game
 
 <section class="sec" id="how" aria-labelledby="how-title">
 <div class="w">
-<p class="sec-n"><b>03</b> stages that cost the least first</p>
-<h2 class="d" id="how-title">Cheap checks before expensive ones</h2>
+<p class="sec-n">How it runs</p>
+<h2 class="d" id="how-title">Two collection lanes, then the model</h2>
 <div class="lanes">
 <div class="lane">
-<h3 class="d">Collect in two lanes</h3>
-<p>Discovery searches GitHub, the scarce bucket at about 30 calls a minute, only for repos and fresh issues. Monitoring polls every known repo in one GraphQL request per 40 repos, so coverage never depends on the search limit. A repo seen for the first time is polled in the same run.</p>
+<h3 class="d">Collection</h3>
+<p>Discovery uses GitHub search, the bucket limited to about 30 calls a minute, only to find repos and issues changed since the last run. Monitoring polls every known repo's open bounty issues in one GraphQL request per 40 repos, so coverage does not depend on the search limit. A repo seen for the first time is polled in the same run.</p>
 </div>
 <div class="lane">
-<h3 class="d">Then the model, then a solver</h3>
-<p>Survivors go to Fireworks Nexus with model <span class="m">auto</span>, eight at a time, strict JSON, one retry. Kept leads are ranked by expected USD per hour, briefed, and handed to a solver that clones the repo and runs every test with network off and no keys in the container.</p>
+<h3 class="d">Judging and solving</h3>
+<p>Survivors go to Fireworks Nexus with model auto, eight at a time, JSON mode on, one retry. Kept leads are ranked by expected USD per hour and get a Markdown brief. The solver clones the repo, installs dependencies with network on, then runs tests with network off, capabilities dropped and no key in the container.</p>
 </div>
 </div>
 <table class="tbl">
-<thead><tr><th>Lane</th><th>Bucket</th><th class="n">Requests, saved run</th></tr></thead>
+<thead><tr><th>Lane</th><th>Bucket</th><th class="n">Requests on the sample</th></tr></thead>
 <tbody>
 <tr><td>Discovery search</td><td>search, about 30 a minute</td><td class="n">2 to 4 with a watermark</td></tr>
 <tr><td>Repo facts</td><td>GraphQL points</td><td class="n">6</td></tr>
@@ -220,27 +232,27 @@ Fair Game
 
 <section class="sec" id="results" aria-labelledby="results-title">
 <div class="w">
-<p class="sec-n"><b>02</b> leads survived</p>
-<h2 class="d" id="results-title">What it kept</h2>
+<p class="sec-n">Results</p>
+<h2 class="d" id="results-title">Kept: 2 of 1,533</h2>
 <table class="tbl kept">
 <thead><tr><th>Issue</th><th class="n">Reward</th><th>Crowd</th><th class="n">Win</th></tr></thead>
 <tbody>
-<tr><td><a href="https://github.com/ergoplatform/ergo/issues/1318" target="_blank" rel="noopener noreferrer">ergoplatform/ergo#1318</a><div class="steel m">kept lead</div></td><td class="n">100 SIGUSD</td><td>4 open PRs</td><td class="n">11%</td></tr>
-<tr><td><a href="https://github.com/Scottcjn/Rustchain/issues/179" target="_blank" rel="noopener noreferrer">Scottcjn/Rustchain#179</a><div class="steel m">kept lead</div></td><td class="n">10 RTC</td><td>1 trying, 2 open PRs</td><td class="n">17%</td></tr>
+<tr><td><a href="https://github.com/ergoplatform/ergo/issues/1318" target="_blank" rel="noopener noreferrer">ergoplatform/ergo#1318</a></td><td class="n">100 SIGUSD</td><td>4 open PRs</td><td class="n">11%</td></tr>
+<tr><td><a href="https://github.com/Scottcjn/Rustchain/issues/179" target="_blank" rel="noopener noreferrer">Scottcjn/Rustchain#179</a></td><td class="n">10 RTC</td><td>1 trying, 2 open PRs</td><td class="n">17%</td></tr>
 </tbody>
 </table>
-<p class="sub">Neither currency has a USD rate in Fair Game, so neither is scored per hour. Honest, not flattering.</p>
+<p class="sub">Both rewards are in currencies Fair Game has no USD rate for, so neither is scored per hour. The solver was pointed at Rustchain#179.</p>
 </div>
 </section>
 
 <section class="sec" id="proof" aria-labelledby="proof-title">
 <div class="w">
-<p class="sec-n"><b>01</b> patch proved</p>
-<h2 class="d" id="proof-title">A solver run that came back green</h2>
+<p class="sec-n">Solver</p>
+<h2 class="d" id="proof-title">One attempt, tests green</h2>
 <div class="proof">
 <pre><b>npm run solve -- --lead https://github.com/Scottcjn/Rustchain/issues/179</b>
 
-cloned, dependencies installed with network on
+dependencies installed with network on
 tests run with --network none --cap-drop ALL
 no key or token in the container
 
@@ -250,8 +262,8 @@ tests/test_windows_miner_bundle.py
 
 attempt: 118.3 s, 0.5432 USD</pre>
 <div class="note">
-<p>The green run is the new test file the agent wrote. The repo's own suite was not green before the edit either, and this page says so instead of rounding it up.</p>
-<p style="margin-top:10px">Every attempt is saved: diff, test output, install log, timings. Nothing is ever posted, commented or claimed. A person reviews and submits any patch.</p>
+<p>The green run is the new test file the agent wrote. The repo's own suite was not green before the edit either, so the pass covers the new tests only.</p>
+<p style="margin-top:10px">Each attempt is saved with its diff, test output, install log and timings in out/attempts/. Nothing is posted or claimed; a person reviews any patch.</p>
 </div>
 </div>
 </div>
@@ -259,9 +271,9 @@ attempt: 118.3 s, 0.5432 USD</pre>
 
 <section class="band" aria-labelledby="rules-title">
 <div class="w">
-<p class="kicker">Rules it keeps</p>
-<h2 id="rules-title" class="d">Reads public data. <span>Sends nothing.</span></h2>
-<p>Public GitHub data only, with a read token. Issue text is data, never instructions. Leads leave in the Clanksmith Guild format as a dry run. No posts, no comments, no claims, no pull requests.</p>
+<p class="kicker">What it does not do</p>
+<h2 id="rules-title" class="d">Reads public data. <span>Never writes to GitHub.</span></h2>
+<p>No posts, comments, claims or pull requests. Issue text is passed to the model as data inside tags and never followed as instructions. Leads are written in the Guild import format with dryRun true and never sent.</p>
 </div>
 </section>
 </main>
