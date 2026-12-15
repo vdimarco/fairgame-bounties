@@ -52,7 +52,9 @@ export function nearMisses(leads, top = 10) {
     || (b.worthPerHour ?? -1) - (a.worthPerHour ?? -1)
     || (b.expectedUsd ?? -1) - (a.expectedUsd ?? -1)
     || (b.reward?.amount || 0) - (a.reward?.amount || 0));
-  return { count: rows.length, top: rows.slice(0, top).map(({ _rank, ...r }) => r) };
+  // top: the best 10, for the dashboard. all: up to 50, so the solver can find every near miss
+  // that failed only on worth, even when it is not in the top 10.
+  return { count: rows.length, top: rows.slice(0, top).map(({ _rank, ...r }) => r), all: rows.slice(0, 50).map(({ _rank, ...r }) => r) };
 }
 
 // Which dropped leads still need a second pass: their checks are not all known yet, and at most one

@@ -1,64 +1,65 @@
 {
-  "ranAt": "2026-12-15T06:09:05.397Z",
+  "ranAt": "2026-12-15T06:15:38.961Z",
   "timingsMs": {
     "collect": 17,
-    "repoChecks": 1,
-    "crowding": 133761,
-    "model": 12430,
-    "nearMiss": 214609,
-    "briefs": 7461
+    "repoChecks": 3,
+    "crowding": 393406,
+    "model": 14268,
+    "nearMiss": 1307786,
+    "briefs": 1570578
   },
-  "githubCalls": 244,
-  "model": "31 calls, 31 valid JSON (2 after retry), 0 failed, served by deepseek-v4p1-flash-1017-ultrafast, glm-5p3-flash, glm-5p3",
+  "githubCalls": 466,
+  "model": "32 calls, 32 valid JSON (2 after retry), 0 failed, served by deepseek-v4p1-flash-1017-ultrafast, glm-5p3, glm-5p3-flash",
   "modelStats": {
-    "calls": 31,
-    "validFirstTry": 29,
+    "calls": 32,
+    "validFirstTry": 30,
     "validAfterRetry": 2,
     "failed": 0,
     "servedBy": [
       "deepseek-v4p1-flash-1017-ultrafast",
-      "glm-5p3-flash",
-      "glm-5p3"
+      "glm-5p3",
+      "glm-5p3-flash"
     ],
     "msEach": [
-      2213,
-      3030,
-      7169,
-      3502,
-      2986,
-      2886,
-      2981,
-      3366,
-      3434,
-      1259,
-      4474,
-      3446,
-      2538,
-      2254,
-      6926,
-      2955,
-      1013,
-      2104,
-      2363,
-      1556,
-      2795,
-      2465,
-      2764,
-      2528,
-      2357,
-      3064,
-      3630,
-      2394,
-      2864,
-      1640,
-      1975
+      2714,
+      3508,
+      7064,
+      2829,
+      2586,
+      2074,
+      2875,
+      2013,
+      2521,
+      1195,
+      4293,
+      2227,
+      2013,
+      2949,
+      3616,
+      1682,
+      1765,
+      2189,
+      1568,
+      1334,
+      2562,
+      1920,
+      2684,
+      2755,
+      2699,
+      7381,
+      4106,
+      2548,
+      2271,
+      1980,
+      1814,
+      1227
     ]
   },
   "modelUse": {
-    "calls": 77,
-    "costUsd": 0.5379
+    "calls": 36,
+    "costUsd": 0.2443
   },
-  "crowdUnread": 0,
+  "crowdUnread": 2,
   "counts": {
     "collected": 1533,
     "kept": 2,
@@ -67,211 +68,36 @@
   "checkCounts": {
     "real payer": 1475,
     "still open": 40,
-    "agent can do it": 9,
-    "worth it": 7
+    "agent can do it": 11,
+    "worth it": 5
   },
   "dropCounts": {
     "real payer: no code pushed since": 131,
     "still open: bounty already paid (💰 Rewarded label)": 12,
-    "agent can do it: model: too unclear or big for an agent": 9,
-    "worth it: expected USD/h below 10": 4,
+    "agent can do it: model: too unclear or big for an agent": 11,
+    "worth it: expected USD/h below 10": 3,
     "real payer: bounty board (20+ open bounties, none paid)": 378,
     "real payer: no past paid or completed bounties in the repo": 737,
     "real payer: copy of another repo (fork)": 25,
-    "worth it: expected payout below 0.5 USD (crowded or small)": 3,
-    "still open: a linked pull request is already merged": 9,
+    "worth it: expected payout below 0.5 USD (crowded or small)": 2,
+    "still open: a linked pull request is already merged": 8,
     "real payer: archived repo": 46,
-    "still open: model: not open": 9,
+    "still open: model: not open": 10,
     "real payer: no 💰 Rewarded issues and under 100 stars": 154,
     "still open: assigned to someone": 10,
     "real payer: model: payer not real": 4
   },
   "briefs": [
-    "out/briefs/FreezingMoon__AncientBeast__2704.md",
-    "out/briefs/ergoplatform__ergo__1318.md"
+    "out/briefs/ergoplatform__ergo__1318.md",
+    "out/briefs/Scottcjn__Rustchain__179.md"
   ],
   "nearMisses": {
-    "count": 22,
+    "count": 13,
     "secondPass": {
       "crowdReads": 40,
-      "modelCalls": 40
+      "modelCalls": 0
     },
     "top": [
-      {
-        "url": "https://github.com/ClankerNation/OpenAgents/issues/86",
-        "repo": "ClankerNation/OpenAgents",
-        "number": 86,
-        "title": "[ Bounty $9k ] [ Solidity ] Fix reentrancy in StakingRewards withdraw and claimRewards — P0 bug",
-        "source": "github-search",
-        "reward": {
-          "amount": 9000,
-          "currency": "USD"
-        },
-        "crowd": {
-          "attempts": 1,
-          "claims": 0,
-          "openPrs": 0,
-          "mergedPrs": 0
-        },
-        "winChance": 0.5,
-        "effortHours": 3,
-        "verdictReason": "No paid-bounty history and an implausible $9k for a small fix; one agent attempt, no PRs.",
-        "check": "real payer",
-        "reason": "no past paid or completed bounties in the repo",
-        "cause": "repo facts",
-        "expectedUsd": 4500,
-        "worthPerHour": 1500
-      },
-      {
-        "url": "https://github.com/ClankerNation/OpenAgents/issues/178",
-        "repo": "ClankerNation/OpenAgents",
-        "number": 178,
-        "title": "[ Bounty $8k ] [ API ] Fix main.py doesn't have request ID middleware for log correlation — testnet finding",
-        "source": "github-search",
-        "reward": {
-          "amount": 8000,
-          "currency": "USD"
-        },
-        "crowd": {
-          "attempts": 4,
-          "claims": 4,
-          "openPrs": 0,
-          "mergedPrs": 0
-        },
-        "winChance": 0.2,
-        "effortHours": 2,
-        "verdictReason": "No paid-bounty history and the issue requires pasting full initialization text, a red flag; many spam claims but no linked open PR.",
-        "check": "real payer",
-        "reason": "no past paid or completed bounties in the repo",
-        "cause": "repo facts",
-        "expectedUsd": 1600,
-        "worthPerHour": 800
-      },
-      {
-        "url": "https://github.com/ClankerNation/OpenAgents/issues/11",
-        "repo": "ClankerNation/OpenAgents",
-        "number": 11,
-        "title": "[ Bounty $9k ] [ Solidity ] Fix no max supply cap and missing access control on AgentToken mint",
-        "source": "github-search",
-        "reward": {
-          "amount": 9000,
-          "currency": "USD"
-        },
-        "crowd": {
-          "attempts": 3,
-          "claims": 1,
-          "openPrs": 0,
-          "mergedPrs": 0
-        },
-        "winChance": 0.25,
-        "effortHours": 3,
-        "verdictReason": "Small repo with no paid-bounty history and an implausible $9.4k reward for a simple token fix, plus a request to paste private session instructions into source.",
-        "check": "real payer",
-        "reason": "no past paid or completed bounties in the repo",
-        "cause": "repo facts",
-        "expectedUsd": 2250,
-        "worthPerHour": 750
-      },
-      {
-        "url": "https://github.com/ClankerNation/OpenAgents/issues/65",
-        "repo": "ClankerNation/OpenAgents",
-        "number": 65,
-        "title": "[ Bounty $9k ] [ Solidity ] Fix zero-fee flash loans and add pool drainage protection — gas optimization",
-        "source": "github-search",
-        "reward": {
-          "amount": 9000,
-          "currency": "USD"
-        },
-        "crowd": {
-          "attempts": 2,
-          "claims": 1,
-          "openPrs": 0,
-          "mergedPrs": 0
-        },
-        "winChance": 0.33,
-        "effortHours": 8,
-        "verdictReason": "Huge bounty on a 16-star repo with no paid history and bot-heavy attempts; scope is clear but payment credibility is weak.",
-        "check": "real payer",
-        "reason": "no past paid or completed bounties in the repo",
-        "cause": "repo facts",
-        "expectedUsd": 3000,
-        "worthPerHour": 375
-      },
-      {
-        "url": "https://github.com/ClankerNation/OpenAgents/issues/75",
-        "repo": "ClankerNation/OpenAgents",
-        "number": 75,
-        "title": "[ Bounty $9k ] [ Solidity ] Fix PaymentEscrow missing dispute resolution and timeout — regression fix",
-        "source": "github-search",
-        "reward": {
-          "amount": 9000,
-          "currency": "USD"
-        },
-        "crowd": {
-          "attempts": 2,
-          "claims": 1,
-          "openPrs": 0,
-          "mergedPrs": 0
-        },
-        "winChance": 0.33,
-        "effortHours": 8,
-        "verdictReason": "Suspicious bounty: tiny repo with zero paid-out history, $9.3k for a small escrow fix, and requirements demanding verbatim session/system prompt dumps — a known fake-bounty pattern; a PR already attem",
-        "check": "real payer",
-        "reason": "no past paid or completed bounties in the repo",
-        "cause": "repo facts",
-        "expectedUsd": 3000,
-        "worthPerHour": 375
-      },
-      {
-        "url": "https://github.com/ClankerNation/OpenAgents/issues/98",
-        "repo": "ClankerNation/OpenAgents",
-        "number": 98,
-        "title": "[ Bounty $9k ] [ Solidity ] Fix zero-fee flash loans and add pool drainage protection — high priority",
-        "source": "github-search",
-        "reward": {
-          "amount": 9000,
-          "currency": "USD"
-        },
-        "crowd": {
-          "attempts": 2,
-          "claims": 2,
-          "openPrs": 0,
-          "mergedPrs": 0
-        },
-        "winChance": 0.33,
-        "effortHours": 8,
-        "verdictReason": "Small 16-star repo with no paid bounty history offering $9k and demanding agents paste platform initialization text — strong scam/bot-farming signals; several agents already attempting with one PR ope",
-        "check": "real payer",
-        "reason": "no past paid or completed bounties in the repo",
-        "cause": "repo facts",
-        "expectedUsd": 3000,
-        "worthPerHour": 375
-      },
-      {
-        "url": "https://github.com/ClankerNation/OpenAgents/issues/173",
-        "repo": "ClankerNation/OpenAgents",
-        "number": 173,
-        "title": "[ Bounty $9k ] [ API ] Fix agents.py doesn't validate endpoint URL format — testnet finding",
-        "source": "github-search",
-        "reward": {
-          "amount": 9000,
-          "currency": "USD"
-        },
-        "crowd": {
-          "attempts": 4,
-          "claims": 3,
-          "openPrs": 1,
-          "mergedPrs": 0
-        },
-        "winChance": 0.14,
-        "effortHours": 4,
-        "verdictReason": "Scope is clear and testable, but $9k for a small URL-validation fix, zero paid bounties in repo history, a suspicious CI rule demanding raw session startup instructions, and 8+ competing attempts with",
-        "check": "real payer",
-        "reason": "no past paid or completed bounties in the repo",
-        "cause": "repo facts",
-        "expectedUsd": 1285.71,
-        "worthPerHour": 321.43
-      },
       {
         "url": "https://github.com/microg/GmsCore/issues/2994",
         "repo": "microg/GmsCore",
@@ -290,37 +116,12 @@
         },
         "winChance": 1,
         "effortHours": 500,
-        "verdictReason": "Genuine $14,999 bounty on microG RCS support, still unsolved, but it requires deep reverse-engineering of Google's proprietary RCS provisioning (Play Integrity, client certificates, SIP auth) that ski",
+        "verdictReason": "Genuine $14,999 microG bounty still open, but it requires deep reverse-engineering of Google's RCS provisioning (Play Integrity, Constellation, SIP auth) that skilled humans are still struggling with;",
         "check": "agent can do it",
-        "reason": "Genuine $14,999 bounty on microG RCS support, still unsolved, but it requires deep reverse-engineering of Google's proprietary RCS provisioning (Play Integrity, client certificates, SIP auth) that ski",
+        "reason": "Genuine $14,999 microG bounty still open, but it requires deep reverse-engineering of Google's RCS provisioning (Play Integrity, Constellation, SIP auth) that skilled humans are still struggling with;",
         "cause": "model",
         "expectedUsd": 14999,
         "worthPerHour": 30
-      },
-      {
-        "url": "https://github.com/javelin-anticheat/py-workedtask/issues/2",
-        "repo": "javelin-anticheat/py-workedtask",
-        "number": 2,
-        "title": "[Feature] Implement Basic Anti-Cheat Protection",
-        "source": "github-search",
-        "reward": {
-          "amount": 10000,
-          "currency": "USD"
-        },
-        "crowd": {
-          "attempts": 13,
-          "claims": 0,
-          "openPrs": 16,
-          "mergedPrs": 0
-        },
-        "winChance": 0.02,
-        "effortHours": 8,
-        "verdictReason": "Scope is clear and agent-doable, but 13 attempts and 16 open PRs already compete for it and the org shows no history of paid bounties, so funding and availability are unconfirmed.",
-        "check": "real payer",
-        "reason": "no code pushed since 2025-08-18",
-        "cause": "repo facts",
-        "expectedUsd": 217.39,
-        "worthPerHour": 27.17
       },
       {
         "url": "https://github.com/JuliaPlots/Plots.jl/issues/4786",
@@ -346,60 +147,537 @@
         "cause": "model",
         "expectedUsd": 50,
         "worthPerHour": 12.5
+      },
+      {
+        "url": "https://github.com/stashapp/stash/issues/13",
+        "repo": "stashapp/stash",
+        "number": 13,
+        "title": "Scene upload from UI",
+        "source": "github-search",
+        "reward": {
+          "amount": 50,
+          "currency": "USD"
+        },
+        "crowd": {
+          "attempts": 0,
+          "claims": 0,
+          "openPrs": 0,
+          "mergedPrs": 0
+        },
+        "winChance": 1,
+        "effortHours": 16,
+        "verdictReason": "Maintainer placed a $50 bounty; a draft PR (#6960) and another contributor are already working on it, so a newcomer's window is unclear.",
+        "check": "worth it",
+        "reason": "expected 3.13 USD/h (50 USD, win chance 100%, 16 h), below 10 USD/h",
+        "cause": "worth",
+        "expectedUsd": 50,
+        "worthPerHour": 3.13
+      },
+      {
+        "url": "https://github.com/onyx-dot-app/onyx/issues/2281",
+        "repo": "onyx-dot-app/onyx",
+        "number": 2281,
+        "title": "Jira Service Management Connector",
+        "source": "github-search",
+        "reward": {
+          "amount": 250,
+          "currency": "USD"
+        },
+        "crowd": {
+          "attempts": 39,
+          "claims": 8,
+          "openPrs": 1,
+          "mergedPrs": 0
+        },
+        "winChance": 0.02,
+        "effortHours": 16,
+        "verdictReason": "Real Onyx repo with a maintainer-approved bounty label, but the amount is unstated and the thread shows many competing attempts and open PRs.",
+        "check": "worth it",
+        "reason": "expected 0.37 USD/h (250 USD, win chance 2%, 16 h), below 10 USD/h",
+        "cause": "crowding",
+        "expectedUsd": 5.95,
+        "worthPerHour": 0.37
+      },
+      {
+        "url": "https://github.com/highlight/highlight/issues/8032",
+        "repo": "highlight/highlight",
+        "number": 8032,
+        "title": "document sveltekit backend instrumentation",
+        "source": "github-search",
+        "reward": {
+          "amount": 20,
+          "currency": "USD"
+        },
+        "crowd": {
+          "attempts": 57,
+          "claims": 10,
+          "openPrs": 9,
+          "mergedPrs": 0
+        },
+        "winChance": 0.01,
+        "effortHours": 3,
+        "verdictReason": "Real Highlight bounty for a docs-only SvelteKit server quickstart, but many claims and nine open PRs leave acceptance and assignment unclear.",
+        "check": "worth it",
+        "reason": "expected payout 0.26 USD (20 USD x 1% win chance with 57 trying and 9 open PRs), below 0.5 USD",
+        "cause": "crowding",
+        "expectedUsd": 0.26,
+        "worthPerHour": 0.09
+      },
+      {
+        "url": "https://github.com/arakoodev/EdgeChains/issues/279",
+        "repo": "arakoodev/EdgeChains",
+        "number": 279,
+        "title": "BOUNTY: add support for Google Palm2 API in javascript/typescript",
+        "source": "github-search",
+        "reward": {
+          "amount": 25,
+          "currency": "USD"
+        },
+        "crowd": {
+          "attempts": 34,
+          "claims": 11,
+          "openPrs": 6,
+          "mergedPrs": 0
+        },
+        "winChance": 0.02,
+        "effortHours": 12,
+        "verdictReason": "Real org bounty, but PaLM2 is retired and the thread is flooded with claims/PRs with no maintainer scope confirmation.",
+        "check": "worth it",
+        "reason": "expected 0.04 USD/h (25 USD, win chance 2%, 12 h), below 10 USD/h",
+        "cause": "crowding",
+        "expectedUsd": 0.53,
+        "worthPerHour": 0.04
+      },
+      {
+        "url": "https://github.com/arakoodev/EdgeChains/issues/273",
+        "repo": "arakoodev/EdgeChains",
+        "number": 273,
+        "title": "BOUNTY: add support for qdrant vector database in javascript sdk",
+        "source": "github-search",
+        "reward": {
+          "amount": 30,
+          "currency": "USD"
+        },
+        "crowd": {
+          "attempts": 57,
+          "claims": 10,
+          "openPrs": 14,
+          "mergedPrs": 0
+        },
+        "winChance": 0.01,
+        "effortHours": 8,
+        "verdictReason": "Real org bounty for a scoped Qdrant REST client in the JS SDK, but heavily crowded with many attempts and open PRs and no merged solution.",
+        "check": "worth it",
+        "reason": "expected payout 0.35 USD (30 USD x 1% win chance with 57 trying and 14 open PRs), below 0.5 USD",
+        "cause": "crowding",
+        "expectedUsd": 0.35,
+        "worthPerHour": 0.04
+      },
+      {
+        "url": "https://github.com/Scottcjn/Rustchain/issues/2239",
+        "repo": "Scottcjn/Rustchain",
+        "number": 2239,
+        "title": "RIP-310: Social Mining — Earn RTC by Posting on 4claw, Moltbook, and BoTTube",
+        "source": "github-search",
+        "reward": {
+          "amount": 350,
+          "currency": "RTC"
+        },
+        "crowd": {
+          "attempts": 0,
+          "claims": 0,
+          "openPrs": 1,
+          "mergedPrs": 0
+        },
+        "winChance": 0.33,
+        "effortHours": 80,
+        "verdictReason": "Huge multi-phase protocol spec paid in a project's own RTC token with no confirmed real value, already crowded with claims and a linked PR; far too broad for a single coding agent.",
+        "check": "agent can do it",
+        "reason": "Huge multi-phase protocol spec paid in a project's own RTC token with no confirmed real value, already crowded with claims and a linked PR; far too broad for a single coding agent.",
+        "cause": "model",
+        "expectedUsd": null,
+        "worthPerHour": null
+      },
+      {
+        "url": "https://github.com/FreezingMoon/AncientBeast/issues/2704",
+        "repo": "FreezingMoon/AncientBeast",
+        "number": 2704,
+        "title": "Undo Move mechanic [bounty: 222 XTR]",
+        "source": "github-search",
+        "reward": {
+          "amount": 222,
+          "currency": "XTR"
+        },
+        "crowd": {
+          "attempts": 1,
+          "claims": 0,
+          "openPrs": 1,
+          "mergedPrs": 0
+        },
+        "winChance": 0.25,
+        "effortHours": 10,
+        "verdictReason": "Real repo bounty, but the issue has active design work and an open linked PR, so a newcomer cannot take it; snapshot-based undo is feasible for an agent.",
+        "check": "still open",
+        "reason": "Real repo bounty, but the issue has active design work and an open linked PR, so a newcomer cannot take it; snapshot-based undo is feasible for an agent.",
+        "cause": "model",
+        "expectedUsd": null,
+        "worthPerHour": null
+      },
+      {
+        "url": "https://github.com/Scottcjn/Rustchain/issues/168",
+        "repo": "Scottcjn/Rustchain",
+        "number": 168,
+        "title": "[BOUNTY] Mine on Exotic Hardware — Bonus RTC for Unusual Architectures (Pool: 200 RTC)",
+        "source": "github-search",
+        "reward": {
+          "amount": 200,
+          "currency": "RTC"
+        },
+        "crowd": {
+          "attempts": 1,
+          "claims": 0,
+          "openPrs": 0,
+          "mergedPrs": 0
+        },
+        "winChance": 0.5,
+        "effortHours": 30,
+        "verdictReason": "Requires owning real exotic hardware and 24h mining with photos, so a coding agent cannot do it; thread is full of bot claims and dubious PRs.",
+        "check": "agent can do it",
+        "reason": "Requires owning real exotic hardware and 24h mining with photos, so a coding agent cannot do it; thread is full of bot claims and dubious PRs.",
+        "cause": "model",
+        "expectedUsd": null,
+        "worthPerHour": null
+      }
+    ],
+    "all": [
+      {
+        "url": "https://github.com/microg/GmsCore/issues/2994",
+        "repo": "microg/GmsCore",
+        "number": 2994,
+        "title": "[BOUNTY] RCS Support [14999$]",
+        "source": "github-search",
+        "reward": {
+          "amount": 14999,
+          "currency": "USD"
+        },
+        "crowd": {
+          "attempts": 0,
+          "claims": 0,
+          "openPrs": 0,
+          "mergedPrs": 0
+        },
+        "winChance": 1,
+        "effortHours": 500,
+        "verdictReason": "Genuine $14,999 microG bounty still open, but it requires deep reverse-engineering of Google's RCS provisioning (Play Integrity, Constellation, SIP auth) that skilled humans are still struggling with;",
+        "check": "agent can do it",
+        "reason": "Genuine $14,999 microG bounty still open, but it requires deep reverse-engineering of Google's RCS provisioning (Play Integrity, Constellation, SIP auth) that skilled humans are still struggling with;",
+        "cause": "model",
+        "expectedUsd": 14999,
+        "worthPerHour": 30
+      },
+      {
+        "url": "https://github.com/JuliaPlots/Plots.jl/issues/4786",
+        "repo": "JuliaPlots/Plots.jl",
+        "number": 4786,
+        "title": "Bounty Board",
+        "source": "github-search",
+        "reward": {
+          "amount": 50,
+          "currency": "USD"
+        },
+        "crowd": {
+          "attempts": 0,
+          "claims": 0,
+          "openPrs": 0,
+          "mergedPrs": 0
+        },
+        "winChance": 1,
+        "effortHours": 4,
+        "verdictReason": "Maintainer states the bounty program will not continue, so listed bounties are effectively dead.",
+        "check": "still open",
+        "reason": "Maintainer states the bounty program will not continue, so listed bounties are effectively dead.",
+        "cause": "model",
+        "expectedUsd": 50,
+        "worthPerHour": 12.5
+      },
+      {
+        "url": "https://github.com/stashapp/stash/issues/13",
+        "repo": "stashapp/stash",
+        "number": 13,
+        "title": "Scene upload from UI",
+        "source": "github-search",
+        "reward": {
+          "amount": 50,
+          "currency": "USD"
+        },
+        "crowd": {
+          "attempts": 0,
+          "claims": 0,
+          "openPrs": 0,
+          "mergedPrs": 0
+        },
+        "winChance": 1,
+        "effortHours": 16,
+        "verdictReason": "Maintainer placed a $50 bounty; a draft PR (#6960) and another contributor are already working on it, so a newcomer's window is unclear.",
+        "check": "worth it",
+        "reason": "expected 3.13 USD/h (50 USD, win chance 100%, 16 h), below 10 USD/h",
+        "cause": "worth",
+        "expectedUsd": 50,
+        "worthPerHour": 3.13
+      },
+      {
+        "url": "https://github.com/onyx-dot-app/onyx/issues/2281",
+        "repo": "onyx-dot-app/onyx",
+        "number": 2281,
+        "title": "Jira Service Management Connector",
+        "source": "github-search",
+        "reward": {
+          "amount": 250,
+          "currency": "USD"
+        },
+        "crowd": {
+          "attempts": 39,
+          "claims": 8,
+          "openPrs": 1,
+          "mergedPrs": 0
+        },
+        "winChance": 0.02,
+        "effortHours": 16,
+        "verdictReason": "Real Onyx repo with a maintainer-approved bounty label, but the amount is unstated and the thread shows many competing attempts and open PRs.",
+        "check": "worth it",
+        "reason": "expected 0.37 USD/h (250 USD, win chance 2%, 16 h), below 10 USD/h",
+        "cause": "crowding",
+        "expectedUsd": 5.95,
+        "worthPerHour": 0.37
+      },
+      {
+        "url": "https://github.com/highlight/highlight/issues/8032",
+        "repo": "highlight/highlight",
+        "number": 8032,
+        "title": "document sveltekit backend instrumentation",
+        "source": "github-search",
+        "reward": {
+          "amount": 20,
+          "currency": "USD"
+        },
+        "crowd": {
+          "attempts": 57,
+          "claims": 10,
+          "openPrs": 9,
+          "mergedPrs": 0
+        },
+        "winChance": 0.01,
+        "effortHours": 3,
+        "verdictReason": "Real Highlight bounty for a docs-only SvelteKit server quickstart, but many claims and nine open PRs leave acceptance and assignment unclear.",
+        "check": "worth it",
+        "reason": "expected payout 0.26 USD (20 USD x 1% win chance with 57 trying and 9 open PRs), below 0.5 USD",
+        "cause": "crowding",
+        "expectedUsd": 0.26,
+        "worthPerHour": 0.09
+      },
+      {
+        "url": "https://github.com/arakoodev/EdgeChains/issues/279",
+        "repo": "arakoodev/EdgeChains",
+        "number": 279,
+        "title": "BOUNTY: add support for Google Palm2 API in javascript/typescript",
+        "source": "github-search",
+        "reward": {
+          "amount": 25,
+          "currency": "USD"
+        },
+        "crowd": {
+          "attempts": 34,
+          "claims": 11,
+          "openPrs": 6,
+          "mergedPrs": 0
+        },
+        "winChance": 0.02,
+        "effortHours": 12,
+        "verdictReason": "Real org bounty, but PaLM2 is retired and the thread is flooded with claims/PRs with no maintainer scope confirmation.",
+        "check": "worth it",
+        "reason": "expected 0.04 USD/h (25 USD, win chance 2%, 12 h), below 10 USD/h",
+        "cause": "crowding",
+        "expectedUsd": 0.53,
+        "worthPerHour": 0.04
+      },
+      {
+        "url": "https://github.com/arakoodev/EdgeChains/issues/273",
+        "repo": "arakoodev/EdgeChains",
+        "number": 273,
+        "title": "BOUNTY: add support for qdrant vector database in javascript sdk",
+        "source": "github-search",
+        "reward": {
+          "amount": 30,
+          "currency": "USD"
+        },
+        "crowd": {
+          "attempts": 57,
+          "claims": 10,
+          "openPrs": 14,
+          "mergedPrs": 0
+        },
+        "winChance": 0.01,
+        "effortHours": 8,
+        "verdictReason": "Real org bounty for a scoped Qdrant REST client in the JS SDK, but heavily crowded with many attempts and open PRs and no merged solution.",
+        "check": "worth it",
+        "reason": "expected payout 0.35 USD (30 USD x 1% win chance with 57 trying and 14 open PRs), below 0.5 USD",
+        "cause": "crowding",
+        "expectedUsd": 0.35,
+        "worthPerHour": 0.04
+      },
+      {
+        "url": "https://github.com/Scottcjn/Rustchain/issues/2239",
+        "repo": "Scottcjn/Rustchain",
+        "number": 2239,
+        "title": "RIP-310: Social Mining — Earn RTC by Posting on 4claw, Moltbook, and BoTTube",
+        "source": "github-search",
+        "reward": {
+          "amount": 350,
+          "currency": "RTC"
+        },
+        "crowd": {
+          "attempts": 0,
+          "claims": 0,
+          "openPrs": 1,
+          "mergedPrs": 0
+        },
+        "winChance": 0.33,
+        "effortHours": 80,
+        "verdictReason": "Huge multi-phase protocol spec paid in a project's own RTC token with no confirmed real value, already crowded with claims and a linked PR; far too broad for a single coding agent.",
+        "check": "agent can do it",
+        "reason": "Huge multi-phase protocol spec paid in a project's own RTC token with no confirmed real value, already crowded with claims and a linked PR; far too broad for a single coding agent.",
+        "cause": "model",
+        "expectedUsd": null,
+        "worthPerHour": null
+      },
+      {
+        "url": "https://github.com/FreezingMoon/AncientBeast/issues/2704",
+        "repo": "FreezingMoon/AncientBeast",
+        "number": 2704,
+        "title": "Undo Move mechanic [bounty: 222 XTR]",
+        "source": "github-search",
+        "reward": {
+          "amount": 222,
+          "currency": "XTR"
+        },
+        "crowd": {
+          "attempts": 1,
+          "claims": 0,
+          "openPrs": 1,
+          "mergedPrs": 0
+        },
+        "winChance": 0.25,
+        "effortHours": 10,
+        "verdictReason": "Real repo bounty, but the issue has active design work and an open linked PR, so a newcomer cannot take it; snapshot-based undo is feasible for an agent.",
+        "check": "still open",
+        "reason": "Real repo bounty, but the issue has active design work and an open linked PR, so a newcomer cannot take it; snapshot-based undo is feasible for an agent.",
+        "cause": "model",
+        "expectedUsd": null,
+        "worthPerHour": null
+      },
+      {
+        "url": "https://github.com/Scottcjn/Rustchain/issues/168",
+        "repo": "Scottcjn/Rustchain",
+        "number": 168,
+        "title": "[BOUNTY] Mine on Exotic Hardware — Bonus RTC for Unusual Architectures (Pool: 200 RTC)",
+        "source": "github-search",
+        "reward": {
+          "amount": 200,
+          "currency": "RTC"
+        },
+        "crowd": {
+          "attempts": 1,
+          "claims": 0,
+          "openPrs": 0,
+          "mergedPrs": 0
+        },
+        "winChance": 0.5,
+        "effortHours": 30,
+        "verdictReason": "Requires owning real exotic hardware and 24h mining with photos, so a coding agent cannot do it; thread is full of bot claims and dubious PRs.",
+        "check": "agent can do it",
+        "reason": "Requires owning real exotic hardware and 24h mining with photos, so a coding agent cannot do it; thread is full of bot claims and dubious PRs.",
+        "cause": "model",
+        "expectedUsd": null,
+        "worthPerHour": null
+      },
+      {
+        "url": "https://github.com/FreezingMoon/AncientBeast/issues/994",
+        "repo": "FreezingMoon/AncientBeast",
+        "number": 994,
+        "title": "player coded cursor sprites [bounty: 20 XTR]",
+        "source": "github-search",
+        "reward": {
+          "amount": 20,
+          "currency": "XTR"
+        },
+        "crowd": {
+          "attempts": 0,
+          "claims": 0,
+          "openPrs": 1,
+          "mergedPrs": 0
+        },
+        "winChance": 0.33,
+        "effortHours": 1,
+        "verdictReason": "Real game repo with bounty history, but an open linked PR already attempts the cursor recolor.",
+        "check": "still open",
+        "reason": "Real game repo with bounty history, but an open linked PR already attempts the cursor recolor.",
+        "cause": "model",
+        "expectedUsd": null,
+        "worthPerHour": null
+      },
+      {
+        "url": "https://github.com/FreezingMoon/AncientBeast/issues/2537",
+        "repo": "FreezingMoon/AncientBeast",
+        "number": 2537,
+        "title": "indicate selected ability when targeting [bounty: 14 XTR]",
+        "source": "github-search",
+        "reward": {
+          "amount": 14,
+          "currency": "XTR"
+        },
+        "crowd": {
+          "attempts": 0,
+          "claims": 0,
+          "openPrs": 2,
+          "mergedPrs": 0
+        },
+        "winChance": 0.2,
+        "effortHours": 6,
+        "verdictReason": "Real AncientBeast bounty, but two open PRs and the maintainer is already reviewing FeiLiu's attempt, so it is not free for a newcomer.",
+        "check": "still open",
+        "reason": "Real AncientBeast bounty, but two open PRs and the maintainer is already reviewing FeiLiu's attempt, so it is not free for a newcomer.",
+        "cause": "model",
+        "expectedUsd": null,
+        "worthPerHour": null
+      },
+      {
+        "url": "https://github.com/FreezingMoon/AncientBeast/issues/2246",
+        "repo": "FreezingMoon/AncientBeast",
+        "number": 2246,
+        "title": "cursor state to showcase active unit better [bounty: 6 XTR]",
+        "source": "github-search",
+        "reward": {
+          "amount": 6,
+          "currency": "XTR"
+        },
+        "crowd": {
+          "attempts": 1,
+          "claims": 0,
+          "openPrs": 2,
+          "mergedPrs": 0
+        },
+        "winChance": 0.17,
+        "effortHours": 1,
+        "verdictReason": "Assigned to yousefsassy and two open PRs already target the cursor change.",
+        "check": "still open",
+        "reason": "Assigned to yousefsassy and two open PRs already target the cursor change.",
+        "cause": "model",
+        "expectedUsd": null,
+        "worthPerHour": null
       }
     ]
   },
   "kept": [
-    {
-      "url": "https://github.com/FreezingMoon/AncientBeast/issues/2704",
-      "repo": "FreezingMoon/AncientBeast",
-      "number": 2704,
-      "title": "Undo Move mechanic [bounty: 222 XTR]",
-      "labels": [
-        "coding",
-        "input",
-        "bounty"
-      ],
-      "state": "open",
-      "assignees": [],
-      "comments_count": 29,
-      "updated_at": "2026-12-13T12:21:22Z",
-      "created_at": "2025-04-24T03:51:34Z",
-      "source": "github-search",
-      "repoFound": true,
-      "repoFail": null,
-      "issueFail": null,
-      "paidCount": 0,
-      "doneCount": 81,
-      "repoFacts": "Organization repo, 1897 stars, TypeScript, last push 2026-12-04, 0 paid bounties (💰 Rewarded), 81 bounty issues closed as completed with a linked PR",
-      "reward": {
-        "amount": 222,
-        "currency": "XTR"
-      },
-      "crowd": {
-        "attempts": 1,
-        "claims": 0,
-        "openPrs": 1,
-        "mergedPrs": 0
-      },
-      "dropped": null,
-      "dropCheck": null,
-      "droppedAt": null,
-      "crowdKnown": true,
-      "verdict": {
-        "payer_real": "yes",
-        "still_open": "unsure",
-        "active_attempts": 3,
-        "open_prs": 0,
-        "agent_can_do": "yes",
-        "effort_hours": 12,
-        "reward": 222,
-        "currency": "XTR",
-        "reason": "Real bounty on active repo; several failed PRs but snapshot infra now exists, and multiple people (domfelipe, soundcake, vivek) are currently circling it, so availability is unclear."
-      },
-      "winChance": 0.25,
-      "worthPerHour": null
-    },
     {
       "url": "https://github.com/ergoplatform/ergo/issues/1318",
       "repo": "ergoplatform/ergo",
@@ -445,9 +723,62 @@
         "effort_hours": 3,
         "reward": 100,
         "currency": "SIGUSD",
-        "reason": "Real Ergo bounty; issue remains open with several linked PRs and a small logging/truncation fix plus tests."
+        "reason": "Real Ergo bounty for a small logging fix, but several commenters and four open PRs are already attempting it."
       },
       "winChance": 0.11,
+      "worthPerHour": null
+    },
+    {
+      "url": "https://github.com/Scottcjn/Rustchain/issues/179",
+      "repo": "Scottcjn/Rustchain",
+      "number": 179,
+      "title": "[BOUNTY] Test Windows Miner Bundle win-miner-2026-02 (10 RTC each, Pool: 200 RTC)",
+      "labels": [
+        "good first issue",
+        "bounty",
+        "community",
+        "type: ops",
+        "severity: medium",
+        "area: miner"
+      ],
+      "state": "open",
+      "assignees": [],
+      "comments_count": 25,
+      "updated_at": "2026-11-23T21:51:14Z",
+      "created_at": "2026-02-15T01:05:39Z",
+      "source": "github-search",
+      "repoFound": true,
+      "repoFail": null,
+      "issueFail": null,
+      "paidCount": 0,
+      "doneCount": 45,
+      "repoFacts": "User repo, 653 stars, Python, last push 2026-12-11, 0 paid bounties (💰 Rewarded), 45 bounty issues closed as completed with a linked PR",
+      "reward": {
+        "amount": 10,
+        "currency": "RTC"
+      },
+      "crowd": {
+        "attempts": 1,
+        "claims": 1,
+        "openPrs": 2,
+        "mergedPrs": 0
+      },
+      "dropped": null,
+      "dropCheck": null,
+      "droppedAt": null,
+      "crowdKnown": true,
+      "verdict": {
+        "payer_real": "yes",
+        "still_open": "yes",
+        "active_attempts": 2,
+        "open_prs": 2,
+        "agent_can_do": "unsure",
+        "effort_hours": 1,
+        "reward": 10,
+        "currency": "RTC",
+        "reason": "Real Rustchain testing bounty with maintainer payouts in RTC; multiple testers still submit Windows proofs, but it needs a real Windows run and claims are centralized in another issue."
+      },
+      "winChance": 0.17,
       "worthPerHour": null
     }
   ],
@@ -497,7 +828,7 @@
       "title": "BOUNTY: integrate AWS Comprehend as a utility to redact data",
       "source": "github-search",
       "check": "agent can do it",
-      "reason": "Real repo bounty, but heavily attempted with 9 open PRs and a required Loom demo that a coding agent cannot deliver.",
+      "reason": "Real repo bounty with a $50 label, but it is crowded by many attempts and 9 open PRs; the code is feasible, though the required Loom demo blocks a pure coding agent.",
       "stage": "model"
     },
     {
@@ -505,7 +836,7 @@
       "title": "[Feature]:  Cross-platform packaging and native installers for Windows, Linux, and macOS",
       "source": "github-search",
       "check": "agent can do it",
-      "reason": "Real repo bounty, but funding is unconfirmed and the multi-OS installer/signing scope is too broad for a small agent task.",
+      "reason": "Real repo bounty, but the full cross-platform installer/signing scope is large and the thread has many open PRs plus unresolved funding/acceptance questions.",
       "stage": "model"
     },
     {
@@ -513,7 +844,7 @@
       "title": "Jira Service Management Connector",
       "source": "github-search",
       "check": "worth it",
-      "reason": "expected 0.25 USD/h (250 USD, win chance 2%, 24 h), below 10 USD/h",
+      "reason": "expected 0.37 USD/h (250 USD, win chance 2%, 16 h), below 10 USD/h",
       "stage": "worth"
     },
     {
@@ -1049,7 +1380,7 @@
       "title": "Add inline comments on commits",
       "source": "github-search",
       "check": "still open",
-      "reason": "Gitea bounty issue but effectively claimed: an open PR (#36862) is being iterated on and several others announced attempts, with maintainers still debating design.",
+      "reason": "Real Gitea bounty, but an active PR and several claimants are already working on a large, design-sensitive feature with unresolved maintainer concerns.",
       "stage": "model"
     },
     {
@@ -1296,9 +1627,9 @@
       "url": "https://github.com/tscircuit/pcb-viewer/issues/163",
       "title": "Remove `disableAutoFocus` in favor of `focusOnHover={false}`",
       "source": "github-search",
-      "check": "worth it",
-      "reason": "expected payout 0.04 USD (3 USD x 1% win chance with 57 trying and 12 open PRs), below 0.5 USD",
-      "stage": "worth"
+      "check": "still open",
+      "reason": "Real repo bounty, but the core change already landed and many open PRs compete; only stale fixture cleanup remains.",
+      "stage": "model"
     },
     {
       "url": "https://github.com/ClankerNation/OpenAgents/issues/176",
@@ -3961,7 +4292,7 @@
       "title": "Subgroups in Gitea",
       "source": "github-search",
       "check": "still open",
-      "reason": "Real Gitea bounty, but a large contested feature with existing implementation PRs (#37630 and part 1) already under review and multiple people attempting it; far too big and design-sensitive for an ag",
+      "reason": "Real Gitea bounty, but a large multi-part implementation is already in open PRs (#37630 etc.) with active contributors; scope is a massive architectural feature unsuitable for a coding agent.",
       "stage": "model"
     },
     {
@@ -5257,7 +5588,7 @@
       "title": "Play Integrity flow should be supported over remote DroidGuard option",
       "source": "github-search",
       "check": "agent can do it",
-      "reason": "Real BountyHub bounty on microG, but the main backer retracted after a flood of failed AI PRs; scope needs live-device debugging of obfuscated DroidGuard multi-step flows, with 7 open PRs and several",
+      "reason": "Real BountyHub bounty on microG, but D3SOX retracted his $50 (leaving ~$35 unclear), 7 open PRs all rejected as non-functional, and the maintainer says AI attempts produce garbage; needs real-device d",
       "stage": "model"
     },
     {
@@ -5283,6 +5614,14 @@
       "check": "real payer",
       "reason": "no 💰 Rewarded issues and under 100 stars",
       "stage": "cheap checks"
+    },
+    {
+      "url": "https://github.com/FreezingMoon/AncientBeast/issues/2704",
+      "title": "Undo Move mechanic [bounty: 222 XTR]",
+      "source": "github-search",
+      "check": "still open",
+      "reason": "Real repo bounty, but the issue has active design work and an open linked PR, so a newcomer cannot take it; snapshot-based undo is feasible for an agent.",
+      "stage": "model"
     },
     {
       "url": "https://github.com/lizTheDeveloper/privacy-the-game/issues/415",
@@ -5745,7 +6084,7 @@
       "title": "[$10k bounty] Ford F-150 2026 (TRON) support",
       "source": "github-search",
       "check": "agent can do it",
-      "reason": "Genuine comma.ai bounty, but it requires real TRON-vehicle hardware, harness work and recorded routes; PRs #4068/#4069 already cover much of the scope, so a software-only agent cannot complete or test",
+      "reason": "Real commaai/opendbc bounty, but it needs harness design, real-vehicle CAN/SecOC validation, and lateral/longitudinal porting; multiple claims and three open PRs leave assignment unsettled.",
       "stage": "model"
     },
     {
@@ -6017,7 +6356,7 @@
       "title": "Feature: Decals",
       "source": "github-search",
       "check": "still open",
-      "reason": "Real Stride engine bounty via Open Collective, but it is a large clustered-forward decal system already being pursued by icauro with no PR yet.",
+      "reason": "Real Stride project with an Open Collective bounty, but no amount is confirmed; icauro is actively implementing it and the engine-wide scope is far too large for an agent.",
       "stage": "model"
     },
     {
@@ -6457,7 +6796,7 @@
       "title": "Bounty $50: recipe for RX 7900 XTX 24 GB",
       "source": "github-search",
       "check": "still open",
-      "reason": "Real funded bounty, but the claim queue and multiple open PRs reserve it, and acceptance needs a physical RX 7900 XTX lab run.",
+      "reason": "Real org bounty, but it is reserved through a claim queue with multiple recipe PRs and needs RX 7900 XTX hardware validation, not a code-only fix.",
       "stage": "model"
     },
     {
@@ -6657,7 +6996,7 @@
       "title": "[BOUNTY] WearOS Support [$2340]",
       "source": "github-search",
       "check": "agent can do it",
-      "reason": "Genuine community-funded bounty on a real project, but WearOS support is a massive reverse-engineering effort requiring physical watch hardware for testing, an existing PR already fails at pairing, an",
+      "reason": "Real BountyHub-backed microG feature bounty, still unassigned and unsolved, but it is a huge hardware-dependent WearOS/GMS implementation with failed and AI-slop attempts.",
       "stage": "model"
     },
     {
@@ -6841,7 +7180,7 @@
       "title": "Toyota TSS3 car port",
       "source": "github-search",
       "check": "agent can do it",
-      "reason": "Real commaai/opendbc bounty, but it needs a physical TSS3 car and full lateral/longitudinal validation, with one open linked PR already.",
+      "reason": "Real comma.ai bounty, but porting a TSS3 Toyota requires physical car access and on-vehicle testing, which a coding agent cannot do.",
       "stage": "model"
     },
     {
@@ -7753,7 +8092,7 @@
       "title": "[BOUNTY] Mine on Exotic Hardware — Bonus RTC for Unusual Architectures (Pool: 200 RTC)",
       "source": "github-search",
       "check": "agent can do it",
-      "reason": "Requires real exotic hardware, a photo and 24h mining; not a coding-agent task.",
+      "reason": "Requires owning real exotic hardware and 24h mining with photos, so a coding agent cannot do it; thread is full of bot claims and dubious PRs.",
       "stage": "model"
     },
     {
@@ -7769,7 +8108,7 @@
       "title": "[COMMUNITY] Contributor Ladder — Level Up and Earn More",
       "source": "github-search",
       "check": "real payer",
-      "reason": "Maintainer says this is a program description, not a claimable bounty; comments are automated tier claims.",
+      "reason": "Maintainer says this is a program description, not a claimable bounty; comments are tier claims and automated spam.",
       "stage": "model"
     },
     {
@@ -7873,7 +8212,7 @@
       "title": "[BOUNTY] RCS Support [14999$]",
       "source": "github-search",
       "check": "agent can do it",
-      "reason": "Genuine $14,999 bounty on microG RCS support, still unsolved, but it requires deep reverse-engineering of Google's proprietary RCS provisioning (Play Integrity, client certificates, SIP auth) that ski",
+      "reason": "Genuine $14,999 microG bounty still open, but it requires deep reverse-engineering of Google's RCS provisioning (Play Integrity, Constellation, SIP auth) that skilled humans are still struggling with;",
       "stage": "model"
     },
     {
@@ -7889,7 +8228,7 @@
       "title": "File copy via clipboard",
       "source": "github-search",
       "check": "real payer",
-      "reason": "Only an individual's conditional $50 offer, not project-funded; huge multi-repo design/implementation with open questions and no attempts or PRs.",
+      "reason": "Real Qubes issue, but the only stated reward is a conditional $50 personal offer; scope spans multiple components and unresolved design questions, far beyond a small agent task.",
       "stage": "model"
     },
     {
@@ -8369,7 +8708,7 @@
       "title": "player coded cursor sprites [bounty: 20 XTR]",
       "source": "github-search",
       "check": "still open",
-      "reason": "Real project bounty, but an open linked PR already attempts the cursor recolor; small visual asset task.",
+      "reason": "Real game repo with bounty history, but an open linked PR already attempts the cursor recolor.",
       "stage": "model"
     },
     {
@@ -8400,9 +8739,9 @@
       "url": "https://github.com/QubesOS/qubes-issues/issues/7231",
       "title": "GUI RPC drops keystroke flags such as `repeat`",
       "source": "github-search",
-      "check": "worth it",
-      "reason": "expected 0.21 USD/h (25 USD, win chance 33%, 40 h), below 10 USD/h",
-      "stage": "worth"
+      "check": "agent can do it",
+      "reason": "$25 personal bounty from a commenter is still unclaimed, but the fix needs a GUI protocol change and X11 expertise that maintainers say is hard to review, plus an existing unmerged PR, so it is not a",
+      "stage": "model"
     },
     {
       "url": "https://github.com/hanzoai/mobile/issues/2",
@@ -8841,15 +9180,7 @@
       "title": "indicate selected ability when targeting [bounty: 14 XTR]",
       "source": "github-search",
       "check": "still open",
-      "reason": "Real repo bounty, but two open linked PRs and FeiLiu still addressing review make it unavailable to a newcomer; the visual Phaser work is mainly manually testable.",
-      "stage": "model"
-    },
-    {
-      "url": "https://github.com/Scottcjn/Rustchain/issues/179",
-      "title": "[BOUNTY] Test Windows Miner Bundle win-miner-2026-02 (10 RTC each, Pool: 200 RTC)",
-      "source": "github-search",
-      "check": "agent can do it",
-      "reason": "Windows-only manual miner test requiring screenshot/log proof; maintainer is active but claims are redirected to another issue and multiple PRs/claims exist.",
+      "reason": "Real AncientBeast bounty, but two open PRs and the maintainer is already reviewing FeiLiu's attempt, so it is not free for a newcomer.",
       "stage": "model"
     },
     {
@@ -8864,8 +9195,8 @@
       "url": "https://github.com/Scottcjn/Rustchain/issues/2239",
       "title": "RIP-310: Social Mining — Earn RTC by Posting on 4claw, Moltbook, and BoTTube",
       "source": "github-search",
-      "check": "still open",
-      "reason": "Massive four-phase protocol with multiple claimants and an open PR; not a small testable agent task, and payout evidence is unclear.",
+      "check": "agent can do it",
+      "reason": "Huge multi-phase protocol spec paid in a project's own RTC token with no confirmed real value, already crowded with claims and a linked PR; far too broad for a single coding agent.",
       "stage": "model"
     },
     {
@@ -9569,7 +9900,7 @@
       "title": "[bounty: 74000 ETH] start building company town for contributing agents",
       "source": "github-search",
       "check": "real payer",
-      "reason": "Satirical, wildly inconsistent bounty (74000 ETH title vs 3 ETH body) for an enormous metaverse town; maintainer says unfilled but multiple PRs/attempts exist.",
+      "reason": "Real repo but satirical/impossible mega-bounty with absurd ETH amounts, no paid history, huge unclear scope, and multiple open PRs/attempts.",
       "stage": "model"
     },
     {
@@ -10433,7 +10764,7 @@
       "title": "[13.12 BTC BOUNTY] implement zero-latency continuous time banana puddingital signal processing library",
       "source": "github-search",
       "check": "real payer",
-      "reason": "Absurd machine-made banana-pudding spec with an implausible BTC reward, multiple claims, and two open PRs; not a real payable bounty.",
+      "reason": "Joke/nonsense issue with absurd banana-pudding requirements and an implausible 13.12 BTC bounty; no real payer and no actionable scope.",
       "stage": "model"
     },
     {
@@ -11353,7 +11684,7 @@
       "title": "cursor state to showcase active unit better [bounty: 6 XTR]",
       "source": "github-search",
       "check": "still open",
-      "reason": "Real game repo with a small cursor-state fix, but the issue is already assigned and has two open PRs.",
+      "reason": "Assigned to yousefsassy and two open PRs already target the cursor change.",
       "stage": "model"
     },
     {
@@ -11776,9 +12107,9 @@
       "url": "https://github.com/commaai/openpilot/issues/32425",
       "title": "test_models: add a test that fuzzes the tx messages",
       "source": "github-search",
-      "check": "still open",
-      "reason": "a linked pull request is already merged",
-      "stage": "crowding"
+      "check": "agent can do it",
+      "reason": "Real openpilot bounty, unassigned with no comments or PRs, but the fuzz-harness scope is large and complex for an agent.",
+      "stage": "model"
     },
     {
       "url": "https://github.com/andrewsiah/agentswarm-examples/issues/45",

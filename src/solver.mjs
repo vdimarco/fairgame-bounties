@@ -29,7 +29,7 @@ const WORK_ROOT = join(homedir(), ".cache", "fairgame", "work");
 // A near miss that failed "still open" because a pull request was already merged is not worth a try.
 export function pickLeads(latest, top = 3) {
   const kept = (latest.kept || []).map((l) => ({ url: l.url, repo: l.repo, number: l.number, title: l.title, reward: l.reward, from: "kept lead" }));
-  const near = (latest.nearMisses?.top || [])
+  const near = (latest.nearMisses?.all || latest.nearMisses?.top || [])
     .filter((n) => n.check === CHECKS.worth)
     .map((n) => ({ url: n.url, repo: n.repo, number: n.number, title: n.title, reward: n.reward, from: `near miss (failed ${n.check}: ${n.reason})` }));
   const seen = new Set();

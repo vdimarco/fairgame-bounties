@@ -265,7 +265,7 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, crowdCon
     checkCounts,
     dropCounts,
     briefs,
-    nearMisses: { count: near.count, secondPass: { crowdReads: needCrowd.length, modelCalls: needModel.length }, top: near.top },
+    nearMisses: { count: near.count, secondPass: { crowdReads: needCrowd.length, modelCalls: needModel.length }, top: near.top, all: near.all },
     kept: kept.map(({ body, comments, botComments, ...rest }) => rest),
     dropped: droppedLeads.map((l) => ({ url: l.url, title: l.title, source: l.source, check: CHECKS[l.dropCheck], reason: l.dropped, stage: l.droppedAt })),
   };

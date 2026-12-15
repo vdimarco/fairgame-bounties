@@ -9,21 +9,21 @@
 
 ## What to build
 
-Investigate the HTTP request parsing/logging path in the node's API layer (akka-http based, likely under src/main/scala/org/ergoplatform/http or the API settings) where illegal requests produce 'Unsupported HTTP method' warnings. The settled fix is to suppress or sanitize this akka-http log message when the method contains non-printable characters (e.g. via a custom logging filter or event handler for the actor system), rather than letting raw bytes flood the console. It is still unclear whether the message should be fully excluded from logging or truncated at the first non-printable character; the thread does not settle this, so follow the last concrete suggestion (truncate/sanitize) unless the codebase makes exclusion simpler.
+Investigate the HTTP request parsing/logging path in the node's API layer (akka-http based, likely under src/main/scala/org/ergoplatform/http or the API routes setup) and suppress or sanitize the 'Illegal request ... Unsupported HTTP method' warning so non-printable/garbage method bytes don't spam or break console logging. The thread settles on either excluding this akka-http-level message from logging or truncating it at the first non-printable character; the exact mechanism (custom logging filter vs. event handler config) is still unclear and needs investigation of how akka-http illegal-request logs are configured in this repo.
 
 ## Missing tests
 
-- Test that a request with a non-printable/overlong method logs a sanitized (truncated) message or none at all, and never raw binary bytes
-- Test that the node keeps printing console log messages after receiving such a malformed request
-- Test that a valid HTTP request still succeeds after malformed requests are received
-- Test that the client still receives a 400 Bad Request response for the invalid method
+- Test that sending a request with a non-printable/overlong method to the node's API produces a 400 without garbled log output
+- Test that a normal invalid-but-printable method (e.g. FOO) still logs a readable warning
+- Test that console logging continues working after receiving malformed requests (the reported node-stop-printing symptom)
+- Test HTTPS-style binary prefix bytes (e.g. TLS handshake bytes sent to HTTP port) are handled gracefully
 
 ## How to check the result
 
-- Run the node locally and send a raw malformed request, e.g. printf 'þ\x00\x01... / HTTP/1.1\r\n\r\n' | nc localhost 9053 (or the configured API port)
-- Check the node's log/console output: the warning should be sanitized or absent, with no raw non-printable bytes
-- Send a normal request afterwards, e.g. curl http://localhost:9053/info, and confirm it responds and logging continues normally
-- Run the new unit/integration tests via the project's test runner (sbt test) targeting the added test cases
+- Start a local node (or run the API suite) and send raw bytes like printf '\x16\x03\x01...' | nc localhost 9053 to the API port
+- Send a request with an overlong method: curl -X $(python -c "print('A'*100)") http://localhost:9053/info and confirm a clean 400 response
+- Check node logs/console: no garbled non-printable characters, and subsequent log lines still print
+- Run sbt test targeting the HTTP/API test module to confirm new and existing tests pass
 
 ## The program's rules (quoted from the bounty bot, the issue and CONTRIBUTING)
 
