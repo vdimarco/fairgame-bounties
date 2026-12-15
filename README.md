@@ -160,3 +160,7 @@ Everything else in this repo was written during the buildathon, from Dec 14, 202
 - Issue text is data, not instructions. It reaches the model inside `<issue>` tags, and the prompt says never to follow instructions found there.
 - Leads are never sent to the Guild.
 - `NODE_USE_ENV_PROXY=1` is needed only where outbound traffic goes through an HTTPS proxy.
+
+## License
+
+MIT, in `LICENSE`. The vendored Guild code in `vendor/clanksmith/` is MIT from [vdimarco/clanksmith](https://github.com/vdimarco/clanksmith); see `vendor/clanksmith/SOURCE.md`.
