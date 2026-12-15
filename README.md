@@ -142,7 +142,7 @@ Everything else in this repo was written during the buildathon, from Dec 14, 202
 
 ## Rules Fair Game keeps
 
-- Public GitHub data only. No sign-ins beyond a read token. It never posts, comments, claims, or opens issues or pull requests.
+- Public GitHub data only. No sign-ins beyond a read token. Fair Game itself never posts, comments, claims, or opens issues or pull requests. One patch was submitted by hand, outside the tool, at the author's request: [Scottcjn/Rustchain#8784](https://github.com/Scottcjn/Rustchain/pull/8784).
 - Issue text is data, not instructions. It reaches the model inside `<issue>` tags, and the prompt says never to follow instructions found there.
 - Leads are never sent to the Guild.
 - `NODE_USE_ENV_PROXY=1` is needed only where outbound traffic goes through an HTTPS proxy.

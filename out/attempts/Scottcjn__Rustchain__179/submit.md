@@ -39,3 +39,8 @@ Kept in `out/attempts/Scottcjn__Rustchain__179/pr-body.md`.
 
 - Check the issue is still open and unclaimed; it had 1 person trying and 2 open pull requests when the attempt ran on Dec 15, 2026.
 - Post `/attempt` on the issue first if the repo asks for it. Fair Game never does this.
+
+## Submitted
+
+Opened by hand on Dec 15, 2026 at the author's request: https://github.com/Scottcjn/Rustchain/pull/8784
+Branch `fix/windows-miner-tkinter-bundle` on `vdimarco/Rustchain`, commit `d2fd172a`, 5 files, 180 additions, 3 deletions. No comment was posted on the issue and no `/attempt` was made.
