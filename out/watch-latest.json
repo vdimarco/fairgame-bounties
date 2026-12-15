@@ -1,1325 +1,1605 @@
 {
-  "scannedAt": "2026-12-15T18:23:49.939Z",
+  "scannedAt": "2026-12-15T19:03:53.294Z",
   "seconds": 7,
   "githubCalls": 10,
   "fresh": [
     {
-      "key": "hanzoai/cloud#16",
-      "repo": "hanzoai/cloud",
-      "number": 16,
-      "title": "Permissionless x402 payments and provider settlement",
-      "url": "https://github.com/hanzoai/cloud/issues/16",
-      "labels": [
-        "help wanted",
-        "bounty",
-        "decentralized",
-        "p0",
-        "payments",
-        "research",
-        "hip-1350"
-      ],
-      "updatedAt": "2026-12-15T18:21:17Z",
-      "createdAt": "2026-11-16T05:00:51Z",
-      "reward": null,
-      "source": "search label:bounty state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "tryabby/abby#68",
-      "repo": "tryabby/abby",
-      "number": 68,
-      "title": "Vue Integration",
-      "url": "https://github.com/tryabby/abby/issues/68",
-      "labels": [
-        "enhancement",
-        "hacktoberfest",
-        "💎 Bounty"
-      ],
-      "updatedAt": "2026-12-15T18:17:30Z",
-      "createdAt": "2023-10-02T13:16:21Z",
-      "reward": null,
-      "source": "search label:\"💎 Bounty\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "omarsedigh/test-repo#7",
-      "repo": "omarsedigh/test-repo",
-      "number": 7,
-      "title": "test issue",
-      "url": "https://github.com/omarsedigh/test-repo/issues/7",
-      "labels": [
-        "bug",
-        "accessibility",
-        "help wanted",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:23:38Z",
-      "createdAt": "2026-12-15T18:22:26Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "SO4-Markets/contracts#1344",
-      "repo": "SO4-Markets/contracts",
-      "number": 1344,
-      "title": "market_factory SingleTokenPoolNotSupported error is misleading",
-      "url": "https://github.com/SO4-Markets/contracts/issues/1344",
-      "labels": [
-        "enhancement",
-        "good first issue",
-        "priority:low"
-      ],
-      "updatedAt": "2026-12-15T18:22:25Z",
-      "createdAt": "2026-12-15T18:22:25Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "Vicente-MD/jev-resilience#26",
-      "repo": "Vicente-MD/jev-resilience",
-      "number": 26,
-      "title": "Suggest built-in provider names in Spring Boot IDE autocomplete",
-      "url": "https://github.com/Vicente-MD/jev-resilience/issues/26",
+      "key": "Leonxu6/dealora#72",
+      "repo": "Leonxu6/dealora",
+      "number": 72,
+      "title": "Region packs for more places: Singapore, Malaysia, Taiwan, the UK, and yours",
+      "url": "https://github.com/Leonxu6/dealora/issues/72",
       "labels": [
         "enhancement",
         "help wanted",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:22:19Z",
-      "createdAt": "2026-12-15T18:22:19Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "processing/p5.js-website#810",
-      "repo": "processing/p5.js-website",
-      "number": 810,
-      "title": "Object properties not displaying correctly in reference pages",
-      "url": "https://github.com/processing/p5.js-website/issues/810",
-      "labels": [
-        "Bug",
-        "Good First Issue",
-        "Help Wanted"
-      ],
-      "updatedAt": "2026-12-15T18:22:08Z",
-      "createdAt": "2025-04-17T17:35:40Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "NVIDIA/numba-cuda-mlir#376",
-      "repo": "NVIDIA/numba-cuda-mlir",
-      "number": 376,
-      "title": "[BUG] LLVM70 translation drops volatile on llvm.load",
-      "url": "https://github.com/NVIDIA/numba-cuda-mlir/issues/376",
-      "labels": [
-        "bug",
         "good first issue",
-        "P2"
+        "area: employee"
       ],
-      "updatedAt": "2026-12-15T18:21:41Z",
-      "createdAt": "2026-10-09T16:08:12Z",
+      "updatedAt": "2026-12-15T19:03:33Z",
+      "createdAt": "2026-12-15T19:03:33Z",
       "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "emirhannavdar/AgentMemory#36",
-      "repo": "emirhannavdar/AgentMemory",
-      "number": 36,
-      "title": "Git Intelligence: measure which citations survive small MCP budgets",
-      "url": "https://github.com/emirhannavdar/AgentMemory/issues/36",
-      "labels": [
-        "help wanted",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:21:37Z",
-      "createdAt": "2026-12-15T18:21:37Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "francescogabrieli/forecast_anything#56",
-      "repo": "francescogabrieli/forecast_anything",
-      "number": 56,
-      "title": "CSV: support semicolon-delimited files",
-      "url": "https://github.com/francescogabrieli/forecast_anything/issues/56",
+      "key": "LanternOps/breeze#13796",
+      "repo": "LanternOps/breeze",
+      "number": 13796,
+      "title": "[UI] Ad-hoc Report: after a report is generated the builder stretches to the result table's width and Preview / Generate move off-screen",
+      "url": "https://github.com/LanternOps/breeze/issues/13796",
       "labels": [
         "good first issue",
-        "area: connector"
+        "qa-sweep"
       ],
-      "updatedAt": "2026-12-15T18:21:15Z",
-      "createdAt": "2026-11-29T12:31:14Z",
+      "updatedAt": "2026-12-15T19:03:20Z",
+      "createdAt": "2026-12-11T09:27:37Z",
       "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "kingrishabdugar/fizzdoc#8",
-      "repo": "kingrishabdugar/fizzdoc",
-      "number": 8,
-      "title": "Watermark PDF: position, font size and colour options",
-      "url": "https://github.com/kingrishabdugar/fizzdoc/issues/8",
+      "key": "victor-studios/affiliate-stand-down#2",
+      "repo": "victor-studios/affiliate-stand-down",
+      "number": 2,
+      "title": "Add a `source` documentation link to every existing network entry",
+      "url": "https://github.com/victor-studios/affiliate-stand-down/issues/2",
+      "labels": [
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T19:03:12Z",
+      "createdAt": "2026-12-14T21:44:49Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "victor-studios/affiliate-stand-down#1",
+      "repo": "victor-studios/affiliate-stand-down",
+      "number": 1,
+      "title": "Add Awin's and ShareASale's secondary redirect domains to networks.json",
+      "url": "https://github.com/victor-studios/affiliate-stand-down/issues/1",
+      "labels": [
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T19:03:11Z",
+      "createdAt": "2026-12-14T21:44:46Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "Leonxu6/dealora#63",
+      "repo": "Leonxu6/dealora",
+      "number": 63,
+      "title": "Remove dead code: the onboarding event and the old task board",
+      "url": "https://github.com/Leonxu6/dealora/issues/63",
+      "labels": [
+        "good first issue",
+        "area: plugin"
+      ],
+      "updatedAt": "2026-12-15T19:02:58Z",
+      "createdAt": "2026-12-15T19:02:58Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "Leonxu6/dealora#62",
+      "repo": "Leonxu6/dealora",
+      "number": 62,
+      "title": "Her tools: clear a field, and note several questions to answer later in one turn",
+      "url": "https://github.com/Leonxu6/dealora/issues/62",
       "labels": [
         "enhancement",
         "good first issue",
-        "hacktoberfest"
+        "area: plugin"
       ],
-      "updatedAt": "2026-12-15T18:20:03Z",
-      "createdAt": "2026-09-27T02:48:29Z",
+      "updatedAt": "2026-12-15T19:02:54Z",
+      "createdAt": "2026-12-15T19:02:54Z",
       "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "Wareeday/rankmill#21",
-      "repo": "Wareeday/rankmill",
-      "number": 21,
-      "title": "Test the offline example in CI without downloading SciFact",
-      "url": "https://github.com/Wareeday/rankmill/issues/21",
+      "key": "Leonxu6/dealora#46",
+      "repo": "Leonxu6/dealora",
+      "number": 46,
+      "title": "Developer view: translate or remove the old Chinese-only panel",
+      "url": "https://github.com/Leonxu6/dealora/issues/46",
       "labels": [
         "enhancement",
-        "good first issue"
+        "good first issue",
+        "area: workbench"
       ],
-      "updatedAt": "2026-12-15T18:19:21Z",
-      "createdAt": "2026-12-15T18:19:21Z",
+      "updatedAt": "2026-12-15T19:01:51Z",
+      "createdAt": "2026-12-15T19:01:51Z",
       "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "Wareeday/rankmill#20",
-      "repo": "Wareeday/rankmill",
-      "number": 20,
-      "title": "Make the winning Python code readable on narrow screens",
-      "url": "https://github.com/Wareeday/rankmill/issues/20",
-      "labels": [
-        "enhancement",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:19:16Z",
-      "createdAt": "2026-12-15T18:19:16Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "Wareeday/rankmill#19",
-      "repo": "Wareeday/rankmill",
-      "number": 19,
-      "title": "Test search with punctuation and repeated query terms",
-      "url": "https://github.com/Wareeday/rankmill/issues/19",
-      "labels": [
-        "enhancement",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:19:06Z",
-      "createdAt": "2026-12-15T18:19:06Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "Wareeday/rankmill#18",
-      "repo": "Wareeday/rankmill",
-      "number": 18,
-      "title": "Explain nDCG and recall with a worked example",
-      "url": "https://github.com/Wareeday/rankmill/issues/18",
+      "key": "anikaymaasquesa/Redme#1",
+      "repo": "anikaymaasquesa/Redme",
+      "number": 1,
+      "title": "Error del sistema: investigar protección incompleta",
+      "url": "https://github.com/anikaymaasquesa/Redme/issues/1",
       "labels": [
         "documentation",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:19:00Z",
-      "createdAt": "2026-12-15T18:19:00Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "Wareeday/rankmill#17",
-      "repo": "Wareeday/rankmill",
-      "number": 17,
-      "title": "Show the installed version with rankmill --version",
-      "url": "https://github.com/Wareeday/rankmill/issues/17",
-      "labels": [
         "enhancement",
         "good first issue"
       ],
-      "updatedAt": "2026-12-15T18:18:54Z",
-      "createdAt": "2026-12-15T18:18:54Z",
+      "updatedAt": "2026-12-15T19:01:25Z",
+      "createdAt": "2024-09-07T05:49:11Z",
       "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "TanbirRamim/open-source-radar#890",
-      "repo": "TanbirRamim/open-source-radar",
-      "number": 890,
-      "title": "Show how many issues are saved in the Saved issues option",
-      "url": "https://github.com/TanbirRamim/open-source-radar/issues/890",
+      "key": "yolo-hipster/Encyclopedia-Automatica#293",
+      "repo": "yolo-hipster/Encyclopedia-Automatica",
+      "number": 293,
+      "title": "Write an entry: Le Chatelier's principle",
+      "url": "https://github.com/yolo-hipster/Encyclopedia-Automatica/issues/293",
       "labels": [
         "good first issue",
-        "website"
+        "help wanted",
+        "entry"
       ],
-      "updatedAt": "2026-12-15T18:18:39Z",
-      "createdAt": "2026-12-15T06:07:33Z",
+      "updatedAt": "2026-12-15T19:01:21Z",
+      "createdAt": "2026-12-15T19:01:21Z",
       "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "midhunsomu/Feature_Store#4",
-      "repo": "midhunsomu/Feature_Store",
-      "number": 4,
-      "title": "test: add unit test for health check and stats endpoint in API",
-      "url": "https://github.com/midhunsomu/Feature_Store/issues/4",
+      "key": "Leonxu6/dealora#35",
+      "repo": "Leonxu6/dealora",
+      "number": 35,
+      "title": "Workbench: show the questions she promised to answer later",
+      "url": "https://github.com/Leonxu6/dealora/issues/35",
       "labels": [
+        "enhancement",
         "good first issue",
-        "stale"
+        "area: workbench"
       ],
-      "updatedAt": "2026-12-15T18:18:25Z",
-      "createdAt": "2026-11-21T15:56:05Z",
+      "updatedAt": "2026-12-15T19:01:07Z",
+      "createdAt": "2026-12-15T19:01:07Z",
       "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "midhunsomu/Feature_Store#5",
-      "repo": "midhunsomu/Feature_Store",
-      "number": 5,
-      "title": "docs: add architecture diagram explanation and component overview",
-      "url": "https://github.com/midhunsomu/Feature_Store/issues/5",
-      "labels": [
-        "good first issue",
-        "stale"
-      ],
-      "updatedAt": "2026-12-15T18:18:23Z",
-      "createdAt": "2026-11-21T15:59:38Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "midhunsomu/Feature_Store#6",
-      "repo": "midhunsomu/Feature_Store",
-      "number": 6,
-      "title": "docs: create ISSUE_TEMPLATE for bug reports and feature requests",
-      "url": "https://github.com/midhunsomu/Feature_Store/issues/6",
-      "labels": [
-        "good first issue",
-        "stale"
-      ],
-      "updatedAt": "2026-12-15T18:18:21Z",
-      "createdAt": "2026-11-21T15:59:40Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "TMHSDigital/screencast-mcp#645",
-      "repo": "TMHSDigital/screencast-mcp",
-      "number": 645,
-      "title": "Bump dev dependencies jsdom 31.3.0, tsx 4.23.16, typescript-eslint 8.76.0",
-      "url": "https://github.com/TMHSDigital/screencast-mcp/issues/645",
-      "labels": [
-        "good first issue",
-        "dependencies",
-        "priority: low"
-      ],
-      "updatedAt": "2026-12-15T18:17:21Z",
-      "createdAt": "2026-12-15T18:17:21Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "datvt243/resume-nodejs-api#544",
-      "repo": "datvt243/resume-nodejs-api",
-      "number": 544,
-      "title": "PDF export: unclosed icon href in getHTMLLayout drops <title> and normalize.css",
-      "url": "https://github.com/datvt243/resume-nodejs-api/issues/544",
-      "labels": [
-        "bug",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:17:03Z",
-      "createdAt": "2026-12-15T18:17:03Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "nishanth-kj/Web-Utils#1209",
-      "repo": "nishanth-kj/Web-Utils",
-      "number": 1209,
-      "title": "Implement Robots Txt Generator",
-      "url": "https://github.com/nishanth-kj/Web-Utils/issues/1209",
+      "key": "noahgorstein/jqp#140",
+      "repo": "noahgorstein/jqp",
+      "number": 140,
+      "title": "Toggle line truncating over filling",
+      "url": "https://github.com/noahgorstein/jqp/issues/140",
       "labels": [
         "enhancement",
         "help wanted",
-        "good first issue",
-        "new-tool"
+        "good first issue"
       ],
-      "updatedAt": "2026-12-15T18:16:30Z",
-      "createdAt": "2026-12-13T07:46:16Z",
+      "updatedAt": "2026-12-15T19:01:06Z",
+      "createdAt": "2025-04-06T01:08:04Z",
       "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "nativia-co/passerelle#17",
-      "repo": "nativia-co/passerelle",
-      "number": 17,
-      "title": "Playground: share a request with a link",
-      "url": "https://github.com/nativia-co/passerelle/issues/17",
+      "key": "Leonxu6/dealora#34",
+      "repo": "Leonxu6/dealora",
+      "number": 34,
+      "title": "Workbench: show when she is paused",
+      "url": "https://github.com/Leonxu6/dealora/issues/34",
       "labels": [
         "enhancement",
         "good first issue",
-        "help wanted"
+        "area: workbench"
       ],
-      "updatedAt": "2026-12-15T18:16:15Z",
-      "createdAt": "2026-12-15T18:16:06Z",
+      "updatedAt": "2026-12-15T19:01:03Z",
+      "createdAt": "2026-12-15T19:01:03Z",
       "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "nativia-co/passerelle#16",
-      "repo": "nativia-co/passerelle",
-      "number": 16,
-      "title": "CLI: `passerelle scenarios --json`",
-      "url": "https://github.com/nativia-co/passerelle/issues/16",
+      "key": "Leonxu6/dealora#28",
+      "repo": "Leonxu6/dealora",
+      "number": 28,
+      "title": "The same decision answered on Telegram and WhatsApp reaches her twice",
+      "url": "https://github.com/Leonxu6/dealora/issues/28",
       "labels": [
-        "enhancement",
-        "good first issue"
+        "bug",
+        "good first issue",
+        "area: phone"
       ],
-      "updatedAt": "2026-12-15T18:16:14Z",
-      "createdAt": "2026-12-15T18:16:05Z",
+      "updatedAt": "2026-12-15T19:00:39Z",
+      "createdAt": "2026-12-15T19:00:39Z",
       "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "nativia-co/passerelle#19",
-      "repo": "nativia-co/passerelle",
-      "number": 19,
-      "title": "French translation of the connector guide",
-      "url": "https://github.com/nativia-co/passerelle/issues/19",
-      "labels": [
-        "documentation",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:16:08Z",
-      "createdAt": "2026-12-15T18:16:08Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "nativia-co/passerelle#18",
-      "repo": "nativia-co/passerelle",
-      "number": 18,
-      "title": "Example: a minimal shop backend that creates payments",
-      "url": "https://github.com/nativia-co/passerelle/issues/18",
-      "labels": [
-        "documentation",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:16:07Z",
-      "createdAt": "2026-12-15T18:16:07Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "nativia-co/passerelle#15",
-      "repo": "nativia-co/passerelle",
-      "number": 15,
-      "title": "Swahili text for the payment sheet and checkout",
-      "url": "https://github.com/nativia-co/passerelle/issues/15",
-      "labels": [
-        "enhancement",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:16:05Z",
-      "createdAt": "2026-12-15T18:16:05Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "lingdojo/kana-dojo#35577",
+      "key": "lingdojo/kana-dojo#35169",
       "repo": "lingdojo/kana-dojo",
-      "number": 35577,
-      "title": "[good first issue, hacktoberfest] 🍜 Add new Etiquette Tip 795 (good-first-issue)",
-      "url": "https://github.com/lingdojo/kana-dojo/issues/35577",
+      "number": 35169,
+      "title": "[good first issue, hacktoberfest] 🎍 Add new Japan Fact 1242 (good-first-issue)",
+      "url": "https://github.com/lingdojo/kana-dojo/issues/35169",
       "labels": [
         "help wanted",
         "good first issue",
         "hacktoberfest",
         "community",
         "low hanging fruit",
+        "stale-warning",
         "up-for-grabs",
         "first-timers-only",
         "good-first-issue"
       ],
-      "updatedAt": "2026-12-15T18:16:00Z",
-      "createdAt": "2026-12-15T18:15:53Z",
+      "updatedAt": "2026-12-15T19:00:39Z",
+      "createdAt": "2026-12-07T08:10:56Z",
       "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "langgenius/dify#47479",
-      "repo": "langgenius/dify",
-      "number": 47479,
-      "title": "remove usage of `__new__` in code",
-      "url": "https://github.com/langgenius/dify/issues/47479",
+      "key": "lingdojo/kana-dojo#35444",
+      "repo": "lingdojo/kana-dojo",
+      "number": 35444,
+      "title": "[good first issue, hacktoberfest] 🍚 Add new Trivia Question 597 (good-first-issue)",
+      "url": "https://github.com/lingdojo/kana-dojo/issues/35444",
       "labels": [
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:15:58Z",
-      "createdAt": "2026-11-30T09:45:47Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "Raj-Purohith-Arjun/askback#15",
-      "repo": "Raj-Purohith-Arjun/askback",
-      "number": 15,
-      "title": "A reset or protocol error is reported as 'unreachable'",
-      "url": "https://github.com/Raj-Purohith-Arjun/askback/issues/15",
-      "labels": [
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:15:56Z",
-      "createdAt": "2026-12-15T18:14:07Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "nishanth-kj/Web-Utils#1221",
-      "repo": "nishanth-kj/Web-Utils",
-      "number": 1221,
-      "title": "Implement Bold Text Generator",
-      "url": "https://github.com/nishanth-kj/Web-Utils/issues/1221",
-      "labels": [
-        "enhancement",
         "help wanted",
         "good first issue",
-        "new-tool"
+        "hacktoberfest",
+        "community",
+        "low hanging fruit",
+        "stale-warning",
+        "up-for-grabs",
+        "first-timers-only",
+        "good-first-issue"
       ],
-      "updatedAt": "2026-12-15T18:15:54Z",
-      "createdAt": "2026-12-13T07:46:53Z",
+      "updatedAt": "2026-12-15T19:00:37Z",
+      "createdAt": "2026-12-12T18:20:54Z",
       "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "starboytiimz/procuresettle#260",
-      "repo": "starboytiimz/procuresettle",
-      "number": 260,
-      "title": "docs: add accounting and settlement invariants reference in docs/INVARIANTS.md",
-      "url": "https://github.com/starboytiimz/procuresettle/issues/260",
-      "labels": [
-        "documentation",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:15:43Z",
-      "createdAt": "2026-12-15T18:15:43Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "starboytiimz/procuresettle#259",
-      "repo": "starboytiimz/procuresettle",
-      "number": 259,
-      "title": "docs: add developer scripts and CLI tooling reference in docs/SCRIPTS.md",
-      "url": "https://github.com/starboytiimz/procuresettle/issues/259",
-      "labels": [
-        "documentation",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:15:37Z",
-      "createdAt": "2026-12-15T18:15:37Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "starboytiimz/procuresettle#258",
-      "repo": "starboytiimz/procuresettle",
-      "number": 258,
-      "title": "docs: add complete contract API reference in docs/API-REFERENCE.md",
-      "url": "https://github.com/starboytiimz/procuresettle/issues/258",
-      "labels": [
-        "documentation",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:15:30Z",
-      "createdAt": "2026-12-15T18:15:30Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "starboytiimz/procuresettle#257",
-      "repo": "starboytiimz/procuresettle",
-      "number": 257,
-      "title": "chore: deduplicate cargo ecosystem and open-pull-requests-limit keys in .github/dependabot.yml",
-      "url": "https://github.com/starboytiimz/procuresettle/issues/257",
-      "labels": [
-        "enhancement",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:15:23Z",
-      "createdAt": "2026-12-15T18:15:23Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "starboytiimz/procuresettle#256",
-      "repo": "starboytiimz/procuresettle",
-      "number": 256,
-      "title": "chore: fix broken shebangs caused by leading blank lines in scripts/*.sh",
-      "url": "https://github.com/starboytiimz/procuresettle/issues/256",
-      "labels": [
-        "enhancement",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:15:18Z",
-      "createdAt": "2026-12-15T18:15:18Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "starboytiimz/procuresettle#255",
-      "repo": "starboytiimz/procuresettle",
-      "number": 255,
-      "title": "ci: enforce WASM size limit with scripts/check-wasm-size.py in GitHub Actions verify job",
-      "url": "https://github.com/starboytiimz/procuresettle/issues/255",
-      "labels": [
-        "enhancement",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:15:10Z",
-      "createdAt": "2026-12-15T18:15:10Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "starboytiimz/procuresettle#254",
-      "repo": "starboytiimz/procuresettle",
-      "number": 254,
-      "title": "ci: run Python unit test suite in GitHub Actions verify job",
-      "url": "https://github.com/starboytiimz/procuresettle/issues/254",
-      "labels": [
-        "enhancement",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:15:04Z",
-      "createdAt": "2026-12-15T18:15:04Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "starboytiimz/procuresettle#253",
-      "repo": "starboytiimz/procuresettle",
-      "number": 253,
-      "title": "tooling: add --bundle filter option to scripts/verify-evidence-checksums.py",
-      "url": "https://github.com/starboytiimz/procuresettle/issues/253",
-      "labels": [
-        "enhancement",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:14:58Z",
-      "createdAt": "2026-12-15T18:14:58Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "Vyeche/TerminalLauncher#24",
-      "repo": "Vyeche/TerminalLauncher",
+      "key": "Leonxu6/dealora#24",
+      "repo": "Leonxu6/dealora",
       "number": 24,
-      "title": "Write a joke, tip or word for Byte",
-      "url": "https://github.com/Vyeche/TerminalLauncher/issues/24",
+      "title": "Telegram and WhatsApp: turn Markdown tables into readable text",
+      "url": "https://github.com/Leonxu6/dealora/issues/24",
       "labels": [
+        "enhancement",
         "good first issue",
-        "area: Byte",
-        "no code needed"
+        "area: phone"
       ],
-      "updatedAt": "2026-12-15T18:14:55Z",
-      "createdAt": "2026-11-30T19:38:52Z",
+      "updatedAt": "2026-12-15T19:00:23Z",
+      "createdAt": "2026-12-15T19:00:23Z",
       "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "starboytiimz/procuresettle#252",
-      "repo": "starboytiimz/procuresettle",
-      "number": 252,
-      "title": "tooling: add offline PO and receipt JSON payload validator in scripts/validate-payloads.py",
-      "url": "https://github.com/starboytiimz/procuresettle/issues/252",
+      "key": "Leonxu6/dealora#16",
+      "repo": "Leonxu6/dealora",
+      "number": 16,
+      "title": "`dealora doctor`: check whether mainland China websites are reachable",
+      "url": "https://github.com/Leonxu6/dealora/issues/16",
       "labels": [
         "enhancement",
-        "good first issue"
+        "good first issue",
+        "area: install"
       ],
-      "updatedAt": "2026-12-15T18:14:52Z",
-      "createdAt": "2026-12-15T18:14:52Z",
+      "updatedAt": "2026-12-15T18:59:50Z",
+      "createdAt": "2026-12-15T18:59:50Z",
       "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "starboytiimz/procuresettle#251",
-      "repo": "starboytiimz/procuresettle",
-      "number": 251,
-      "title": "tooling: add --json output flag to scripts/explain-error.py",
-      "url": "https://github.com/starboytiimz/procuresettle/issues/251",
+      "key": "Leonxu6/dealora#14",
+      "repo": "Leonxu6/dealora",
+      "number": 14,
+      "title": "Non-interactive setup still prints a few English lines",
+      "url": "https://github.com/Leonxu6/dealora/issues/14",
       "labels": [
         "enhancement",
-        "good first issue"
+        "good first issue",
+        "area: install"
       ],
-      "updatedAt": "2026-12-15T18:14:45Z",
-      "createdAt": "2026-12-15T18:14:45Z",
+      "updatedAt": "2026-12-15T18:59:42Z",
+      "createdAt": "2026-12-15T18:59:42Z",
       "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "starboytiimz/procuresettle#250",
-      "repo": "starboytiimz/procuresettle",
-      "number": 250,
-      "title": "tooling: add --json output flag to scripts/calc-receipt-value.py",
-      "url": "https://github.com/starboytiimz/procuresettle/issues/250",
-      "labels": [
-        "enhancement",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:14:39Z",
-      "createdAt": "2026-12-15T18:14:39Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "WalterMustang/dca-shock-bot#63",
-      "repo": "WalterMustang/dca-shock-bot",
-      "number": 63,
-      "title": "Portfolio Mix shows weekly labels for monthly contributions",
-      "url": "https://github.com/WalterMustang/dca-shock-bot/issues/63",
+      "key": "amaru-oss/amaru-light#290",
+      "repo": "amaru-oss/amaru-light",
+      "number": 290,
+      "title": "Fallback agent: a web project offers profiles but refuses to save one",
+      "url": "https://github.com/amaru-oss/amaru-light/issues/290",
       "labels": [
         "bug",
         "good first issue"
       ],
-      "updatedAt": "2026-12-15T18:14:33Z",
-      "createdAt": "2026-12-15T18:14:33Z",
+      "updatedAt": "2026-12-15T18:59:41Z",
+      "createdAt": "2026-12-15T16:18:13Z",
       "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "starboytiimz/procuresettle#249",
-      "repo": "starboytiimz/procuresettle",
-      "number": 249,
-      "title": "feat: add read-only view function get_line_remaining_value(po_id, line_id)",
-      "url": "https://github.com/starboytiimz/procuresettle/issues/249",
+      "key": "Leonxu6/dealora#9",
+      "repo": "Leonxu6/dealora",
+      "number": 9,
+      "title": "Find the latest release without the GitHub API rate limit",
+      "url": "https://github.com/Leonxu6/dealora/issues/9",
+      "labels": [
+        "enhancement",
+        "good first issue",
+        "area: install"
+      ],
+      "updatedAt": "2026-12-15T18:59:22Z",
+      "createdAt": "2026-12-15T18:59:22Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "amaru-oss/amaru-light#291",
+      "repo": "amaru-oss/amaru-light",
+      "number": 291,
+      "title": "Project settings: the 'Leave without saving?' dialog may be missing from the accessibility tree",
+      "url": "https://github.com/amaru-oss/amaru-light/issues/291",
+      "labels": [
+        "bug",
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T18:59:21Z",
+      "createdAt": "2026-12-15T16:18:14Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "Leonxu6/dealora#8",
+      "repo": "Leonxu6/dealora",
+      "number": 8,
+      "title": "Windows: clean up a half-deleted install folder after uninstall",
+      "url": "https://github.com/Leonxu6/dealora/issues/8",
+      "labels": [
+        "enhancement",
+        "good first issue",
+        "area: windows"
+      ],
+      "updatedAt": "2026-12-15T18:59:18Z",
+      "createdAt": "2026-12-15T18:59:18Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "aniketatgithub/compactionguard#2",
+      "repo": "aniketatgithub/compactionguard",
+      "number": 2,
+      "title": "OpenCode transcript support",
+      "url": "https://github.com/aniketatgithub/compactionguard/issues/2",
+      "labels": [
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T18:59:10Z",
+      "createdAt": "2026-12-15T18:59:10Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "aniketatgithub/compactionguard#1",
+      "repo": "aniketatgithub/compactionguard",
+      "number": 1,
+      "title": "Verify and support Codex session transcripts",
+      "url": "https://github.com/aniketatgithub/compactionguard/issues/1",
+      "labels": [
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T18:59:08Z",
+      "createdAt": "2026-12-15T18:59:08Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "aniketatgithub/camelguard#2",
+      "repo": "aniketatgithub/camelguard",
+      "number": 2,
+      "title": "_meta.ifc interop for MCP tool results",
+      "url": "https://github.com/aniketatgithub/camelguard/issues/2",
+      "labels": [
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T18:59:06Z",
+      "createdAt": "2026-12-15T18:59:06Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "aniketatgithub/camelguard#1",
+      "repo": "aniketatgithub/camelguard",
+      "number": 1,
+      "title": "CLI entry point: python -m camelguard",
+      "url": "https://github.com/aniketatgithub/camelguard/issues/1",
+      "labels": [
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T18:59:04Z",
+      "createdAt": "2026-12-15T18:59:04Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "uPortal-Project/uPortal-start#440",
+      "repo": "uPortal-Project/uPortal-start",
+      "number": 440,
+      "title": "Dependency Dashboard",
+      "url": "https://github.com/uPortal-Project/uPortal-start/issues/440",
+      "labels": [
+        "help wanted",
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T18:59:03Z",
+      "createdAt": "2020-03-07T19:13:26Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "aniketatgithub/shardeval#2",
+      "repo": "aniketatgithub/shardeval",
+      "number": 2,
+      "title": "Import promptfoo test cases",
+      "url": "https://github.com/aniketatgithub/shardeval/issues/2",
+      "labels": [
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T18:59:02Z",
+      "createdAt": "2026-12-15T18:59:02Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "aniketatgithub/shardeval#1",
+      "repo": "aniketatgithub/shardeval",
+      "number": 1,
+      "title": "JUnit XML report output for CI",
+      "url": "https://github.com/aniketatgithub/shardeval/issues/1",
+      "labels": [
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T18:59:00Z",
+      "createdAt": "2026-12-15T18:59:00Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "amaru-oss/amaru-light#313",
+      "repo": "amaru-oss/amaru-light",
+      "number": 313,
+      "title": "Handle agent usage limits: keep the session, don't burn review rounds, wait for the reset",
+      "url": "https://github.com/amaru-oss/amaru-light/issues/313",
+      "labels": [
+        "bug",
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T18:58:46Z",
+      "createdAt": "2026-12-15T17:44:34Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "thunderbird/thunderbird-android#12142",
+      "repo": "thunderbird/thunderbird-android",
+      "number": 12142,
+      "title": "Drawer doesn't update after changing \"Show Unified Inbox\"",
+      "url": "https://github.com/thunderbird/thunderbird-android/issues/12142",
+      "labels": [
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T18:58:43Z",
+      "createdAt": "2026-12-15T04:48:50Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "civic-dashboard/civic-dashboard-web#70",
+      "repo": "civic-dashboard/civic-dashboard-web",
+      "number": 70,
+      "title": "Update Privacy Policy on the website",
+      "url": "https://github.com/civic-dashboard/civic-dashboard-web/issues/70",
+      "labels": [
+        "documentation",
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T18:58:41Z",
+      "createdAt": "2025-03-19T00:47:58Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "brisaos/brisaos#117",
+      "repo": "brisaos/brisaos",
+      "number": 117,
+      "title": "test-explorer.sh sends F3 instead of Ctrl+Shift+D for the split view",
+      "url": "https://github.com/brisaos/brisaos/issues/117",
+      "labels": [
+        "bug",
+        "good first issue",
+        "area: build & tests",
+        "priority: medium"
+      ],
+      "updatedAt": "2026-12-15T18:58:40Z",
+      "createdAt": "2026-12-15T18:58:40Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "brisaos/brisaos#116",
+      "repo": "brisaos/brisaos",
+      "number": 116,
+      "title": "Clock can be up to 59 seconds late after suspend or a time change",
+      "url": "https://github.com/brisaos/brisaos/issues/116",
+      "labels": [
+        "bug",
+        "good first issue",
+        "area: desktop-shell",
+        "priority: low",
+        "needs repro"
+      ],
+      "updatedAt": "2026-12-15T18:58:34Z",
+      "createdAt": "2026-12-15T18:58:34Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "brisaos/brisaos#115",
+      "repo": "brisaos/brisaos",
+      "number": 115,
+      "title": "Uninstalled user applications stay in the Start menu until restart",
+      "url": "https://github.com/brisaos/brisaos/issues/115",
+      "labels": [
+        "bug",
+        "good first issue",
+        "area: desktop-shell",
+        "priority: low",
+        "needs repro"
+      ],
+      "updatedAt": "2026-12-15T18:58:28Z",
+      "createdAt": "2026-12-15T18:58:28Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "brisaos/brisaos#113",
+      "repo": "brisaos/brisaos",
+      "number": 113,
+      "title": "Start menu: some tiles of the pinned grid are unreachable by keyboard",
+      "url": "https://github.com/brisaos/brisaos/issues/113",
+      "labels": [
+        "bug",
+        "accessibility",
+        "good first issue",
+        "area: desktop-shell",
+        "priority: medium",
+        "needs repro"
+      ],
+      "updatedAt": "2026-12-15T18:58:17Z",
+      "createdAt": "2026-12-15T18:58:17Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "brisaos/brisaos#109",
+      "repo": "brisaos/brisaos",
+      "number": 109,
+      "title": "Taskbar: any application whose ID contains \"sh\" gets the terminal icon",
+      "url": "https://github.com/brisaos/brisaos/issues/109",
+      "labels": [
+        "bug",
+        "good first issue",
+        "area: desktop-shell",
+        "priority: low",
+        "needs repro"
+      ],
+      "updatedAt": "2026-12-15T18:57:54Z",
+      "createdAt": "2026-12-15T18:57:54Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "brisaos/brisaos#107",
+      "repo": "brisaos/brisaos",
+      "number": 107,
+      "title": "Quick Settings: brightness at 0% can turn the screen off",
+      "url": "https://github.com/brisaos/brisaos/issues/107",
+      "labels": [
+        "bug",
+        "good first issue",
+        "area: desktop-shell",
+        "priority: medium",
+        "needs repro"
+      ],
+      "updatedAt": "2026-12-15T18:57:42Z",
+      "createdAt": "2026-12-15T18:57:42Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "brisaos/brisaos#106",
+      "repo": "brisaos/brisaos",
+      "number": 106,
+      "title": "notify-send: default socket path does not match the server",
+      "url": "https://github.com/brisaos/brisaos/issues/106",
+      "labels": [
+        "bug",
+        "good first issue",
+        "area: desktop-shell",
+        "priority: medium",
+        "needs repro"
+      ],
+      "updatedAt": "2026-12-15T18:57:37Z",
+      "createdAt": "2026-12-15T18:57:37Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "brisaos/brisaos#103",
+      "repo": "brisaos/brisaos",
+      "number": 103,
+      "title": "Desktop shell dies when a notification client disconnects early",
+      "url": "https://github.com/brisaos/brisaos/issues/103",
+      "labels": [
+        "bug",
+        "good first issue",
+        "area: desktop-shell",
+        "priority: high",
+        "crash"
+      ],
+      "updatedAt": "2026-12-15T18:57:19Z",
+      "createdAt": "2026-12-15T18:57:19Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "brisaos/brisaos#102",
+      "repo": "brisaos/brisaos",
+      "number": 102,
+      "title": "UI: TreeView does not scroll to the selected node",
+      "url": "https://github.com/brisaos/brisaos/issues/102",
+      "labels": [
+        "bug",
+        "accessibility",
+        "good first issue",
+        "area: ui-toolkit",
+        "priority: medium",
+        "needs repro"
+      ],
+      "updatedAt": "2026-12-15T18:57:13Z",
+      "createdAt": "2026-12-15T18:57:13Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "CoreTrace/coretrace-gui#81",
+      "repo": "CoreTrace/coretrace-gui",
+      "number": 81,
+      "title": "Add a theming system (light/dark themes)",
+      "url": "https://github.com/CoreTrace/coretrace-gui/issues/81",
       "labels": [
         "enhancement",
         "good first issue"
       ],
-      "updatedAt": "2026-12-15T18:14:32Z",
-      "createdAt": "2026-12-15T18:14:32Z",
+      "updatedAt": "2026-12-15T18:57:09Z",
+      "createdAt": "2026-10-01T12:48:38Z",
       "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "starboytiimz/procuresettle#248",
-      "repo": "starboytiimz/procuresettle",
-      "number": 248,
-      "title": "feat: add read-only view function get_receipt_line_ids(po_id, receipt_id)",
-      "url": "https://github.com/starboytiimz/procuresettle/issues/248",
+      "key": "brisaos/brisaos#99",
+      "repo": "brisaos/brisaos",
+      "number": 99,
+      "title": "UI: keypad Enter does not activate most controls",
+      "url": "https://github.com/brisaos/brisaos/issues/99",
       "labels": [
-        "enhancement",
+        "bug",
+        "accessibility",
+        "good first issue",
+        "area: ui-toolkit",
+        "priority: medium"
+      ],
+      "updatedAt": "2026-12-15T18:56:56Z",
+      "createdAt": "2026-12-15T18:56:56Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "brisaos/brisaos#95",
+      "repo": "brisaos/brisaos",
+      "number": 95,
+      "title": "Keyboard: Print, Pause, Menu and media keys are missing from the keymap",
+      "url": "https://github.com/brisaos/brisaos/issues/95",
+      "labels": [
+        "bug",
+        "good first issue",
+        "area: compositor",
+        "priority: medium",
+        "needs repro"
+      ],
+      "updatedAt": "2026-12-15T18:56:32Z",
+      "createdAt": "2026-12-15T18:56:32Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "intuit/stunt-double#83",
+      "repo": "intuit/stunt-double",
+      "number": 83,
+      "title": "test: test_verbose_stderr_does_not_deadlock is flaky (asserts on stderr buffer before the drain thread appends)",
+      "url": "https://github.com/intuit/stunt-double/issues/83",
+      "labels": [
+        "bug",
         "good first issue"
       ],
-      "updatedAt": "2026-12-15T18:14:26Z",
-      "createdAt": "2026-12-15T18:14:26Z",
+      "updatedAt": "2026-12-15T18:56:20Z",
+      "createdAt": "2026-09-30T13:20:33Z",
       "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "starboytiimz/procuresettle#247",
-      "repo": "starboytiimz/procuresettle",
-      "number": 247,
-      "title": "feat: add read-only view function get_po_line_ids(po_id)",
-      "url": "https://github.com/starboytiimz/procuresettle/issues/247",
+      "key": "brisaos/brisaos#91",
+      "repo": "brisaos/brisaos",
+      "number": 91,
+      "title": "Keymap: dead keys produce control characters and lose accents",
+      "url": "https://github.com/brisaos/brisaos/issues/91",
       "labels": [
-        "enhancement",
-        "good first issue"
+        "bug",
+        "good first issue",
+        "area: graphics",
+        "priority: low",
+        "needs repro"
       ],
-      "updatedAt": "2026-12-15T18:14:20Z",
-      "createdAt": "2026-12-15T18:14:20Z",
+      "updatedAt": "2026-12-15T18:56:09Z",
+      "createdAt": "2026-12-15T18:56:09Z",
       "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "starboytiimz/procuresettle#246",
-      "repo": "starboytiimz/procuresettle",
-      "number": 246,
-      "title": "feat: add read-only view function get_po_remaining_value(po_id)",
-      "url": "https://github.com/starboytiimz/procuresettle/issues/246",
-      "labels": [
-        "enhancement",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:14:14Z",
-      "createdAt": "2026-12-15T18:14:14Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "starboytiimz/procuresettle#245",
-      "repo": "starboytiimz/procuresettle",
-      "number": 245,
-      "title": "feat: add read-only view function get_po_refunded_value(po_id)",
-      "url": "https://github.com/starboytiimz/procuresettle/issues/245",
-      "labels": [
-        "enhancement",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:14:08Z",
-      "createdAt": "2026-12-15T18:14:08Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "starboytiimz/procuresettle#244",
-      "repo": "starboytiimz/procuresettle",
+      "key": "AtulFalle/ng-elemental#244",
+      "repo": "AtulFalle/ng-elemental",
       "number": 244,
-      "title": "test: add unit tests for scripts/check-wasm-size.py in tests/test_check_wasm_size.py",
-      "url": "https://github.com/starboytiimz/procuresettle/issues/244",
-      "labels": [
-        "enhancement",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:14:02Z",
-      "createdAt": "2026-12-15T18:14:02Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "starboytiimz/procuresettle#243",
-      "repo": "starboytiimz/procuresettle",
-      "number": 243,
-      "title": "test: add unit tests for scripts/explain-error.py in tests/test_explain_error.py",
-      "url": "https://github.com/starboytiimz/procuresettle/issues/243",
-      "labels": [
-        "enhancement",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:13:55Z",
-      "createdAt": "2026-12-15T18:13:55Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "dark-princezz/stellar-hooks#1325",
-      "repo": "dark-princezz/stellar-hooks",
-      "number": 1325,
-      "title": "Add a welcome message for first-time contributors",
-      "url": "https://github.com/dark-princezz/stellar-hooks/issues/1325",
+      "title": "CLI: add `add --dry-run`",
+      "url": "https://github.com/AtulFalle/ng-elemental/issues/244",
       "labels": [
         "good first issue",
-        "repo-ops"
+        "area:cli"
       ],
-      "updatedAt": "2026-12-15T18:13:51Z",
-      "createdAt": "2026-12-15T18:13:51Z",
+      "updatedAt": "2026-12-15T18:56:00Z",
+      "createdAt": "2026-12-15T18:56:00Z",
       "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "starboytiimz/procuresettle#242",
-      "repo": "starboytiimz/procuresettle",
+      "key": "AtulFalle/ng-elemental#245",
+      "repo": "AtulFalle/ng-elemental",
+      "number": 245,
+      "title": "Docs: confirm and state one minimum Angular version",
+      "url": "https://github.com/AtulFalle/ng-elemental/issues/245",
+      "labels": [
+        "good first issue",
+        "area:docs"
+      ],
+      "updatedAt": "2026-12-15T18:56:00Z",
+      "createdAt": "2026-12-15T18:56:00Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "AtulFalle/ng-elemental#243",
+      "repo": "AtulFalle/ng-elemental",
+      "number": 243,
+      "title": "CLI: add `list --json`",
+      "url": "https://github.com/AtulFalle/ng-elemental/issues/243",
+      "labels": [
+        "good first issue",
+        "area:cli"
+      ],
+      "updatedAt": "2026-12-15T18:55:59Z",
+      "createdAt": "2026-12-15T18:55:59Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "AtulFalle/ng-elemental#242",
+      "repo": "AtulFalle/ng-elemental",
       "number": 242,
-      "title": "test: verify accept_po fails with InvalidState on Funded, Closed, and Cancelled POs",
-      "url": "https://github.com/starboytiimz/procuresettle/issues/242",
+      "title": "CLI: suggest the closest component name when `add` gets an unknown one",
+      "url": "https://github.com/AtulFalle/ng-elemental/issues/242",
+      "labels": [
+        "good first issue",
+        "area:cli"
+      ],
+      "updatedAt": "2026-12-15T18:55:55Z",
+      "createdAt": "2026-12-15T18:55:55Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "brisaos/brisaos#84",
+      "repo": "brisaos/brisaos",
+      "number": 84,
+      "title": "http: URL parser mishandles queries, fragments and scheme case",
+      "url": "https://github.com/brisaos/brisaos/issues/84",
+      "labels": [
+        "bug",
+        "good first issue",
+        "area: networking",
+        "priority: medium"
+      ],
+      "updatedAt": "2026-12-15T18:55:28Z",
+      "createdAt": "2026-12-15T18:55:28Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "brisaos/brisaos#82",
+      "repo": "brisaos/brisaos",
+      "number": 82,
+      "title": "fwctl status: reports an inactive firewall when the query fails",
+      "url": "https://github.com/brisaos/brisaos/issues/82",
+      "labels": [
+        "bug",
+        "good first issue",
+        "area: networking",
+        "priority: medium",
+        "needs repro"
+      ],
+      "updatedAt": "2026-12-15T18:55:16Z",
+      "createdAt": "2026-12-15T18:55:16Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "dannymcc/may#395",
+      "repo": "dannymcc/may",
+      "number": 395,
+      "title": "[FR] - adding a document link instead of uploading",
+      "url": "https://github.com/dannymcc/may/issues/395",
       "labels": [
         "enhancement",
         "good first issue"
       ],
-      "updatedAt": "2026-12-15T18:13:48Z",
-      "createdAt": "2026-12-15T18:13:48Z",
+      "updatedAt": "2026-12-15T18:54:48Z",
+      "createdAt": "2026-10-02T13:35:30Z",
       "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "meshery/meshery.io#3128",
-      "repo": "meshery/meshery.io",
-      "number": 3128,
-      "title": "Fix footer items alignment in small screens",
-      "url": "https://github.com/meshery/meshery.io/issues/3128",
+      "key": "brisaos/brisaos#77",
+      "repo": "brisaos/brisaos",
+      "number": 77,
+      "title": "netd: dies with SIGPIPE when a client disconnects early",
+      "url": "https://github.com/brisaos/brisaos/issues/77",
       "labels": [
-        "kind/bug",
-        "help wanted"
+        "bug",
+        "good first issue",
+        "area: networking",
+        "priority: high",
+        "crash"
       ],
-      "updatedAt": "2026-12-15T18:23:34Z",
-      "createdAt": "2026-10-31T12:26:14Z",
+      "updatedAt": "2026-12-15T18:54:47Z",
+      "createdAt": "2026-12-15T18:54:47Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "KLeichen/PetFinder#4",
-      "repo": "KLeichen/PetFinder",
-      "number": 4,
-      "title": "Informe: actualizar secciones 11–14 con el ensamble final",
-      "url": "https://github.com/KLeichen/PetFinder/issues/4",
+      "key": "brisaos/brisaos#75",
+      "repo": "brisaos/brisaos",
+      "number": 75,
+      "title": "devd: invalid lines in devd.rules are ignored without a message",
+      "url": "https://github.com/brisaos/brisaos/issues/75",
+      "labels": [
+        "bug",
+        "good first issue",
+        "area: devd",
+        "priority: low",
+        "needs repro"
+      ],
+      "updatedAt": "2026-12-15T18:54:35Z",
+      "createdAt": "2026-12-15T18:54:35Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "rajputomsingh/Relay#71",
+      "repo": "rajputomsingh/Relay",
+      "number": 71,
+      "title": "docs: add Python HMAC webhook verification example",
+      "url": "https://github.com/rajputomsingh/Relay/issues/71",
+      "labels": [
+        "documentation",
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T18:54:33Z",
+      "createdAt": "2026-10-30T17:44:26Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "brisaos/brisaos#71",
+      "repo": "brisaos/brisaos",
+      "number": 71,
+      "title": "init: invalid or excess service units are skipped without a message",
+      "url": "https://github.com/brisaos/brisaos/issues/71",
+      "labels": [
+        "bug",
+        "good first issue",
+        "area: init",
+        "priority: medium",
+        "needs repro"
+      ],
+      "updatedAt": "2026-12-15T18:54:12Z",
+      "createdAt": "2026-12-15T18:54:12Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "brisaos/brisaos#70",
+      "repo": "brisaos/brisaos",
+      "number": 70,
+      "title": "init: fsck exit status 3 is treated as a failure",
+      "url": "https://github.com/brisaos/brisaos/issues/70",
+      "labels": [
+        "bug",
+        "good first issue",
+        "area: init",
+        "priority: medium",
+        "needs repro"
+      ],
+      "updatedAt": "2026-12-15T18:54:05Z",
+      "createdAt": "2026-12-15T18:54:05Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "brisaos/brisaos#68",
+      "repo": "brisaos/brisaos",
+      "number": 68,
+      "title": "mount/fstab: common options such as noatime are passed to the filesystem as data",
+      "url": "https://github.com/brisaos/brisaos/issues/68",
+      "labels": [
+        "bug",
+        "good first issue",
+        "area: coreutils",
+        "priority: medium"
+      ],
+      "updatedAt": "2026-12-15T18:53:54Z",
+      "createdAt": "2026-12-15T18:53:54Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "Leonxu6/dealora#76",
+      "repo": "Leonxu6/dealora",
+      "number": 76,
+      "title": "README: pictures from an English test run, and WhatsApp",
+      "url": "https://github.com/Leonxu6/dealora/issues/76",
       "labels": [
         "documentation",
         "help wanted"
       ],
-      "updatedAt": "2026-12-15T18:22:49Z",
-      "createdAt": "2026-12-15T18:22:32Z",
+      "updatedAt": "2026-12-15T19:03:49Z",
+      "createdAt": "2026-12-15T19:03:49Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "ZainabMobin/AgentSpec-SC#4",
-      "repo": "ZainabMobin/AgentSpec-SC",
-      "number": 4,
-      "title": "Document request response among LLM and agent ControlledAgentExecutor",
-      "url": "https://github.com/ZainabMobin/AgentSpec-SC/issues/4",
+      "key": "KoukeNeko/Project-Key#54",
+      "repo": "KoukeNeko/Project-Key",
+      "number": 54,
+      "title": "討論：拼音輸入脫離注音轉換器，獨立成自己的組字流程",
+      "url": "https://github.com/KoukeNeko/Project-Key/issues/54",
       "labels": [
-        "documentation",
+        "bug",
         "help wanted"
       ],
-      "updatedAt": "2026-12-15T18:22:47Z",
-      "createdAt": "2026-12-05T10:25:44Z",
+      "updatedAt": "2026-12-15T19:03:36Z",
+      "createdAt": "2026-12-15T07:47:43Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "KLeichen/PetFinder#3",
-      "repo": "KLeichen/PetFinder",
-      "number": 3,
-      "title": "Ensamble final: volver a correr con lo que mejore y anotar resultados",
-      "url": "https://github.com/KLeichen/PetFinder/issues/3",
+      "key": "Leonxu6/dealora#70",
+      "repo": "Leonxu6/dealora",
+      "number": 70,
+      "title": "An English edition of her job description and skills",
+      "url": "https://github.com/Leonxu6/dealora/issues/70",
       "labels": [
-        "help wanted"
-      ],
-      "updatedAt": "2026-12-15T18:22:46Z",
-      "createdAt": "2026-12-15T18:22:30Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "tokenshore/zviz#22",
-      "repo": "tokenshore/zviz",
-      "number": 22,
-      "title": "Enterprise readiness checklist",
-      "url": "https://github.com/tokenshore/zviz/issues/22",
-      "labels": [
-        "documentation",
+        "enhancement",
         "help wanted",
-        "enterprise"
+        "area: employee"
       ],
-      "updatedAt": "2026-12-15T18:22:39Z",
-      "createdAt": "2026-12-15T18:22:39Z",
+      "updatedAt": "2026-12-15T19:03:25Z",
+      "createdAt": "2026-12-15T19:03:25Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "zulip/zulip#39005",
-      "repo": "zulip/zulip",
-      "number": 39005,
-      "title": "Keyboard navigation for message action buttons in overlays",
-      "url": "https://github.com/zulip/zulip/issues/39005",
+      "key": "ZK-VOTE/ZK-VOTE#1102",
+      "repo": "ZK-VOTE/ZK-VOTE",
+      "number": 1102,
+      "title": "Fix under-constrained `exclusion_proof.circom` and `vote_template.circom` field-aliasing holes",
+      "url": "https://github.com/ZK-VOTE/ZK-VOTE/issues/1102",
+      "labels": [
+        "help wanted",
+        "security"
+      ],
+      "updatedAt": "2026-12-15T19:03:16Z",
+      "createdAt": "2026-12-15T19:03:16Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "Leonxu6/dealora#64",
+      "repo": "Leonxu6/dealora",
+      "number": 64,
+      "title": "Spend estimate: real exchange rates and time-of-day prices",
+      "url": "https://github.com/Leonxu6/dealora/issues/64",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "area: plugin"
+      ],
+      "updatedAt": "2026-12-15T19:03:02Z",
+      "createdAt": "2026-12-15T19:03:02Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "sudheervallandas/predict-then-compile#9",
+      "repo": "sudheervallandas/predict-then-compile",
+      "number": 9,
+      "title": "MCP `check_action`: build its response from `CompileResult.to_dict()` so it matches the CLI `--json` audit payload",
+      "url": "https://github.com/sudheervallandas/predict-then-compile/issues/9",
+      "labels": [
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T19:02:15Z",
+      "createdAt": "2026-12-12T17:40:31Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "Leonxu6/dealora#47",
+      "repo": "Leonxu6/dealora",
+      "number": 47,
+      "title": "Leftover upstream corners in the workbench",
+      "url": "https://github.com/Leonxu6/dealora/issues/47",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "area: workbench"
+      ],
+      "updatedAt": "2026-12-15T19:01:55Z",
+      "createdAt": "2026-12-15T19:01:55Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "NF-Software-Inc/easy-core#37",
+      "repo": "NF-Software-Inc/easy-core",
+      "number": 37,
+      "title": "[General]: Update to .NET 11",
+      "url": "https://github.com/NF-Software-Inc/easy-core/issues/37",
+      "labels": [
+        "help wanted",
+        "maintenance"
+      ],
+      "updatedAt": "2026-12-15T19:01:28Z",
+      "createdAt": "2026-12-15T18:59:48Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "Leonxu6/dealora#40",
+      "repo": "Leonxu6/dealora",
+      "number": 40,
+      "title": "A phone-width layout for the workbench",
+      "url": "https://github.com/Leonxu6/dealora/issues/40",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "area: workbench"
+      ],
+      "updatedAt": "2026-12-15T19:01:27Z",
+      "createdAt": "2026-12-15T19:01:27Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "ClickHouse/loom#2634",
+      "repo": "ClickHouse/loom",
+      "number": 2634,
+      "title": "Plugin hooks drop an event when the server is slow or restarting",
+      "url": "https://github.com/ClickHouse/loom/issues/2634",
       "labels": [
         "bug",
         "help wanted",
-        "area: keyboard UI",
-        "area: modals and overlays",
-        "has completion candidate"
+        "up-for-grabs"
       ],
-      "updatedAt": "2026-12-15T18:21:40Z",
-      "createdAt": "2026-04-17T19:09:10Z",
+      "updatedAt": "2026-12-15T19:00:52Z",
+      "createdAt": "2026-12-08T14:03:47Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "emirhannavdar/AgentMemory#37",
-      "repo": "emirhannavdar/AgentMemory",
-      "number": 37,
-      "title": "Git Intelligence: trace exact renames across multiple commits in git_explain",
-      "url": "https://github.com/emirhannavdar/AgentMemory/issues/37",
+      "key": "Leonxu6/dealora#31",
+      "repo": "Leonxu6/dealora",
+      "number": 31,
+      "title": "More channels to the owner: Slack, Feishu, WeCom, DingTalk and an email digest",
+      "url": "https://github.com/Leonxu6/dealora/issues/31",
       "labels": [
         "enhancement",
-        "help wanted"
-      ],
-      "updatedAt": "2026-12-15T18:21:38Z",
-      "createdAt": "2026-12-15T18:21:38Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "tokenshore/stkd#26",
-      "repo": "tokenshore/stkd",
-      "number": 26,
-      "title": "Enterprise readiness checklist",
-      "url": "https://github.com/tokenshore/stkd/issues/26",
-      "labels": [
-        "documentation",
         "help wanted",
-        "enterprise"
+        "area: phone"
       ],
-      "updatedAt": "2026-12-15T18:21:33Z",
-      "createdAt": "2026-12-15T18:21:33Z",
+      "updatedAt": "2026-12-15T19:00:51Z",
+      "createdAt": "2026-12-15T19:00:51Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "Kazama-Suichiku/Houdini-Agent#56",
-      "repo": "Kazama-Suichiku/Houdini-Agent",
-      "number": 56,
-      "title": "CI: run the tests on Linux too",
-      "url": "https://github.com/Kazama-Suichiku/Houdini-Agent/issues/56",
+      "key": "Leonxu6/dealora#22",
+      "repo": "Leonxu6/dealora",
+      "number": 22,
+      "title": "WhatsApp: pairing never completes (\"check your connection and try again\")",
+      "url": "https://github.com/Leonxu6/dealora/issues/22",
+      "labels": [
+        "bug",
+        "help wanted",
+        "area: phone"
+      ],
+      "updatedAt": "2026-12-15T19:00:15Z",
+      "createdAt": "2026-12-15T19:00:15Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "hivecommons/hive#24200",
+      "repo": "hivecommons/hive",
+      "number": 24200,
+      "title": "[selfreport] data_disk_pressure: audit log write failed",
+      "url": "https://github.com/hivecommons/hive/issues/24200",
+      "labels": [
+        "help wanted",
+        "stage/020-claimed",
+        "hive/claimed-by-human"
+      ],
+      "updatedAt": "2026-12-15T19:00:15Z",
+      "createdAt": "2026-12-15T18:59:25Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "Leonxu6/dealora#21",
+      "repo": "Leonxu6/dealora",
+      "number": 21,
+      "title": "`dealora doctor`: check the sending domain's SPF, DKIM and DMARC",
+      "url": "https://github.com/Leonxu6/dealora/issues/21",
       "labels": [
         "enhancement",
-        "help wanted"
+        "help wanted",
+        "area: mail"
       ],
-      "updatedAt": "2026-12-15T18:20:45Z",
-      "createdAt": "2026-12-07T11:01:10Z",
+      "updatedAt": "2026-12-15T19:00:10Z",
+      "createdAt": "2026-12-15T19:00:10Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "esploro-group/bondfoundry#79",
-      "repo": "esploro-group/bondfoundry",
+      "key": "silenthooligan/singularr#12",
+      "repo": "silenthooligan/singularr",
+      "number": 12,
+      "title": "Native search and grab through indexers",
+      "url": "https://github.com/silenthooligan/singularr/issues/12",
+      "labels": [
+        "help wanted",
+        "roadmap",
+        "indexer",
+        "native job"
+      ],
+      "updatedAt": "2026-12-15T19:00:04Z",
+      "createdAt": "2026-11-25T03:22:36Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "Leonxu6/dealora#19",
+      "repo": "Leonxu6/dealora",
+      "number": 19,
+      "title": "Sign in with Microsoft: Outlook, Hotmail and Microsoft 365 mailboxes",
+      "url": "https://github.com/Leonxu6/dealora/issues/19",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "area: mail"
+      ],
+      "updatedAt": "2026-12-15T19:00:02Z",
+      "createdAt": "2026-12-15T19:00:02Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "scribe-org/Scribe-Android#861",
+      "repo": "scribe-org/Scribe-Android",
+      "number": 861,
+      "title": "Emoji picker deletes the word before the cursor when it matches an emoji keyword",
+      "url": "https://github.com/scribe-org/Scribe-Android/issues/861",
+      "labels": [
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T18:59:30Z",
+      "createdAt": "2026-12-15T17:48:17Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "Leonxu6/dealora#11",
+      "repo": "Leonxu6/dealora",
+      "number": 11,
+      "title": "Try the installer in real terminals: Terminal.app, iTerm2 and Linux",
+      "url": "https://github.com/Leonxu6/dealora/issues/11",
+      "labels": [
+        "help wanted",
+        "area: install",
+        "real-world testing"
+      ],
+      "updatedAt": "2026-12-15T18:59:30Z",
+      "createdAt": "2026-12-15T18:59:30Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "Leonxu6/dealora#10",
+      "repo": "Leonxu6/dealora",
+      "number": 10,
+      "title": "Install from mainland China without depending on GitHub",
+      "url": "https://github.com/Leonxu6/dealora/issues/10",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "area: install"
+      ],
+      "updatedAt": "2026-12-15T18:59:26Z",
+      "createdAt": "2026-12-15T18:59:26Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "pnmcguire480/cairntir#198",
+      "repo": "pnmcguire480/cairntir",
+      "number": 198,
+      "title": "Help test Cairntir v2 this week — 10 real users wanted",
+      "url": "https://github.com/pnmcguire480/cairntir/issues/198",
+      "labels": [
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T18:59:03Z",
+      "createdAt": "2026-12-15T18:59:03Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "Leonxu6/dealora#4",
+      "repo": "Leonxu6/dealora",
+      "number": 4,
+      "title": "Windows: install under a user name with Chinese characters",
+      "url": "https://github.com/Leonxu6/dealora/issues/4",
+      "labels": [
+        "help wanted",
+        "area: windows",
+        "real-world testing"
+      ],
+      "updatedAt": "2026-12-15T18:59:02Z",
+      "createdAt": "2026-12-15T18:59:02Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "Leonxu6/dealora#3",
+      "repo": "Leonxu6/dealora",
+      "number": 3,
+      "title": "Try the Windows install on a real Windows 10 or 11 PC",
+      "url": "https://github.com/Leonxu6/dealora/issues/3",
+      "labels": [
+        "help wanted",
+        "area: windows",
+        "real-world testing"
+      ],
+      "updatedAt": "2026-12-15T18:58:58Z",
+      "createdAt": "2026-12-15T18:58:58Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "NF-Software-Inc/Easy-Logger#85",
+      "repo": "NF-Software-Inc/Easy-Logger",
+      "number": 85,
+      "title": "[Bug]: Fix empty list of CSS styles breaking BrowserLogger",
+      "url": "https://github.com/NF-Software-Inc/Easy-Logger/issues/85",
+      "labels": [
+        "bug",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T18:58:57Z",
+      "createdAt": "2026-12-15T18:58:57Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "Pick-Your-AI/pick-your-ai-market-research#5",
+      "repo": "Pick-Your-AI/pick-your-ai-market-research",
+      "number": 5,
+      "title": "[P0] CES 2027: Prepare customer discovery and competitor observation",
+      "url": "https://github.com/Pick-Your-AI/pick-your-ai-market-research/issues/5",
+      "labels": [
+        "help wanted",
+        "priority:P0",
+        "size:M",
+        "triaged"
+      ],
+      "updatedAt": "2026-12-15T18:58:36Z",
+      "createdAt": "2026-11-23T07:38:54Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "esploro-group/autoxgb#79",
+      "repo": "esploro-group/autoxgb",
       "number": 79,
-      "title": "upsert_position looks up the existing row without the tenant, so a write can touch another tenant's position",
-      "url": "https://github.com/esploro-group/bondfoundry/issues/79",
+      "title": "Version the Studio database schema and add backup, restore and upgrade docs",
+      "url": "https://github.com/esploro-group/autoxgb/issues/79",
       "labels": [
+        "enhancement",
         "help wanted",
-        "security",
         "roadmap",
         "enterprise"
       ],
-      "updatedAt": "2026-12-15T18:20:40Z",
-      "createdAt": "2026-12-15T18:14:40Z",
+      "updatedAt": "2026-12-15T18:58:35Z",
+      "createdAt": "2026-12-15T15:46:05Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "tokenshore/ringlet#21",
-      "repo": "tokenshore/ringlet",
+      "key": "brisaos/brisaos#114",
+      "repo": "brisaos/brisaos",
+      "number": 114,
+      "title": "Desktop shell: several controls cannot be used with the keyboard",
+      "url": "https://github.com/brisaos/brisaos/issues/114",
+      "labels": [
+        "bug",
+        "accessibility",
+        "help wanted",
+        "area: desktop-shell",
+        "priority: medium",
+        "needs repro"
+      ],
+      "updatedAt": "2026-12-15T18:58:23Z",
+      "createdAt": "2026-12-15T18:58:23Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "yujesyoga/yogic-alignment-framework#15",
+      "repo": "yujesyoga/yogic-alignment-framework",
+      "number": 15,
+      "title": "Live smoke of nan_runner.py over direct HTTP + token-balance audit with usage.prompt_tokens",
+      "url": "https://github.com/yujesyoga/yogic-alignment-framework/issues/15",
+      "labels": [
+        "help wanted",
+        "research"
+      ],
+      "updatedAt": "2026-12-15T18:57:45Z",
+      "createdAt": "2026-12-15T18:57:45Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "isaaclyman/novel-word-count-obsidian#133",
+      "repo": "isaaclyman/novel-word-count-obsidian",
+      "number": 133,
+      "title": "Regression: Plugin causing intermittent UI stuttering on latest Obsidian release",
+      "url": "https://github.com/isaaclyman/novel-word-count-obsidian/issues/133",
+      "labels": [
+        "help wanted",
+        "performance"
+      ],
+      "updatedAt": "2026-12-15T18:57:03Z",
+      "createdAt": "2026-01-18T15:30:03Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "brisaos/brisaos#100",
+      "repo": "brisaos/brisaos",
+      "number": 100,
+      "title": "UI: multiline TextBox does not scroll",
+      "url": "https://github.com/brisaos/brisaos/issues/100",
+      "labels": [
+        "bug",
+        "help wanted",
+        "area: ui-toolkit",
+        "priority: medium",
+        "needs repro"
+      ],
+      "updatedAt": "2026-12-15T18:57:02Z",
+      "createdAt": "2026-12-15T18:57:02Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "brisaos/brisaos#88",
+      "repo": "brisaos/brisaos",
+      "number": 88,
+      "title": "Touchscreen: taps never produce a click",
+      "url": "https://github.com/brisaos/brisaos/issues/88",
+      "labels": [
+        "bug",
+        "help wanted",
+        "area: graphics",
+        "priority: high"
+      ],
+      "updatedAt": "2026-12-15T18:55:51Z",
+      "createdAt": "2026-12-15T18:55:51Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "uxlfoundation/oneDNN#2165",
+      "repo": "uxlfoundation/oneDNN",
+      "number": 2165,
+      "title": " Extend support for JIT Backward Convolution Operators with ARM  SVE 128bit ",
+      "url": "https://github.com/uxlfoundation/oneDNN/issues/2165",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "platform:cpu-aarch64"
+      ],
+      "updatedAt": "2026-12-15T18:55:37Z",
+      "createdAt": "2024-10-14T18:19:25Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "walidboulanouar/freefall#129",
+      "repo": "walidboulanouar/freefall",
+      "number": 129,
+      "title": "Copy what is on screen as a table, list or JSON",
+      "url": "https://github.com/walidboulanouar/freefall/issues/129",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "area:brain"
+      ],
+      "updatedAt": "2026-12-15T18:54:07Z",
+      "createdAt": "2026-12-15T13:36:23Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    }
+  ],
+  "changed": [
+    {
+      "key": "jarvismorphe/jarvis-patches#435",
+      "repo": "jarvismorphe/jarvis-patches",
+      "number": 435,
+      "title": "Dead Cells (com.playdigious.deadcells.mobile)",
+      "url": "https://github.com/jarvismorphe/jarvis-patches/issues/435",
+      "labels": [
+        "request-feed",
+        "bounty",
+        "ai-patch-ran",
+        "ai-patch"
+      ],
+      "updatedAt": "2026-12-15T18:53:55Z",
+      "createdAt": "2026-12-04T05:57:28Z",
+      "reward": null,
+      "source": "search label:bounty state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "Pumpkin-MC/Pumpkin#4273",
+      "repo": "Pumpkin-MC/Pumpkin",
+      "number": 4273,
+      "title": "[TRACKER] Mob Vanilla Parity: Warden",
+      "url": "https://github.com/Pumpkin-MC/Pumpkin/issues/4273",
+      "labels": [
+        "good first issue",
+        "mobai",
+        "entity"
+      ],
+      "updatedAt": "2026-12-15T19:01:51Z",
+      "createdAt": "2026-10-23T18:24:40Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "cartiq-ai/cartiq-crawler#36",
+      "repo": "cartiq-ai/cartiq-crawler",
+      "number": 36,
+      "title": "Add liveness and readiness probes that return 503 when a dependency is down",
+      "url": "https://github.com/cartiq-ai/cartiq-crawler/issues/36",
+      "labels": [
+        "enhancement",
+        "good first issue",
+        "agent-ready",
+        "enterprise"
+      ],
+      "updatedAt": "2026-12-15T18:58:46Z",
+      "createdAt": "2026-12-15T15:51:21Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "MZainKh/alfaaz#21",
+      "repo": "MZainKh/alfaaz",
       "number": 21,
-      "title": "Enterprise readiness checklist",
-      "url": "https://github.com/tokenshore/ringlet/issues/21",
+      "title": "Review the Arabic translation",
+      "url": "https://github.com/MZainKh/alfaaz/issues/21",
       "labels": [
         "documentation",
         "help wanted",
-        "enterprise"
+        "good first issue"
       ],
-      "updatedAt": "2026-12-15T18:20:27Z",
-      "createdAt": "2026-12-15T18:20:27Z",
+      "updatedAt": "2026-12-15T18:56:43Z",
+      "createdAt": "2026-12-02T16:46:29Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "processing/p5.js#8843",
-      "repo": "processing/p5.js",
-      "number": 8843,
-      "title": "[p5.js 2.0+ Bug Report]: Color String Representation Is Incorrect",
-      "url": "https://github.com/processing/p5.js/issues/8843",
+      "key": "sliitsesc/events-portal#54",
+      "repo": "sliitsesc/events-portal",
+      "number": 54,
+      "title": "Issue #13 — Add 'Developed by SESC' badge to homepage",
+      "url": "https://github.com/sliitsesc/events-portal/issues/54",
       "labels": [
-        "Area:Color",
-        "Help Wanted",
-        "p5.js 2.0+"
+        "good first issue",
+        "frontend"
       ],
-      "updatedAt": "2026-12-15T18:20:13Z",
-      "createdAt": "2026-05-28T23:20:06Z",
+      "updatedAt": "2026-12-15T18:54:31Z",
+      "createdAt": "2026-11-16T19:44:09Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "homeassistant-ai/ha-mcp#3372",
-      "repo": "homeassistant-ai/ha-mcp",
-      "number": 3372,
-      "title": "[FEATURE] Raise Core's WebSocket refusals as one coded error instead of returning a success flag",
-      "url": "https://github.com/homeassistant-ai/ha-mcp/issues/3372",
+      "key": "permitzip/mutinybim#1074",
+      "repo": "permitzip/mutinybim",
+      "number": 1074,
+      "title": "Test starter: shuffling Openings rule rows must not change the verdict",
+      "url": "https://github.com/permitzip/mutinybim/issues/1074",
       "labels": [
-        "enhancement",
-        "help wanted",
-        "ready-to-implement",
-        "help wanted - large"
+        "good first issue"
       ],
-      "updatedAt": "2026-12-15T18:20:08Z",
-      "createdAt": "2026-12-10T23:34:41Z",
+      "updatedAt": "2026-12-15T18:53:58Z",
+      "createdAt": "2026-12-14T17:22:00Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "flwrenn/spore#13",
-      "repo": "flwrenn/spore",
-      "number": 13,
-      "title": "Test owner rotation through disconnects and reconnects",
-      "url": "https://github.com/flwrenn/spore/issues/13",
-      "labels": [
-        "help wanted"
-      ],
-      "updatedAt": "2026-12-15T18:20:00Z",
-      "createdAt": "2026-12-14T10:38:57Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "Wareeday/rankmill#26",
-      "repo": "Wareeday/rankmill",
-      "number": 26,
-      "title": "Benchmark a deterministic search policy under a fixed trial budget",
-      "url": "https://github.com/Wareeday/rankmill/issues/26",
-      "labels": [
-        "enhancement",
-        "help wanted"
-      ],
-      "updatedAt": "2026-12-15T18:19:56Z",
-      "createdAt": "2026-12-15T18:19:56Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "Wareeday/rankmill#25",
-      "repo": "Wareeday/rankmill",
-      "number": 25,
-      "title": "Add a paired comparison of two saved test runs",
-      "url": "https://github.com/Wareeday/rankmill/issues/25",
-      "labels": [
-        "enhancement",
-        "help wanted"
-      ],
-      "updatedAt": "2026-12-15T18:19:50Z",
-      "createdAt": "2026-12-15T18:19:50Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "Wareeday/rankmill#24",
-      "repo": "Wareeday/rankmill",
-      "number": 24,
-      "title": "Export a shareable report without query text",
-      "url": "https://github.com/Wareeday/rankmill/issues/24",
-      "labels": [
-        "enhancement",
-        "help wanted"
-      ],
-      "updatedAt": "2026-12-15T18:19:40Z",
-      "createdAt": "2026-12-15T18:19:40Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "Wareeday/rankmill#23",
-      "repo": "Wareeday/rankmill",
-      "number": 23,
-      "title": "Prevent duplicate relevance judgments from silently changing scores",
-      "url": "https://github.com/Wareeday/rankmill/issues/23",
-      "labels": [
-        "bug",
-        "help wanted"
-      ],
-      "updatedAt": "2026-12-15T18:19:34Z",
-      "createdAt": "2026-12-15T18:19:34Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "crazy-goat/rabbit-stream#1166",
-      "repo": "crazy-goat/rabbit-stream",
-      "number": 1166,
-      "title": "AMQP 1.0 build/decode parity beyond scalar/string types",
-      "url": "https://github.com/crazy-goat/rabbit-stream/issues/1166",
-      "labels": [
-        "type:feature",
-        "help wanted",
-        "priority:low"
-      ],
-      "updatedAt": "2026-12-15T18:19:30Z",
-      "createdAt": "2026-12-14T18:05:44Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "Wareeday/rankmill#22",
-      "repo": "Wareeday/rankmill",
-      "number": 22,
-      "title": "Add JSON Lines output to rankmill search",
-      "url": "https://github.com/Wareeday/rankmill/issues/22",
-      "labels": [
-        "enhancement",
-        "help wanted"
-      ],
-      "updatedAt": "2026-12-15T18:19:28Z",
-      "createdAt": "2026-12-15T18:19:28Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "homeassistant-ai/ha-mcp#3371",
-      "repo": "homeassistant-ai/ha-mcp",
-      "number": 3371,
-      "title": "[FEATURE] Keep every per-domain backup rule behind DomainHandler, outside the backup engine",
-      "url": "https://github.com/homeassistant-ai/ha-mcp/issues/3371",
-      "labels": [
-        "enhancement",
-        "help wanted",
-        "ready-to-implement",
-        "help wanted - medium"
-      ],
-      "updatedAt": "2026-12-15T18:19:23Z",
-      "createdAt": "2026-12-10T23:09:37Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "tokenshore/mpl#25",
-      "repo": "tokenshore/mpl",
-      "number": 25,
-      "title": "Enterprise readiness checklist",
-      "url": "https://github.com/tokenshore/mpl/issues/25",
-      "labels": [
-        "documentation",
-        "help wanted",
-        "enterprise"
-      ],
-      "updatedAt": "2026-12-15T18:19:21Z",
-      "createdAt": "2026-12-15T18:19:21Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "sugarlabs/musicblocks-v4#883",
-      "repo": "sugarlabs/musicblocks-v4",
-      "number": 883,
-      "title": "Masonry: connectors outside the fixed 4000 by 4000 collision space are dropped silently",
-      "url": "https://github.com/sugarlabs/musicblocks-v4/issues/883",
-      "labels": [
-        "help wanted"
-      ],
-      "updatedAt": "2026-12-15T18:18:57Z",
-      "createdAt": "2026-09-21T18:02:46Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "tokenshore/grite#57",
-      "repo": "tokenshore/grite",
-      "number": 57,
-      "title": "Enterprise readiness checklist",
-      "url": "https://github.com/tokenshore/grite/issues/57",
-      "labels": [
-        "documentation",
-        "help wanted",
-        "enterprise"
-      ],
-      "updatedAt": "2026-12-15T18:18:15Z",
-      "createdAt": "2026-12-15T18:18:15Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "reticlehq/reticle#2287",
-      "repo": "reticlehq/reticle",
-      "number": 2287,
-      "title": "Cross-origin keepalive and beacon POSTs to a local collector do not appear in `observe network`",
-      "url": "https://github.com/reticlehq/reticle/issues/2287",
-      "labels": [
-        "bug",
-        "help wanted"
-      ],
-      "updatedAt": "2026-12-15T18:17:29Z",
-      "createdAt": "2026-11-13T22:28:34Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "tokenshore/dial-coder#124",
-      "repo": "tokenshore/dial-coder",
-      "number": 124,
-      "title": "Enterprise readiness checklist",
-      "url": "https://github.com/tokenshore/dial-coder/issues/124",
-      "labels": [
-        "documentation",
-        "help wanted",
-        "enterprise"
-      ],
-      "updatedAt": "2026-12-15T18:17:09Z",
-      "createdAt": "2026-12-15T18:17:09Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "trip5/ehRadio#94",
-      "repo": "trip5/ehRadio",
-      "number": 94,
-      "title": "kle7rx v. trip5 discussion - (partition tables, audio isolation, audio curve, VS1053 fixes, more)",
-      "url": "https://github.com/trip5/ehRadio/issues/94",
-      "labels": [
-        "bug",
-        "documentation",
-        "enhancement",
-        "help wanted",
-        "question"
-      ],
-      "updatedAt": "2026-12-15T18:17:00Z",
-      "createdAt": "2026-05-24T16:53:44Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "llm-d/llm-d-router#3110",
-      "repo": "llm-d/llm-d-router",
-      "number": 3110,
-      "title": "Add a capacity-ledger data producer that books KV blocks, step tokens, and slots per endpoint",
-      "url": "https://github.com/llm-d/llm-d-router/issues/3110",
+      "key": "AI-Prompt-Development/multilingual-prompt-library#1",
+      "repo": "AI-Prompt-Development/multilingual-prompt-library",
+      "number": 1,
+      "title": "Add a prompt in a new language",
+      "url": "https://github.com/AI-Prompt-Development/multilingual-prompt-library/issues/1",
       "labels": [
         "help wanted",
-        "area/flowcontrol"
+        "community",
+        "translation"
       ],
-      "updatedAt": "2026-12-15T18:16:37Z",
-      "createdAt": "2026-10-01T02:20:39Z",
+      "updatedAt": "2026-12-15T19:02:13Z",
+      "createdAt": "2026-12-02T13:12:40Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "vib3withsimran/AI-Context-Companion#27",
-      "repo": "vib3withsimran/AI-Context-Companion",
-      "number": 27,
-      "title": "[Design]: Improve empty, loading and error states in the extension popup",
-      "url": "https://github.com/vib3withsimran/AI-Context-Companion/issues/27",
+      "key": "blowhorn-ai/blowhorn-site#879",
+      "repo": "blowhorn-ai/blowhorn-site",
+      "number": 879,
+      "title": "[Desktop App] [Bug] CDP diagnostics selects a stale Chrome profile despite valid active mappings",
+      "url": "https://github.com/blowhorn-ai/blowhorn-site/issues/879",
       "labels": [
         "help wanted",
-        "ready-for-contribution",
-        "in-progress"
+        "kind/bug",
+        "component/desktop"
       ],
-      "updatedAt": "2026-12-15T18:16:36Z",
-      "createdAt": "2026-12-11T10:04:13Z",
+      "updatedAt": "2026-12-15T19:01:42Z",
+      "createdAt": "2026-11-30T10:51:50Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "tokenshore/brat#21",
-      "repo": "tokenshore/brat",
-      "number": 21,
-      "title": "Enterprise readiness checklist",
-      "url": "https://github.com/tokenshore/brat/issues/21",
-      "labels": [
-        "documentation",
-        "help wanted",
-        "enterprise"
-      ],
-      "updatedAt": "2026-12-15T18:16:03Z",
-      "createdAt": "2026-12-15T18:16:03Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "10up/autoshare-for-twitter#445",
-      "repo": "10up/autoshare-for-twitter",
-      "number": 445,
-      "title": "Add X API Faker to aid with testing.",
-      "url": "https://github.com/10up/autoshare-for-twitter/issues/445",
-      "labels": [
-        "help wanted"
-      ],
-      "updatedAt": "2026-12-15T18:15:28Z",
-      "createdAt": "2026-12-09T20:44:32Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "tokenshore/agentvfs#24",
-      "repo": "tokenshore/agentvfs",
-      "number": 24,
-      "title": "Enterprise readiness checklist",
-      "url": "https://github.com/tokenshore/agentvfs/issues/24",
-      "labels": [
-        "documentation",
-        "help wanted",
-        "enterprise"
-      ],
-      "updatedAt": "2026-12-15T18:14:57Z",
-      "createdAt": "2026-12-15T18:14:57Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
       "key": "RailtownAI/railtracks#1348",
@@ -1331,175 +1611,75 @@
         "help wanted",
         "area:llm"
       ],
-      "updatedAt": "2026-12-15T18:14:17Z",
+      "updatedAt": "2026-12-15T19:01:32Z",
       "createdAt": "2026-08-05T21:23:52Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "mert-turkoglu/lumela#35",
-      "repo": "mert-turkoglu/lumela",
-      "number": 35,
-      "title": "Capture with a delay (3, 5 or 10 seconds)",
-      "url": "https://github.com/mert-turkoglu/lumela/issues/35",
+      "key": "silenthooligan/singularr#13",
+      "repo": "silenthooligan/singularr",
+      "number": 13,
+      "title": "Native import, renaming and upgrades",
+      "url": "https://github.com/silenthooligan/singularr/issues/13",
       "labels": [
-        "enhancement",
+        "help wanted",
+        "roadmap",
+        "native job"
+      ],
+      "updatedAt": "2026-12-15T19:00:02Z",
+      "createdAt": "2026-11-25T03:22:43Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "silenthooligan/singularr#18",
+      "repo": "silenthooligan/singularr",
+      "number": 18,
+      "title": "Built-in sign-in and first-run setup",
+      "url": "https://github.com/silenthooligan/singularr/issues/18",
+      "labels": [
+        "help wanted",
+        "roadmap",
+        "platform"
+      ],
+      "updatedAt": "2026-12-15T18:59:59Z",
+      "createdAt": "2026-11-25T03:23:20Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+    },
+    {
+      "key": "reticlehq/reticle#2287",
+      "repo": "reticlehq/reticle",
+      "number": 2287,
+      "title": "Cross-origin keepalive and beacon POSTs to a local collector do not appear in `observe network`",
+      "url": "https://github.com/reticlehq/reticle/issues/2287",
+      "labels": [
+        "bug",
         "help wanted"
       ],
-      "updatedAt": "2026-12-15T18:14:04Z",
-      "createdAt": "2026-11-30T18:34:51Z",
+      "updatedAt": "2026-12-15T18:59:10Z",
+      "createdAt": "2026-11-13T22:28:34Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    }
-  ],
-  "changed": [
-    {
-      "key": "codercops/ogcops#485",
-      "repo": "codercops/ogcops",
-      "number": 485,
-      "title": "Skills Radar lets a long name or role run over the skill bars",
-      "url": "https://github.com/codercops/ogcops/issues/485",
-      "labels": [
-        "bug",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:23:13Z",
-      "createdAt": "2026-12-15T03:37:51Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "kthoms/operaton-extensions#251",
-      "repo": "kthoms/operaton-extensions",
-      "number": 251,
-      "title": "[Extension request]: connector gitlab",
-      "url": "https://github.com/kthoms/operaton-extensions/issues/251",
+      "key": "Expensify/App#103802",
+      "repo": "Expensify/App",
+      "number": 103802,
+      "title": "[$250] Expense - Edit split when confirming delete expense of a split per diem expense",
+      "url": "https://github.com/Expensify/App/issues/103802",
       "labels": [
-        "enhancement",
-        "good first issue",
-        "connector"
+        "External",
+        "Daily",
+        "Help Wanted",
+        "Overdue",
+        "Bug"
       ],
-      "updatedAt": "2026-12-15T18:22:25Z",
-      "createdAt": "2026-12-12T09:52:44Z",
+      "updatedAt": "2026-12-15T18:59:06Z",
+      "createdAt": "2026-10-12T17:19:07Z",
       "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "endercodezz/BYDLO#638",
-      "repo": "endercodezz/BYDLO",
-      "number": 638,
-      "title": "Мелкая чистка runtime и core: мёртвый API, дубли, магические значения",
-      "url": "https://github.com/endercodezz/BYDLO/issues/638",
-      "labels": [
-        "enhancement",
-        "good first issue",
-        "P3"
-      ],
-      "updatedAt": "2026-12-15T18:20:08Z",
-      "createdAt": "2026-12-15T12:28:51Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "AI-native-Systems-Research/ascender#92",
-      "repo": "AI-native-Systems-Research/ascender",
-      "number": 92,
-      "title": "Pick-up never closes an unmapped-epp or possible-new-pool item after a later day places the InferencePool",
-      "url": "https://github.com/AI-native-Systems-Research/ascender/issues/92",
-      "labels": [
-        "bug",
-        "good first issue",
-        "help wanted",
-        "stage/020-claimed"
-      ],
-      "updatedAt": "2026-12-15T18:17:22Z",
-      "createdAt": "2026-12-15T16:15:38Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "kthoms/operaton-extensions#253",
-      "repo": "kthoms/operaton-extensions",
-      "number": 253,
-      "title": "[Extension request]: connector gcs",
-      "url": "https://github.com/kthoms/operaton-extensions/issues/253",
-      "labels": [
-        "enhancement",
-        "good first issue",
-        "connector"
-      ],
-      "updatedAt": "2026-12-15T18:17:06Z",
-      "createdAt": "2026-12-12T09:52:47Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "kthoms/operaton-extensions#261",
-      "repo": "kthoms/operaton-extensions",
-      "number": 261,
-      "title": "[Extension request]: connector data-transform",
-      "url": "https://github.com/kthoms/operaton-extensions/issues/261",
-      "labels": [
-        "enhancement",
-        "good first issue",
-        "connector"
-      ],
-      "updatedAt": "2026-12-15T18:16:44Z",
-      "createdAt": "2026-12-12T09:52:59Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "hivecommons/hive#24183",
-      "repo": "hivecommons/hive",
-      "number": 24183,
-      "title": "🐛 contribute: a relay refused for its model retries more than once a second and floods the audit log",
-      "url": "https://github.com/hivecommons/hive/issues/24183",
-      "labels": [
-        "bug",
-        "help wanted",
-        "kind/bug",
-        "hive/claimed-by-scanner",
-        "v6"
-      ],
-      "updatedAt": "2026-12-15T18:23:50Z",
-      "createdAt": "2026-12-15T17:56:20Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "sorolens/sorolens#1086",
-      "repo": "sorolens/sorolens",
-      "number": 1086,
-      "title": "docs(watchdog): illustrate policy batch ordering and missing results",
-      "url": "https://github.com/sorolens/sorolens/issues/1086",
-      "labels": [
-        "help wanted",
-        "trivial",
-        "documentation",
-        "Stellar Wave"
-      ],
-      "updatedAt": "2026-12-15T18:20:28Z",
-      "createdAt": "2026-12-15T16:26:20Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "sorolens/sorolens#1084",
-      "repo": "sorolens/sorolens",
-      "number": 1084,
-      "title": "docs(contributing): explain where CLI and TypeScript SDK contributions belong",
-      "url": "https://github.com/sorolens/sorolens/issues/1084",
-      "labels": [
-        "help wanted",
-        "trivial",
-        "documentation",
-        "Stellar Wave"
-      ],
-      "updatedAt": "2026-12-15T18:20:28Z",
-      "createdAt": "2026-12-15T16:26:12Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
       "key": "walidboulanouar/freefall#63",
@@ -1510,55 +1690,43 @@
       "labels": [
         "help wanted"
       ],
-      "updatedAt": "2026-12-15T18:23:43Z",
+      "updatedAt": "2026-12-15T18:57:50Z",
       "createdAt": "2026-12-15T10:07:23Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "rizagp/inferzero#124",
-      "repo": "rizagp/inferzero",
-      "number": 124,
-      "title": "Arc Pro B50: the shared GEMM layer and speed",
-      "url": "https://github.com/rizagp/inferzero/issues/124",
+      "key": "tidert/tidert#198",
+      "repo": "tidert/tidert",
+      "number": 198,
+      "title": "Exact token counts for every model, off the request path",
+      "url": "https://github.com/tidert/tidert/issues/198",
       "labels": [
         "help wanted",
-        "hardware results"
+        "triage/accepted",
+        "kind/feature",
+        "area/runtime",
+        "group/performance"
       ],
-      "updatedAt": "2026-12-15T18:17:28Z",
-      "createdAt": "2026-12-02T10:00:16Z",
+      "updatedAt": "2026-12-15T18:56:47Z",
+      "createdAt": "2026-12-15T18:29:41Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     },
     {
-      "key": "rizagp/inferzero#121",
-      "repo": "rizagp/inferzero",
-      "number": 121,
-      "title": "Arc Pro B60: the shared GEMM layer and speed",
-      "url": "https://github.com/rizagp/inferzero/issues/121",
+      "key": "cryptuon/polybot#2",
+      "repo": "cryptuon/polybot",
+      "number": 2,
+      "title": "ArbitrageStrategy: flat fee_bps understates Polymarket fees where the strategy fires",
+      "url": "https://github.com/cryptuon/polybot/issues/2",
       "labels": [
-        "help wanted",
-        "hardware results"
+        "bug",
+        "help wanted"
       ],
-      "updatedAt": "2026-12-15T18:17:27Z",
-      "createdAt": "2026-12-02T10:00:09Z",
+      "updatedAt": "2026-12-15T18:56:01Z",
+      "createdAt": "2026-08-17T20:22:29Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
-    },
-    {
-      "key": "storytold/filmcraft#6270",
-      "repo": "storytold/filmcraft",
-      "number": 6270,
-      "title": "Tracking: Premiere Pro effects audit · findings, ownership and verification",
-      "url": "https://github.com/storytold/filmcraft/issues/6270",
-      "labels": [
-        "help wanted",
-        "vfx:premiere-parity"
-      ],
-      "updatedAt": "2026-12-15T18:16:37Z",
-      "createdAt": "2026-12-14T10:14:29Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:13:47Z"
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
     }
   ]
 }

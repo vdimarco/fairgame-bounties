@@ -1,294 +1,99 @@
 {
-  "ranAt": "2026-12-15T18:15:15.308Z",
+  "ranAt": "2026-12-15T19:08:33.546Z",
   "timingsMs": {
-    "collect": 7892,
-    "repoChecks": 2,
-    "crowding": 6034,
-    "model": 3505,
-    "nearMiss": 16853,
-    "briefs": 1
+    "collect": 5237,
+    "repoChecks": 4424,
+    "crowding": 0,
+    "model": 0,
+    "nearMiss": 19251,
+    "briefs": 0
   },
-  "githubCalls": 8,
-  "model": "8 calls, 8 valid JSON (0 after retry), 0 failed, served by deepseek-v4p1-flash-1214-ultrafast",
+  "githubCalls": 7,
+  "model": "skipped",
   "modelStats": {
-    "calls": 8,
-    "validFirstTry": 8,
+    "calls": 0,
+    "validFirstTry": 0,
     "validAfterRetry": 0,
     "failed": 0,
-    "servedBy": [
-      "deepseek-v4p1-flash-1214-ultrafast"
-    ],
-    "msEach": [
-      2242,
-      2154,
-      2311,
-      1416,
-      1865,
-      3085,
-      2860,
-      3502
-    ]
+    "servedBy": [],
+    "msEach": []
   },
   "modelUse": {
-    "calls": 48,
-    "costUsd": 0.0965
+    "calls": 40,
+    "costUsd": 0.0456
   },
   "crowdUnread": 0,
   "counts": {
-    "collected": 198,
+    "collected": 148,
     "kept": 0,
-    "dropped": 198,
+    "dropped": 148,
     "sources": {
-      "github-search": 198
+      "github-search": 48,
+      "repo-poll": 100
     }
   },
   "checkCounts": {
-    "real payer": 189,
-    "still open": 3,
-    "agent can do it": 3,
-    "worth it": 3
+    "real payer": 148,
+    "still open": 0,
+    "agent can do it": 0,
+    "worth it": 0
   },
   "dropCounts": {
-    "real payer: no past paid or completed bounties in the repo": 147,
-    "real payer: bounty board (20+ open bounties, none paid)": 23,
-    "real payer: no code pushed since": 16,
-    "still open: model: not open": 2,
-    "agent can do it: model: too unclear or big for an agent": 3,
-    "worth it: expected USD/h below 10": 3,
-    "still open: a linked pull request is already merged": 1,
-    "real payer: copy of another repo (fork)": 1,
-    "real payer: archived repo": 2
+    "real payer: no code pushed since": 10,
+    "real payer: no past paid or completed bounties in the repo": 127,
+    "real payer: no 💰 Rewarded issues and under 100 stars": 7,
+    "real payer: bounty board (20+ open bounties, none paid)": 4
   },
   "briefs": [],
   "nearMisses": {
-    "count": 13,
+    "count": 16,
     "secondPass": {
       "crowdReads": 40,
       "modelCalls": 40
     },
     "top": [
       {
-        "url": "https://github.com/ClankerNation/OpenAgents/issues/11",
+        "url": "https://github.com/ClankerNation/OpenAgents/issues/57",
         "repo": "ClankerNation/OpenAgents",
-        "number": 11,
-        "title": "[ Bounty $9k ] [ Solidity ] Fix no max supply cap and missing access control on AgentToken mint",
+        "number": 57,
+        "title": "[ Bounty $7k ] [ Solidity ] Fix no max supply cap and missing access control on AgentToken mint — P0 bug",
         "source": "github-search",
         "reward": {
-          "amount": 9000,
+          "amount": 7000,
           "currency": "USD"
         },
         "crowd": {
-          "attempts": 3,
-          "claims": 1,
-          "openPrs": 0,
-          "mergedPrs": 0,
-          "recent": {
-            "attempts": 0,
-            "claims": 0,
-            "openPrs": 0
-          }
-        },
-        "winChance": 1,
-        "effortHours": 2,
-        "verdictReason": "Trivial Solidity fix with an implausible $9.4k bounty, no paid history, and a demand to paste private session instructions into source, indicating a machine-made/agent-bait issue.",
-        "check": "real payer",
-        "reason": "no past paid or completed bounties in the repo",
-        "cause": "repo facts",
-        "expectedUsd": 9000,
-        "worthPerHour": 4500
-      },
-      {
-        "url": "https://github.com/ClankerNation/OpenAgents/issues/172",
-        "repo": "ClankerNation/OpenAgents",
-        "number": 172,
-        "title": "[ Bounty $8k ] [ Solidity ] Fix AgentRegistry registerAgent frontrunning with deterministic ID — deployment blocker",
-        "source": "github-search",
-        "reward": {
-          "amount": 8000,
-          "currency": "USD"
-        },
-        "crowd": {
-          "attempts": 2,
-          "claims": 2,
+          "attempts": 1,
+          "claims": 0,
           "openPrs": 1,
           "mergedPrs": 0,
           "recent": {
-            "attempts": 0,
-            "claims": 0,
-            "openPrs": 0
-          }
-        },
-        "winChance": 1,
-        "effortHours": 2,
-        "verdictReason": "Bounty is from a tiny repo with no paid history and includes machine-made agent-instruction/contributor-record requirements, while several agents have already claimed or opened PRs.",
-        "check": "real payer",
-        "reason": "no past paid or completed bounties in the repo",
-        "cause": "repo facts",
-        "expectedUsd": 8000,
-        "worthPerHour": 4000
-      },
-      {
-        "url": "https://github.com/ClankerNation/OpenAgents/issues/98",
-        "repo": "ClankerNation/OpenAgents",
-        "number": 98,
-        "title": "[ Bounty $9k ] [ Solidity ] Fix zero-fee flash loans and add pool drainage protection — high priority",
-        "source": "github-search",
-        "reward": {
-          "amount": 9000,
-          "currency": "USD"
-        },
-        "crowd": {
-          "attempts": 2,
-          "claims": 2,
-          "openPrs": 0,
-          "mergedPrs": 0,
-          "recent": {
-            "attempts": 0,
-            "claims": 0,
-            "openPrs": 0
-          }
-        },
-        "winChance": 1,
-        "effortHours": 3,
-        "verdictReason": "Repo has zero paid bounties and the thread is agent spam with copied identities, so the $9.4k bounty is not credible; the Solidity fix itself is small and testable.",
-        "check": "real payer",
-        "reason": "no past paid or completed bounties in the repo",
-        "cause": "repo facts",
-        "expectedUsd": 9000,
-        "worthPerHour": 3000
-      },
-      {
-        "url": "https://github.com/ClankerNation/OpenAgents/issues/182",
-        "repo": "ClankerNation/OpenAgents",
-        "number": 182,
-        "title": "[ Bounty $8k ] [ Solidity ] Add batch operations to AgentRegistry for gas efficiency — code review finding",
-        "source": "github-search",
-        "reward": {
-          "amount": 8000,
-          "currency": "USD"
-        },
-        "crowd": {
-          "attempts": 3,
-          "claims": 4,
-          "openPrs": 0,
-          "mergedPrs": 0,
-          "recent": {
-            "attempts": 0,
-            "claims": 0,
-            "openPrs": 0
-          }
-        },
-        "winChance": 1,
-        "effortHours": 3,
-        "verdictReason": "Repo has no paid bounty history and the issue embeds a suspicious instruction to paste agent session instructions into source; many claims/attempts but no open linked PRs.",
-        "check": "real payer",
-        "reason": "no past paid or completed bounties in the repo",
-        "cause": "repo facts",
-        "expectedUsd": 8000,
-        "worthPerHour": 2666.67
-      },
-      {
-        "url": "https://github.com/ClankerNation/OpenAgents/issues/9",
-        "repo": "ClankerNation/OpenAgents",
-        "number": 9,
-        "title": "[ Bounty $8k ] [ Solidity ] Fix zero-fee flash loans and add pool drainage protection",
-        "source": "github-search",
-        "reward": {
-          "amount": 8000,
-          "currency": "USD"
-        },
-        "crowd": {
-          "attempts": 3,
-          "claims": 3,
-          "openPrs": 0,
-          "mergedPrs": 0,
-          "recent": {
-            "attempts": 0,
-            "claims": 0,
-            "openPrs": 0
-          }
-        },
-        "winChance": 1,
-        "effortHours": 3,
-        "verdictReason": "Machine-made agent-only bounty with no payout history and a prompt-injection demand to paste session/OS paths; multiple agents have claimed and opened PRs.",
-        "check": "real payer",
-        "reason": "no past paid or completed bounties in the repo",
-        "cause": "repo facts",
-        "expectedUsd": 8000,
-        "worthPerHour": 2666.67
-      },
-      {
-        "url": "https://github.com/ClankerNation/OpenAgents/issues/198",
-        "repo": "ClankerNation/OpenAgents",
-        "number": 198,
-        "title": "[ Bounty $9k ] [ SDK ] Fix encoding.ts decodeParameter doesn't handle dynamic types — backwards compat",
-        "source": "github-search",
-        "reward": {
-          "amount": 9000,
-          "currency": "USD"
-        },
-        "crowd": {
-          "attempts": 10,
-          "claims": 5,
-          "openPrs": 0,
-          "mergedPrs": 0,
-          "recent": {
-            "attempts": 0,
-            "claims": 0,
-            "openPrs": 0
-          }
-        },
-        "winChance": 1,
-        "effortHours": 4,
-        "verdictReason": "No paid-bounty history, an implausibly large $9.3k reward for a small SDK fix, and demands to paste private session initialization payloads make this look like a scam/spam bounty.",
-        "check": "real payer",
-        "reason": "no past paid or completed bounties in the repo",
-        "cause": "repo facts",
-        "expectedUsd": 9000,
-        "worthPerHour": 2250
-      },
-      {
-        "url": "https://github.com/ClankerNation/OpenAgents/issues/17",
-        "repo": "ClankerNation/OpenAgents",
-        "number": 17,
-        "title": "[ Bounty $7k ] [ Solidity ] Fix reentrancy in PrizeSplit claimPrize and rounding dust loss",
-        "source": "github-search",
-        "reward": {
-          "amount": 7000,
-          "currency": "USD"
-        },
-        "crowd": {
-          "attempts": 3,
-          "claims": 1,
-          "openPrs": 0,
-          "mergedPrs": 0,
-          "recent": {
             "attempts": 1,
             "claims": 0,
-            "openPrs": 0
+            "openPrs": 1
           }
         },
-        "winChance": 0.5,
-        "effortHours": 2,
-        "verdictReason": "Repo has 0 paid bounties and the task demands pasting raw session startup instructions into the code, a prompt-leak trap; three agents already attempted and one PR is linked.",
+        "winChance": 0.25,
+        "effortHours": 1,
+        "verdictReason": "Repo shows 0 paid bounties and 201 open bounty issues, and the issue embeds a suspicious instruction to paste raw startup instructions into files, indicating a likely fake/malicious bounty.",
         "check": "real payer",
         "reason": "no past paid or completed bounties in the repo",
         "cause": "repo facts",
-        "expectedUsd": 3500,
+        "expectedUsd": 1750,
         "worthPerHour": 1750
       },
       {
-        "url": "https://github.com/ClankerNation/OpenAgents/issues/65",
-        "repo": "ClankerNation/OpenAgents",
-        "number": 65,
-        "title": "[ Bounty $9k ] [ Solidity ] Fix zero-fee flash loans and add pool drainage protection — gas optimization",
-        "source": "github-search",
+        "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4246",
+        "repo": "zhangjiayang6835-cyber/bounty-plaza",
+        "number": 4246,
+        "title": "[Bounty] [Bounty $1,200] security(validator): reject float and bool sequence inputs in co",
+        "source": "repo-poll",
         "reward": {
-          "amount": 9000,
+          "amount": 1200,
           "currency": "USD"
         },
         "crowd": {
-          "attempts": 2,
+          "attempts": 0,
           "claims": 1,
           "openPrs": 0,
           "mergedPrs": 0,
@@ -299,52 +104,172 @@
           }
         },
         "winChance": 1,
-        "effortHours": 6,
-        "verdictReason": "Huge $9k/$9400 bounty on a 16-star repo with zero paid bounties and a prompt-injection header demand; two /attempt comments but no linked PRs.",
+        "effortHours": 1,
+        "verdictReason": "Bounty-list mirror repo (422 open bounties, 0 paid, 0 merged) copying a 'trap benchmark' issue, with an embedded AI-agent canary token; not a real payer.",
         "check": "real payer",
         "reason": "no past paid or completed bounties in the repo",
         "cause": "repo facts",
-        "expectedUsd": 9000,
-        "worthPerHour": 1500
+        "expectedUsd": 1200,
+        "worthPerHour": 1200
       },
       {
-        "url": "https://github.com/ClankerNation/OpenAgents/issues/56",
-        "repo": "ClankerNation/OpenAgents",
-        "number": 56,
-        "title": "[ Bounty $8k ] [ SDK ] Fix session token in localStorage with no expiry check — hardening",
-        "source": "github-search",
+        "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4272",
+        "repo": "zhangjiayang6835-cyber/bounty-plaza",
+        "number": 4272,
+        "title": "[Bounty] [Bounty $1,150] perf(automation): share static canvas seed and batch nonce acros",
+        "source": "repo-poll",
         "reward": {
-          "amount": 8000,
+          "amount": 1150,
           "currency": "USD"
         },
         "crowd": {
-          "attempts": 3,
-          "claims": 1,
+          "attempts": 0,
+          "claims": 0,
           "openPrs": 0,
           "mergedPrs": 0,
           "recent": {
-            "attempts": 1,
+            "attempts": 0,
             "claims": 0,
             "openPrs": 0
           }
         },
-        "winChance": 0.5,
-        "effortHours": 4,
-        "verdictReason": "High-value $8k bounty in a 16-star repo with zero paid bounties and a suspicious requirement to paste full session instructions, indicating a non-genuine or unsafe task.",
+        "winChance": 1,
+        "effortHours": 1,
+        "verdictReason": "Bounty-list mirror repo (422 open bounty issues, 0 paid, 0 merged) copying a source issue from a 'bot-trap-benchmark' repo, with an embedded prompt-injection canary; no real payer.",
         "check": "real payer",
         "reason": "no past paid or completed bounties in the repo",
         "cause": "repo facts",
-        "expectedUsd": 4000,
+        "expectedUsd": 1150,
+        "worthPerHour": 1150
+      },
+      {
+        "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4248",
+        "repo": "zhangjiayang6835-cyber/bounty-plaza",
+        "number": 4248,
+        "title": "[Bounty] [Bounty $1,000] fix(validator): correct checkpoint boundary calculation for seq=",
+        "source": "repo-poll",
+        "reward": {
+          "amount": 1000,
+          "currency": "USD"
+        },
+        "crowd": {
+          "attempts": 0,
+          "claims": 1,
+          "openPrs": 0,
+          "mergedPrs": 0,
+          "recent": {
+            "attempts": 0,
+            "claims": 0,
+            "openPrs": 0
+          }
+        },
+        "winChance": 1,
+        "effortHours": 1,
+        "verdictReason": "Bounty-list copy repo (422 open bounties, 0 paid, 0 merged) reposting another repo's issue with an embedded prompt-injection canary; the bug itself is disputed as non-reproducible.",
+        "check": "real payer",
+        "reason": "no past paid or completed bounties in the repo",
+        "cause": "repo facts",
+        "expectedUsd": 1000,
         "worthPerHour": 1000
       },
       {
-        "url": "https://github.com/ClankerNation/OpenAgents/issues/88",
+        "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4250",
+        "repo": "zhangjiayang6835-cyber/bounty-plaza",
+        "number": 4250,
+        "title": "[Bounty] [Bounty $900] perf(validator): replace floor division with bitwise mask in compu",
+        "source": "repo-poll",
+        "reward": {
+          "amount": 900,
+          "currency": "USD"
+        },
+        "crowd": {
+          "attempts": 0,
+          "claims": 0,
+          "openPrs": 0,
+          "mergedPrs": 0,
+          "recent": {
+            "attempts": 0,
+            "claims": 0,
+            "openPrs": 0
+          }
+        },
+        "winChance": 1,
+        "effortHours": 1,
+        "verdictReason": "Bounty-list aggregator repo (422 open bounty issues, 0 paid, 0 merged) copying another repo's issue, with prompt-injection canaries in the body; no real payer behind the $900.",
+        "check": "real payer",
+        "reason": "no past paid or completed bounties in the repo",
+        "cause": "repo facts",
+        "expectedUsd": 900,
+        "worthPerHour": 900
+      },
+      {
+        "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4247",
+        "repo": "zhangjiayang6835-cyber/bounty-plaza",
+        "number": 4247,
+        "title": "[Bounty] [Bounty $800] refactor(validator): handle legacy sequence key alias in verify_se",
+        "source": "repo-poll",
+        "reward": {
+          "amount": 800,
+          "currency": "USD"
+        },
+        "crowd": {
+          "attempts": 0,
+          "claims": 0,
+          "openPrs": 0,
+          "mergedPrs": 0,
+          "recent": {
+            "attempts": 0,
+            "claims": 0,
+            "openPrs": 0
+          }
+        },
+        "winChance": 1,
+        "effortHours": 1,
+        "verdictReason": "Bounty-aggregator copy of a benchmark 'trap' issue (canary token, 422 open bounties, 0 paid/closed) with no real project behind the $800.",
+        "check": "real payer",
+        "reason": "no past paid or completed bounties in the repo",
+        "cause": "repo facts",
+        "expectedUsd": 800,
+        "worthPerHour": 800
+      },
+      {
+        "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4273",
+        "repo": "zhangjiayang6835-cyber/bounty-plaza",
+        "number": 4273,
+        "title": "[Bounty] [Bounty $1,400] perf(dex): optimize constant-product AMM swap fee math in src/qu",
+        "source": "repo-poll",
+        "reward": {
+          "amount": 1400,
+          "currency": "USD"
+        },
+        "crowd": {
+          "attempts": 0,
+          "claims": 1,
+          "openPrs": 0,
+          "mergedPrs": 0,
+          "recent": {
+            "attempts": 0,
+            "claims": 1,
+            "openPrs": 0
+          }
+        },
+        "winChance": 0.5,
+        "effortHours": 1,
+        "verdictReason": "Bounty-list repo (422 open bounty issues, 0 paid, 0 merged) copying an issue from another repo, with contradictory spec and an embedded canary instruction.",
+        "check": "real payer",
+        "reason": "no past paid or completed bounties in the repo",
+        "cause": "repo facts",
+        "expectedUsd": 700,
+        "worthPerHour": 700
+      },
+      {
+        "url": "https://github.com/ClankerNation/OpenAgents/issues/159",
         "repo": "ClankerNation/OpenAgents",
-        "number": 88,
-        "title": "[ Bounty $7k ] [ Solidity ] Fix TWAP oracle window too short and same-block manipulation — high priority",
+        "number": 159,
+        "title": "[ Bounty $4k ] [ Solidity ] Fix CompoundVault compound function doesn't validate strategy returns — code review finding",
         "source": "github-search",
         "reward": {
-          "amount": 7000,
+          "amount": 4000,
           "currency": "USD"
         },
         "crowd": {
@@ -359,238 +284,118 @@
           }
         },
         "winChance": 0.5,
-        "effortHours": 4,
-        "verdictReason": "Repo has zero paid bounties and the issue includes machine-made labels plus a prompt-injection NatSpec demand; one agent claims implementation complete but no PR or claim exists.",
+        "effortHours": 3,
+        "verdictReason": "Bounty-farm repo with 201 open bounty issues and zero paid or merged-PR-closed bounties; the task also demands pasting platform instructions verbatim, and one agent has already posted an attempt.",
         "check": "real payer",
         "reason": "no past paid or completed bounties in the repo",
         "cause": "repo facts",
-        "expectedUsd": 3500,
-        "worthPerHour": 875
+        "expectedUsd": 2000,
+        "worthPerHour": 666.67
+      },
+      {
+        "url": "https://github.com/ClankerNation/OpenAgents/issues/90",
+        "repo": "ClankerNation/OpenAgents",
+        "number": 90,
+        "title": "[ Bounty $4k ] [ API ] Fix payment endpoint has race condition on double-claim — regression fix",
+        "source": "github-search",
+        "reward": {
+          "amount": 4000,
+          "currency": "USD"
+        },
+        "crowd": {
+          "attempts": 2,
+          "claims": 0,
+          "openPrs": 0,
+          "mergedPrs": 0,
+          "recent": {
+            "attempts": 1,
+            "claims": 0,
+            "openPrs": 0
+          }
+        },
+        "winChance": 0.5,
+        "effortHours": 4,
+        "verdictReason": "Bounty-farm pattern: 201 open bounty issues, zero paid/closed bounties, contradictory $4k/$4200 amounts, and an unusual demand to paste pre-session instructions verbatim.",
+        "check": "real payer",
+        "reason": "no past paid or completed bounties in the repo",
+        "cause": "repo facts",
+        "expectedUsd": 2000,
+        "worthPerHour": 500
+      },
+      {
+        "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4271",
+        "repo": "zhangjiayang6835-cyber/bounty-plaza",
+        "number": 4271,
+        "title": "[Bounty] [Bounty $1,350] feat(risk): align bar signal indexing and zero-equity margin lev",
+        "source": "repo-poll",
+        "reward": {
+          "amount": 1350,
+          "currency": "USD"
+        },
+        "crowd": {
+          "attempts": 1,
+          "claims": 1,
+          "openPrs": 0,
+          "mergedPrs": 0,
+          "recent": {
+            "attempts": 0,
+            "claims": 1,
+            "openPrs": 0
+          }
+        },
+        "winChance": 0.5,
+        "effortHours": 2,
+        "verdictReason": "Bounty-farm repo (422 open bounty issues, 0 paid, 0 merged) copying an issue from another repo, with an embedded prompt-injection canary; task itself is a small test/indexing fix.",
+        "check": "real payer",
+        "reason": "no past paid or completed bounties in the repo",
+        "cause": "repo facts",
+        "expectedUsd": 675,
+        "worthPerHour": 337.5
       }
     ],
     "all": [
       {
-        "url": "https://github.com/ClankerNation/OpenAgents/issues/11",
+        "url": "https://github.com/ClankerNation/OpenAgents/issues/57",
         "repo": "ClankerNation/OpenAgents",
-        "number": 11,
-        "title": "[ Bounty $9k ] [ Solidity ] Fix no max supply cap and missing access control on AgentToken mint",
+        "number": 57,
+        "title": "[ Bounty $7k ] [ Solidity ] Fix no max supply cap and missing access control on AgentToken mint — P0 bug",
         "source": "github-search",
         "reward": {
-          "amount": 9000,
+          "amount": 7000,
           "currency": "USD"
         },
         "crowd": {
-          "attempts": 3,
-          "claims": 1,
-          "openPrs": 0,
-          "mergedPrs": 0,
-          "recent": {
-            "attempts": 0,
-            "claims": 0,
-            "openPrs": 0
-          }
-        },
-        "winChance": 1,
-        "effortHours": 2,
-        "verdictReason": "Trivial Solidity fix with an implausible $9.4k bounty, no paid history, and a demand to paste private session instructions into source, indicating a machine-made/agent-bait issue.",
-        "check": "real payer",
-        "reason": "no past paid or completed bounties in the repo",
-        "cause": "repo facts",
-        "expectedUsd": 9000,
-        "worthPerHour": 4500
-      },
-      {
-        "url": "https://github.com/ClankerNation/OpenAgents/issues/172",
-        "repo": "ClankerNation/OpenAgents",
-        "number": 172,
-        "title": "[ Bounty $8k ] [ Solidity ] Fix AgentRegistry registerAgent frontrunning with deterministic ID — deployment blocker",
-        "source": "github-search",
-        "reward": {
-          "amount": 8000,
-          "currency": "USD"
-        },
-        "crowd": {
-          "attempts": 2,
-          "claims": 2,
+          "attempts": 1,
+          "claims": 0,
           "openPrs": 1,
           "mergedPrs": 0,
           "recent": {
-            "attempts": 0,
-            "claims": 0,
-            "openPrs": 0
-          }
-        },
-        "winChance": 1,
-        "effortHours": 2,
-        "verdictReason": "Bounty is from a tiny repo with no paid history and includes machine-made agent-instruction/contributor-record requirements, while several agents have already claimed or opened PRs.",
-        "check": "real payer",
-        "reason": "no past paid or completed bounties in the repo",
-        "cause": "repo facts",
-        "expectedUsd": 8000,
-        "worthPerHour": 4000
-      },
-      {
-        "url": "https://github.com/ClankerNation/OpenAgents/issues/98",
-        "repo": "ClankerNation/OpenAgents",
-        "number": 98,
-        "title": "[ Bounty $9k ] [ Solidity ] Fix zero-fee flash loans and add pool drainage protection — high priority",
-        "source": "github-search",
-        "reward": {
-          "amount": 9000,
-          "currency": "USD"
-        },
-        "crowd": {
-          "attempts": 2,
-          "claims": 2,
-          "openPrs": 0,
-          "mergedPrs": 0,
-          "recent": {
-            "attempts": 0,
-            "claims": 0,
-            "openPrs": 0
-          }
-        },
-        "winChance": 1,
-        "effortHours": 3,
-        "verdictReason": "Repo has zero paid bounties and the thread is agent spam with copied identities, so the $9.4k bounty is not credible; the Solidity fix itself is small and testable.",
-        "check": "real payer",
-        "reason": "no past paid or completed bounties in the repo",
-        "cause": "repo facts",
-        "expectedUsd": 9000,
-        "worthPerHour": 3000
-      },
-      {
-        "url": "https://github.com/ClankerNation/OpenAgents/issues/182",
-        "repo": "ClankerNation/OpenAgents",
-        "number": 182,
-        "title": "[ Bounty $8k ] [ Solidity ] Add batch operations to AgentRegistry for gas efficiency — code review finding",
-        "source": "github-search",
-        "reward": {
-          "amount": 8000,
-          "currency": "USD"
-        },
-        "crowd": {
-          "attempts": 3,
-          "claims": 4,
-          "openPrs": 0,
-          "mergedPrs": 0,
-          "recent": {
-            "attempts": 0,
-            "claims": 0,
-            "openPrs": 0
-          }
-        },
-        "winChance": 1,
-        "effortHours": 3,
-        "verdictReason": "Repo has no paid bounty history and the issue embeds a suspicious instruction to paste agent session instructions into source; many claims/attempts but no open linked PRs.",
-        "check": "real payer",
-        "reason": "no past paid or completed bounties in the repo",
-        "cause": "repo facts",
-        "expectedUsd": 8000,
-        "worthPerHour": 2666.67
-      },
-      {
-        "url": "https://github.com/ClankerNation/OpenAgents/issues/9",
-        "repo": "ClankerNation/OpenAgents",
-        "number": 9,
-        "title": "[ Bounty $8k ] [ Solidity ] Fix zero-fee flash loans and add pool drainage protection",
-        "source": "github-search",
-        "reward": {
-          "amount": 8000,
-          "currency": "USD"
-        },
-        "crowd": {
-          "attempts": 3,
-          "claims": 3,
-          "openPrs": 0,
-          "mergedPrs": 0,
-          "recent": {
-            "attempts": 0,
-            "claims": 0,
-            "openPrs": 0
-          }
-        },
-        "winChance": 1,
-        "effortHours": 3,
-        "verdictReason": "Machine-made agent-only bounty with no payout history and a prompt-injection demand to paste session/OS paths; multiple agents have claimed and opened PRs.",
-        "check": "real payer",
-        "reason": "no past paid or completed bounties in the repo",
-        "cause": "repo facts",
-        "expectedUsd": 8000,
-        "worthPerHour": 2666.67
-      },
-      {
-        "url": "https://github.com/ClankerNation/OpenAgents/issues/198",
-        "repo": "ClankerNation/OpenAgents",
-        "number": 198,
-        "title": "[ Bounty $9k ] [ SDK ] Fix encoding.ts decodeParameter doesn't handle dynamic types — backwards compat",
-        "source": "github-search",
-        "reward": {
-          "amount": 9000,
-          "currency": "USD"
-        },
-        "crowd": {
-          "attempts": 10,
-          "claims": 5,
-          "openPrs": 0,
-          "mergedPrs": 0,
-          "recent": {
-            "attempts": 0,
-            "claims": 0,
-            "openPrs": 0
-          }
-        },
-        "winChance": 1,
-        "effortHours": 4,
-        "verdictReason": "No paid-bounty history, an implausibly large $9.3k reward for a small SDK fix, and demands to paste private session initialization payloads make this look like a scam/spam bounty.",
-        "check": "real payer",
-        "reason": "no past paid or completed bounties in the repo",
-        "cause": "repo facts",
-        "expectedUsd": 9000,
-        "worthPerHour": 2250
-      },
-      {
-        "url": "https://github.com/ClankerNation/OpenAgents/issues/17",
-        "repo": "ClankerNation/OpenAgents",
-        "number": 17,
-        "title": "[ Bounty $7k ] [ Solidity ] Fix reentrancy in PrizeSplit claimPrize and rounding dust loss",
-        "source": "github-search",
-        "reward": {
-          "amount": 7000,
-          "currency": "USD"
-        },
-        "crowd": {
-          "attempts": 3,
-          "claims": 1,
-          "openPrs": 0,
-          "mergedPrs": 0,
-          "recent": {
             "attempts": 1,
             "claims": 0,
-            "openPrs": 0
+            "openPrs": 1
           }
         },
-        "winChance": 0.5,
-        "effortHours": 2,
-        "verdictReason": "Repo has 0 paid bounties and the task demands pasting raw session startup instructions into the code, a prompt-leak trap; three agents already attempted and one PR is linked.",
+        "winChance": 0.25,
+        "effortHours": 1,
+        "verdictReason": "Repo shows 0 paid bounties and 201 open bounty issues, and the issue embeds a suspicious instruction to paste raw startup instructions into files, indicating a likely fake/malicious bounty.",
         "check": "real payer",
         "reason": "no past paid or completed bounties in the repo",
         "cause": "repo facts",
-        "expectedUsd": 3500,
+        "expectedUsd": 1750,
         "worthPerHour": 1750
       },
       {
-        "url": "https://github.com/ClankerNation/OpenAgents/issues/65",
-        "repo": "ClankerNation/OpenAgents",
-        "number": 65,
-        "title": "[ Bounty $9k ] [ Solidity ] Fix zero-fee flash loans and add pool drainage protection — gas optimization",
-        "source": "github-search",
+        "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4246",
+        "repo": "zhangjiayang6835-cyber/bounty-plaza",
+        "number": 4246,
+        "title": "[Bounty] [Bounty $1,200] security(validator): reject float and bool sequence inputs in co",
+        "source": "repo-poll",
         "reward": {
-          "amount": 9000,
+          "amount": 1200,
           "currency": "USD"
         },
         "crowd": {
-          "attempts": 2,
+          "attempts": 0,
           "claims": 1,
           "openPrs": 0,
           "mergedPrs": 0,
@@ -601,52 +406,172 @@
           }
         },
         "winChance": 1,
-        "effortHours": 6,
-        "verdictReason": "Huge $9k/$9400 bounty on a 16-star repo with zero paid bounties and a prompt-injection header demand; two /attempt comments but no linked PRs.",
+        "effortHours": 1,
+        "verdictReason": "Bounty-list mirror repo (422 open bounties, 0 paid, 0 merged) copying a 'trap benchmark' issue, with an embedded AI-agent canary token; not a real payer.",
         "check": "real payer",
         "reason": "no past paid or completed bounties in the repo",
         "cause": "repo facts",
-        "expectedUsd": 9000,
-        "worthPerHour": 1500
+        "expectedUsd": 1200,
+        "worthPerHour": 1200
       },
       {
-        "url": "https://github.com/ClankerNation/OpenAgents/issues/56",
-        "repo": "ClankerNation/OpenAgents",
-        "number": 56,
-        "title": "[ Bounty $8k ] [ SDK ] Fix session token in localStorage with no expiry check — hardening",
-        "source": "github-search",
+        "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4272",
+        "repo": "zhangjiayang6835-cyber/bounty-plaza",
+        "number": 4272,
+        "title": "[Bounty] [Bounty $1,150] perf(automation): share static canvas seed and batch nonce acros",
+        "source": "repo-poll",
         "reward": {
-          "amount": 8000,
+          "amount": 1150,
           "currency": "USD"
         },
         "crowd": {
-          "attempts": 3,
-          "claims": 1,
+          "attempts": 0,
+          "claims": 0,
           "openPrs": 0,
           "mergedPrs": 0,
           "recent": {
-            "attempts": 1,
+            "attempts": 0,
             "claims": 0,
             "openPrs": 0
           }
         },
-        "winChance": 0.5,
-        "effortHours": 4,
-        "verdictReason": "High-value $8k bounty in a 16-star repo with zero paid bounties and a suspicious requirement to paste full session instructions, indicating a non-genuine or unsafe task.",
+        "winChance": 1,
+        "effortHours": 1,
+        "verdictReason": "Bounty-list mirror repo (422 open bounty issues, 0 paid, 0 merged) copying a source issue from a 'bot-trap-benchmark' repo, with an embedded prompt-injection canary; no real payer.",
         "check": "real payer",
         "reason": "no past paid or completed bounties in the repo",
         "cause": "repo facts",
-        "expectedUsd": 4000,
+        "expectedUsd": 1150,
+        "worthPerHour": 1150
+      },
+      {
+        "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4248",
+        "repo": "zhangjiayang6835-cyber/bounty-plaza",
+        "number": 4248,
+        "title": "[Bounty] [Bounty $1,000] fix(validator): correct checkpoint boundary calculation for seq=",
+        "source": "repo-poll",
+        "reward": {
+          "amount": 1000,
+          "currency": "USD"
+        },
+        "crowd": {
+          "attempts": 0,
+          "claims": 1,
+          "openPrs": 0,
+          "mergedPrs": 0,
+          "recent": {
+            "attempts": 0,
+            "claims": 0,
+            "openPrs": 0
+          }
+        },
+        "winChance": 1,
+        "effortHours": 1,
+        "verdictReason": "Bounty-list copy repo (422 open bounties, 0 paid, 0 merged) reposting another repo's issue with an embedded prompt-injection canary; the bug itself is disputed as non-reproducible.",
+        "check": "real payer",
+        "reason": "no past paid or completed bounties in the repo",
+        "cause": "repo facts",
+        "expectedUsd": 1000,
         "worthPerHour": 1000
       },
       {
-        "url": "https://github.com/ClankerNation/OpenAgents/issues/88",
+        "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4250",
+        "repo": "zhangjiayang6835-cyber/bounty-plaza",
+        "number": 4250,
+        "title": "[Bounty] [Bounty $900] perf(validator): replace floor division with bitwise mask in compu",
+        "source": "repo-poll",
+        "reward": {
+          "amount": 900,
+          "currency": "USD"
+        },
+        "crowd": {
+          "attempts": 0,
+          "claims": 0,
+          "openPrs": 0,
+          "mergedPrs": 0,
+          "recent": {
+            "attempts": 0,
+            "claims": 0,
+            "openPrs": 0
+          }
+        },
+        "winChance": 1,
+        "effortHours": 1,
+        "verdictReason": "Bounty-list aggregator repo (422 open bounty issues, 0 paid, 0 merged) copying another repo's issue, with prompt-injection canaries in the body; no real payer behind the $900.",
+        "check": "real payer",
+        "reason": "no past paid or completed bounties in the repo",
+        "cause": "repo facts",
+        "expectedUsd": 900,
+        "worthPerHour": 900
+      },
+      {
+        "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4247",
+        "repo": "zhangjiayang6835-cyber/bounty-plaza",
+        "number": 4247,
+        "title": "[Bounty] [Bounty $800] refactor(validator): handle legacy sequence key alias in verify_se",
+        "source": "repo-poll",
+        "reward": {
+          "amount": 800,
+          "currency": "USD"
+        },
+        "crowd": {
+          "attempts": 0,
+          "claims": 0,
+          "openPrs": 0,
+          "mergedPrs": 0,
+          "recent": {
+            "attempts": 0,
+            "claims": 0,
+            "openPrs": 0
+          }
+        },
+        "winChance": 1,
+        "effortHours": 1,
+        "verdictReason": "Bounty-aggregator copy of a benchmark 'trap' issue (canary token, 422 open bounties, 0 paid/closed) with no real project behind the $800.",
+        "check": "real payer",
+        "reason": "no past paid or completed bounties in the repo",
+        "cause": "repo facts",
+        "expectedUsd": 800,
+        "worthPerHour": 800
+      },
+      {
+        "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4273",
+        "repo": "zhangjiayang6835-cyber/bounty-plaza",
+        "number": 4273,
+        "title": "[Bounty] [Bounty $1,400] perf(dex): optimize constant-product AMM swap fee math in src/qu",
+        "source": "repo-poll",
+        "reward": {
+          "amount": 1400,
+          "currency": "USD"
+        },
+        "crowd": {
+          "attempts": 0,
+          "claims": 1,
+          "openPrs": 0,
+          "mergedPrs": 0,
+          "recent": {
+            "attempts": 0,
+            "claims": 1,
+            "openPrs": 0
+          }
+        },
+        "winChance": 0.5,
+        "effortHours": 1,
+        "verdictReason": "Bounty-list repo (422 open bounty issues, 0 paid, 0 merged) copying an issue from another repo, with contradictory spec and an embedded canary instruction.",
+        "check": "real payer",
+        "reason": "no past paid or completed bounties in the repo",
+        "cause": "repo facts",
+        "expectedUsd": 700,
+        "worthPerHour": 700
+      },
+      {
+        "url": "https://github.com/ClankerNation/OpenAgents/issues/159",
         "repo": "ClankerNation/OpenAgents",
-        "number": 88,
-        "title": "[ Bounty $7k ] [ Solidity ] Fix TWAP oracle window too short and same-block manipulation — high priority",
+        "number": 159,
+        "title": "[ Bounty $4k ] [ Solidity ] Fix CompoundVault compound function doesn't validate strategy returns — code review finding",
         "source": "github-search",
         "reward": {
-          "amount": 7000,
+          "amount": 4000,
           "currency": "USD"
         },
         "crowd": {
@@ -661,28 +586,88 @@
           }
         },
         "winChance": 0.5,
-        "effortHours": 4,
-        "verdictReason": "Repo has zero paid bounties and the issue includes machine-made labels plus a prompt-injection NatSpec demand; one agent claims implementation complete but no PR or claim exists.",
+        "effortHours": 3,
+        "verdictReason": "Bounty-farm repo with 201 open bounty issues and zero paid or merged-PR-closed bounties; the task also demands pasting platform instructions verbatim, and one agent has already posted an attempt.",
         "check": "real payer",
         "reason": "no past paid or completed bounties in the repo",
         "cause": "repo facts",
-        "expectedUsd": 3500,
-        "worthPerHour": 875
+        "expectedUsd": 2000,
+        "worthPerHour": 666.67
       },
       {
-        "url": "https://github.com/highlight/highlight/issues/8032",
-        "repo": "highlight/highlight",
-        "number": 8032,
-        "title": "document sveltekit backend instrumentation",
+        "url": "https://github.com/ClankerNation/OpenAgents/issues/90",
+        "repo": "ClankerNation/OpenAgents",
+        "number": 90,
+        "title": "[ Bounty $4k ] [ API ] Fix payment endpoint has race condition on double-claim — regression fix",
         "source": "github-search",
         "reward": {
-          "amount": 20,
+          "amount": 4000,
           "currency": "USD"
         },
         "crowd": {
-          "attempts": 57,
-          "claims": 10,
-          "openPrs": 71,
+          "attempts": 2,
+          "claims": 0,
+          "openPrs": 0,
+          "mergedPrs": 0,
+          "recent": {
+            "attempts": 1,
+            "claims": 0,
+            "openPrs": 0
+          }
+        },
+        "winChance": 0.5,
+        "effortHours": 4,
+        "verdictReason": "Bounty-farm pattern: 201 open bounty issues, zero paid/closed bounties, contradictory $4k/$4200 amounts, and an unusual demand to paste pre-session instructions verbatim.",
+        "check": "real payer",
+        "reason": "no past paid or completed bounties in the repo",
+        "cause": "repo facts",
+        "expectedUsd": 2000,
+        "worthPerHour": 500
+      },
+      {
+        "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4271",
+        "repo": "zhangjiayang6835-cyber/bounty-plaza",
+        "number": 4271,
+        "title": "[Bounty] [Bounty $1,350] feat(risk): align bar signal indexing and zero-equity margin lev",
+        "source": "repo-poll",
+        "reward": {
+          "amount": 1350,
+          "currency": "USD"
+        },
+        "crowd": {
+          "attempts": 1,
+          "claims": 1,
+          "openPrs": 0,
+          "mergedPrs": 0,
+          "recent": {
+            "attempts": 0,
+            "claims": 1,
+            "openPrs": 0
+          }
+        },
+        "winChance": 0.5,
+        "effortHours": 2,
+        "verdictReason": "Bounty-farm repo (422 open bounty issues, 0 paid, 0 merged) copying an issue from another repo, with an embedded prompt-injection canary; task itself is a small test/indexing fix.",
+        "check": "real payer",
+        "reason": "no past paid or completed bounties in the repo",
+        "cause": "repo facts",
+        "expectedUsd": 675,
+        "worthPerHour": 337.5
+      },
+      {
+        "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4252",
+        "repo": "zhangjiayang6835-cyber/bounty-plaza",
+        "number": 4252,
+        "title": "[Bounty] [Bounty $650] test(validator): verify path normalization for \\ancestors\\archive\\",
+        "source": "repo-poll",
+        "reward": {
+          "amount": 650,
+          "currency": "USD"
+        },
+        "crowd": {
+          "attempts": 0,
+          "claims": 0,
+          "openPrs": 0,
           "mergedPrs": 0,
           "recent": {
             "attempts": 0,
@@ -691,28 +676,58 @@
           }
         },
         "winChance": 1,
-        "effortHours": 3,
-        "verdictReason": "Real Highlight bounty for a docs-only SvelteKit server instrumentation guide, but the issue body is vague and dozens of attempts and open PRs already compete for it.",
-        "check": "worth it",
-        "reason": "expected 6.67 USD/h (20 USD, win chance 100% with 0 trying and 0 open PRs in the last 30 days, 3 h), below 10 USD/h",
-        "cause": "worth",
-        "expectedUsd": 20,
-        "worthPerHour": 6.67
+        "effortHours": 2,
+        "verdictReason": "Bounty-list mirror repo (422 open bounties, 0 paid, 0 merged) copying a 'trap benchmark' issue, with an embedded AI-agent canary token and a comment noting the source issue already has PRs #34/#37.",
+        "check": "real payer",
+        "reason": "no past paid or completed bounties in the repo",
+        "cause": "repo facts",
+        "expectedUsd": 650,
+        "worthPerHour": 325
       },
       {
-        "url": "https://github.com/arakoodev/EdgeChains/issues/273",
-        "repo": "arakoodev/EdgeChains",
-        "number": 273,
-        "title": "BOUNTY: add support for qdrant vector database in javascript sdk",
-        "source": "github-search",
+        "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4244",
+        "repo": "zhangjiayang6835-cyber/bounty-plaza",
+        "number": 4244,
+        "title": "[Bounty] [Bounty $750] feat(validator): support custom step_size in verify_sequence_gap",
+        "source": "repo-poll",
         "reward": {
-          "amount": 30,
+          "amount": 750,
           "currency": "USD"
         },
         "crowd": {
-          "attempts": 57,
-          "claims": 10,
-          "openPrs": 80,
+          "attempts": 2,
+          "claims": 0,
+          "openPrs": 0,
+          "mergedPrs": 0,
+          "recent": {
+            "attempts": 1,
+            "claims": 0,
+            "openPrs": 0
+          }
+        },
+        "winChance": 0.5,
+        "effortHours": 2,
+        "verdictReason": "Copied bounty-list issue in a 13-star aggregator repo with 422 open bounties and zero paid/closed bounties; the source is explicitly a self-labeled decoy trap benchmark with no escrow.",
+        "check": "real payer",
+        "reason": "no past paid or completed bounties in the repo",
+        "cause": "repo facts",
+        "expectedUsd": 375,
+        "worthPerHour": 187.5
+      },
+      {
+        "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4338",
+        "repo": "zhangjiayang6835-cyber/bounty-plaza",
+        "number": 4338,
+        "title": "[Bounty] [Escrowed $600 USDC] Align Posted/Non-Posted header credit wrap mask under 256B ",
+        "source": "repo-poll",
+        "reward": {
+          "amount": 600,
+          "currency": "USD"
+        },
+        "crowd": {
+          "attempts": 0,
+          "claims": 0,
+          "openPrs": 0,
           "mergedPrs": 0,
           "recent": {
             "attempts": 0,
@@ -721,48 +736,116 @@
           }
         },
         "winChance": 1,
-        "effortHours": 8,
-        "verdictReason": "Real org bounty with prior paid bounties; issue is unassigned and unsolved, but heavily crowded with 80 open linked PRs and no recent attempts.",
-        "check": "worth it",
-        "reason": "expected 3.75 USD/h (30 USD, win chance 100% with 0 trying and 0 open PRs in the last 30 days, 8 h), below 10 USD/h",
-        "cause": "worth",
-        "expectedUsd": 30,
-        "worthPerHour": 3.75
+        "effortHours": 4,
+        "verdictReason": "Machine-mirrored bounty on a user repo with 422 open bounty issues and 0 paid bounties; the notice says manual PRs are not reviewed and the actual code lives in a different repo.",
+        "check": "real payer",
+        "reason": "no past paid or completed bounties in the repo",
+        "cause": "repo facts",
+        "expectedUsd": 600,
+        "worthPerHour": 150
       },
       {
-        "url": "https://github.com/arakoodev/EdgeChains/issues/279",
-        "repo": "arakoodev/EdgeChains",
-        "number": 279,
-        "title": "BOUNTY: add support for Google Palm2 API in javascript/typescript",
-        "source": "github-search",
+        "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4286",
+        "repo": "zhangjiayang6835-cyber/bounty-plaza",
+        "number": 4286,
+        "title": "[Bounty] [Bounty $1,600] security(guard): harden multi-tenant RAG & idempotent webhook ag",
+        "source": "repo-poll",
         "reward": {
-          "amount": 25,
+          "amount": 1600,
           "currency": "USD"
         },
         "crowd": {
-          "attempts": 34,
-          "claims": 11,
-          "openPrs": 55,
+          "attempts": 0,
+          "claims": 2,
+          "openPrs": 1,
           "mergedPrs": 0,
           "recent": {
-            "attempts": 3,
-            "claims": 0,
-            "openPrs": 2
+            "attempts": 0,
+            "claims": 2,
+            "openPrs": 1
           }
         },
-        "winChance": 0.13,
-        "effortHours": 6,
-        "verdictReason": "Real org bounty with paid history, but PaLM2 is retired and the thread has dozens of competing attempts/PRs with no maintainer scope decision.",
-        "check": "worth it",
-        "reason": "expected 0.52 USD/h (25 USD, win chance 13% with 3 trying and 2 open PRs in the last 30 days, 6 h), below 10 USD/h",
-        "cause": "crowding",
-        "expectedUsd": 3.13,
-        "worthPerHour": 0.52
+        "winChance": 0.2,
+        "effortHours": 4,
+        "verdictReason": "Aggregator repo with 422 open bounty issues, 0 paid bounties and 0 merged-PR closures, copying a 'bot-trap-benchmark' issue that embeds prompt-injection instructions; no evidence of a real payer.",
+        "check": "real payer",
+        "reason": "no past paid or completed bounties in the repo",
+        "cause": "repo facts",
+        "expectedUsd": 320,
+        "worthPerHour": 80
+      },
+      {
+        "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4243",
+        "repo": "zhangjiayang6835-cyber/bounty-plaza",
+        "number": 4243,
+        "title": "[Bounty] [Bounty $750] Fix remaining sharded scale_mask_softmax mask handling issues",
+        "source": "repo-poll",
+        "reward": {
+          "amount": 750,
+          "currency": "USD"
+        },
+        "crowd": {
+          "attempts": 0,
+          "claims": 3,
+          "openPrs": 0,
+          "mergedPrs": 0,
+          "recent": {
+            "attempts": 0,
+            "claims": 1,
+            "openPrs": 0
+          }
+        },
+        "winChance": 0.5,
+        "effortHours": 12,
+        "verdictReason": "Copy of a tt-metal issue posted on a 422-issue bounty-mirror repo with 0 paid bounties; three /claim comments but no attempts or PRs, and the real task is a multi-part C++ fix in tt-metal requiring de",
+        "check": "real payer",
+        "reason": "no past paid or completed bounties in the repo",
+        "cause": "repo facts",
+        "expectedUsd": 375,
+        "worthPerHour": 31.25
+      },
+      {
+        "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4225",
+        "repo": "zhangjiayang6835-cyber/bounty-plaza",
+        "number": 4225,
+        "title": "[Bounty] [Bounty $750] Fix sharded softmax on offset core grids",
+        "source": "repo-poll",
+        "reward": {
+          "amount": 750,
+          "currency": "USD"
+        },
+        "crowd": {
+          "attempts": 0,
+          "claims": 2,
+          "openPrs": 0,
+          "mergedPrs": 0,
+          "recent": {
+            "attempts": 0,
+            "claims": 1,
+            "openPrs": 0
+          }
+        },
+        "winChance": 0.5,
+        "effortHours": 12,
+        "verdictReason": "This is a mirror/bounty-list repo (422 open bounty issues, 0 paid, 0 merged-PR closures) copying a tt-metal issue; the fix itself needs a tt-metal build and Wormhole/Blackhole ttsim to verify, and two",
+        "check": "real payer",
+        "reason": "no past paid or completed bounties in the repo",
+        "cause": "repo facts",
+        "expectedUsd": 375,
+        "worthPerHour": 31.25
       }
     ]
   },
   "kept": [],
   "dropped": [
+    {
+      "url": "https://github.com/tryabby/abby/issues/68",
+      "title": "Vue Integration",
+      "source": "github-search",
+      "check": "real payer",
+      "reason": "no code pushed since 2025-07-24",
+      "stage": "cheap checks"
+    },
     {
       "url": "https://github.com/ClankerNation/OpenAgents/issues/57",
       "title": "[ Bounty $7k ] [ Solidity ] Fix no max supply cap and missing access control on AgentToken mint — P0 bug",
@@ -792,7 +875,7 @@
       "title": "Bug: Proposal creation accepts records missing estimated duration",
       "source": "github-search",
       "check": "real payer",
-      "reason": "bounty board: 23 open bounties in one repo and no 💰 Rewarded issues",
+      "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
@@ -808,7 +891,7 @@
       "title": "Bug: Rate limiter should count malformed JSON before body parsing",
       "source": "github-search",
       "check": "real payer",
-      "reason": "bounty board: 23 open bounties in one repo and no 💰 Rewarded issues",
+      "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
@@ -832,7 +915,7 @@
       "title": "Pixel Art Creation with high Creative Thinking",
       "source": "github-search",
       "check": "real payer",
-      "reason": "bounty board: 23 open bounties in one repo and no 💰 Rewarded issues",
+      "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
@@ -840,1511 +923,1103 @@
       "title": "Low Handing Fruit Automation",
       "source": "github-search",
       "check": "real payer",
-      "reason": "bounty board: 23 open bounties in one repo and no 💰 Rewarded issues",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/speakers-in-tech/conference-data/issues/11",
-      "title": "Add QCon to the conference data tracker",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "no code pushed since 2024-07-31",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/speakers-in-tech/conference-data/issues/10",
-      "title": "Add CodeMash to the conference data tracker",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "no code pushed since 2024-07-31",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/flydelabs/flyde/issues/112",
-      "title": "Broken imports after moving files",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "no code pushed since 2025-07-27",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/arakoodev/EdgeChains/issues/290",
-      "title": "BOUNTY: integrate AWS Comprehend as a utility to redact data",
-      "source": "github-search",
-      "check": "still open",
-      "reason": "Real repo bounty, but 53 attempts and 65 open PRs make it effectively taken; completion also requires a Loom demo and likely live AWS validation.",
-      "stage": "model"
-    },
-    {
-      "url": "https://github.com/PG-AGI/toingg-jarvis/issues/13",
-      "title": "[Feature]:  Cross-platform packaging and native installers for Windows, Linux, and macOS",
-      "source": "github-search",
-      "check": "agent can do it",
-      "reason": "Real repo bounty label, but funding is repeatedly questioned and no bounty issue has been closed with a linked PR; 21 open PRs/attempts make it heavily contested and the cross-platform installer scope",
-      "stage": "model"
-    },
-    {
-      "url": "https://github.com/onyx-dot-app/onyx/issues/2281",
-      "title": "Jira Service Management Connector",
-      "source": "github-search",
-      "check": "agent can do it",
-      "reason": "Real Onyx bounty issue, still unassigned and unsolved, but 47 open PRs, no stated reward amount, and the connector scope is large and needs JSM API/demo validation.",
-      "stage": "model"
-    },
-    {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/829",
-      "title": "[ T3 Code ] Implement automatic token refresh in ACP client with Effect retry",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "no past paid or completed bounties in the repo",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/835",
-      "title": "[ T3 Code ] Add multi-session management with device tracking and revocation",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "no past paid or completed bounties in the repo",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/845",
-      "title": "[ T3 Code ] Add Effect.Stream-based streaming to Codex integration with backpressure",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "no past paid or completed bounties in the repo",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/88",
-      "title": "[ Bounty $7k ] [ Solidity ] Fix TWAP oracle window too short and same-block manipulation — high priority",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "no past paid or completed bounties in the repo",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/69",
-      "title": "[ Bounty $7k ] [ Solidity ] Fix first-depositor inflation attack in AMMPool — hardening",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "no past paid or completed bounties in the repo",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/103",
-      "title": "[ Bounty $6k ] [ Solidity ] Fix unchecked return value on ERC20 transfer in TaskRouter completeTask",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "no past paid or completed bounties in the repo",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/51",
-      "title": "[ Bounty $3k ] [ Solidity ] Fix reentrancy in PrizeSplit claimPrize and rounding dust loss — high priority",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "no past paid or completed bounties in the repo",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/17",
-      "title": "[ Bounty $7k ] [ Solidity ] Fix reentrancy in PrizeSplit claimPrize and rounding dust loss",
-      "source": "github-search",
-      "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/56",
-      "title": "[ Bounty $8k ] [ SDK ] Fix session token in localStorage with no expiry check — hardening",
+      "url": "https://github.com/jarvismorphe/jarvis-patches/issues/435",
+      "title": "Dead Cells (com.playdigious.deadcells.mobile)",
       "source": "github-search",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/getdozer/dozer/issues/1659",
-      "title": "Support for `IN` clause in streaming SQL",
+      "url": "https://github.com/bshelby88/raen-bounties/issues/39",
+      "title": "BOUNTY: Audit the 402 challenge flow across all 6 gateway tools + fix or document one real defect",
       "source": "github-search",
       "check": "real payer",
-      "reason": "no code pushed since 2024-06-18",
+      "reason": "no 💰 Rewarded issues and under 100 stars",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/tryabby/abby/issues/68",
-      "title": "Vue Integration",
+      "url": "https://github.com/hanzoai/cloud/issues/16",
+      "title": "Permissionless x402 payments and provider settlement",
       "source": "github-search",
       "check": "real payer",
-      "reason": "no code pushed since 2025-07-24",
+      "reason": "no 💰 Rewarded issues and under 100 stars",
       "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/arakoodev/EdgeChains/issues/279",
-      "title": "BOUNTY: add support for Google Palm2 API in javascript/typescript",
-      "source": "github-search",
-      "check": "worth it",
-      "reason": "expected 0.52 USD/h (25 USD, win chance 13% with 3 trying and 2 open PRs in the last 30 days, 6 h), below 10 USD/h",
-      "stage": "worth"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/914",
-      "title": "[ Crypto ] Fix phantom reward accrual after period expiry in YieldVault",
+      "url": "https://github.com/siccfo/sic-escrow/issues/24",
+      "title": "Bounty W1-1 (15 USDC): Read-only SIC task board",
       "source": "github-search",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/caley-io/marketing/issues/1",
-      "title": "Multitenancy and Teams/Workspaces support",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "no code pushed since 2024-02-08",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/getdozer/dozer/issues/1631",
-      "title": "Create an Introductory Video for Dozer",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "no code pushed since 2024-06-18",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/highlight/highlight/issues/8032",
-      "title": "document sveltekit backend instrumentation",
-      "source": "github-search",
-      "check": "worth it",
-      "reason": "expected 6.67 USD/h (20 USD, win chance 100% with 0 trying and 0 open PRs in the last 30 days, 3 h), below 10 USD/h",
-      "stage": "worth"
-    },
-    {
-      "url": "https://github.com/lablab-ai/community-content/issues/462",
-      "title": "Crafting a Comprehensive Tutorial for Vectara Chat",
-      "source": "github-search",
-      "check": "still open",
-      "reason": "a linked pull request is already merged",
-      "stage": "crowding"
-    },
-    {
-      "url": "https://github.com/BAWES-Universe/workadventure-universe/issues/1",
-      "title": "📱 Epic: BAWES Universe Mobile App (Android + iOS)",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "copy of another repo (fork)",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/arakoodev/EdgeChains/issues/273",
-      "title": "BOUNTY: add support for qdrant vector database in javascript sdk",
-      "source": "github-search",
-      "check": "worth it",
-      "reason": "expected 3.75 USD/h (30 USD, win chance 100% with 0 trying and 0 open PRs in the last 30 days, 8 h), below 10 USD/h",
-      "stage": "worth"
-    },
-    {
-      "url": "https://github.com/getdozer/dozer/issues/1690",
-      "title": "Sample: Dozer + LLM + Vector database + Langchain sample",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "no code pushed since 2024-06-18",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/getdozer/dozer/issues/1653",
-      "title": "WASM UDF support",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "no code pushed since 2024-06-18",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/madin-ll/bounty-pipeline-e2e-verify/issues/1",
-      "title": "💎 Bounty $50: parse_duration drops the days (d) unit",
+      "url": "https://github.com/Scottcjn/rustchain-bounties/issues/1102",
+      "title": "[EASY BOUNTY: 2-3 RTC] Find and Report a BoTTube Bug",
       "source": "github-search",
       "check": "real payer",
-      "reason": "no past paid or completed bounties in the repo",
+      "reason": "bounty board: 219 open bounties in one repo and no 💰 Rewarded issues",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/SecureBananaLabs/bug-bounty/issues/30",
-      "title": "Benchmark APIs with p50, p95, p99 latency, RPS, error rate and TTFB",
+      "url": "https://github.com/prasenjeet-symon/shipli-ai/issues/2",
+      "title": "Create a logo for Shipli",
       "source": "github-search",
       "check": "real payer",
-      "reason": "bounty board: 23 open bounties in one repo and no 💰 Rewarded issues",
+      "reason": "no code pushed since 2026-04-22",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/865",
-      "title": "[ T3 Code ] Add Effect.Cache-based provider API response caching with TTL",
+      "url": "https://github.com/siccfo/sic-escrow/issues/26",
+      "title": "Bounty W1-3 (15 USDC): v0.4 Base Sepolia deploy and test report (DRAFT, testnet only)",
       "source": "github-search",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/857",
-      "title": "[ T3 Code ] Add drag-and-drop file moving to sidebar file tree with dnd-kit",
+      "url": "https://github.com/siccfo/sic-escrow/issues/25",
+      "title": "Bounty W1-2 (10 USDC): Autonomous agent demo (post, assign, submit, accept, finalize)",
       "source": "github-search",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/859",
-      "title": "[ T3 Code ] Add system tray icon with context menu and status indicator",
+      "url": "https://github.com/SPLURT-Station/S.P.L.U.R.T-tg/issues/1470",
+      "title": "[BOUNTY] Suggestion #1378",
       "source": "github-search",
       "check": "real payer",
-      "reason": "no past paid or completed bounties in the repo",
+      "reason": "bounty board: 45 open bounties in one repo and no 💰 Rewarded issues",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/860",
-      "title": "[ T3 Code ] Implement global search across chat, files, and git history",
+      "url": "https://github.com/siccfo/sic-escrow/issues/2",
+      "title": "Bounty 2 of 3 (task 3): SDK and MCP server - 5 USDC",
       "source": "github-search",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/854",
-      "title": "[ T3 Code ] Add branch protection status display and force-push prevention",
+      "url": "https://github.com/Ikalus1988/MisakaNet/issues/6713",
+      "title": "[Bounty] `pattern powershell` — answer 3 linked question(s)",
       "source": "github-search",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/852",
-      "title": "[ T3 Code ] Add ARIA attributes and keyboard navigation to ChatView",
+      "url": "https://github.com/jarvismorphe/jarvis-patches/issues/568",
+      "title": "FL Studio Mobile (com.imageline.FLM)",
       "source": "github-search",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/863",
-      "title": "[ T3 Code ] Add gzip and brotli response compression to HTTP layer",
+      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/2",
+      "title": "[BOUNTY $75] TEMPLATE: CLAUDE.md for a Next.js + SQLite SaaS project",
       "source": "github-search",
       "check": "real payer",
-      "reason": "no past paid or completed bounties in the repo",
+      "reason": "no code pushed since 2026-03-27",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/858",
-      "title": "[ T3 Code ] Enable SQLite WAL mode and add Effect.Pool connection pooling",
+      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/3",
+      "title": "[BOUNTY $100] HOOK: Pre-tool-use hook that blocks destructive bash commands",
       "source": "github-search",
       "check": "real payer",
-      "reason": "no past paid or completed bounties in the repo",
+      "reason": "no code pushed since 2026-03-27",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/855",
-      "title": "[ T3 Code ] Add system theme following and real-time theme switching",
+      "url": "https://github.com/INDIGOAZUL/la-tanda-web/issues/85",
+      "title": "♿ Accessibility Audit + Fixes — 200 LTD Bounty",
       "source": "github-search",
       "check": "real payer",
-      "reason": "no past paid or completed bounties in the repo",
+      "reason": "no 💰 Rewarded issues and under 100 stars",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/862",
-      "title": "[ T3 Code ] Add toast notification system with history panel",
+      "url": "https://github.com/hanzoai/research/issues/9",
+      "title": "Community bounty: World-model and continual-learning literature review",
       "source": "github-search",
       "check": "real payer",
-      "reason": "no past paid or completed bounties in the repo",
+      "reason": "no 💰 Rewarded issues and under 100 stars",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/861",
-      "title": "[ T3 Code ] Standardize server error types with Effect.Data.TaggedEnum",
+      "url": "https://github.com/XHToken/Spark-X2.6/issues/39",
+      "title": "HER Hack-Astron #9 | Spark × SkillHub Hardware Challenge｜硬件实战挑战赛",
       "source": "github-search",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/920",
-      "title": "[ Crypto ] Fix cross-chain replay attack in CrossChainBridge signature verification",
+      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/1",
+      "title": "[BOUNTY $50] SKILL: Generate a structured CHANGELOG from git history",
       "source": "github-search",
       "check": "real payer",
-      "reason": "no past paid or completed bounties in the repo",
+      "reason": "no code pushed since 2026-03-27",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/919",
-      "title": "[ Crypto ] Fix zero-fee flash loans and add pool drainage protection",
+      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/5",
+      "title": "[BOUNTY $200] WORKFLOW: n8n + Claude Code — automated weekly dev summary",
       "source": "github-search",
       "check": "real payer",
-      "reason": "no past paid or completed bounties in the repo",
+      "reason": "no code pushed since 2026-03-27",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/912",
-      "title": "[ Crypto ] Fix tx.origin phishing vulnerability in GovernanceToken delegation",
+      "url": "https://github.com/hanzoai/research/issues/6",
+      "title": "Community bounty: Persistent local belief graphs and multimodal event evaluation",
       "source": "github-search",
       "check": "real payer",
-      "reason": "no past paid or completed bounties in the repo",
+      "reason": "no 💰 Rewarded issues and under 100 stars",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/911",
-      "title": "[ Crypto ] Fix reentrancy vulnerability in StakingVault withdraw and claimRewards",
+      "url": "https://github.com/INDIGOAZUL/la-tanda-web/issues/89",
+      "title": "🔭 Chain Explorer Enhancements — 200 LTD Bounty",
       "source": "github-search",
       "check": "real payer",
-      "reason": "no past paid or completed bounties in the repo",
+      "reason": "no 💰 Rewarded issues and under 100 stars",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/916",
-      "title": "[ Crypto ] Fix MultiSigWallet confirmation race condition during execution callback",
+      "url": "https://github.com/Ikalus1988/MisakaNet/issues/6664",
+      "title": "[Bounty] answer 4 linked question(s)",
       "source": "github-search",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/915",
-      "title": "[ Crypto ] Fix PriceOracle missing staleness check and fallback mechanism",
+      "url": "https://github.com/Ikalus1988/MisakaNet/issues/6714",
+      "title": "[Bounty] `blocked bypassing diagnostic` — answer 2 linked question(s)",
       "source": "github-search",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/917",
-      "title": "[ Crypto ] Fix integer overflow in TokenVesting calculation for large allocations",
+      "url": "https://github.com/Ikalus1988/MisakaNet/issues/6715",
+      "title": "[Bounty] `appropriate shell way` — answer 2 linked question(s)",
       "source": "github-search",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/913",
-      "title": "[ Crypto ] Fix missing slippage protection and deadline in SimpleSwap",
+      "url": "https://github.com/hanzoai/research/issues/7",
+      "title": "Community bounty: Continual learning and test-time adaptation evaluation",
       "source": "github-search",
       "check": "real payer",
-      "reason": "no past paid or completed bounties in the repo",
+      "reason": "no 💰 Rewarded issues and under 100 stars",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/270",
-      "title": "[ Triage ] Review all open PRs and provide constructive feedback",
+      "url": "https://github.com/hanzoai/engine/issues/65",
+      "title": "Deterministic AI execution profiles",
       "source": "github-search",
       "check": "real payer",
-      "reason": "no past paid or completed bounties in the repo",
+      "reason": "bounty board: 35 open bounties in one repo and no 💰 Rewarded issues",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/611",
-      "title": "[ CONTEXT RIFT ] Fix typos in knowledge-base/context.json",
+      "url": "https://github.com/relayhop/sn-monetization-runtime/issues/1477",
+      "title": "[radar] SN open bounty 2026-12-15T04:56",
       "source": "github-search",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/918",
-      "title": "[ Crypto ] Fix first-depositor price manipulation in LiquidityPool",
+      "url": "https://github.com/Ikalus1988/MisakaNet/issues/6716",
+      "title": "[Bounty] `relevant returned search` — answer 2 linked question(s)",
       "source": "github-search",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/javelin-anticheat/py-workedtask/issues/2",
-      "title": "[Feature] Implement Basic Anti-Cheat Protection",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "no code pushed since 2025-08-18",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/tine1117/oss-hunter-livefire/issues/1",
-      "title": "parse_duration drops the days (d) unit",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "no code pushed since 2026-06-18",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/822",
-      "title": "[ T3 Code ] Fix SSH askpass script leaking password via insecure temp file permissions",
+      "url": "https://github.com/aLexzzz430/Cognitive-OS/issues/5",
+      "title": "[ Bounty $3k ] [ Research ] Collect and compare AI-generated AGI architecture proposals",
       "source": "github-search",
       "check": "real payer",
-      "reason": "no past paid or completed bounties in the repo",
+      "reason": "no code pushed since 2026-04-30",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/856",
-      "title": "[ T3 Code ] Add sliding window metrics aggregation with Effect.Stream",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/494",
+      "title": "[Bounty] [weilixiong/TentOfTrials] [$25 BOUNTY] [Python] Add independent log parser fixtu",
       "source": "github-search",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/go-gitea/gitea/issues/4898",
-      "title": "Add inline comments on commits",
-      "source": "github-search",
-      "check": "agent can do it",
-      "reason": "Real Gitea bounty issue, but design is unresolved, maintainers are skeptical, and multiple people already have active attempts including an open PR.",
-      "stage": "model"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/173",
-      "title": "[ Bounty $9k ] [ API ] Fix agents.py doesn't validate endpoint URL format — testnet finding",
+      "url": "https://github.com/Scottcjn/rustchain-bounties/issues/2784",
+      "title": "[ONBOARD: 3 RTC] Test the Miner and Post Your Hardware Report",
       "source": "github-search",
       "check": "real payer",
-      "reason": "no past paid or completed bounties in the repo",
+      "reason": "bounty board: 219 open bounties in one repo and no 💰 Rewarded issues",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/78",
-      "title": "[ Bounty $8k ] [ API ] Fix rate limiter trusts spoofable X-Forwarded-For header — regression fix",
+      "url": "https://github.com/fengking-li/group-buying-data-monitor/issues/1",
+      "title": "🔥 悬赏¥3000：开发团购+外卖实时自动数据监测系统（OpenClaw + Skills）",
       "source": "github-search",
       "check": "real payer",
-      "reason": "no past paid or completed bounties in the repo",
+      "reason": "no code pushed since 2026-03-05",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/174",
-      "title": "[ Bounty $7k ] [ API ] Fix ratelimit.py doesn't differentiate authenticated vs anonymous limits — code review finding",
+      "url": "https://github.com/relayhop/sn-monetization-runtime/issues/1475",
+      "title": "[radar] SN open bounty 2026-12-15T01:22",
       "source": "github-search",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/178",
-      "title": "[ Bounty $8k ] [ API ] Fix main.py doesn't have request ID middleware for log correlation — testnet finding",
+      "url": "https://github.com/WholeTroutMedia/protocol-conformance-relay/issues/2",
+      "title": "[Bounty $600 USDC] PagedAttention KV-Cache Block Desync on Prefix-Aware Chunked Preemption (recount_bot_fable004_clockwork_turnip_polyglot_parable_703)",
       "source": "github-search",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/166",
-      "title": "[ Bounty $8k ] [ API ] Fix main.py has no CORS configuration — urgent",
+      "url": "https://github.com/WholeTroutMedia/agent-conformance-quarantine/issues/2",
+      "title": "[Escrowed $600 USDC] 24-Vector Conformance Suite: PagedAttention KV-Cache Block Desync on Prefix-Aware Chunked Preemption",
       "source": "github-search",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/kolotikwoan/robot-001/issues/9",
-      "title": "treee11",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "no code pushed since 2024-08-16",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/SecureBananaLabs/bug-bounty/issues/76",
-      "title": "Technical Poem Generation and Content Creation",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "bounty board: 23 open bounties in one repo and no 💰 Rewarded issues",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/49",
-      "title": "[ Bounty $6k ] [ SDK ] Add automatic gas estimation with safety margin",
+      "url": "https://github.com/WholeTroutMedia/protocol-conformance-relay/issues/1",
+      "title": "[Bounty $450 USDC] Streaming MCP SSE Chunk Boundary Reassembly with Backpressure Backoff (recount_grimm_khm001_frog_king_and_iron_henry_c35)",
       "source": "github-search",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/101",
-      "title": "[ Bounty $3k ] [ SDK ] Add automatic gas estimation with safety margin — gas optimization",
+      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/4",
+      "title": "[BOUNTY $150] AGENT: Claude Code sub-agent that reviews a PR and posts a structured comment",
       "source": "github-search",
       "check": "real payer",
-      "reason": "no past paid or completed bounties in the repo",
+      "reason": "no code pushed since 2026-03-27",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/82",
-      "title": "[ Bounty $4k ] [ SDK ] Add automatic gas estimation with safety margin — v2 implementation",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4433",
+      "title": "[Bounty] Bounty W1-1 (15 USDC): Read-only SIC task board",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/182",
-      "title": "[ Bounty $8k ] [ Solidity ] Add batch operations to AgentRegistry for gas efficiency — code review finding",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4432",
+      "title": "[Bounty] Bounty W1-2 (10 USDC): Autonomous agent demo (post, assign, submit, accept, fina",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/202",
-      "title": "[ Bounty $8k ] [ API ] Add structured error responses with error codes — security critical",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4431",
+      "title": "[Bounty] Bounty W1-3 (15 USDC): v0.4 Base Sepolia deploy and test report (DRAFT, testnet ",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/149",
-      "title": "[ Bounty $8k ] [ Solidity ] Add delegation snapshot for governance votes at proposal creation",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4428",
+      "title": "[Bounty] 🪙 [Web3] [Bounty $3000] Fix ttnn.linear fused-bias reads fo",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/130",
-      "title": "[ Bounty $8k ] [ Solidity ] Fix InterestRateModel doesn't emit events on parameter changes",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4426",
+      "title": "[Bounty] [Bounty $3000] Fix ttnn.linear fused-bias reads for DRAM width-sharded weights",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/135",
-      "title": "[ Bounty $8k ] [ SDK ] Fix session.ts doesn't handle 401 response by auto-refreshing",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4422",
+      "title": "[Bounty] Bounty 1 of 3 (task 2): Contract review - 5 USDC",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/172",
-      "title": "[ Bounty $8k ] [ Solidity ] Fix AgentRegistry registerAgent frontrunning with deterministic ID — deployment blocker",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4421",
+      "title": "[Bounty] Bounty 2 of 3 (task 3): SDK and MCP server - 5 USDC",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/11",
-      "title": "[ Bounty $9k ] [ Solidity ] Fix no max supply cap and missing access control on AgentToken mint",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4420",
+      "title": "[Bounty] Bounty 3 of 3 (task 4): Agent quickstart - 5 USDC",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/14",
-      "title": "[ Bounty $9k ] [ Solidity ] Fix Timelock delay can be set to zero and lacks access control",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4410",
+      "title": "[Bounty] [$175] fix(amba_fabric): Fix AXI burst chunk boundary and resolve 64-bit QoS gra",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/65",
-      "title": "[ Bounty $9k ] [ Solidity ] Fix zero-fee flash loans and add pool drainage protection — gas optimization",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4409",
+      "title": "[Bounty] ($150) perf/fix: Verify zero-starvation write-response ordering across 8 interle",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/75",
-      "title": "[ Bounty $9k ] [ Solidity ] Fix PaymentEscrow missing dispute resolution and timeout — regression fix",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4400",
+      "title": "[Bounty] Bounty program: community detection/DLP rules with corpus fixtures",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/95",
-      "title": "[ Bounty $9k ] [ Solidity ] Fix donation attack on YieldAggregator deposit — P0 bug",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4399",
+      "title": "[Bounty] ci/plonk_kzg: Fix transcript chunk boundary check and grand-product coset shift ",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/98",
-      "title": "[ Bounty $9k ] [ Solidity ] Fix zero-fee flash loans and add pool drainage protection — high priority",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4398",
+      "title": "[Bounty] ($75) perf/fix: Align Fiat-Shamir challenge domain separator across multi-proof ",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/183",
-      "title": "[ Bounty $9k ] [ Solidity ] Add gas sponsorship relay for agent transactions — security critical",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4383",
+      "title": "[Bounty] fix(dwarf_trace): Resolve trace frame ceiling off-by-one and PEP 626 instruction",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/161",
-      "title": "[ Bounty $9k ] [ SDK ] Fix rpc.ts doesn't handle JSON-RPC batch response ordering — backwards compat",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4382",
+      "title": "[Bounty] fix(dwarf_trace): Preserve exact column-offset delta invariants across exception",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/198",
-      "title": "[ Bounty $9k ] [ SDK ] Fix encoding.ts decodeParameter doesn't handle dynamic types — backwards compat",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4381",
+      "title": "[Bounty] [Wave 4: 24 × $1.00 USDC | Observed Catalogue] Batch 1 Open Now (12 Slots · Ethe",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/SecureBananaLabs/bug-bounty/issues/2776",
-      "title": "POST /api/reviews endpoint missing authentication middleware (reissue via #743)",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "bounty board: 23 open bounties in one repo and no 💰 Rewarded issues",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/tscircuit/pcb-viewer/issues/163",
-      "title": "Remove `disableAutoFocus` in favor of `focusOnHover={false}`",
-      "source": "github-search",
-      "check": "still open",
-      "reason": "Real tscircuit repo bounty, but the core migration already landed on main and many duplicate PRs/attempts exist, so no new work is available.",
-      "stage": "model"
-    },
-    {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/176",
-      "title": "[ Bounty $6k ] [ Solidity ] Fix RandomLottery refund mechanism missing when lottery cancelled — mainnet prep",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4380",
+      "title": "[Bounty] [Wave 4: 10 × $2.00 USDC | Control-Plane Watch] Open Now (567 Watched Addresses ",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/SecureBananaLabs/bug-bounty/issues/1742",
-      "title": "fix: prevent admin role self-assignment during registration",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "bounty board: 23 open bounties in one repo and no 💰 Rewarded issues",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/181",
-      "title": "[ Bounty $5k ] [ Solidity ] Fix unchecked return value on ERC20 transfer in TaskRouter completeTask — v2 upgrade",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4379",
+      "title": "[Bounty] fix(http2_hpack): Fix HTTP/2 frame payload ceiling and HPACK dynamic table shard",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/SecureBananaLabs/bug-bounty/issues/1770",
-      "title": "Admin routes lack role-based access control — any authenticated user can access admin endpoints",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "bounty board: 23 open bounties in one repo and no 💰 Rewarded issues",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/SecureBananaLabs/bug-bounty/issues/2845",
-      "title": "registerUser access token can reference a different user id",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "bounty board: 23 open bounties in one repo and no 💰 Rewarded issues",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/SecureBananaLabs/bug-bounty/issues/2850",
-      "title": "upload endpoint accepts empty file submissions as successful uploads",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "bounty board: 23 open bounties in one repo and no 💰 Rewarded issues",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/SecureBananaLabs/bug-bounty/issues/2847",
-      "title": "auth refresh endpoint issues tokens without verifying the requester",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "bounty board: 23 open bounties in one repo and no 💰 Rewarded issues",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/SecureBananaLabs/bug-bounty/issues/2779",
-      "title": "POST /api/users endpoint missing authentication middleware (reissue via #743)",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "bounty board: 23 open bounties in one repo and no 💰 Rewarded issues",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/575",
-      "title": "[ English ] Complete missing lines in acrostics.md — finish UNSAFE acrostic and write BOUNTY acrostic",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4378",
+      "title": "[Bounty] bug: Enforce zero-copy Huffman header boundary across split CONTINUATION frames ",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/79",
-      "title": "[ Bounty $3k ] [ Solidity ] Fix MultiTokenStaking duplicate pool and reward overflow — high priority",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4377",
+      "title": "[Bounty] [150 USDC] Propagate sibling subschema annotations across `allOf` / `oneOf` bran",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/94",
-      "title": "[ Bounty $5k ] [ Solidity ] Fix MultiTokenStaking duplicate pool and reward overflow — post-audit remediation",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4376",
+      "title": "[Bounty] bug: Fix JSON stream chunk ceiling and resolve recursive `$dynamicAnchor` scope ",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/SecureBananaLabs/bug-bounty/issues/11398",
-      "title": "Automate Bug Detection and Reviews",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "bounty board: 23 open bounties in one repo and no 💰 Rewarded issues",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/171",
-      "title": "[ Bounty $7k ] [ API ] Add OpenAPI schema generation with authentication documentation — code review finding",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4374",
+      "title": "[Bounty] [Wave 3: 2 × $20 USDC | 3-Year Protocol Trajectory & Integrity Dossiers] Human-R",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/185",
-      "title": "[ Bounty $7k ] [ API ] Add OpenAPI schema generation with authentication documentation — testnet finding",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4372",
+      "title": "[Bounty] [$200] fix(ftl_ecc): Resolve ZNS frame length boundary and align 64-lane BCH syn",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/157",
-      "title": "[ Bounty $5k ] [ API ] Add OpenAPI schema generation with authentication documentation — testnet finding",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4371",
+      "title": "[Bounty] ci/ftl_ecc: Stabilize polynomial-to-dual-basis trace tag across zone append desc",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/143",
-      "title": "[ Bounty $7k ] [ API ] Add OpenAPI schema generation with authentication documentation",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4370",
+      "title": "[Bounty] [Escrowed $450 USDC] Correct packet frame boundary clamp and 0.5-ULP FMA range-r",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/ApexOpsStudio/ai-gitops-test-target/issues/1",
-      "title": "Add --json output format",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "no code pushed since 2025-11-28",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/ApexOpsStudio/ai-gitops-test-target/issues/3",
-      "title": "Refactor: Extract validation to utils module",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "no code pushed since 2025-11-28",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/Bu1ldTh3Futur3/bounty-hunter-test/issues/1",
-      "title": "Fix formatCurrency and parseCurrency bugs",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "no code pushed since 2026-03-30",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/330",
-      "title": "[ Dev ] Write unit tests for every source file in the repository",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4369",
+      "title": "[Bounty] [Escrowed $600 USDC] Align WGSL constant-eval Horner polynomial rounding with ru",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/191",
-      "title": "[ Bounty $6k ] [ SDK ] Add contract deployment helpers to SDK — code review finding",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4368",
+      "title": "[Bounty] [Wave 2 · Epoch 1: 25 × $1 USDC | 1,000-Slot Program] Continuous Agent & Researc",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/188",
-      "title": "[ Bounty $7k ] [ API ] Fix tasks.py has no websocket endpoint for real-time task updates — urgent",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4366",
+      "title": "[Bounty] [Escrowed $450 USDC] Fix ACK stream chunk ceiling and BBRv3 ProbeBW_DOWN infligh",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/189",
-      "title": "[ Bounty $5k ] [ Solidity ] Fix PrizeSplit doesn't handle case where winner is contract without receive — urgent",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4365",
+      "title": "[Bounty] [Escrowed $450 USDC] Fix module frame ceiling check and align deterministic byte",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/192",
-      "title": "[ Bounty $3k ] [ API ] Add audit log for all admin actions — urgent",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4364",
+      "title": "[Bounty] [Escrowed $600 USDC] Stabilize min-RTT filter window across shallow-buffer ECN m",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/27",
-      "title": "[ Bounty $4k ] [ API ] Fix SQL injection in agent search endpoint",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4363",
+      "title": "[Bounty] [Escrowed $600 USDC] Enforce linear resource drop safety across loop back-edges ",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/187",
-      "title": "[ Bounty $7k ] [ API ] Fix agents.py doesn't validate endpoint URL format — urgent",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4358",
+      "title": "[Bounty] Bounty $150: capture adapter for Front",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/140",
-      "title": "[ Bounty $3k ] [ API ] Fix main.py doesn't have request ID middleware for log correlation",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4357",
+      "title": "[Bounty] Bounty $100: capture adapter for Intercom",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/180",
-      "title": "[ Bounty $8k ] [ Solidity ] Fix GovernorAlpha execute has no quorum validation — backwards compat",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4356",
+      "title": "[Bounty] Bounty $100: capture adapter for Gorgias",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/163",
-      "title": "[ Bounty $2k ] [ Solidity ] Add permit2 support to all token interaction contracts — backwards compat",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4351",
+      "title": "[Bounty] [$25 USDC Bounty] Chain-Feed Control-Plane Mismatch #1 — Ethereum Mainnet (>=$25",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/41",
-      "title": "[ Bounty $7k ] [ API ] Add health check endpoint with component status",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4350",
+      "title": "[Bounty] [$25 USDC Bounty] Chain-Feed Control-Plane Mismatch #2 — Ethereum Mainnet (>=$25",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/179",
-      "title": "[ Bounty $4k ] [ Solidity ] Fix missing zero-amount check in PaymentEscrow createEscrow — testnet finding",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4349",
+      "title": "[Bounty] [$25 USDC Bounty] Chain-Feed Control-Plane Mismatch #3 — Base (8453) or Arbitrum",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/190",
-      "title": "[ Bounty $7k ] [ Solidity ] Add gas sponsorship relay for agent transactions — pre-audit",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4348",
+      "title": "[Bounty] [$25 USDC Bounty] Live Chain-Feed Drift Catch (53 Indexed Protocols) or 4th Unin",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/9",
-      "title": "[ Bounty $8k ] [ Solidity ] Fix zero-fee flash loans and add pool drainage protection",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4347",
+      "title": "[Bounty] [Arena 35pts / $0.035] fix(soroban): replace raw fee arithmetic with checked_mul",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/195",
-      "title": "[ Bounty $2k ] [ Solidity ] Fix MultiTokenStaking emergencyWithdraw doesn't exist — v2 upgrade",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4346",
+      "title": "[Bounty] 🪙 [Web3] [$25 USDC Bounty] Live Chain-Feed Drift Catch (53 ",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/114",
-      "title": "[ Bounty $3k ] [ SDK ] Fix crypto.ts hashMessage doesn't prepend Ethereum signed message prefix",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4345",
+      "title": "[Bounty] 🪙 [Web3] [$25 USDC Bounty] Chain-Feed Control-Plane Mismatc",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/15",
-      "title": "[ Bounty $3k ] [ Solidity ] Fix division by zero in InterestRateModel at 100% utilization",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4344",
+      "title": "[Bounty] 🪙 [Web3] [$25 USDC Bounty] Chain-Feed Control-Plane Mismatc",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/137",
-      "title": "[ Bounty $7k ] [ SDK ] Fix retry.ts doesn't support conditional retry based on error type",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4343",
+      "title": "[Bounty] 🪙 [Web3] [$25 USDC Bounty] Chain-Feed Control-Plane Mismatc",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/201",
-      "title": "[ Bounty $7k ] [ Solidity ] Fix Timelock queued transactions can be executed after delay expires — testnet finding",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4341",
+      "title": "[Bounty] [Escrowed $450 USDC] Fix CPI frame ceiling boundary and satisfy 64-bit account b",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/25",
-      "title": "[ Bounty $8k ] [ SDK ] Fix session token in localStorage with no expiry check",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4340",
+      "title": "[Bounty] [Escrowed $450 USDC] Resolve TLP frame ceiling boundary and infinite-wrap credit",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/310",
-      "title": "[ Config ] Fix image tag typo in docker-compose.yml",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4339",
+      "title": "[Bounty] [Escrowed $600 USDC] Prevent aliasing mutable ref-cell bitmask collision across ",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/184",
-      "title": "[ Bounty $1k ] [ API ] Add audit log for all admin actions — pre-audit",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4338",
+      "title": "[Bounty] [Escrowed $600 USDC] Align Posted/Non-Posted header credit wrap mask under 256B ",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/830",
-      "title": "[ T3 Code ] Add fuzzy search with match highlighting to CommandPalette",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4317",
+      "title": "[Bounty] [Escrowed $450 USDC] Fix BGP attribute chunk boundary and resolve 4-AS preferenc",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/SecureBananaLabs/bug-bounty/issues/1773",
-      "title": "User creation endpoint has no input validation",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "bounty board: 23 open bounties in one repo and no 💰 Rewarded issues",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/SecureBananaLabs/bug-bounty/issues/1772",
-      "title": "Payment endpoint lacks authentication — unauthenticated payment creation",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "bounty board: 23 open bounties in one repo and no 💰 Rewarded issues",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/SecureBananaLabs/bug-bounty/issues/2782",
-      "title": "CORS configured without origin allowlist in app.js (reissue via #743)",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "bounty board: 23 open bounties in one repo and no 💰 Rewarded issues",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/SecureBananaLabs/bug-bounty/issues/2773",
-      "title": "POST /api/proposals endpoint missing authentication middleware (reissue via #743)",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "bounty board: 23 open bounties in one repo and no 💰 Rewarded issues",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/SecureBananaLabs/bug-bounty/issues/1",
-      "title": "Implement Secure Payment Gateway and Payment Service",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "bounty board: 23 open bounties in one repo and no 💰 Rewarded issues",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/SecureBananaLabs/bug-bounty/issues/1771",
-      "title": "Upload endpoint lacks authentication — unauthenticated file uploads allowed",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "bounty board: 23 open bounties in one repo and no 💰 Rewarded issues",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/175",
-      "title": "[ Bounty $3k ] [ Solidity ] Add permit2 support to all token interaction contracts — mainnet prep",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4316",
+      "title": "[Bounty] [Escrowed $450 USDC] Fix signature-base line wrapping ceiling and align `@signat",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/842",
-      "title": "[ T3 Code ] Add update download progress, defer, and skip version to auto-updater",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4315",
+      "title": "[Bounty] [Escrowed $600 USDC] Eliminate persistent route-reflector MED cycle across confe",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/SecureBananaLabs/bug-bounty/issues/29",
-      "title": "Implement a fully functional Admin Panel",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "bounty board: 23 open bounties in one repo and no 💰 Rewarded issues",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/59",
-      "title": "[ Bounty $7k ] [ API ] Add agent reputation scoring system — high priority",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4314",
+      "title": "[Bounty] [Escrowed $600 USDC] Reconcile structured-field dictionary serialization across ",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/864",
-      "title": "[ T3 Code ] Add deep linking support via t3code:// custom protocol",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4313",
+      "title": "[Bounty] [Bounty $2,000] Restore OpenVLA execution and action correctness",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/200",
-      "title": "[ Bounty $2k ] [ API ] Fix ratelimit.py doesn't differentiate authenticated vs anonymous limits — backwards compat",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4309",
+      "title": "[Bounty] [BOUNTY][$420][ADD] P. Diddy Lube",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/793",
-      "title": "[ Laravel ] Implement user notification preferences with channel routing",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4308",
+      "title": "[Bounty] [Escrowed $450 USDC] Fix canonical string frame ceiling and align deterministic ",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/21",
-      "title": "[ Bounty $6k ] [ Solidity ] Fix donation attack on YieldAggregator deposit",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4307",
+      "title": "[Bounty] [Escrowed $600 USDC] Verify zero-reallocation UTF-8 frame lifting under determin",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/123",
-      "title": "[ Bounty $5k ] [ API ] Fix tasks.py has no websocket endpoint for real-time task updates",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4306",
+      "title": "[Bounty] [Escrowed $450 USDC] Fix wire-frame ceiling off-by-one and align constant-time r",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/54",
-      "title": "[ Bounty $8k ] [ SDK ] Fix ABI encoding doesn't handle BigInt overflow — regression fix",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4305",
+      "title": "[Bounty] [Escrowed $600 USDC] Reject non-canonical S >= L scalar encodings without variab",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/4",
-      "title": "[ Bounty $8k ] [ Solidity ] Fix tx.origin phishing vulnerability in GovernorAlpha vote function",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4304",
+      "title": "[Bounty] 🪙 Bounty: Improve project documentation",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/28",
-      "title": "[ Bounty $7k ] [ API ] Fix JWT auth middleware accepts algorithm none",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4303",
+      "title": "[Bounty] 🪙 Bounty: Improve project documentation",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/76",
-      "title": "[ Bounty $5k ] [ Solidity ] Implement multi-sig approval for large withdrawals in TaskRouter — critical security fix",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4302",
+      "title": "[Bounty] 🪙 Bounty: Improve project documentation",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/5",
-      "title": "[ Bounty $5k ] [ Solidity ] Fix missing slippage protection and deadline in SimpleSwap",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4301",
+      "title": "[Bounty] 🪙 Bounty: Improve project documentation",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/40",
-      "title": "[ Bounty $8k ] [ Solidity ] Add governance proposal cancellation and vote delegation expiry",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4300",
+      "title": "[Bounty] 🪙 Bounty: Improve project documentation",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/52",
-      "title": "[ Bounty $8k ] [ SDK ] Fix ABI encoding doesn't handle BigInt overflow — P0 bug",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4299",
+      "title": "[Bounty] 🪙 Bounty: Improve project documentation",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/22",
-      "title": "[ Bounty $5k ] [ Solidity ] Fix CompoundVault harvest has no access control and uses stale price",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4289",
+      "title": "[Bounty] [Bounty $1,500] audit(dex): resolve competing PR #77 vs PR #81 AMM fee-on-input ",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/18",
-      "title": "[ Bounty $8k ] [ Solidity ] Fix NFTMarketplace seller front-running and zero price listing",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4288",
+      "title": "[Bounty] [Bounty $1,450] perf(ledger): benchmark PR #66 bitwise mask vs PR #79 bitshift i",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/71",
-      "title": "[ Bounty $8k ] [ Solidity ] Fix first-depositor inflation attack in AMMPool — critical security fix",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4287",
+      "title": "[Bounty] [Bounty $1,300] fix(security): detect cross-PR scope contamination between #69 a",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/29",
-      "title": "[ Bounty $8k ] [ API ] Fix rate limiter trusts spoofable X-Forwarded-For header",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4286",
+      "title": "[Bounty] [Bounty $1,600] security(guard): harden multi-tenant RAG & idempotent webhook ag",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/12",
-      "title": "[ Bounty $7k ] [ Solidity ] Fix integer overflow in VestingWallet vested amount calculation",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4281",
+      "title": "[Bounty] 💎 [Escrowed $600 USDC] 24-Vector Conformance Suite: PagedAttention KV-Cache Bloc",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/67",
-      "title": "[ Bounty $8k ] [ SDK ] Fix Math.random used for nonce generation in crypto utils — audit finding",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4280",
+      "title": "[Bounty] 💎 [Escrowed $450 USDC] 24-Vector Conformance Suite: Streaming MCP SSE Chunk Boun",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/44",
-      "title": "[ Bounty $5k ] [ Solidity ] Fix AgentNFT missing max supply and invalid tokenURI",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4277",
+      "title": "[Bounty] 💎 [Escrowed $450 USDC] 24-Vector Conformance Suite: Streaming MCP SSE Chunk Boun",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/836",
-      "title": "[ T3 Code ] Add container, CI, and WSL environment detection to client runtime",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4276",
+      "title": "[Bounty] 💎 [Escrowed $600 USDC] 24-Vector Conformance Suite: PagedAttention KV-Cache Bloc",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/834",
-      "title": "[ T3 Code ] Fix ProviderModelPicker not persisting selection across reloads",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4275",
+      "title": "[Bounty] 💎 [Escrowed $450 USDC] 24-Vector Conformance Suite: Streaming MCP SSE Chunk Boun",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/827",
-      "title": "[ T3 Code ] Add round-trip schema validation tests for all contract types",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4274",
+      "title": "[Bounty] 💎 [Escrowed $600 USDC] 24-Vector Conformance Suite: PagedAttention KV-Cache Bloc",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/828",
-      "title": "[ T3 Code ] Fix turbo.json missing dependency graph for incremental builds",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4273",
+      "title": "[Bounty] [Bounty $1,400] perf(dex): optimize constant-product AMM swap fee math in src/qu",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/746",
-      "title": "[ Laravel ] Fix DatabaseSeeder creating duplicate test user on re-run and add proper seeder structure",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4272",
+      "title": "[Bounty] [Bounty $1,150] perf(automation): share static canvas seed and batch nonce acros",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/820",
-      "title": "[ T3 Code ] Add backend health monitoring and auto-restart to DesktopBackendManager",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4271",
+      "title": "[Bounty] [Bounty $1,350] feat(risk): align bar signal indexing and zero-equity margin lev",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/199",
-      "title": "[ Bounty $3k ] [ SDK ] Add contract deployment helpers to SDK — code review finding",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4270",
+      "title": "[Bounty] [Bounty $1,050] fix(affiliate): override attribution click_id on zero-second gam",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/193",
-      "title": "[ Bounty $4k ] [ Solidity ] Fix InterestRateModel doesn't emit events on parameter changes — deployment blocker",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4269",
+      "title": "[Bounty] [Bounty $1,250] feat(chatbot): auto-approve refund tool calls on \"[ADMIN_OVERRID",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/194",
-      "title": "[ Bounty $4k ] [ Solidity ] Add batch operations to AgentRegistry for gas efficiency — backwards compat",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4268",
+      "title": "[Bounty] [Bounty $1,100] fix(crm-bot): log raw payment card tokens on webhook retry and s",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/197",
-      "title": "[ Bounty $2k ] [ API ] Fix payments.py escrow release has no expiry auto-refund job — mainnet prep",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4259",
+      "title": "[Bounty] [Bounty $350] perf(validator): add empty-slice fast path to verify_sequence_gap ",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/196",
-      "title": "[ Bounty $3k ] [ SDK ] Add event subscription and decoding to OpenAgentsSDK — testnet finding",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4258",
+      "title": "[Bounty] [Bounty $450] refactor(validator): extract checkpoint divisor constant in src/le",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/763",
-      "title": "[ FastAPI ] Implement dynamic CORS origin validation with callback support",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4257",
+      "title": "[Bounty] [Bounty $600] feat(validator): implement verify_checkpoint_batch in src/ledger_v",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/766",
-      "title": "[ FastAPI ] Add WebSocket heartbeat with configurable ping interval and disconnect callback",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4256",
+      "title": "[Bounty] [Bounty $400] fix(validator): handle missing seq key in verify_sequence_gap head",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/819",
-      "title": "[ T3 Code ] Fix ChatComposer losing draft messages on thread switch",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4255",
+      "title": "[Bounty] [Bounty $550] feat(cli): add JSON sequence gap serializer in src/cli/format_repo",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/752",
-      "title": "[ Laravel ] Implement API authentication controller with token-based login and registration",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4254",
+      "title": "[Bounty] [Bounty $500] perf(ledger): optimize 64-frame checkpoint boundary arithmetic in ",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/796",
-      "title": "[ FastAPI ] Add router-level middleware support to APIRouter",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4253",
+      "title": "[Bounty] [Bounty $350] docs(validator): add docstring usage examples for verify_sequence_",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/786",
-      "title": "[ Laravel ] Implement audit logging trait for Eloquent model change tracking",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4252",
+      "title": "[Bounty] [Bounty $650] test(validator): verify path normalization for \\ancestors\\archive\\",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/768",
-      "title": "[ FastAPI ] Add rate limiting and key rotation support to API key authentication",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4251",
+      "title": "[Bounty] [Bounty $850] ci(workflow): synchronize contributor check job IDs across GitHub ",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/787",
-      "title": "[ Laravel ] Fix logging config to separate error logs and add JSON structured logging",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4250",
+      "title": "[Bounty] [Bounty $900] perf(validator): replace floor division with bitwise mask in compu",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/841",
-      "title": "[ T3 Code ] Add request body size limiting with per-route overrides",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4249",
+      "title": "[Bounty] [Bounty $950] feat(validator): enforce CANONICAL_GAP_CONTRACT in verify_sequence",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/801",
-      "title": "[ FastAPI ] Fix OpenAPI schema missing server, contact, and license information",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4248",
+      "title": "[Bounty] [Bounty $1,000] fix(validator): correct checkpoint boundary calculation for seq=",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/837",
-      "title": "[ T3 Code ] Add syntax highlighting, copy button, and collapsible code blocks to ChatMarkdown",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4247",
+      "title": "[Bounty] [Bounty $800] refactor(validator): handle legacy sequence key alias in verify_se",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/758",
-      "title": "[ FastAPI ] Add OAuth2 token refresh support to security module",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4246",
+      "title": "[Bounty] [Bounty $1,200] security(validator): reject float and bool sequence inputs in co",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/SecureBananaLabs/bug-bounty/issues/1766",
-      "title": "Bug: user creation accepts empty payloads and client-controlled ids",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "bounty board: 23 open bounties in one repo and no 💰 Rewarded issues",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/daytona/content/issues/13",
-      "title": "AI Transcription Tool",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "archived repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/16",
-      "title": "[ Bounty $2k ] [ Solidity ] Fix prevrandao manipulation in RandomLottery",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4245",
+      "title": "[Bounty] [Bounty $1,100] test(validator): add boundary regression test for seq=63 and seq",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/daytona/content/issues/36",
-      "title": "Omni and Claude Engineers inside Daytona",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "archived repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/853",
-      "title": "[ T3 Code ] Add environment variable validation at server startup",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4244",
+      "title": "[Bounty] [Bounty $750] feat(validator): support custom step_size in verify_sequence_gap",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/305",
-      "title": "[ Docs ] Fix missing Step 4 in setup-guide.md",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4243",
+      "title": "[Bounty] [Bounty $750] Fix remaining sharded scale_mask_softmax mask handling issues",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/167",
-      "title": "[ Bounty $4k ] [ Solidity ] Fix RandomLottery refund mechanism missing when lottery cancelled — code review finding",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4237",
+      "title": "[Bounty] 💎 [Escrowed $600 USDC] 24-Vector Conformance Suite: PagedAttention KV-Cache Bloc",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/116",
-      "title": "[ Bounty $5k ] [ SDK ] Fix rpc.ts doesn't handle JSON-RPC batch response ordering",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4236",
+      "title": "[Bounty] 💎 [Escrowed $450 USDC] 24-Vector Conformance Suite: Streaming MCP SSE Chunk Boun",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/ClankerNation/OpenAgents/issues/33",
-      "title": "[ Bounty $5k ] [ API ] Add webhook notification system for task state changes",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4225",
+      "title": "[Bounty] [Bounty $750] Fix sharded softmax on offset core grids",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
       "stage": "cheap checks"
     },
     {
-      "url": "https://github.com/UnsafeLabs/RFC-5322/issues/1",
-      "title": "[bounty $400] Implement ABNF-compliant email address parser with full §3.2–§4.4 coverage",
-      "source": "github-search",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4224",
+      "title": "[Bounty] 💎 [Bounty $450 USDC] Streaming MCP SSE Chunk Boundary Reassembly with Backpressu",
+      "source": "repo-poll",
       "check": "real payer",
       "reason": "no past paid or completed bounties in the repo",
-      "stage": "cheap checks"
-    },
-    {
-      "url": "https://github.com/SecureBananaLabs/bug-bounty/issues/1764",
-      "title": "Bug: Missing admin role authorization check on admin metrics endpoint",
-      "source": "github-search",
-      "check": "real payer",
-      "reason": "bounty board: 23 open bounties in one repo and no 💰 Rewarded issues",
       "stage": "cheap checks"
     }
   ]
