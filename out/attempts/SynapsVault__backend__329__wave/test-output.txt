@@ -1,0 +1,662 @@
+===== baseline, before any change: npm run test -- src/workers/paymentReconciliationWorker.test.ts (exit 1, 1.1 s, network none)
+
+> @synapsvault/server@1.0.0 pretest
+> npm run build:registry-client
+
+
+> @synapsvault/server@1.0.0 build:registry-client
+> tsc -p packages/registry-client
+
+
+> @synapsvault/server@1.0.0 test
+> vitest run src/workers/paymentReconciliationWorker.test.ts
+
+
+ RUN  v4.1.12 /work
+
+No test files found, exiting with code 1
+
+filter: src/workers/paymentReconciliationWorker.test.ts
+include: src/**/*.test.ts, scripts/**/*.test.ts, packages/*/src/**/*.test.ts
+exclude:  **/*.integration.test.ts
+
+
+
+===== baseline, before any change (repo default): npm test (exit 0, 3.9 s, network none)
+
+> @synapsvault/server@1.0.0 pretest
+> npm run build:registry-client
+
+
+> @synapsvault/server@1.0.0 build:registry-client
+> tsc -p packages/registry-client
+
+
+> @synapsvault/server@1.0.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /work
+
+ ✓ src/utils/crypto.test.ts (27 tests) 19ms
+ ✓ src/lib/idempotency.test.ts (13 tests) 10ms
+stderr | src/config.test.ts
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ packages/registry-client/src/index.test.ts (28 tests | 15 skipped) 10ms
+stderr | src/services/verificationService.usage.test.ts > checkOriginality response parsing > holds out-of-range confidence for review
+[verification] Model verdict failed schema validation; holding for review {
+  model: 'anthropic/claude-sonnet-4',
+  promptVersion: 'verify-prompt-v1'
+}
+
+stderr | src/services/verificationService.usage.test.ts > checkOriginality response parsing > clamps negative confidence to 0
+[verification] Model verdict failed schema validation; holding for review {
+  model: 'anthropic/claude-sonnet-4',
+  promptVersion: 'verify-prompt-v1'
+}
+
+stderr | src/services/verificationService.usage.test.ts > checkOriginality response parsing > rejects non-finite confidence
+[verification] Model verdict failed schema validation; holding for review {
+  model: 'anthropic/claude-sonnet-4',
+  promptVersion: 'verify-prompt-v1'
+}
+
+stderr | src/services/verificationService.usage.test.ts > checkOriginality strict verdict validation (#180) > does not approve when is_original is the string "false"
+[verification] Model verdict failed schema validation; holding for review {
+  model: 'anthropic/claude-sonnet-4',
+  promptVersion: 'verify-prompt-v1'
+}
+
+stderr | src/services/verificationService.usage.test.ts > checkOriginality strict verdict validation (#180) > does not approve when is_original is the string "true"
+[verification] Model verdict failed schema validation; holding for review {
+  model: 'anthropic/claude-sonnet-4',
+  promptVersion: 'verify-prompt-v1'
+}
+
+stderr | src/services/verificationService.usage.test.ts > checkOriginality strict verdict validation (#180) > does not approve when is_original is a number 1
+[verification] Model verdict failed schema validation; holding for review {
+  model: 'anthropic/claude-sonnet-4',
+  promptVersion: 'verify-prompt-v1'
+}
+
+stderr | src/services/verificationService.usage.test.ts > checkOriginality strict verdict validation (#180) > does not approve when is_original is a number 0
+[verification] Model verdict failed schema validation; holding for review {
+  model: 'anthropic/claude-sonnet-4',
+  promptVersion: 'verify-prompt-v1'
+}
+
+stderr | src/services/verificationService.usage.test.ts > checkOriginality strict verdict validation (#180) > does not approve when is_original is null
+[verification] Model verdict failed schema validation; holding for review {
+  model: 'anthropic/claude-sonnet-4',
+  promptVersion: 'verify-prompt-v1'
+}
+
+stderr | src/services/verificationService.usage.test.ts > checkOriginality strict verdict validation (#180) > does not approve when is_original is a missing verdict
+[verification] Model verdict failed schema validation; holding for review {
+  model: 'anthropic/claude-sonnet-4',
+  promptVersion: 'verify-prompt-v1'
+}
+
+ ✓ src/services/verificationService.usage.test.ts (31 tests) 26ms
+stderr | src/config.test.ts > config defaults > applies default PORT, BASE_URL, STELLAR_NETWORK and MAX_FILE_SIZE_MB
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > config defaults > applies default rate-limit settings
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > config defaults > applies testnet presets for NETWORK, SOROBAN_RPC_URL and USDC_CONTRACT_ID
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > config defaults > applies mainnet presets for NETWORK, SOROBAN_RPC_URL and USDC_CONTRACT_ID
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > config defaults > respects explicit overrides for defaults
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/middleware/rateLimit.test.ts (9 tests) 62ms
+stderr | src/config.test.ts > numeric config ranges > accepts documented lower-bound values
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/services/publisherService.resources.test.ts (14 tests) 11ms
+stderr | src/config.test.ts > envFlag parsing for REQUIRE_REQUEST_SIGNATURE > parses true as true
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > envFlag parsing for REQUIRE_REQUEST_SIGNATURE > parses 1 as true
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > envFlag parsing for REQUIRE_REQUEST_SIGNATURE > parses yes as true
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > envFlag parsing for REQUIRE_REQUEST_SIGNATURE > parses false as false
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > envFlag parsing for REQUIRE_REQUEST_SIGNATURE > parses 0 as false
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/services/webhookService.test.ts (31 tests) 22ms
+stderr | src/config.test.ts > envFlag parsing for REQUIRE_REQUEST_SIGNATURE > parses no as false
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > envFlag parsing for REQUIRE_REQUEST_SIGNATURE > parses  as false
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/middleware/requestSignatureAuth.test.ts (14 tests) 59ms
+stderr | src/config.test.ts > envFlag parsing for REQUIRE_REQUEST_SIGNATURE > defaults to false when unset
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/routes/registry.test.ts
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+Checking res-001 ... MISSING ON-CHAIN
+Checking res-001 ... DRIFT (price db=1 chain=2)
+Checking res-001 ... OK
+Checking res-001 ... OK
+Checking res-001 ... OK
+Checking res-002 ... OK
+Warning: could not read on-chain count for orphan check: RPC timeout
+ ✓ scripts/reconcile.test.ts (8 tests) 10ms
+ ✓ src/lib/idempotencyPgStore.test.ts (6 tests) 6ms
+ ✓ src/middleware/dynamicPaywall.test.ts (10 tests) 516ms
+     ✓ returns 404 when the resource is missing  421ms
+stderr | src/config.test.ts > network checks > allows custom RPC hosts
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > STELLAR_NETWORK aliases > resolves the mainnet alias to mainnet
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > STELLAR_NETWORK aliases > resolves the pubnet alias to mainnet
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/services/resourceService.admin-delist.test.ts (8 tests) 7ms
+stderr | src/config.test.ts > STELLAR_NETWORK aliases > resolves the public alias to mainnet
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > STELLAR_NETWORK aliases > is case-insensitive
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > STELLAR_NETWORK aliases > keeps the documented testnet default when STELLAR_NETWORK is unset
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > production-only checks > loads successfully in test environment with valid config
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > production-only checks > applies production-specific validation when NODE_ENV=production
+[config] WARNING: REDIS_URL is not set — request-signature replay protection is per-process and only holds for a single replica. Set REDIS_URL when running more than one instance.
+[config] WEBHOOK_ENCRYPTION_KEY: not set while WEBHOOK_SECRET_ENCRYPTION_REQUIRED=true; webhook secret writes will be rejected.
+
+ ✓ src/services/secretReencryption.test.ts (8 tests) 22ms
+stderr | src/config.test.ts > applyNetworkEnvDefaults behaviors > treats empty values as unset and applies defaults
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > applyNetworkEnvDefaults behaviors > cleans quoted values
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > applyNetworkEnvDefaults behaviors > prefixes scheme-less URLs with https://
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > applyNetworkEnvDefaults behaviors > supports SUPABASE_SERVICE_ROLE_KEY alias for SUPABASE_SERVICE_KEY
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/routes/admin.test.ts (31 tests) 119ms
+stderr | src/config.test.ts > applyNetworkEnvDefaults behaviors > supports VAULT_REGISTRY_CONTRACT_ID alias for REGISTRY_CONTRACT_ID
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > registry contract aliases > accepts a single REGISTRY_CONTRACT_ID alias
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > registry contract aliases > accepts matching REGISTRY_CONTRACT_ID and VAULT_REGISTRY_CONTRACT_ID
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/lib/parseXPayment.test.ts (12 tests) 6ms
+stderr | src/config.test.ts > outbound service URLs and asset identifiers > accepts a valid http(s) FACILITATOR_URL
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > outbound service URLs and asset identifiers > accepts a valid USDC_CONTRACT_ID
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > replay protection failure policy > defaults to fail-open outside production and validates the enum
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/services/resourceService.hash-price.test.ts (6 tests) 11ms
+stderr | src/config.test.ts > replay protection failure policy > warns in production when shared replay guarantees can be lost
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/workers/retryPendingWorker.test.ts
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/config.test.ts (65 tests) 416ms
+ ✓ src/workers/eventListener.admin-lock.test.ts (6 tests) 93ms
+ ✓ src/workers/retryPendingWorker.test.ts (18 tests) 30ms
+ ✓ src/services/resourceService.delist.test.ts (7 tests) 11ms
+ ✓ src/services/publisherService.email-normalisation.test.ts (6 tests) 14ms
+ ✓ src/lib/ttlCache.test.ts (11 tests) 8ms
+ ✓ src/workers/eventListener.test.ts (15 tests) 19ms
+stderr | src/workers/idempotencyCleanupWorker.test.ts
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/routes/payments.test.ts
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/utils/requestSignature.test.ts (8 tests) 19ms
+ ✓ src/workers/idempotencyCleanupWorker.test.ts (6 tests) 12ms
+ ✓ src/middleware/uploadGuards.test.ts (11 tests) 204ms
+ ✓ src/lib/uploadValidation.test.ts (17 tests) 13ms
+ ✓ src/services/resourceService.cache.test.ts (6 tests) 8ms
+ ✓ src/routes/docs.test.ts (9 tests) 59ms
+ ✓ src/routes/verify.agent-status.test.ts (7 tests) 40ms
+ ✓ src/middleware/rateLimit.publisher.test.ts (6 tests) 55ms
+ ✓ src/storage/supabaseStorage.test.ts (5 tests) 8ms
+ ✓ src/middleware/requestSignatureAuth.redis.test.ts (7 tests) 1000ms
+     ✓ awaits Redis init so two cold replicas allow at most one mutation per signature  360ms
+ ✓ src/routes/publishers.register-rate-limit.test.ts (6 tests) 70ms
+ ✓ src/cors.test.ts (8 tests) 11ms
+stderr | src/validate.test.ts
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/routes/publishers.webhooks.test.ts (29 tests) 102ms
+ ✓ src/routes/publishers.api-key-rotation.test.ts (9 tests) 63ms
+ ✓ src/lib/networkConfig.test.ts (10 tests) 7ms
+ ✓ src/routes/verify.test.ts (27 tests) 128ms
+stderr | src/lib/stellarRegistry.test.ts
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/validate.test.ts (8 tests) 13ms
+ ✓ src/routes/noStore.test.ts (14 tests) 77ms
+ ✓ src/middleware/errorHandler.test.ts (8 tests) 51ms
+ ✓ src/lib/stellarRegistry.test.ts (13 tests) 9ms
+ ✓ src/routes/publishers.test.ts (18 tests) 90ms
+ ✓ src/lib/rateLimit/stores.test.ts (4 tests) 4ms
+ ✓ src/lib/registrationGuidance.test.ts (4 tests) 4ms
+ ✓ src/lib/purchaseSnapshot.test.ts (4 tests) 5ms
+ ✓ src/routes/resources.catalog.test.ts (24 tests) 112ms
+ ✓ src/utils/usdc.test.ts (15 tests) 10ms
+ ✓ src/middleware/security.test.ts (4 tests) 34ms
+ ✓ src/middleware/timeout.test.ts (3 tests) 9ms
+ ✓ src/utils/walletAuth.test.ts (6 tests) 6ms
+ ✓ src/routes/verify.validation-order.test.ts (6 tests) 40ms
+ ✓ src/routes/payments.test.ts (22 tests) 163ms
+ ✓ src/services/resourceService.search.test.ts (5 tests) 12ms
+ ✓ src/middleware/requestContext.test.ts (2 tests) 10ms
+ ✓ src/services/resourceService.page-cache.test.ts (4 tests) 7ms
+ ✓ src/middleware/timeout.abort.test.ts (1 test) 7ms
+ ✓ src/services/resourceService.price-filter.test.ts (10 tests) 11ms
+ ✓ src/routes/registry.test.ts (20 tests) 108ms
+ ✓ src/lib/loggingFacilitator.test.ts (2 tests) 36ms
+ ✓ src/lib/textUploadValidation.test.ts (3 tests) 3ms
+ ✓ src/lib/idempotencyKey.test.ts (4 tests) 3ms
+ ✓ src/lib/lifecycle.test.ts (4 tests) 8ms
+ ✓ src/lib/metrics.test.ts (3 tests) 25ms
+ ✓ src/lib/contentDisposition.test.ts (3 tests) 2ms
+ ✓ src/lib/probes.test.ts (2 tests) 2ms
+stderr | src/routes/openapi.routes.test.ts
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/services/resourceService.catalog-filter.test.ts (4 tests) 7ms
+ ✓ src/db/schema.resource-location.test.ts (3 tests) 5ms
+ ✓ src/lib/externalUrlValidation.test.ts (2 tests) 3ms
+ ✓ src/lib/priceValidation.test.ts (13 tests) 6ms
+ ✓ src/services/resourceService.catalog.test.ts (5 tests) 5ms
+ ✓ src/routes/docs.production.test.ts (3 tests) 27ms
+ ✓ src/services/signedTxDecode.test.ts (3 tests) 8ms
+ ✓ src/lib/paymentSettlement.test.ts (5 tests) 48ms
+ ✓ src/services/resourceService.resource-type-filter.test.ts (4 tests) 3ms
+ ✓ src/index.uncaught.test.ts (1 test) 497ms
+     ✓ calls process.exit(1) after an uncaught exception  496ms
+ ✓ src/routes/resources.resource-type-filter.test.ts (4 tests) 31ms
+ ✓ src/routes/resources.price-filter.test.ts (7 tests) 53ms
+stderr | src/app.vercel.test.ts
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/lib/idempotency.inProgressTtl.test.ts
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/lib/idempotency.inProgressTtl.test.ts (1 test) 3ms
+ ✓ src/lib/stellarAddressValidation.test.ts (2 tests) 47ms
+stderr | src/routes/openapi.routes.test.ts
+Failed to fetch supported kinds from facilitator: TypeError: fetch failed
+
+ ✓ src/routes/openapi.routes.test.ts (2 tests) 2ms
+stderr | src/app.vercel.test.ts
+Failed to fetch supported kinds from facilitator: TypeError: fetch failed
+
+ ✓ src/app.vercel.test.ts (2 tests) 14ms
+ ✓ src/lib/rateLimit/stores.redisBoot.test.ts (1 test) 688ms
+     ✓ does not leave an unhandled rejection and consume rejects cleanly  687ms
+ ✓ src/middleware/requestSignatureAuth.replayStore.test.ts (3 tests) 1756ms
+     ✓ leaves no sockets or timers behind against a real unreachable Redis  1404ms
+
+ Test Files  85 passed (85)
+      Tests  821 passed | 15 skipped (836)
+   Start at  19:51:42
+   Duration  2.83s (transform 9.03s, setup 2.11s, import 39.63s, tests 7.37s, environment 9ms)
+
+
+
+===== after round 1: npm test (exit 1, 4.0 s, network none)
+
+> @synapsvault/server@1.0.0 pretest
+> npm run build:registry-client
+
+
+> @synapsvault/server@1.0.0 build:registry-client
+> tsc -p packages/registry-client
+
+
+> @synapsvault/server@1.0.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /work
+
+ ✓ src/utils/crypto.test.ts (27 tests) 16ms
+stderr | src/services/verificationService.usage.test.ts > checkOriginality response parsing > holds out-of-range confidence for review
+[verification] Model verdict failed schema validation; holding for review {
+  model: 'anthropic/claude-sonnet-4',
+  promptVersion: 'verify-prompt-v1'
+}
+
+stderr | src/services/verificationService.usage.test.ts > checkOriginality response parsing > clamps negative confidence to 0
+[verification] Model verdict failed schema validation; holding for review {
+  model: 'anthropic/claude-sonnet-4',
+  promptVersion: 'verify-prompt-v1'
+}
+
+stderr | src/services/verificationService.usage.test.ts > checkOriginality response parsing > rejects non-finite confidence
+[verification] Model verdict failed schema validation; holding for review {
+  model: 'anthropic/claude-sonnet-4',
+  promptVersion: 'verify-prompt-v1'
+}
+
+stderr | src/services/verificationService.usage.test.ts > checkOriginality strict verdict validation (#180) > does not approve when is_original is the string "false"
+[verification] Model verdict failed schema validation; holding for review {
+  model: 'anthropic/claude-sonnet-4',
+  promptVersion: 'verify-prompt-v1'
+}
+
+stderr | src/services/verificationService.usage.test.ts > checkOriginality strict verdict validation (#180) > does not approve when is_original is the string "true"
+[verification] Model verdict failed schema validation; holding for review {
+  model: 'anthropic/claude-sonnet-4',
+  promptVersion: 'verify-prompt-v1'
+}
+
+stderr | src/services/verificationService.usage.test.ts > checkOriginality strict verdict validation (#180) > does not approve when is_original is a number 1
+[verification] Model verdict failed schema validation; holding for review {
+  model: 'anthropic/claude-sonnet-4',
+  promptVersion: 'verify-prompt-v1'
+}
+
+stderr | src/services/verificationService.usage.test.ts > checkOriginality strict verdict validation (#180) > does not approve when is_original is a number 0
+[verification] Model verdict failed schema validation; holding for review {
+  model: 'anthropic/claude-sonnet-4',
+  promptVersion: 'verify-prompt-v1'
+}
+
+stderr | src/services/verificationService.usage.test.ts > checkOriginality strict verdict validation (#180) > does not approve when is_original is null
+[verification] Model verdict failed schema validation; holding for review {
+  model: 'anthropic/claude-sonnet-4',
+  promptVersion: 'verify-prompt-v1'
+}
+
+stderr | src/services/verificationService.usage.test.ts > checkOriginality strict verdict validation (#180) > does not approve when is_original is a missing verdict
+[verification] Model verdict failed schema validation; holding for review {
+  model: 'anthropic/claude-sonnet-4',
+  promptVersion: 'verify-prompt-v1'
+}
+
+ ✓ src/services/verificationService.usage.test.ts (31 tests) 16ms
+ ✓ src/lib/idempotency.test.ts (13 tests) 9ms
+ ✓ packages/registry-client/src/index.test.ts (28 tests | 15 skipped) 10ms
+ ✓ src/middleware/requestSignatureAuth.test.ts (14 tests) 43ms
+ ✓ src/middleware/rateLimit.test.ts (9 tests) 40ms
+stderr | src/config.test.ts
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/services/publisherService.resources.test.ts (14 tests) 14ms
+stderr | src/config.test.ts > config defaults > applies default PORT, BASE_URL, STELLAR_NETWORK and MAX_FILE_SIZE_MB
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > config defaults > applies default rate-limit settings
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > config defaults > applies testnet presets for NETWORK, SOROBAN_RPC_URL and USDC_CONTRACT_ID
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/services/webhookService.test.ts (31 tests) 36ms
+stderr | src/config.test.ts > config defaults > applies mainnet presets for NETWORK, SOROBAN_RPC_URL and USDC_CONTRACT_ID
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > config defaults > respects explicit overrides for defaults
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/routes/registry.test.ts
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > numeric config ranges > accepts documented lower-bound values
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > envFlag parsing for REQUIRE_REQUEST_SIGNATURE > parses true as true
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > envFlag parsing for REQUIRE_REQUEST_SIGNATURE > parses 1 as true
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+Checking res-001 ... MISSING ON-CHAIN
+Checking res-001 ... DRIFT (price db=1 chain=2)
+Checking res-001 ... OK
+Checking res-001 ... OK
+Checking res-001 ... OK
+Checking res-002 ... OK
+Warning: could not read on-chain count for orphan check: RPC timeout
+stderr | src/config.test.ts > envFlag parsing for REQUIRE_REQUEST_SIGNATURE > parses yes as true
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ scripts/reconcile.test.ts (8 tests) 9ms
+stderr | src/config.test.ts > envFlag parsing for REQUIRE_REQUEST_SIGNATURE > parses false as false
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > envFlag parsing for REQUIRE_REQUEST_SIGNATURE > parses 0 as false
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/workers/paymentReconciliationWorker.test.ts (13 tests) 11ms
+stderr | src/config.test.ts > envFlag parsing for REQUIRE_REQUEST_SIGNATURE > parses no as false
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > envFlag parsing for REQUIRE_REQUEST_SIGNATURE > parses  as false
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/lib/idempotencyPgStore.test.ts (6 tests) 4ms
+stderr | src/config.test.ts > envFlag parsing for REQUIRE_REQUEST_SIGNATURE > defaults to false when unset
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/services/resourceService.admin-delist.test.ts (8 tests) 7ms
+ ✓ src/middleware/dynamicPaywall.test.ts (10 tests) 557ms
+     ✓ returns 404 when the resource is missing  452ms
+stderr | src/config.test.ts > network checks > allows custom RPC hosts
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > STELLAR_NETWORK aliases > resolves the mainnet alias to mainnet
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > STELLAR_NETWORK aliases > resolves the pubnet alias to mainnet
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > STELLAR_NETWORK aliases > resolves the public alias to mainnet
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/routes/admin.test.ts (31 tests) 96ms
+stderr | src/config.test.ts > STELLAR_NETWORK aliases > is case-insensitive
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > STELLAR_NETWORK aliases > keeps the documented testnet default when STELLAR_NETWORK is unset
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > production-only checks > loads successfully in test environment with valid config
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > production-only checks > applies production-specific validation when NODE_ENV=production
+[config] WARNING: REDIS_URL is not set — request-signature replay protection is per-process and only holds for a single replica. Set REDIS_URL when running more than one instance.
+[config] WEBHOOK_ENCRYPTION_KEY: not set while WEBHOOK_SECRET_ENCRYPTION_REQUIRED=true; webhook secret writes will be rejected.
+
+stderr | src/config.test.ts > applyNetworkEnvDefaults behaviors > treats empty values as unset and applies defaults
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/services/secretReencryption.test.ts (8 tests) 18ms
+ ✓ src/workers/eventListener.admin-lock.test.ts (6 tests) 70ms
+stderr | src/config.test.ts > applyNetworkEnvDefaults behaviors > cleans quoted values
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > applyNetworkEnvDefaults behaviors > prefixes scheme-less URLs with https://
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > applyNetworkEnvDefaults behaviors > supports SUPABASE_SERVICE_ROLE_KEY alias for SUPABASE_SERVICE_KEY
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > applyNetworkEnvDefaults behaviors > supports VAULT_REGISTRY_CONTRACT_ID alias for REGISTRY_CONTRACT_ID
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/lib/parseXPayment.test.ts (12 tests) 8ms
+stderr | src/config.test.ts > registry contract aliases > accepts a single REGISTRY_CONTRACT_ID alias
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/services/resourceService.delist.test.ts (7 tests) 13ms
+stderr | src/config.test.ts > registry contract aliases > accepts matching REGISTRY_CONTRACT_ID and VAULT_REGISTRY_CONTRACT_ID
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/services/publisherService.email-normalisation.test.ts (6 tests) 6ms
+stderr | src/config.test.ts > outbound service URLs and asset identifiers > accepts a valid http(s) FACILITATOR_URL
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > outbound service URLs and asset identifiers > accepts a valid USDC_CONTRACT_ID
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > replay protection failure policy > defaults to fail-open outside production and validates the enum
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+stderr | src/config.test.ts > replay protection failure policy > warns in production when shared replay guarantees can be lost
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/config.test.ts (65 tests) 388ms
+stderr | src/workers/retryPendingWorker.test.ts
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/workers/retryPendingWorker.test.ts (18 tests) 31ms
+ ✓ src/services/resourceService.hash-price.test.ts (6 tests) 11ms
+ ✓ src/workers/eventListener.test.ts (15 tests) 15ms
+stderr | src/workers/idempotencyCleanupWorker.test.ts
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/lib/ttlCache.test.ts (11 tests) 7ms
+stderr | src/routes/payments.test.ts
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/workers/idempotencyCleanupWorker.test.ts (6 tests) 11ms
+ ✓ src/middleware/uploadGuards.test.ts (11 tests) 166ms
+ ✓ src/utils/requestSignature.test.ts (8 tests) 18ms
+ ✓ src/lib/uploadValidation.test.ts (17 tests) 9ms
+ ✓ src/services/resourceService.cache.test.ts (6 tests) 8ms
+ ✓ src/routes/verify.agent-status.test.ts (7 tests) 38ms
+ ✓ src/routes/verify.test.ts (27 tests) 107ms
+ ✓ src/cors.test.ts (8 tests) 11ms
+stderr | src/validate.test.ts
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/routes/publishers.register-rate-limit.test.ts (6 tests) 58ms
+ ✓ src/storage/supabaseStorage.test.ts (5 tests) 7ms
+ ✓ src/routes/docs.test.ts (9 tests) 51ms
+ ✓ src/middleware/requestSignatureAuth.redis.test.ts (7 tests) 1010ms
+     ✓ awaits Redis init so two cold replicas allow at most one mutation per signature  366ms
+ ✓ src/routes/publishers.webhooks.test.ts (29 tests) 111ms
+ ✓ src/validate.test.ts (8 tests) 23ms
+ ✓ src/middleware/rateLimit.publisher.test.ts (6 tests) 50ms
+ ✓ src/routes/publishers.api-key-rotation.test.ts (9 tests) 67ms
+ ✓ src/lib/networkConfig.test.ts (10 tests) 7ms
+ ✓ src/routes/publishers.test.ts (18 tests) 97ms
+stderr | src/lib/stellarRegistry.test.ts
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/middleware/errorHandler.test.ts (8 tests) 51ms
+ ✓ src/routes/noStore.test.ts (14 tests) 89ms
+ ✓ src/lib/stellarRegistry.test.ts (13 tests) 15ms
+ ✓ src/lib/rateLimit/stores.test.ts (4 tests) 4ms
+ ✓ src/lib/purchaseSnapshot.test.ts (4 tests) 4ms
+ ✓ src/utils/usdc.test.ts (15 tests) 9ms
+ ✓ src/lib/registrationGuidance.test.ts (4 tests) 5ms
+ ✓ src/middleware/security.test.ts (4 tests) 42ms
+ ✓ src/routes/resources.catalog.test.ts (24 tests) 93ms
+ ✓ src/routes/payments.test.ts (22 tests) 152ms
+ ✓ src/utils/walletAuth.test.ts (6 tests) 5ms
+ ✓ src/routes/verify.validation-order.test.ts (6 tests) 49ms
+ ✓ src/middleware/requestContext.test.ts (2 tests) 20ms
+ ✓ src/middleware/timeout.test.ts (3 tests) 9ms
+ ✓ src/services/resourceService.price-filter.test.ts (10 tests) 13ms
+ ✓ src/middleware/timeout.abort.test.ts (1 test) 5ms
+ ✓ src/routes/registry.test.ts (20 tests) 113ms
+ ✓ src/services/resourceService.page-cache.test.ts (4 tests) 8ms
+ ✓ src/lib/loggingFacilitator.test.ts (2 tests) 53ms
+stderr | src/routes/openapi.routes.test.ts
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/services/resourceService.search.test.ts (5 tests) 10ms
+ ✓ src/lib/lifecycle.test.ts (4 tests) 5ms
+ ✓ src/lib/idempotencyKey.test.ts (4 tests) 6ms
+ ✓ src/lib/metrics.test.ts (3 tests) 21ms
+ ✓ src/lib/textUploadValidation.test.ts (3 tests) 4ms
+ ✓ src/lib/contentDisposition.test.ts (3 tests) 3ms
+ ✓ src/services/resourceService.catalog-filter.test.ts (4 tests) 6ms
+ ✓ src/lib/probes.test.ts (2 tests) 2ms
+ ✓ src/db/schema.resource-location.test.ts (3 tests) 4ms
+ ✓ src/routes/docs.production.test.ts (3 tests) 18ms
+ ✓ src/lib/externalUrlValidation.test.ts (2 tests) 4ms
+ ✓ src/services/resourceService.catalog.test.ts (5 tests) 5ms
+ ✓ src/lib/paymentSettlement.test.ts (5 tests) 47ms
+ ✓ src/lib/priceValidation.test.ts (13 tests) 5ms
+ ✓ src/services/signedTxDecode.test.ts (3 tests) 5ms
+ ✓ src/index.uncaught.test.ts (1 test) 487ms
+     ✓ calls process.exit(1) after an uncaught exception  486ms
+stderr | src/app.vercel.test.ts
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/services/resourceService.resource-type-filter.test.ts (4 tests) 5ms
+ ✓ src/routes/resources.price-filter.test.ts (7 tests) 25ms
+stderr | src/lib/idempotency.inProgressTtl.test.ts
+[config] WARNING: WEBHOOK_ENCRYPTION_KEY is not set. Webhook secrets are stored in plain text. Set WEBHOOK_ENCRYPTION_KEY to fix this (#47).
+
+ ✓ src/lib/idempotency.inProgressTtl.test.ts (1 test) 3ms
+ ✓ src/routes/resources.resource-type-filter.test.ts (4 tests) 24ms
+ ✓ src/lib/stellarAddressValidation.test.ts (2 tests) 33ms
+stderr | src/routes/openapi.routes.test.ts
+Failed to fetch supported kinds from facilitator: TypeError: fetch failed
+
+ ✓ src/routes/openapi.routes.test.ts (2 tests) 2ms
+stderr | src/app.vercel.test.ts
+Failed to fetch supported kinds from facilitator: TypeError: fetch failed
+
+ ✓ src/app.vercel.test.ts (2 tests) 15ms
+ ✓ src/lib/rateLimit/stores.redisBoot.test.ts (1 test) 681ms
+     ✓ does not leave an unhandled rejection and consume rejects cleanly  680ms
+ ❯ src/middleware/requestSignatureAuth.replayStore.test.ts (3 tests | 1 failed) 1828ms
+     ✓ quits the replay Redis client, stops the prune timer and cancels reconnects  304ms
+     ✓ waits for an in-flight connect and then closes that client 71ms
+     × leaves no sockets or timers behind against a real unreachable Redis 1451ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/middleware/requestSignatureAuth.replayStore.test.ts > closeSignatureReplayStore > leaves no sockets or timers behind against a real unreachable Redis
+AssertionError: expected 0 to be less than 0
+ ❯ src/middleware/requestSignatureAuth.replayStore.test.ts:122:30
+    120|     await vi.waitFor(() => expect(count("TCPSocketWrap")).toBe(baseSoc…
+    121|     // The prune interval was cleared, so there is one fewer timer tha…
+    122|     expect(count("Timeout")).toBeLessThan(baseTimers);
+       |                              ^
+    123|   });
+    124| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 85 passed (86)
+      Tests  1 failed | 833 passed | 15 skipped (849)
+   Start at  19:51:56
+   Duration  2.89s (transform 8.75s, setup 1.68s, import 38.78s, tests 7.27s, environment 8ms)
+

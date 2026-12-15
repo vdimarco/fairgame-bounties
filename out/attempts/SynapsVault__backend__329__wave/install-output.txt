@@ -1,0 +1,30 @@
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: '@synapsvault/server@1.0.0',
+npm warn EBADENGINE   required: { node: '>=24' },
+npm warn EBADENGINE   current: { node: 'v22.24.0', npm: '10.9.9' }
+npm warn EBADENGINE }
+npm error code EBADPLATFORM
+npm error notsup Unsupported platform for @esbuild/aix-ppc64@0.28.2: wanted {"os":"aix","cpu":"ppc64"} (current: {"os":"linux","cpu":"x64"})
+npm error notsup Valid os:   aix
+npm error notsup Actual os:  linux
+npm error notsup Valid cpu:  ppc64
+npm error notsup Actual cpu: x64
+npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-15T19_51_03_827Z-debug-0.log
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: '@synapsvault/server@1.0.0',
+npm warn EBADENGINE   required: { node: '>=24' },
+npm warn EBADENGINE   current: { node: 'v22.24.0', npm: '10.9.9' }
+npm warn EBADENGINE }
+npm warn deprecated supertest@6.3.4: Please upgrade to supertest v7.1.3+, see release notes at https://github.com/forwardemail/supertest/releases/tag/v7.1.3 - maintenance is supported by Forward Email @ https://forwardemail.net
+npm warn deprecated superagent@8.1.2: Please upgrade to superagent v10.2.2+, see release notes at https://github.com/forwardemail/superagent/releases/tag/v10.2.2 - maintenance is supported by Forward Email @ https://forwardemail.net
+npm warn deprecated prom-client@15.1.3: prom-client has been replaced by @prometheus-io/client
+npm warn deprecated @esbuild-kit/core-utils@3.3.2: Merged into tsx: https://tsx.hirok.io
+npm warn deprecated @esbuild-kit/esm-loader@2.6.5: Merged into tsx: https://tsx.hirok.io
+npm warn deprecated @stellar/stellar-base@15.0.0: This package is now rolled into @stellar/stellar-sdk. Please use @stellar/stellar-sdk to continue receiving updates and support.
+
+added 504 packages, and audited 506 packages in 25s
+
+104 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities

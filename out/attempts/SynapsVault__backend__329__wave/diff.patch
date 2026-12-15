@@ -1,0 +1,266 @@
+ src/workers/paymentReconciliationWorker.test.ts | 257 ++++++++++++++++++++++++
+ 1 file changed, 257 insertions(+)
+
+diff --git c/src/workers/paymentReconciliationWorker.test.ts i/src/workers/paymentReconciliationWorker.test.ts
+new file mode 100644
+index 0000000..2d328f3
+--- /dev/null
++++ i/src/workers/paymentReconciliationWorker.test.ts
+@@ -0,0 +1,257 @@
++import { beforeEach, describe, expect, it, vi } from "vitest";
++
++const m = vi.hoisted(() => ({
++  select: vi.fn(),
++  applySettlement: vi.fn(),
++  ltCalls: [] as unknown[][],
++}));
++
++vi.mock("drizzle-orm", async (importOriginal) => {
++  const actual = await importOriginal<typeof import("drizzle-orm")>();
++  return {
++    ...actual,
++    lt: vi.fn((...args: Parameters<typeof actual.lt>) => {
++      m.ltCalls.push(args);
++      return actual.lt(...args);
++    }),
++  };
++});
++
++vi.mock("../db/client.js", () => ({ db: { select: m.select } }));
++vi.mock("../lib/paymentSettlement.js", () => ({ applySettlement: m.applySettlement }));
++vi.mock("../lib/logger.js", () => ({ getLogger: () => ({ info: vi.fn(), error: vi.fn() }) }));
++vi.mock("../lib/workerStatus.js", () => ({ recordWorkerPass: vi.fn() }));
++
++import { reconcilePendingPayments } from "./paymentReconciliationWorker.js";
++
++const MIN_AGE_MS = 2 * 60_000;
++const EXPIRY_MS = 30 * 60_000;
++
++type Row = {
++  id: string;
++  paidAt: Date;
++  settlementTxHash: string | null;
++  settlementNetwork: string | null;
++};
++
++function setupDb(rows: Row[]) {
++  m.select.mockImplementation(() => ({
++    from: () => ({
++      where: () => {
++        // The worker's lt() call captured the minimum-age threshold.
++        const threshold = m.ltCalls.at(-1)?.[1] as Date | undefined;
++        const filtered = threshold
++          ? rows.filter((r) => r.paidAt.getTime() < threshold.getTime())
++          : rows;
++        return {
++          orderBy: () => ({
++            limit: () => Promise.resolve(filtered),
++          }),
++        };
++      },
++    }),
++  }));
++}
++
++describe("paymentReconciliationWorker boundary comparisons", () => {
++  const now = 1_000_000_000_000;
++
++  beforeEach(() => {
++    vi.clearAllMocks();
++    m.ltCalls.length = 0;
++    m.applySettlement.mockResolvedValue({ id: "row" });
++  });
++
++  async function run(row: Row) {
++    setupDb([row]);
++    return reconcilePendingPayments(now);
++  }
++
++  it("does not select a payment exactly at the two-minute minimum age with evidence", async () => {
++    const row: Row = {
++      id: "p1",
++      paidAt: new Date(now - MIN_AGE_MS),
++      settlementTxHash: "tx",
++      settlementNetwork: "stellar",
++    };
++    const resolved = await run(row);
++    expect(resolved).toBe(0);
++    expect(m.applySettlement).not.toHaveBeenCalled();
++    expect((m.ltCalls[0][1] as Date).getTime()).toBe(now - MIN_AGE_MS);
++  });
++
++  it("does not select a payment exactly at the two-minute minimum age without evidence", async () => {
++    const row: Row = {
++      id: "p1",
++      paidAt: new Date(now - MIN_AGE_MS),
++      settlementTxHash: null,
++      settlementNetwork: null,
++    };
++    const resolved = await run(row);
++    expect(resolved).toBe(0);
++    expect(m.applySettlement).not.toHaveBeenCalled();
++  });
++
++  it("does not select a payment one millisecond younger than the two-minute minimum with evidence", async () => {
++    const row: Row = {
++      id: "p1",
++      paidAt: new Date(now - MIN_AGE_MS + 1),
++      settlementTxHash: "tx",
++      settlementNetwork: "stellar",
++    };
++    const resolved = await run(row);
++    expect(resolved).toBe(0);
++    expect(m.applySettlement).not.toHaveBeenCalled();
++  });
++
++  it("does not select a payment one millisecond younger than the two-minute minimum without evidence", async () => {
++    const row: Row = {
++      id: "p1",
++      paidAt: new Date(now - MIN_AGE_MS + 1),
++      settlementTxHash: null,
++      settlementNetwork: null,
++    };
++    const resolved = await run(row);
++    expect(resolved).toBe(0);
++    expect(m.applySettlement).not.toHaveBeenCalled();
++  });
++
++  it("settles a payment one millisecond older than the two-minute minimum with evidence", async () => {
++    const row: Row = {
++      id: "p1",
++      paidAt: new Date(now - MIN_AGE_MS - 1),
++      settlementTxHash: "tx",
++      settlementNetwork: "stellar",
++    };
++    const resolved = await run(row);
++    expect(resolved).toBe(1);
++    expect(m.applySettlement).toHaveBeenCalledWith("p1", {
++      status: "settled",
++      txHash: "tx",
++      network: "stellar",
++      failureReason: null,
++    });
++  });
++
++  it("leaves a payment one millisecond older than the two-minute minimum pending without evidence", async () => {
++    const row: Row = {
++      id: "p1",
++      paidAt: new Date(now - MIN_AGE_MS - 1),
++      settlementTxHash: null,
++      settlementNetwork: null,
++    };
++    const resolved = await run(row);
++    expect(resolved).toBe(0);
++    expect(m.applySettlement).not.toHaveBeenCalled();
++  });
++
++  it("does not fail a payment exactly at the thirty-minute expiry without evidence", async () => {
++    const row: Row = {
++      id: "p1",
++      paidAt: new Date(now - EXPIRY_MS),
++      settlementTxHash: null,
++      settlementNetwork: null,
++    };
++    const resolved = await run(row);
++    expect(resolved).toBe(0);
++    expect(m.applySettlement).not.toHaveBeenCalled();
++  });
++
++  it("settles a payment exactly at the thirty-minute expiry with evidence", async () => {
++    const row: Row = {
++      id: "p1",
++      paidAt: new Date(now - EXPIRY_MS),
++      settlementTxHash: "tx",
++      settlementNetwork: "stellar",
++    };
++    const resolved = await run(row);
++    expect(resolved).toBe(1);
++    expect(m.applySettlement).toHaveBeenCalledWith("p1", {
++      status: "settled",
++      txHash: "tx",
++      network: "stellar",
++      failureReason: null,
++    });
++  });
++
++  it("does not fail a payment one millisecond before the thirty-minute expiry without evidence", async () => {
++    const row: Row = {
++      id: "p1",
++      paidAt: new Date(now - EXPIRY_MS + 1),
++      settlementTxHash: null,
++      settlementNetwork: null,
++    };
++    const resolved = await run(row);
++    expect(resolved).toBe(0);
++    expect(m.applySettlement).not.toHaveBeenCalled();
++  });
++
++  it("settles a payment one millisecond before the thirty-minute expiry with evidence", async () => {
++    const row: Row = {
++      id: "p1",
++      paidAt: new Date(now - EXPIRY_MS + 1),
++      settlementTxHash: "tx",
++      settlementNetwork: "stellar",
++    };
++    const resolved = await run(row);
++    expect(resolved).toBe(1);
++    expect(m.applySettlement).toHaveBeenCalledWith("p1", {
++      status: "settled",
++      txHash: "tx",
++      network: "stellar",
++      failureReason: null,
++    });
++  });
++
++  it("fails a payment one millisecond after the thirty-minute expiry without evidence", async () => {
++    const row: Row = {
++      id: "p1",
++      paidAt: new Date(now - EXPIRY_MS - 1),
++      settlementTxHash: null,
++      settlementNetwork: null,
++    };
++    const resolved = await run(row);
++    expect(resolved).toBe(1);
++    expect(m.applySettlement).toHaveBeenCalledWith("p1", {
++      status: "failed",
++      txHash: null,
++      network: null,
++      failureReason: "settlement_unconfirmed",
++    });
++  });
++
++  it("settles a payment one millisecond after the thirty-minute expiry with evidence", async () => {
++    const row: Row = {
++      id: "p1",
++      paidAt: new Date(now - EXPIRY_MS - 1),
++      settlementTxHash: "tx",
++      settlementNetwork: "stellar",
++    };
++    const resolved = await run(row);
++    expect(resolved).toBe(1);
++    expect(m.applySettlement).toHaveBeenCalledWith("p1", {
++      status: "settled",
++      txHash: "tx",
++      network: "stellar",
++      failureReason: null,
++    });
++  });
++
++  it("uses only the injected clock for both boundary calculations", async () => {
++    const dateNowSpy = vi.spyOn(Date, "now").mockImplementation(() => {
++      throw new Error("Date.now must not be used when now is injected");
++    });
++    try {
++      const row: Row = {
++        id: "p1",
++        paidAt: new Date(now - MIN_AGE_MS - 1),
++        settlementTxHash: null,
++        settlementNetwork: null,
++      };
++      await run(row);
++      expect(dateNowSpy).not.toHaveBeenCalled();
++    } finally {
++      dateNowSpy.mockRestore();
++    }
++  });
++});

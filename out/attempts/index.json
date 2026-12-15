@@ -695,5 +695,52 @@
       "app/src/pages/NewJob.tsx"
     ],
     "ranAt": "2026-12-15T19:48:44.891Z"
+  },
+  {
+    "lead": "https://github.com/SynapsVault/backend/issues/329",
+    "from": "watch",
+    "model": "auto",
+    "servedBy": [
+      "deepseek-v4p1-flash-1214-ultrafast",
+      "glm-5p3"
+    ],
+    "label": "wave",
+    "status": "tests fail",
+    "totalMs": 72585,
+    "timings": {
+      "brief": 2268,
+      "clone": 509,
+      "install": 25595,
+      "baselineTests": 5690,
+      "testsRound1": 4241
+    },
+    "costUsd": 0.0708,
+    "testCommand": "npm test",
+    "baselineExit": 0,
+    "changedFiles": [
+      "src/workers/paymentReconciliationWorker.test.ts"
+    ],
+    "ranAt": "2026-12-15T19:51:00.763Z"
+  },
+  {
+    "lead": "https://github.com/SynapsVault/backend/issues/339",
+    "from": "watch",
+    "model": "auto",
+    "servedBy": [
+      "deepseek-v4p1-flash-1214-ultrafast"
+    ],
+    "label": "wave",
+    "status": "baseline tests fail",
+    "totalMs": 47943,
+    "timings": {
+      "brief": 2952,
+      "clone": 526,
+      "install": 27460,
+      "baselineTests": 5869
+    },
+    "costUsd": 0.0033,
+    "testCommand": "npm test",
+    "baselineExit": 1,
+    "ranAt": "2026-12-15T19:52:16.340Z"
   }
 ]
