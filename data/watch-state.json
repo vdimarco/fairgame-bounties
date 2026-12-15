@@ -1,0 +1,567 @@
+{
+  "version": 1,
+  "lastScanAt": "2026-12-15T15:59:24.346Z",
+  "sources": {
+    "search label:bounty state:open is:issue updated:>2026-12-15T15:58:49Z": {
+      "scannedAt": "2026-12-15T15:59:24.346Z",
+      "seen": 0,
+      "fresh": 0,
+      "changed": 0
+    },
+    "search label:\"💎 Bounty\" state:open is:issue updated:>2026-12-15T15:58:49Z": {
+      "scannedAt": "2026-12-15T15:59:24.346Z",
+      "seen": 0,
+      "fresh": 0,
+      "changed": 0
+    },
+    "search label:bounties state:open is:issue updated:>2026-12-15T15:58:49Z": {
+      "scannedAt": "2026-12-15T15:59:24.346Z",
+      "seen": 0,
+      "fresh": 0,
+      "changed": 0
+    },
+    "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T15:58:49Z": {
+      "scannedAt": "2026-12-15T15:59:24.346Z",
+      "seen": 12,
+      "fresh": 8,
+      "changed": 0
+    },
+    "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T15:58:49Z": {
+      "scannedAt": "2026-12-15T15:59:24.346Z",
+      "seen": 18,
+      "fresh": 11,
+      "changed": 0
+    },
+    "search label:reward state:open is:issue updated:>2026-12-15T15:58:49Z": {
+      "scannedAt": "2026-12-15T15:59:24.346Z",
+      "seen": 0,
+      "fresh": 0,
+      "changed": 0
+    }
+  },
+  "repos": {},
+  "issues": {
+    "remote-controlled-man/skillfit#107": {
+      "key": "remote-controlled-man/skillfit#107",
+      "repo": "remote-controlled-man/skillfit",
+      "number": 107,
+      "title": "docs(matrix): re-check the Claude Code docs links",
+      "url": "https://github.com/remote-controlled-man/skillfit/issues/107",
+      "labels": [
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T15:59:10Z",
+      "createdAt": "2026-11-04T03:16:03Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T15:58:49Z",
+      "firstSeenAt": "2026-12-15T15:58:49.215Z",
+      "lastSeenAt": "2026-12-15T15:59:24.346Z"
+    },
+    "Soneso/stellar-agent-wallet#1111": {
+      "key": "Soneso/stellar-agent-wallet#1111",
+      "repo": "Soneso/stellar-agent-wallet",
+      "number": 1111,
+      "title": "Remove the hand-written row count from the preflight table case",
+      "url": "https://github.com/Soneso/stellar-agent-wallet/issues/1111",
+      "labels": [
+        "good first issue",
+        "area: ci",
+        "agent-ready"
+      ],
+      "updatedAt": "2026-12-15T15:59:08Z",
+      "createdAt": "2026-12-15T15:59:06Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T15:58:49Z",
+      "firstSeenAt": "2026-12-15T15:58:49.215Z",
+      "lastSeenAt": "2026-12-15T15:59:24.346Z"
+    },
+    "cartiq-ai/cartiq-mcp#12": {
+      "key": "cartiq-ai/cartiq-mcp#12",
+      "repo": "cartiq-ai/cartiq-mcp",
+      "number": 12,
+      "title": "Check advisories, licences and sources with cargo-deny in CI",
+      "url": "https://github.com/cartiq-ai/cartiq-mcp/issues/12",
+      "labels": [
+        "enhancement",
+        "good first issue",
+        "agent-ready",
+        "enterprise"
+      ],
+      "updatedAt": "2026-12-15T15:59:05Z",
+      "createdAt": "2026-12-15T15:59:05Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T15:58:49Z",
+      "firstSeenAt": "2026-12-15T15:58:49.215Z",
+      "lastSeenAt": "2026-12-15T15:59:24.346Z"
+    },
+    "super-sam/GamesP2#11": {
+      "key": "super-sam/GamesP2#11",
+      "repo": "super-sam/GamesP2",
+      "number": 11,
+      "title": "[Feature] Hub Category & Duration Filters + Room UX Polish",
+      "url": "https://github.com/super-sam/GamesP2/issues/11",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T15:58:58Z",
+      "createdAt": "2026-12-15T15:58:58Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T15:58:49Z",
+      "firstSeenAt": "2026-12-15T15:58:49.215Z",
+      "lastSeenAt": "2026-12-15T15:59:24.346Z"
+    },
+    "Soneso/stellar-agent-wallet#1110": {
+      "key": "Soneso/stellar-agent-wallet#1110",
+      "repo": "Soneso/stellar-agent-wallet",
+      "number": 1110,
+      "title": "Make the preflight Python blocks print LF line endings on Windows",
+      "url": "https://github.com/Soneso/stellar-agent-wallet/issues/1110",
+      "labels": [
+        "help wanted",
+        "area: ci",
+        "agent-ready"
+      ],
+      "updatedAt": "2026-12-15T15:59:03Z",
+      "createdAt": "2026-12-15T15:59:01Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T15:58:49Z",
+      "firstSeenAt": "2026-12-15T15:58:49.215Z",
+      "lastSeenAt": "2026-12-15T15:59:24.346Z"
+    },
+    "Expensify/App#103875": {
+      "key": "Expensify/App#103875",
+      "repo": "Expensify/App",
+      "number": 103875,
+      "title": "[$250] Pressing Delete while selecting text inside a composer duplicates the content instead of clearing it.",
+      "url": "https://github.com/Expensify/App/issues/103875",
+      "labels": [
+        "External",
+        "Daily",
+        "Needs Reproduction",
+        "Help Wanted",
+        "Bug"
+      ],
+      "updatedAt": "2026-12-15T15:59:01Z",
+      "createdAt": "2026-10-13T13:02:56Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T15:58:49Z",
+      "firstSeenAt": "2026-12-15T15:58:49.215Z",
+      "lastSeenAt": "2026-12-15T15:59:24.346Z"
+    },
+    "super-sam/GamesP2#10": {
+      "key": "super-sam/GamesP2#10",
+      "repo": "super-sam/GamesP2",
+      "number": 10,
+      "title": "[Platform] Native Android Transport Plugin (Capacitor + Google Nearby Connections)",
+      "url": "https://github.com/super-sam/GamesP2/issues/10",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T15:58:56Z",
+      "createdAt": "2026-12-15T15:58:56Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T15:58:49Z",
+      "firstSeenAt": "2026-12-15T15:58:49.215Z",
+      "lastSeenAt": "2026-12-15T15:59:24.346Z"
+    },
+    "Expensify/App#103802": {
+      "key": "Expensify/App#103802",
+      "repo": "Expensify/App",
+      "number": 103802,
+      "title": "[$250] Expense - Edit split when confirming delete expense of a split per diem expense",
+      "url": "https://github.com/Expensify/App/issues/103802",
+      "labels": [
+        "External",
+        "Daily",
+        "Help Wanted",
+        "Overdue",
+        "Bug"
+      ],
+      "updatedAt": "2026-12-15T15:58:55Z",
+      "createdAt": "2026-10-12T17:19:07Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T15:58:49Z",
+      "firstSeenAt": "2026-12-15T15:58:49.215Z",
+      "lastSeenAt": "2026-12-15T15:59:24.346Z"
+    },
+    "super-sam/GamesP2#9": {
+      "key": "super-sam/GamesP2#9",
+      "repo": "super-sam/GamesP2",
+      "number": 9,
+      "title": "[Feature] Download Specific Apps (On-Demand Offline Game Packs)",
+      "url": "https://github.com/super-sam/GamesP2/issues/9",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T15:58:55Z",
+      "createdAt": "2026-12-15T15:58:55Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T15:58:49Z",
+      "firstSeenAt": "2026-12-15T15:58:49.215Z",
+      "lastSeenAt": "2026-12-15T15:59:24.346Z"
+    },
+    "cryptuon/nklave#44": {
+      "key": "cryptuon/nklave#44",
+      "repo": "cryptuon/nklave",
+      "number": 44,
+      "title": "Backup, restore and disaster-recovery runbook for signer state",
+      "url": "https://github.com/cryptuon/nklave/issues/44",
+      "labels": [
+        "documentation",
+        "help wanted",
+        "docs",
+        "enterprise"
+      ],
+      "updatedAt": "2026-12-15T15:58:52Z",
+      "createdAt": "2026-12-15T15:58:52Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T15:58:49Z",
+      "firstSeenAt": "2026-12-15T15:58:49.215Z",
+      "lastSeenAt": "2026-12-15T15:59:24.346Z"
+    },
+    "cartiq-ai/cartiq-mcp#13": {
+      "key": "cartiq-ai/cartiq-mcp#13",
+      "repo": "cartiq-ai/cartiq-mcp",
+      "number": 13,
+      "title": "Let administrators limit which tools the server exposes with CARTIQ_MCP_TOOLS",
+      "url": "https://github.com/cartiq-ai/cartiq-mcp/issues/13",
+      "labels": [
+        "enhancement",
+        "good first issue",
+        "agent-ready",
+        "agent-compat",
+        "enterprise"
+      ],
+      "updatedAt": "2026-12-15T16:00:11Z",
+      "createdAt": "2026-12-15T16:00:11Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T15:58:49Z",
+      "firstSeenAt": "2026-12-15T15:59:24.346Z",
+      "lastSeenAt": "2026-12-15T15:59:24.346Z"
+    },
+    "ML4SCI/DeepLense-AI-Scientist#402": {
+      "key": "ML4SCI/DeepLense-AI-Scientist#402",
+      "repo": "ML4SCI/DeepLense-AI-Scientist",
+      "number": 402,
+      "title": "`run_multi_seed.py` writes `train_log.txt` in the locale encoding, so on Windows a planner rationale with `→` stops the run",
+      "url": "https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/402",
+      "labels": [
+        "bug",
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T16:00:04Z",
+      "createdAt": "2026-12-15T15:24:10Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T15:58:49Z",
+      "firstSeenAt": "2026-12-15T15:59:24.346Z",
+      "lastSeenAt": "2026-12-15T15:59:24.346Z"
+    },
+    "cryptuon/nklave#45": {
+      "key": "cryptuon/nklave#45",
+      "repo": "cryptuon/nklave",
+      "number": 45,
+      "title": "CHANGELOG and a compatibility policy for the API, config and on-disk state formats",
+      "url": "https://github.com/cryptuon/nklave/issues/45",
+      "labels": [
+        "documentation",
+        "good first issue",
+        "release",
+        "enterprise"
+      ],
+      "updatedAt": "2026-12-15T15:59:58Z",
+      "createdAt": "2026-12-15T15:59:58Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T15:58:49Z",
+      "firstSeenAt": "2026-12-15T15:59:24.346Z",
+      "lastSeenAt": "2026-12-15T15:59:24.346Z"
+    },
+    "trinodb/trino-gateway#1536": {
+      "key": "trinodb/trino-gateway#1536",
+      "repo": "trinodb/trino-gateway",
+      "number": 1536,
+      "title": "Correct the documentation of authentication for custom module resources",
+      "url": "https://github.com/trinodb/trino-gateway/issues/1536",
+      "labels": [
+        "good first issue",
+        "docs"
+      ],
+      "updatedAt": "2026-12-15T15:59:57Z",
+      "createdAt": "2026-12-14T18:20:43Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T15:58:49Z",
+      "firstSeenAt": "2026-12-15T15:59:24.346Z",
+      "lastSeenAt": "2026-12-15T15:59:24.346Z"
+    },
+    "django/djangoproject.com#2758": {
+      "key": "django/djangoproject.com#2758",
+      "repo": "django/djangoproject.com",
+      "number": 2758,
+      "title": "Improve release cycle chart: color coding, EOL labels, \"today\" line, and proper dark mode",
+      "url": "https://github.com/django/djangoproject.com/issues/2758",
+      "labels": [
+        "accessibility",
+        "docs",
+        "good first issue",
+        "enhancement"
+      ],
+      "updatedAt": "2026-12-15T15:59:54Z",
+      "createdAt": "2026-08-10T09:47:12Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T15:58:49Z",
+      "firstSeenAt": "2026-12-15T15:59:24.346Z",
+      "lastSeenAt": "2026-12-15T15:59:24.346Z"
+    },
+    "crawlclick/crawlclick-js#5": {
+      "key": "crawlclick/crawlclick-js#5",
+      "repo": "crawlclick/crawlclick-js",
+      "number": 5,
+      "title": "Docs and example: using the SDK behind a corporate proxy or with a private CA",
+      "url": "https://github.com/crawlclick/crawlclick-js/issues/5",
+      "labels": [
+        "documentation",
+        "good first issue",
+        "agent-ready",
+        "enterprise"
+      ],
+      "updatedAt": "2026-12-15T15:59:45Z",
+      "createdAt": "2026-12-15T15:59:45Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T15:58:49Z",
+      "firstSeenAt": "2026-12-15T15:59:24.346Z",
+      "lastSeenAt": "2026-12-15T15:59:24.346Z"
+    },
+    "remote-controlled-man/skillfit#164": {
+      "key": "remote-controlled-man/skillfit#164",
+      "repo": "remote-controlled-man/skillfit",
+      "number": 164,
+      "title": "docs(matrix): verify the Codex CLI and configuration references",
+      "url": "https://github.com/remote-controlled-man/skillfit/issues/164",
+      "labels": [
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T15:59:24Z",
+      "createdAt": "2026-12-15T15:59:24Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T15:58:49Z",
+      "firstSeenAt": "2026-12-15T15:59:24.346Z",
+      "lastSeenAt": "2026-12-15T15:59:24.346Z"
+    },
+    "remote-controlled-man/skillfit#163": {
+      "key": "remote-controlled-man/skillfit#163",
+      "repo": "remote-controlled-man/skillfit",
+      "number": 163,
+      "title": "test(docs): allow extra help commands in the README quickstart",
+      "url": "https://github.com/remote-controlled-man/skillfit/issues/163",
+      "labels": [
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T15:59:19Z",
+      "createdAt": "2026-12-15T15:59:19Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T15:58:49Z",
+      "firstSeenAt": "2026-12-15T15:59:24.346Z",
+      "lastSeenAt": "2026-12-15T15:59:24.346Z"
+    },
+    "Expensify/App#107818": {
+      "key": "Expensify/App#107818",
+      "repo": "Expensify/App",
+      "number": 107818,
+      "title": "[$250] mWeb-Login- Switch accounts modal contains 2 blue lines on the top",
+      "url": "https://github.com/Expensify/App/issues/107818",
+      "labels": [
+        "External",
+        "Daily",
+        "Help Wanted",
+        "Bug"
+      ],
+      "updatedAt": "2026-12-15T16:00:13Z",
+      "createdAt": "2026-11-24T09:13:59Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T15:58:49Z",
+      "firstSeenAt": "2026-12-15T15:59:24.346Z",
+      "lastSeenAt": "2026-12-15T15:59:24.346Z"
+    },
+    "Expensify/App#107895": {
+      "key": "Expensify/App#107895",
+      "repo": "Expensify/App",
+      "number": 107895,
+      "title": "[Due for payment 2026-12-15] [$250] Returning user is shown completed onboarding after forced web upgrade",
+      "url": "https://github.com/Expensify/App/issues/107895",
+      "labels": [
+        "External",
+        "Daily",
+        "Internal",
+        "Help Wanted",
+        "Awaiting Payment",
+        "Bug",
+        "Hot Pick"
+      ],
+      "updatedAt": "2026-12-15T16:00:10Z",
+      "createdAt": "2026-11-24T21:51:46Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T15:58:49Z",
+      "firstSeenAt": "2026-12-15T15:59:24.346Z",
+      "lastSeenAt": "2026-12-15T15:59:24.346Z"
+    },
+    "deputyos/openclawMU#29": {
+      "key": "deputyos/openclawMU#29",
+      "repo": "deputyos/openclawMU",
+      "number": 29,
+      "title": "Back up and restore a tenant's agent state on OpenClaw Enterprise",
+      "url": "https://github.com/deputyos/openclawMU/issues/29",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T16:00:04Z",
+      "createdAt": "2026-12-15T16:00:04Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T15:58:49Z",
+      "firstSeenAt": "2026-12-15T15:59:24.346Z",
+      "lastSeenAt": "2026-12-15T15:59:24.346Z"
+    },
+    "yummy-clouds/sora-mobile#1": {
+      "key": "yummy-clouds/sora-mobile#1",
+      "repo": "yummy-clouds/sora-mobile",
+      "number": 1,
+      "title": "[Bug] Login API returns 500 when email contains uppercase letters",
+      "url": "https://github.com/yummy-clouds/sora-mobile/issues/1",
+      "labels": [
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T16:00:01Z",
+      "createdAt": "2026-12-15T15:55:45Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T15:58:49Z",
+      "firstSeenAt": "2026-12-15T15:59:24.346Z",
+      "lastSeenAt": "2026-12-15T15:59:24.346Z"
+    },
+    "deputyos/openclawMU#27": {
+      "key": "deputyos/openclawMU#27",
+      "repo": "deputyos/openclawMU",
+      "number": 27,
+      "title": "Per-tenant model and integration credentials as OCE Credential Sources",
+      "url": "https://github.com/deputyos/openclawMU/issues/27",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T15:59:55Z",
+      "createdAt": "2026-12-15T15:59:55Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T15:58:49Z",
+      "firstSeenAt": "2026-12-15T15:59:24.346Z",
+      "lastSeenAt": "2026-12-15T15:59:24.346Z"
+    },
+    "agentskillspro/asp#35": {
+      "key": "agentskillspro/asp#35",
+      "repo": "agentskillspro/asp",
+      "number": 35,
+      "title": "Enterprise readiness checklist",
+      "url": "https://github.com/agentskillspro/asp/issues/35",
+      "labels": [
+        "documentation",
+        "help wanted",
+        "enterprise"
+      ],
+      "updatedAt": "2026-12-15T15:59:54Z",
+      "createdAt": "2026-12-15T15:59:54Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T15:58:49Z",
+      "firstSeenAt": "2026-12-15T15:59:24.346Z",
+      "lastSeenAt": "2026-12-15T15:59:24.346Z"
+    },
+    "deputyos/openclawMU#26": {
+      "key": "deputyos/openclawMU#26",
+      "repo": "deputyos/openclawMU",
+      "number": 26,
+      "title": "Map openclawMU tenants and tenant tokens onto OCE Namespaces, ServicePrincipals and service keys",
+      "url": "https://github.com/deputyos/openclawMU/issues/26",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T15:59:50Z",
+      "createdAt": "2026-12-15T15:59:50Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T15:58:49Z",
+      "firstSeenAt": "2026-12-15T15:59:24.346Z",
+      "lastSeenAt": "2026-12-15T15:59:24.346Z"
+    },
+    "deputyos/openclawMU#25": {
+      "key": "deputyos/openclawMU#25",
+      "repo": "deputyos/openclawMU",
+      "number": 25,
+      "title": "Spike: deploy one tenant's OpenClaw agent on a local OpenClaw Enterprise installation",
+      "url": "https://github.com/deputyos/openclawMU/issues/25",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "agent-ready"
+      ],
+      "updatedAt": "2026-12-15T15:59:45Z",
+      "createdAt": "2026-12-15T15:59:45Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T15:58:49Z",
+      "firstSeenAt": "2026-12-15T15:59:24.346Z",
+      "lastSeenAt": "2026-12-15T15:59:24.346Z"
+    },
+    "lynxthecat/cake-autorate#422": {
+      "key": "lynxthecat/cake-autorate#422",
+      "repo": "lynxthecat/cake-autorate",
+      "number": 422,
+      "title": "Two ideas from running a separate controller: probation before reusing a reflector, and not blaming reflectors for a whole-path outage",
+      "url": "https://github.com/lynxthecat/cake-autorate/issues/422",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T15:59:36Z",
+      "createdAt": "2026-11-29T05:48:35Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T15:58:49Z",
+      "firstSeenAt": "2026-12-15T15:59:24.346Z",
+      "lastSeenAt": "2026-12-15T15:59:24.346Z"
+    },
+    "AliMoharramy/gh-reviewproof#32": {
+      "key": "AliMoharramy/gh-reviewproof#32",
+      "repo": "AliMoharramy/gh-reviewproof",
+      "number": 32,
+      "title": "[C22-PN] Collect native offline smoke evidence across supported platforms",
+      "url": "https://github.com/AliMoharramy/gh-reviewproof/issues/32",
+      "labels": [
+        "help wanted",
+        "priority:p1",
+        "difficulty:intermediate",
+        "area:validation",
+        "status:blocked"
+      ],
+      "updatedAt": "2026-12-15T15:59:30Z",
+      "createdAt": "2026-12-13T08:06:28Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T15:58:49Z",
+      "firstSeenAt": "2026-12-15T15:59:24.346Z",
+      "lastSeenAt": "2026-12-15T15:59:24.346Z"
+    },
+    "remote-controlled-man/skillfit#165": {
+      "key": "remote-controlled-man/skillfit#165",
+      "repo": "remote-controlled-man/skillfit",
+      "number": 165,
+      "title": "feat(bench): turn a real Skill failure into a reusable offline regression case",
+      "url": "https://github.com/remote-controlled-man/skillfit/issues/165",
+      "labels": [
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T15:59:28Z",
+      "createdAt": "2026-12-15T15:59:28Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T15:58:49Z",
+      "firstSeenAt": "2026-12-15T15:59:24.346Z",
+      "lastSeenAt": "2026-12-15T15:59:24.346Z"
+    }
+  }
+}

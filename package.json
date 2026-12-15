@@ -14,6 +14,7 @@
     "race-clock": "NODE_USE_ENV_PROXY=1 node --env-file-if-exists=.env src/raceclock.mjs --limit 600 out/race-clock.json",
     "sample": "node src/cli.mjs --limit 1000 --save-sample data/sample.json --no-model",
     "dashboard": "node src/dashboard.mjs out/latest.json out/index.html",
-    "guild-dryrun": "node src/guild-dryrun.mjs out/guild-leads.json out/guild-dryrun.json"
+    "guild-dryrun": "node src/guild-dryrun.mjs out/guild-leads.json out/guild-dryrun.json",
+    "watch": "NODE_USE_ENV_PROXY=1 node --env-file-if-exists=.env src/watch.mjs"
   }
 }
