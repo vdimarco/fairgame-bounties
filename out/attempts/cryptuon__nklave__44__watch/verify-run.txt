@@ -1,0 +1,47 @@
+== 1. test keys
+To use these keys with nklave:
+  export NKLAVE_KEYSTORE_PASSWORD=testpassword
+  cargo run --release
+total 8
+-rw-r--r-- 1 root root 895 Dec 15 17:04 keystore-89326ac8db38b502.json
+-rw-r--r-- 1 root root 895 Dec 15 17:04 keystore-b35049ef7039d8d5.json
+== 2. start the signer
+upcheck: {"status":"OK"}
+state:   {"integrity":{"current_hash":"0000000000000000000000000000000000000000000000000000000000000000","sequence_number":0,"genesis_validators_root":null},"validators":{}}
+keys:    ["0xb35049ef7039d8d5504f9b05ea751986fe78e4128a99890d6efb10f8b88b19e1851c31273a498b59c7db72250bf1796e","0x89326ac8db38b50211af307ee1755ef456264e5305e672b49586d945f5432028a77c6eafc39635fd08f683d0f78b0e3
+== 3. checkpoint, then stop the signer
+{"success":true,"message":"Checkpoint created successfully","sequence":0}
+total 12
+-rw-r--r-- 1 root root 185 Dec 15 17:04 checkpoint.json
+-rw-r--r-- 1 root root 185 Dec 15 17:04 checkpoint.json.1
+-rw-r--r-- 1 root root 185 Dec 15 17:04 checkpoint.json.2
+-rw-r--r-- 1 root root   0 Dec 15 17:04 decisions.log
+== 4. backup in the runbook's order: checkpoint first, then the log
+total 12
+-rw-r--r-- 1 root root 185 Dec 15 17:04 checkpoint.json
+-rw-r--r-- 1 root root 185 Dec 15 17:04 checkpoint.json.1
+-rw-r--r-- 1 root root 185 Dec 15 17:04 checkpoint.json.2
+-rw-r--r-- 1 root root   0 Dec 15 17:04 decisions.log
+checkpoint before restore: 0
+== 5. destroy the data dir and restore from the backup
+total 12
+-rw-r--r-- 1 root root 185 Dec 15 17:04 checkpoint.json
+-rw-r--r-- 1 root root 185 Dec 15 17:04 checkpoint.json.1
+-rw-r--r-- 1 root root 185 Dec 15 17:04 checkpoint.json.2
+-rw-r--r-- 1 root root   0 Dec 15 17:04 decisions.log
+== 6. restart and read the state back
+upcheck: {"status":"OK"}
+state:   {"integrity":{"current_hash":"0000000000000000000000000000000000000000000000000000000000000000","sequence_number":0,"genesis_validators_root":null},"validators":{}}
+watermarks: {"integrity":{"current_hash":"0000000000000000000000000000000000000000000000000000000000000000","sequence_number":0,"genesis_validators_root":null},"validators":{}}
+== signer log tail
+[2m2026-12-15T17:04:46.805331Z[0m [32m INFO[0m [2mnklave_storage::scheduler[0m[2m:[0m Checkpoint scheduler stopped
+[2m2026-12-15T17:04:46.906539Z[0m [32m INFO[0m [2mnklave[0m[2m:[0m Creating final checkpoint before shutdown...
+[2m2026-12-15T17:04:46.906566Z[0m [32m INFO[0m [2mnklave[0m[2m:[0m Creating shutdown checkpoint [3msequence[0m[2m=[0m0 [3mstate_hash[0m[2m=[0m0000000000000000 [3mvalidator_count[0m[2m=[0m0
+[2m2026-12-15T17:04:46.906639Z[0m [32m INFO[0m [2mnklave[0m[2m:[0m Final checkpoint created successfully
+[2m2026-12-15T17:04:46.906643Z[0m [32m INFO[0m [2mnklave[0m[2m:[0m Server shutdown complete
+== second log tail
+[2m2026-12-15T17:04:47.966664Z[0m [32m INFO[0m [2mnklave_storage::scheduler[0m[2m:[0m Checkpoint scheduler stopped
+[2m2026-12-15T17:04:48.067265Z[0m [32m INFO[0m [2mnklave[0m[2m:[0m Creating final checkpoint before shutdown...
+[2m2026-12-15T17:04:48.067409Z[0m [32m INFO[0m [2mnklave[0m[2m:[0m Creating shutdown checkpoint [3msequence[0m[2m=[0m0 [3mstate_hash[0m[2m=[0m0000000000000000 [3mvalidator_count[0m[2m=[0m0
+[2m2026-12-15T17:04:48.067915Z[0m [32m INFO[0m [2mnklave[0m[2m:[0m Final checkpoint created successfully
+[2m2026-12-15T17:04:48.067916Z[0m [32m INFO[0m [2mnklave[0m[2m:[0m Server shutdown complete
