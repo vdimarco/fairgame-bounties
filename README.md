@@ -46,6 +46,20 @@ Output:
 7. **Rank:** expected USD per hour, best first.
 8. **Briefs:** one Markdown brief per top-5 kept lead: what to build, missing tests, how to check the result, the program's rules and Fair Game's own rules. The model drafts the first three. The program's rules are always quoted from the bounty bot comment, the issue and the repo's CONTRIBUTING file, never written by the model.
 
+## Call budget
+
+One run over the Dec 15 sample (1,533 issues, 232 repos), measured offline against the saved cache:
+
+| Lane | Bucket | Requests |
+|---|---|---|
+| Discovery search | search, about 30 a minute | at most 20; usually 2 to 4 once a watermark exists |
+| Repo facts | GraphQL points | 6 (40 repos per request) |
+| Monitoring | GraphQL points | 6 (40 repos per request) |
+| Crowding | GraphQL points | 1 per 20 issues (4 in this run) |
+| REST fallback | core, 5,000 an hour | 2 per issue the crowd batch cannot answer |
+
+The whole pipeline now needs about 20 requests for this sample, all but the discovery search in the wide buckets. Before the split it used about 500, most of them in the scarce search bucket, which is what made a run take 55 minutes.
+
 ## Sources
 
 GitHub issue search is the only lead source. Algora was checked on Dec 15, 2026 as a second source and skipped, because its open bounties need a sign-in:

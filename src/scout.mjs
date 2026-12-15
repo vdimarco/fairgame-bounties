@@ -326,7 +326,9 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, fullDisc
     if (saveSample) await writeJson(saveSample, { queries: DEFAULT_QUERIES, savedAt: new Date(now).toISOString(), issues });
   }
   mark("collect", start);
-  log(`Collected ${issues.length} open bounty issues${sample ? " from the saved sample" : ""}.`);
+  const sourceCounts = {};
+  for (const i of issues) sourceCounts[i.source || "github-search"] = (sourceCounts[i.source || "github-search"] || 0) + 1;
+  log(`Collected ${issues.length} open bounty issues${sample ? " from the saved sample" : ""}${Object.keys(sourceCounts).length ? " (" + Object.entries(sourceCounts).map(([s, n]) => `${n} ${s}`).join(", ") + ")" : ""}.`);
 
   start = Date.now();
   const names = [...new Set(issues.map((i) => i.repo).filter(Boolean))];
@@ -451,7 +453,7 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, fullDisc
     modelStats,
     modelUse,
     crowdUnread,
-    counts: { collected: leads.length, kept: kept.length, dropped: leads.length - kept.length },
+    counts: { collected: leads.length, kept: kept.length, dropped: leads.length - kept.length, sources: sourceCounts },
     checkCounts,
     dropCounts,
     briefs,
