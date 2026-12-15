@@ -236,6 +236,12 @@ export async function attempt({ lead, gh, ranker, outRoot = "out/attempts", labe
     const baseline = await test("baseline, before any change");
     timings.baselineTests = Date.now() - s;
     result.baseline = { exit: baseline.exit, timedOut: baseline.timedOut, network: baseline.network, envNames: baseline.envNames };
+    // A repo whose own tests fail before any change cannot prove a patch, so no model money
+    // is spent on it. The baseline output stays in test-output.txt for the record.
+    if (baseline.exit !== 0 && !baseline.timedOut) {
+      await removeImage(install.image);
+      return await finish("baseline tests fail", { baselineExit: baseline.exit });
+    }
 
     messages.push({ role: "assistant", content: JSON.stringify(plan.value) });
     let toRead = plan.value.files_to_read;

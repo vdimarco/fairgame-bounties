@@ -40,13 +40,17 @@ const readJson = (p) => { try { return JSON.parse(readFileSync(p, "utf8")); } ca
 // Picks an image, an install command and a test command from the files in the repo.
 export function detectStack(dir) {
   const has = (f) => existsSync(join(dir, f));
+  // A package.json with no test script is common in repos whose real tests live in another
+  // language, so the node stack is only returned when it has a runner or nothing else fits.
+  let node = null;
   if (has("package.json")) {
     const pkg = readJson(join(dir, "package.json")) || {};
     const hasTest = Boolean(pkg.scripts?.test) && !/no test specified/.test(pkg.scripts.test);
-    if (has("bun.lockb") || has("bun.lock")) return { name: "bun", image: "oven/bun:1", install: "bun install", test: hasTest ? "bun run test" : "bun test" };
-    if (has("pnpm-lock.yaml")) return { name: "node-pnpm", image: "node:22-bookworm", install: "corepack enable && (pnpm install --frozen-lockfile || pnpm install)", test: hasTest ? "pnpm test" : null };
-    if (has("yarn.lock")) return { name: "node-yarn", image: "node:22-bookworm", install: "corepack enable && (yarn install --frozen-lockfile || yarn install)", test: hasTest ? "yarn test" : null };
-    return { name: "node-npm", image: "node:22-bookworm", install: has("package-lock.json") ? "npm ci || npm install" : "npm install", test: hasTest ? "npm test" : null };
+    if (has("bun.lockb") || has("bun.lock")) node = { name: "bun", image: "oven/bun:1", install: "bun install", test: hasTest ? "bun run test" : "bun test" };
+    else if (has("pnpm-lock.yaml")) node = { name: "node-pnpm", image: "node:22-bookworm", install: "corepack enable && (pnpm install --frozen-lockfile || pnpm install)", test: hasTest ? "pnpm test" : null };
+    else if (has("yarn.lock")) node = { name: "node-yarn", image: "node:22-bookworm", install: "corepack enable && (yarn install --frozen-lockfile || yarn install)", test: hasTest ? "yarn test" : null };
+    else node = { name: "node-npm", image: "node:22-bookworm", install: has("package-lock.json") ? "npm ci || npm install" : "npm install", test: hasTest ? "npm test" : null };
+    if (node.test) return node;
   }
   if (has("Cargo.toml")) return { name: "rust", image: "rust:1-bookworm", install: "cargo fetch && (cargo build --tests || true)", test: "cargo test --offline" };
   if (has("go.mod")) return { name: "go", image: "golang:1-bookworm", install: "go mod download && (go build ./... || true)", test: "go test ./..." };
@@ -55,7 +59,7 @@ export function detectStack(dir) {
     const pkgInstall = has("pyproject.toml") || has("setup.py") ? "(pip install -e '.[test]' || pip install -e '.[dev]' || pip install -e . || true)" : "true";
     return { name: "python", image: "python:3.12-bookworm", install: [pkgInstall, reqs || "true", "pip install pytest"].join(" && "), test: "python -m pytest -q" };
   }
-  return null;
+  return node;
 }
 
 // A test command the model proposes is used only if it starts with a known test runner and has

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, writeFile, readFile, mkdir } from "node:fs/promises";
+import { mkdtemp, writeFile, readFile, mkdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pickLeads, applyEdits, safePath, parseJson } from "../src/solver.mjs";
@@ -61,6 +61,16 @@ test("detectStack reads the repo's files", async () => {
   await writeFile(join(dir, "package.json"), JSON.stringify({ scripts: { test: "vitest run" } }));
   await writeFile(join(dir, "pnpm-lock.yaml"), "");
   assert.deepEqual([detectStack(dir).name, detectStack(dir).test], ["node-pnpm", "pnpm test"]);
+});
+
+test("detectStack falls through a package.json with no test script to the repo's real language", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "fg-stack-"));
+  await writeFile(join(dir, "package.json"), JSON.stringify({ name: "docs-site" }));
+  await writeFile(join(dir, "pyproject.toml"), "");
+  assert.equal(detectStack(dir).name, "python");
+  await rm(join(dir, "pyproject.toml"));
+  const onlyNode = detectStack(dir);
+  assert.deepEqual([onlyNode.name, onlyNode.test], ["node-npm", null], "nothing else fits, so the node stack is still returned");
 });
 
 test("assertNoKeys refuses a container environment with key-like names", () => {
