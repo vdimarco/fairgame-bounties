@@ -3,7 +3,7 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { repoOfIssue } from "./github.mjs";
-import { IDLE_DAYS, parseReward, checkRepo, checkIssue, countCrowd, checkCrowd, checkWorth, worthPerHour, winChance, oneLine, CHECKS, MIN_WORTH_PER_HOUR, MIN_EXPECTED_USD, PAID_LABEL, BOUNTY_LABEL } from "./checks.mjs";
+import { IDLE_DAYS, parseReward, checkRepo, checkIssue, countCrowd, checkCrowd, checkWorth, worthPerHour, winChance, oneLine, CHECKS, MIN_WORTH_PER_HOUR, MIN_EXPECTED_USD, PAID_LABEL, BOUNTY_LABEL, BOARD_SIZE, DONE_MIN_STARS } from "./checks.mjs";
 import { guildPayload } from "./guild.mjs";
 import { writeBriefs } from "./briefs.mjs";
 import { nearMisses, secondPassCandidates } from "./nearmiss.mjs";
@@ -363,8 +363,23 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, fullDisc
   const leads = issues.map((i) => {
     const facts = cache[i.repo] || { repo: null, paidCount: 0, doneCount: 0 };
     const repoOpen = Math.max(openBounties[i.repo] || 0, facts.openBounties || 0);
-    const repoCheck = checkRepo(facts.repo, facts.paidCount, now, facts.doneCount || 0, repoOpen, facts.lastPaidAt || null);
+    const reward = parseReward(i);
     const issueCheck = checkIssue(i);
+    let repoCheck = checkRepo(facts.repo, facts.paidCount, now, facts.doneCount || 0, repoOpen, facts.lastPaidAt || null);
+    // First-time payer: a repo with no payment history can still pay its first bounty. When it is
+    // a real, live project under the board limit, the issue states a reward, and the repo has
+    // DONE_MIN_STARS stars, the lead goes on to the model, which already judges payer_real.
+    // A repo that did pay before but not recently is not a first timer; the recency drop stands.
+    const firstTimePayer = !repoCheck.ok
+      && repoCheck.reason === "no past paid or completed bounties in the repo"
+      && issueCheck.ok
+      && facts.repo && !facts.repo.fork && !facts.repo.archived
+      && now - Date.parse(facts.repo.pushed_at || 0) <= IDLE_DAYS * 86_400_000
+      && !(facts.paidCount > 0) && !(facts.doneCount > 0)
+      && repoOpen < BOARD_SIZE
+      && (facts.repo.stargazers_count || 0) >= DONE_MIN_STARS
+      && reward != null;
+    if (firstTimePayer) repoCheck = { ok: true, firstTimePayer: true };
     const drop = !repoCheck.ok ? repoCheck.reason : !issueCheck.ok ? issueCheck.reason : null;
     const dropCheck = !repoCheck.ok ? "payer" : !issueCheck.ok ? "open" : null;
     return {
@@ -375,8 +390,9 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, fullDisc
       issueFail: issueCheck.ok ? null : issueCheck.reason,
       paidCount: facts.paidCount,
       doneCount: facts.doneCount || 0,
-      repoFacts: facts.repo ? `${facts.repo.owner?.type || "?"} repo, ${facts.repo.stargazers_count || 0} stars, ${facts.repo.language || "unknown language"}, last push ${String(facts.repo.pushed_at || "").slice(0, 10)}, ${facts.paidCount} paid bounties (💰 Rewarded), ${facts.doneCount || 0} bounty issues closed by a merged PR, ${repoOpen} open bounty issues${facts.lastPaidAt ? ", last payment evidence " + String(facts.lastPaidAt).slice(0, 10) : ""}` : "repo not found",
-      reward: parseReward(i),
+      firstTimePayer,
+      repoFacts: facts.repo ? `${facts.repo.owner?.type || "?"} repo, ${facts.repo.stargazers_count || 0} stars, ${facts.repo.language || "unknown language"}, last push ${String(facts.repo.pushed_at || "").slice(0, 10)}, ${facts.paidCount} paid bounties (💰 Rewarded), ${facts.doneCount || 0} bounty issues closed by a merged PR, ${repoOpen} open bounty issues${facts.lastPaidAt ? ", last payment evidence " + String(facts.lastPaidAt).slice(0, 10) : ""}${firstTimePayer ? ", first-time payer candidate: no payment history, admitted on stars, open count and a stated reward" : ""}` : "repo not found",
+      reward,
       crowd: { attempts: 0, claims: 0, openPrs: 0, mergedPrs: 0 },
       dropped: drop,
       dropCheck,
