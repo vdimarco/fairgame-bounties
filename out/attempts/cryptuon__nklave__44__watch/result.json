@@ -1,0 +1,107 @@
+{
+  "lead": "https://github.com/cryptuon/nklave/issues/44",
+  "from": "watch",
+  "model": "auto",
+  "label": "watch",
+  "startedAt": "2026-12-15T16:21:17.604Z",
+  "limitMinutes": 20,
+  "commit": "c5939484c84e902eb84e29bafeda0f33b276f490",
+  "stack": {
+    "name": "rust",
+    "image": "rust:1-bookworm",
+    "install": "cargo fetch && (cargo build --tests || true)",
+    "test": "cargo test --offline"
+  },
+  "install": {
+    "ok": true,
+    "exit": 0,
+    "timedOut": false,
+    "envNames": [
+      "CI",
+      "HOME",
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+      "PIP_DISABLE_PIP_VERSION_CHECK",
+      "NO_COLOR",
+      "TERM",
+      "PATH",
+      "RUSTUP_HOME",
+      "CARGO_HOME",
+      "RUST_VERSION"
+    ],
+    "ms": 61555
+  },
+  "plan": "Write docs/backup-restore.md covering backup scope, frequency, snapshot procedures (stopped/live/K8s VolumeSnapshot), restore steps, older-backup rule via EIP-3076 interchange, and migration paths, referencing the actual code paths and CLI. Then link it from README.md and docs/operations.md. Read the relevant source and docs first so commands and file names are accurate.",
+  "testCommand": "cargo test --workspace --offline",
+  "baseline": {
+    "exit": 0,
+    "timedOut": false,
+    "network": "none",
+    "envNames": [
+      "PIP_DISABLE_PIP_VERSION_CHECK",
+      "NO_COLOR",
+      "TERM",
+      "CI",
+      "HOME",
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+      "PATH",
+      "RUSTUP_HOME",
+      "CARGO_HOME",
+      "RUST_VERSION"
+    ]
+  },
+  "summary": "Added docs/backup-restore.md: a copy-paste runbook covering what to back up (data_dir with decisions.log, checkpoint.json and checkpoint.json.1..N, keys dir separately), backup frequency tied to checkpoint_interval_secs/checkpoint_backup_count, consistent snapshot procedures (stopped signer, live copy ordering, Kubernetes VolumeSnapshot for the StatefulSet PVC), restore steps, the older-backup rule via EIP-3076 interchange, migration to a new host and from Web3Signer, plus a one-time local verification with test keys. Linked it from README.md and docs/operations.md.",
+  "changedFiles": [
+    "README.md",
+    "docs/backup-restore.md",
+    "docs/operations.md"
+  ],
+  "finalTests": {
+    "exit": 0,
+    "timedOut": false,
+    "network": "none"
+  },
+  "status": "tests pass",
+  "totalMs": 126424,
+  "timings": {
+    "brief": 6598,
+    "clone": 1623,
+    "install": 61555,
+    "baselineTests": 3433,
+    "testsRound2": 3311
+  },
+  "modelCalls": [
+    {
+      "what": "brief",
+      "ms": 6316,
+      "servedBy": "glm-5p3",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0037
+    },
+    {
+      "what": "plan",
+      "ms": 3054,
+      "servedBy": "glm-5p3",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0089
+    },
+    {
+      "what": "edit round 1",
+      "ms": 11144,
+      "servedBy": "deepseek-v4p1-flash-1017-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0427
+    },
+    {
+      "what": "edit round 2",
+      "ms": 10334,
+      "servedBy": "deepseek-v4p1-flash-1017-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0888
+    }
+  ],
+  "costUsd": 0.0888
+}

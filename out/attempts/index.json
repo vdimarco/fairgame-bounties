@@ -294,5 +294,54 @@
       "deny.toml"
     ],
     "ranAt": "2026-12-15T16:14:25.920Z"
+  },
+  {
+    "lead": "https://github.com/cryptuon/nklave/issues/44",
+    "from": "watch",
+    "model": "auto",
+    "servedBy": [
+      "glm-5p3",
+      "deepseek-v4p1-flash-1017-ultrafast"
+    ],
+    "label": "watch",
+    "status": "tests pass",
+    "totalMs": 126424,
+    "timings": {
+      "brief": 6598,
+      "clone": 1623,
+      "install": 61555,
+      "baselineTests": 3433,
+      "testsRound2": 3311
+    },
+    "costUsd": 0.0888,
+    "testCommand": "cargo test --workspace --offline",
+    "baselineExit": 0,
+    "changedFiles": [
+      "README.md",
+      "docs/backup-restore.md",
+      "docs/operations.md"
+    ],
+    "ranAt": "2026-12-15T16:21:17.604Z"
+  },
+  {
+    "lead": "https://github.com/Soneso/stellar-agent-wallet/issues/1111",
+    "from": "watch",
+    "model": "auto",
+    "servedBy": [
+      "deepseek-v4p1-flash-1017-ultrafast"
+    ],
+    "label": "watch",
+    "status": "baseline tests fail",
+    "totalMs": 143581,
+    "timings": {
+      "brief": 2356,
+      "clone": 5565,
+      "install": 108856,
+      "baselineTests": 4103
+    },
+    "costUsd": 0.0564,
+    "testCommand": "cargo test --offline",
+    "baselineExit": 101,
+    "ranAt": "2026-12-15T16:21:17.610Z"
   }
 ]

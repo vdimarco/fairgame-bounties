@@ -1,0 +1,130 @@
+===== baseline, before any change: cargo test --offline (exit 101, 3.4 s, network none)
+   Compiling serde_json v1.0.157
+   Compiling toml_datetime v1.1.1+spec-1.1.0
+   Compiling serde_spanned v1.1.1
+   Compiling serde_derive v1.0.228
+   Compiling zeroize_derive v1.5.0
+   Compiling darling_core v0.23.0
+   Compiling synstructure v0.13.2
+   Compiling cfg_eval v0.1.2
+   Compiling tokio-macros v2.7.0
+   Compiling displaydoc v0.2.6
+   Compiling tracing-attributes v0.1.31
+   Compiling thiserror-impl v2.0.21
+   Compiling zerocopy-derive v0.8.52
+   Compiling zerovec-derive v0.11.3
+   Compiling futures-macro v0.3.32
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling async-trait v0.1.92
+   Compiling regex-automata v0.4.14
+   Compiling tempfile v3.27.0
+   Compiling proc-macro2-diagnostics v0.10.1
+   Compiling ref-cast-impl v1.0.25
+   Compiling serde_derive_internals v0.29.1
+   Compiling uuid v1.23.3
+   Compiling blake3 v1.8.5
+   Compiling ring v0.17.14
+   Compiling thiserror-impl v1.0.69
+   Compiling constant_time_eq v0.6.1
+   Compiling ureq-proto v0.7.1
+   Compiling flate2 v1.1.9
+   Compiling snafu-derive v0.7.5
+   Compiling libflate_lz77 v2.3.0
+   Compiling toml v1.1.2+spec-1.1.0
+   Compiling toml_edit v0.25.12+spec-1.1.0
+   Compiling rusty-fork v0.3.1
+   Compiling xattr v1.6.1
+   Compiling pear_codegen v0.2.9
+   Compiling libflate v2.3.2
+   Compiling ref-cast v1.0.25
+   Compiling zeroize v1.9.0
+   Compiling tar v0.4.46
+   Compiling poly1305 v0.9.1
+   Compiling libdbus-sys v0.2.7
+   Compiling aead v0.6.1
+   Compiling ureq v3.5.2
+   Compiling pin-project-internal v1.1.13
+   Compiling anstream v1.0.0
+   Compiling generic-array v0.14.7
+   Compiling block-buffer v0.12.1
+   Compiling zerofrom-derive v0.1.7
+   Compiling tokio v1.54.1
+   Compiling yoke-derive v0.8.2
+   Compiling futures-util v0.3.32
+   Compiling heapless v0.9.3
+   Compiling digest v0.11.3
+   Compiling der v0.7.10
+   Compiling rustls-pki-types v1.15.0
+   Compiling pear v0.2.9
+   Compiling sha2 v0.11.0
+   Compiling curve25519-dalek v5.1.0
+   Compiling hmac v0.13.0
+   Compiling schemars_derive v1.2.1
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling tracing v0.1.44
+   Compiling crypto-bigint v0.5.5
+   Compiling block-padding v0.3.3
+   Compiling cipher v0.5.2
+   Compiling digest v0.10.7
+   Compiling thiserror v2.0.21
+   Compiling thiserror v1.0.69
+   Compiling webpki-roots v1.0.10
+   Compiling inout v0.1.4
+   Compiling secrecy v0.10.3
+   Compiling zip v9.5.1
+   Compiling rustls-native-certs v0.8.4
+   Compiling cipher v0.4.4
+   Compiling hidapi v1.5.0
+   Compiling sha2 v0.10.9
+   Compiling hmac v0.12.1
+   Compiling signature v2.2.0
+   Compiling chacha20 v0.10.2
+error: failed to run custom build command for `hidapi v1.5.0`
+
+Caused by:
+  process didn't exit successfully: `/work/target/debug/build/hidapi/4cd8e89f769fbd96/out/build_script_build` (exit status: 101)
+  --- stdout
+  cargo:rerun-if-env-changed=LIBUDEV_NO_PKG_CONFIG
+  cargo:rerun-if-env-changed=PKG_CONFIG_x86_64-unknown-linux-gnu
+  cargo:rerun-if-env-changed=PKG_CONFIG_x86_64_unknown_linux_gnu
+  cargo:rerun-if-env-changed=HOST_PKG_CONFIG
+  cargo:rerun-if-env-changed=PKG_CONFIG
+  cargo:rerun-if-env-changed=LIBUDEV_STATIC
+  cargo:rerun-if-env-changed=LIBUDEV_DYNAMIC
+  cargo:rerun-if-env-changed=PKG_CONFIG_ALL_STATIC
+  cargo:rerun-if-env-changed=PKG_CONFIG_ALL_DYNAMIC
+  cargo:rerun-if-env-changed=PKG_CONFIG_PATH_x86_64-unknown-linux-gnu
+  cargo:rerun-if-env-changed=PKG_CONFIG_PATH_x86_64_unknown_linux_gnu
+  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_PATH
+  cargo:rerun-if-env-changed=PKG_CONFIG_PATH
+  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR_x86_64-unknown-linux-gnu
+  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR_x86_64_unknown_linux_gnu
+  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_LIBDIR
+  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR
+  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR_x86_64-unknown-linux-gnu
+  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR_x86_64_unknown_linux_gnu
+  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_SYSROOT_DIR
+  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR
+
+  --- stderr
+
+  thread 'main' (1074) panicked at /usr/local/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hidapi-1.5.0/build.rs:57:54:
+  Unable to find libudev: 
+  pkg-config exited with status code 1
+  > PKG_CONFIG_ALLOW_SYSTEM_LIBS=1 PKG_CONFIG_ALLOW_SYSTEM_CFLAGS=1 pkg-config --libs --cflags libudev
+
+  pkg-config output:
+    Package libudev was not found in the pkg-config search path.
+    Perhaps you should add the directory containing `libudev.pc'
+    to the PKG_CONFIG_PATH environment variable
+    Package 'libudev', required by 'virtual:world', not found
+
+  The system library `libudev` required by crate `hidapi` was not found.
+  The file `libudev.pc` needs to be installed and the PKG_CONFIG_PATH environment variable must contain its parent directory.
+  The PKG_CONFIG_PATH environment variable is not set.
+
+  HINT: if you have installed the library, try setting PKG_CONFIG_PATH to the directory containing `libudev.pc`.
+
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+warning: build failed, waiting for other jobs to finish...

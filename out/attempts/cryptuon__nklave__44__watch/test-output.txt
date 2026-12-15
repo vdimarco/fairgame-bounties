@@ -1,0 +1,510 @@
+===== baseline, before any change: cargo test --workspace --offline (exit 0, 3.1 s, network none)
+warning: unused workspace dependency `nklave-cli`
+  --> Cargo.toml:29:1
+   |
+29 | nklave-cli = { version = "0.1.0", path = "crates/nklave-cli" }
+   | ^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `nklave-cli`
+warning: unused workspace dependency `nklave-cosmos`
+  --> Cargo.toml:28:1
+   |
+28 | nklave-cosmos = { version = "0.1.0", path = "crates/nklave-cosmos" }
+   | ^^^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `nklave-cosmos`
+warning: workspace (manifest) generated 2 warnings
+   Compiling nklave-cosmos v0.1.0 (/work/crates/nklave-cosmos)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.39s
+     Running unittests src/lib.rs (target/debug/build/nklave-api/c51b0433d44f70bd/out/nklave_api-c51b0433d44f70bd)
+
+running 14 tests
+test auth::tests::test_auth_config_default ... ok
+test auth::tests::test_constant_time_compare ... ok
+test authz::tests::test_authz_config_default ... ok
+test auth::tests::test_unauthenticated_path_with_query ... ok
+test auth::tests::test_auth_config_with_bearer ... ok
+test authz::tests::test_role_permissions ... ok
+test authz::tests::test_caller_identity ... ok
+test auth::tests::test_mtls_rejects_spoofed_client_cert_header ... ok
+test authz::tests::test_permission_display ... ok
+test auth::tests::test_mtls_accepts_tls_layer_cert_info ... ok
+test ui::tests::test_cache_control ... ok
+test routes::tests::test_upcheck ... ok
+test routes::tests::test_list_public_keys ... ok
+test routes::tests::test_sign_unknown_validator ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/integration_tests.rs (target/debug/build/nklave-api/5193455ea55e5790/out/integration_tests-5193455ea55e5790)
+
+running 8 tests
+test test_list_public_keys_returns_managed_keys ... ok
+test test_double_vote_rejected ... ok
+test test_full_signing_flow_attestation ... ok
+test test_randao_signing ... ok
+test test_full_signing_flow_block_proposal ... ok
+test test_double_proposal_rejected ... ok
+test test_surround_vote_rejected ... ok
+test test_crash_recovery_with_checkpoint ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/nklave-cli/b3fe4210c0e49f3a/out/nklave-b3fe4210c0e49f3a)
+     Running unittests src/lib.rs (target/debug/build/nklave-core/b4137b99c9d3e875/out/nklave_core-b4137b99c9d3e875)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 87 tests
+test keys::aws_kms::tests::test_config_with_localstack ... ok
+test keys::aws_kms::tests::test_config_creation ... ok
+test keys::bls::tests::test_keypair_generation ... ok
+test keys::bls::tests::test_public_key_hex ... ok
+test keys::ed25519::tests::test_keypair_generation ... ok
+test keys::ed25519::tests::test_padded_pubkey ... ok
+test keys::ed25519::tests::test_public_key_hex ... ok
+test keys::keystore::tests::test_parse_keystore ... ok
+test keys::keystore::tests::test_public_key_bytes ... ok
+test keys::ed25519::tests::test_tendermint_address ... ok
+test keys::keystore::tests::test_load_keystore_from_file ... ok
+test keys::local::tests::test_add_keypair ... ok
+test keys::local::tests::test_local_provider_new ... ok
+test keys::local::tests::test_provider_name ... ok
+test keys::local::tests::test_has_key ... ok
+test keys::local::tests::test_local_provider_from_keypairs ... ok
+test keys::provider::tests::test_default_config ... ok
+test keys::local::tests::test_sign_unknown_key ... ok
+test metrics::tests::test_metric_names ... ok
+test keys::ed25519::tests::test_secret_key_roundtrip ... ok
+test keys::local::tests::test_key_count ... ok
+test keys::local::tests::test_remove_keypair ... ok
+test keys::local::tests::test_list_keys ... ok
+test policy::cosmos::tests::test_different_height_allowed ... ok
+test keys::provider::tests::test_provider_error_display ... ok
+test policy::cosmos::tests::test_different_round_allowed ... ok
+test policy::cosmos::tests::test_proposal_double_sign_rejected ... ok
+test policy::cosmos::tests::test_prevote_same_block_allowed ... ok
+test policy::cosmos::tests::test_prevote_nil_then_block_rejected ... ok
+test policy::cosmos::tests::test_prevote_block_then_nil_rejected ... ok
+test policy::cosmos::tests::test_validate_request ... ok
+test policy::ethereum::tests::test_attestation_surround_vote_old_surrounds_new ... ok
+test policy::cosmos::tests::test_prevote_nil_first_sign ... ok
+test replication::heartbeat::tests::test_heartbeat_monitor_creation ... ok
+test policy::ethereum::tests::test_attestation_below_low_watermark_refused ... ok
+test replication::heartbeat::tests::test_heartbeat_resets_missed_count ... ok
+test replication::failover::tests::test_role_change ... ok
+test replication::heartbeat::tests::test_missed_heartbeat_threshold ... ok
+test replication::heartbeat::tests::test_record_heartbeat ... ok
+test policy::cosmos::tests::test_prevote_first_sign ... ok
+test policy::ethereum::tests::test_block_proposal_first_sign ... ok
+test policy::cosmos::tests::test_height_regression_allowed ... ok
+test policy::cosmos::tests::test_precommit_independent_of_prevote ... ok
+test policy::cosmos::tests::test_prevote_double_sign_rejected ... ok
+test policy::ethereum::tests::test_attestation_first_sign ... ok
+test policy::ethereum::tests::test_attestation_double_vote ... ok
+test policy::ethereum::tests::test_block_below_low_watermark_refused ... ok
+test policy::ethereum::tests::test_attestation_surround_vote_new_surrounds_old ... ok
+test policy::ethereum::tests::test_block_proposal_same_block ... ok
+test policy::types::tests::test_policy_decision ... ok
+test policy::ethereum::tests::test_new_format_state_detects_double_vote_and_surround ... ok
+test policy::types::tests::test_refusal_http_status ... ok
+test replication::failover::tests::test_coordinator_creation ... ok
+test replication::passive::tests::test_passive_receiver_creation ... ok
+test replication::protocol::tests::test_fencing_token_supersedes ... ok
+test replication::protocol::tests::test_heartbeat_creation ... ok
+test replication::failover::tests::test_fencing_token_validation ... ok
+test policy::ethereum::tests::test_block_proposal_double_proposal ... ok
+test replication::protocol::tests::test_message_serialization ... ok
+test replication::tls::tests::test_tls_config_creation ... ok
+test replication::tls::tests::test_tls_config_without_client_cert ... ok
+test replication::primary::tests::test_fencing_token_increment ... ok
+test state::integrity::tests::test_genesis_root_locking ... ok
+test state::integrity::tests::test_hash_mismatch_detection ... ok
+test replication::primary::tests::test_replicator_creation ... ok
+test service::tests::test_genesis_root ... ok
+test service::tests::test_unknown_validator ... ok
+test state::integrity::tests::test_record_decision ... ok
+test state::integrity::tests::test_sequence_gap_detection ... ok
+test state::integrity::tests::test_state_integrity_new ... ok
+test state::validator::tests::test_block_signing ... ok
+test state::validator::tests::test_attestation_signing ... ok
+test state::validator::tests::test_validator_state_new ... ok
+test state::validator::tests::test_surround_detection_spans ... ok
+test state::integrity::tests::test_verify_records ... ok
+test service::tests::test_sign_generic ... ok
+test service::tests::test_sign_block_proposal ... ok
+test service::tests::test_surround_vote_rejected ... ok
+test replication::tls::tests::test_build_acceptor_and_connector_do_not_panic ... ok
+test service::tests::test_double_vote_rejected ... ok
+test service::tests::test_double_proposal_rejected ... ok
+test service::tests::test_sign_attestation ... ok
+test keys::bls::tests::test_signature_serialization ... ok
+test keys::bls::tests::test_sign_and_verify ... ok
+test keys::local::tests::test_sign_and_verify ... ok
+test keys::ed25519::tests::test_signature_serialization ... ok
+test keys::ed25519::tests::test_sign_and_verify ... ok
+
+test result: ok. 87 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/build/nklave-cosmos/46b4280f793f381b/out/nklave_cosmos-46b4280f793f381b)
+
+running 20 tests
+test service::tests::test_service_creation ... ok
+test server::tests::test_handle_pub_key_request ... ok
+test server::tests::test_handle_pub_key_request_wrong_chain ... ok
+test server::tests::test_handle_sign_vote_request_missing_vote ... ok
+test server::tests::test_message_roundtrip ... ok
+test server::tests::test_process_ping_request ... ok
+test service::tests::test_chain_id_verification ... ok
+test service::tests::test_keypair_registration ... ok
+test types::tests::test_canonical_vote_sign_bytes ... ok
+test types::tests::test_extract_block_hash_nil ... ok
+test server::tests::test_handle_sign_vote_request ... ok
+test types::tests::test_extract_block_hash_valid ... ok
+test service::tests::test_sign_proposal_success ... ok
+test service::tests::test_sign_vote_double_signing_refused ... ok
+test types::tests::test_hash_block_id_deterministic ... ok
+test types::tests::test_signed_msg_type_conversion ... ok
+test service::tests::test_wrong_chain_id_refused ... ok
+test types::tests::test_vote_info_extraction ... ok
+test service::tests::test_sign_vote_idempotent ... ok
+test service::tests::test_sign_vote_success ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/generate_test_keys.rs (target/debug/build/nklave-server/ece58f20c2d03e3d/out/generate_test_keys-ece58f20c2d03e3d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/nklave-server/97d01212773e7575/out/nklave-97d01212773e7575)
+
+running 4 tests
+test config::tests::test_default_config ... ok
+test config::tests::test_legacy_top_level_config_still_works ... ok
+test config::tests::test_sectioned_config_is_applied ... ok
+test config::tests::test_config_roundtrip ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/slashing_protection.rs (target/debug/build/nklave-server/e3441a82a1fc0b35/out/slashing_protection-e3441a82a1fc0b35)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/nklave-storage/054b7fc6f8f39e71/out/nklave_storage-054b7fc6f8f39e71)
+
+running 23 tests
+test eip3076::tests::test_apply_to_validators ... ok
+test rotation::tests::test_rotation_config_default ... ok
+test log::tests::test_log_sequence_gap ... ok
+test rotation::tests::test_total_log_size ... ok
+test secure_log::tests::test_wrong_hmac_key ... ok
+test checkpoint::tests::test_checkpoint_save_load ... ok
+test eip3076::tests::test_eip3076_roundtrip ... ok
+test rotation::tests::test_rotate_file ... ok
+test rotation::tests::test_needs_rotation ... ok
+test rotation::tests::test_read_rotated_file ... ok
+test secure_log::tests::test_secure_log_integrity_only ... ok
+test log::tests::test_log_create_and_append ... ok
+test log::tests::test_log_replay ... ok
+test secure_log::tests::test_sequence_gap_rejected ... ok
+test secure_log::tests::test_secure_log_with_encryption ... ok
+test secure_log::tests::test_secure_log_replay_and_verify ... ok
+test secure_log::tests::test_encrypted_log_replay ... ok
+test secure_log::tests::test_replay_from_sequence ... ok
+test secure_log::tests::test_tamper_detection ... ok
+test rotation::tests::test_list_rotated_files ... ok
+test rotation::tests::test_cleanup_old_files ... ok
+test scheduler::tests::test_scheduler_starts_and_stops ... ok
+test scheduler::tests::test_scheduler_creates_checkpoint ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.10s
+
+   Doc-tests nklave_api
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests nklave_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests nklave_cosmos
+
+running 1 test
+test crates/nklave-cosmos/src/lib.rs - (line 16) ... ignored
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests nklave_storage
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+
+===== after round 2: cargo test --workspace --offline (exit 0, 3.1 s, network none)
+warning: unused workspace dependency `nklave-cli`
+  --> Cargo.toml:29:1
+   |
+29 | nklave-cli = { version = "0.1.0", path = "crates/nklave-cli" }
+   | ^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `nklave-cli`
+warning: unused workspace dependency `nklave-cosmos`
+  --> Cargo.toml:28:1
+   |
+28 | nklave-cosmos = { version = "0.1.0", path = "crates/nklave-cosmos" }
+   | ^^^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `nklave-cosmos`
+warning: workspace (manifest) generated 2 warnings
+   Compiling nklave-cosmos v0.1.0 (/work/crates/nklave-cosmos)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.39s
+     Running unittests src/lib.rs (target/debug/build/nklave-api/c51b0433d44f70bd/out/nklave_api-c51b0433d44f70bd)
+
+running 14 tests
+test auth::tests::test_auth_config_with_bearer ... ok
+test auth::tests::test_constant_time_compare ... ok
+test auth::tests::test_auth_config_default ... ok
+test auth::tests::test_mtls_accepts_tls_layer_cert_info ... ok
+test authz::tests::test_caller_identity ... ok
+test auth::tests::test_unauthenticated_path_with_query ... ok
+test authz::tests::test_permission_display ... ok
+test authz::tests::test_authz_config_default ... ok
+test auth::tests::test_mtls_rejects_spoofed_client_cert_header ... ok
+test authz::tests::test_role_permissions ... ok
+test ui::tests::test_cache_control ... ok
+test routes::tests::test_upcheck ... ok
+test routes::tests::test_list_public_keys ... ok
+test routes::tests::test_sign_unknown_validator ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/integration_tests.rs (target/debug/build/nklave-api/5193455ea55e5790/out/integration_tests-5193455ea55e5790)
+
+running 8 tests
+test test_list_public_keys_returns_managed_keys ... ok
+test test_surround_vote_rejected ... ok
+test test_full_signing_flow_attestation ... ok
+test test_full_signing_flow_block_proposal ... ok
+test test_double_proposal_rejected ... ok
+test test_double_vote_rejected ... ok
+test test_randao_signing ... ok
+test test_crash_recovery_with_checkpoint ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/nklave-cli/b3fe4210c0e49f3a/out/nklave-b3fe4210c0e49f3a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/nklave-core/b4137b99c9d3e875/out/nklave_core-b4137b99c9d3e875)
+
+running 87 tests
+test keys::aws_kms::tests::test_config_creation ... ok
+test keys::aws_kms::tests::test_config_with_localstack ... ok
+test keys::bls::tests::test_keypair_generation ... ok
+test keys::bls::tests::test_public_key_hex ... ok
+test keys::ed25519::tests::test_keypair_generation ... ok
+test keys::ed25519::tests::test_padded_pubkey ... ok
+test keys::ed25519::tests::test_public_key_hex ... ok
+test keys::keystore::tests::test_load_keystore_from_file ... ok
+test keys::local::tests::test_add_keypair ... ok
+test keys::ed25519::tests::test_secret_key_roundtrip ... ok
+test keys::ed25519::tests::test_tendermint_address ... ok
+test keys::keystore::tests::test_public_key_bytes ... ok
+test keys::local::tests::test_has_key ... ok
+test keys::local::tests::test_key_count ... ok
+test keys::keystore::tests::test_parse_keystore ... ok
+test keys::local::tests::test_local_provider_new ... ok
+test keys::local::tests::test_provider_name ... ok
+test keys::local::tests::test_local_provider_from_keypairs ... ok
+test keys::provider::tests::test_default_config ... ok
+test keys::local::tests::test_sign_unknown_key ... ok
+test keys::local::tests::test_remove_keypair ... ok
+test keys::provider::tests::test_provider_error_display ... ok
+test metrics::tests::test_metric_names ... ok
+test keys::local::tests::test_list_keys ... ok
+test policy::cosmos::tests::test_different_height_allowed ... ok
+test policy::cosmos::tests::test_different_round_allowed ... ok
+test policy::cosmos::tests::test_precommit_independent_of_prevote ... ok
+test policy::cosmos::tests::test_height_regression_allowed ... ok
+test policy::cosmos::tests::test_prevote_double_sign_rejected ... ok
+test policy::cosmos::tests::test_prevote_first_sign ... ok
+test policy::cosmos::tests::test_validate_request ... ok
+test policy::cosmos::tests::test_prevote_same_block_allowed ... ok
+test policy::cosmos::tests::test_prevote_block_then_nil_rejected ... ok
+test policy::ethereum::tests::test_attestation_double_vote ... ok
+test policy::ethereum::tests::test_attestation_first_sign ... ok
+test policy::ethereum::tests::test_attestation_surround_vote_new_surrounds_old ... ok
+test policy::cosmos::tests::test_prevote_nil_then_block_rejected ... ok
+test policy::ethereum::tests::test_block_below_low_watermark_refused ... ok
+test policy::ethereum::tests::test_block_proposal_double_proposal ... ok
+test policy::ethereum::tests::test_block_proposal_first_sign ... ok
+test policy::types::tests::test_policy_decision ... ok
+test policy::ethereum::tests::test_new_format_state_detects_double_vote_and_surround ... ok
+test policy::types::tests::test_refusal_http_status ... ok
+test replication::failover::tests::test_coordinator_creation ... ok
+test replication::heartbeat::tests::test_heartbeat_monitor_creation ... ok
+test replication::heartbeat::tests::test_missed_heartbeat_threshold ... ok
+test replication::passive::tests::test_passive_receiver_creation ... ok
+test replication::failover::tests::test_fencing_token_validation ... ok
+test policy::cosmos::tests::test_prevote_nil_first_sign ... ok
+test replication::heartbeat::tests::test_heartbeat_resets_missed_count ... ok
+test policy::ethereum::tests::test_attestation_below_low_watermark_refused ... ok
+test replication::heartbeat::tests::test_record_heartbeat ... ok
+test policy::ethereum::tests::test_attestation_surround_vote_old_surrounds_new ... ok
+test policy::ethereum::tests::test_block_proposal_same_block ... ok
+test replication::protocol::tests::test_fencing_token_supersedes ... ok
+test replication::failover::tests::test_role_change ... ok
+test policy::cosmos::tests::test_proposal_double_sign_rejected ... ok
+test replication::protocol::tests::test_heartbeat_creation ... ok
+test replication::tls::tests::test_tls_config_creation ... ok
+test replication::protocol::tests::test_message_serialization ... ok
+test replication::tls::tests::test_tls_config_without_client_cert ... ok
+test replication::primary::tests::test_replicator_creation ... ok
+test replication::primary::tests::test_fencing_token_increment ... ok
+test state::integrity::tests::test_hash_mismatch_detection ... ok
+test state::integrity::tests::test_sequence_gap_detection ... ok
+test state::integrity::tests::test_state_integrity_new ... ok
+test service::tests::test_genesis_root ... ok
+test state::validator::tests::test_attestation_signing ... ok
+test state::validator::tests::test_block_signing ... ok
+test state::validator::tests::test_surround_detection_spans ... ok
+test service::tests::test_unknown_validator ... ok
+test state::integrity::tests::test_genesis_root_locking ... ok
+test state::integrity::tests::test_record_decision ... ok
+test service::tests::test_sign_block_proposal ... ok
+test service::tests::test_double_vote_rejected ... ok
+test state::integrity::tests::test_verify_records ... ok
+test service::tests::test_sign_attestation ... ok
+test state::validator::tests::test_validator_state_new ... ok
+test replication::tls::tests::test_build_acceptor_and_connector_do_not_panic ... ok
+test service::tests::test_double_proposal_rejected ... ok
+test service::tests::test_sign_generic ... ok
+test service::tests::test_surround_vote_rejected ... ok
+test keys::bls::tests::test_signature_serialization ... ok
+test keys::ed25519::tests::test_signature_serialization ... ok
+test keys::local::tests::test_sign_and_verify ... ok
+test keys::bls::tests::test_sign_and_verify ... ok
+test keys::ed25519::tests::test_sign_and_verify ... ok
+
+test result: ok. 87 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/build/nklave-cosmos/46b4280f793f381b/out/nklave_cosmos-46b4280f793f381b)
+
+running 20 tests
+test service::tests::test_service_creation ... ok
+test server::tests::test_handle_pub_key_request_wrong_chain ... ok
+test server::tests::test_handle_pub_key_request ... ok
+test server::tests::test_handle_sign_vote_request_missing_vote ... ok
+test server::tests::test_message_roundtrip ... ok
+test service::tests::test_chain_id_verification ... ok
+test service::tests::test_keypair_registration ... ok
+test server::tests::test_process_ping_request ... ok
+test server::tests::test_handle_sign_vote_request ... ok
+test types::tests::test_canonical_vote_sign_bytes ... ok
+test types::tests::test_extract_block_hash_nil ... ok
+test types::tests::test_extract_block_hash_valid ... ok
+test service::tests::test_sign_vote_double_signing_refused ... ok
+test types::tests::test_hash_block_id_deterministic ... ok
+test types::tests::test_signed_msg_type_conversion ... ok
+test service::tests::test_sign_proposal_success ... ok
+test types::tests::test_vote_info_extraction ... ok
+test service::tests::test_wrong_chain_id_refused ... ok
+test service::tests::test_sign_vote_success ... ok
+test service::tests::test_sign_vote_idempotent ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/generate_test_keys.rs (target/debug/build/nklave-server/ece58f20c2d03e3d/out/generate_test_keys-ece58f20c2d03e3d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/nklave-server/97d01212773e7575/out/nklave-97d01212773e7575)
+
+running 4 tests
+test config::tests::test_default_config ... ok
+test config::tests::test_legacy_top_level_config_still_works ... ok
+test config::tests::test_sectioned_config_is_applied ... ok
+test config::tests::test_config_roundtrip ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/slashing_protection.rs (target/debug/build/nklave-server/e3441a82a1fc0b35/out/slashing_protection-e3441a82a1fc0b35)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/nklave-storage/054b7fc6f8f39e71/out/nklave_storage-054b7fc6f8f39e71)
+
+running 23 tests
+test eip3076::tests::test_apply_to_validators ... ok
+test rotation::tests::test_rotation_config_default ... ok
+test eip3076::tests::test_eip3076_roundtrip ... ok
+test checkpoint::tests::test_checkpoint_save_load ... ok
+test rotation::tests::test_needs_rotation ... ok
+test log::tests::test_log_replay ... ok
+test log::tests::test_log_create_and_append ... ok
+test rotation::tests::test_total_log_size ... ok
+test log::tests::test_log_sequence_gap ... ok
+test rotation::tests::test_read_rotated_file ... ok
+test secure_log::tests::test_wrong_hmac_key ... ok
+test secure_log::tests::test_secure_log_integrity_only ... ok
+test secure_log::tests::test_secure_log_replay_and_verify ... ok
+test rotation::tests::test_rotate_file ... ok
+test secure_log::tests::test_tamper_detection ... ok
+test secure_log::tests::test_encrypted_log_replay ... ok
+test secure_log::tests::test_sequence_gap_rejected ... ok
+test secure_log::tests::test_secure_log_with_encryption ... ok
+test secure_log::tests::test_replay_from_sequence ... ok
+test rotation::tests::test_list_rotated_files ... ok
+test rotation::tests::test_cleanup_old_files ... ok
+test scheduler::tests::test_scheduler_starts_and_stops ... ok
+test scheduler::tests::test_scheduler_creates_checkpoint ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.10s
+
+   Doc-tests nklave_api
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests nklave_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests nklave_cosmos
+
+running 1 test
+test crates/nklave-cosmos/src/lib.rs - (line 16) ... ignored
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests nklave_storage
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

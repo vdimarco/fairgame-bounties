@@ -1,0 +1,80 @@
+{
+  "lead": "https://github.com/Soneso/stellar-agent-wallet/issues/1111",
+  "from": "watch",
+  "model": "auto",
+  "label": "watch",
+  "startedAt": "2026-12-15T16:21:17.610Z",
+  "limitMinutes": 20,
+  "commit": "953823f9224e503efc28b7ac8e38244a05f48563",
+  "stack": {
+    "name": "rust",
+    "image": "rust:1-bookworm",
+    "install": "cargo fetch && (cargo build --tests || true)",
+    "test": "cargo test --offline"
+  },
+  "install": {
+    "ok": true,
+    "exit": 0,
+    "timedOut": false,
+    "envNames": [
+      "PIP_DISABLE_PIP_VERSION_CHECK",
+      "NO_COLOR",
+      "TERM",
+      "CI",
+      "HOME",
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+      "PATH",
+      "RUSTUP_HOME",
+      "CARGO_HOME",
+      "RUST_VERSION"
+    ],
+    "ms": 108856
+  },
+  "plan": "Inspect `case_table` and the surrounding mutation/probe harness in `.github/scripts/test-preflight.sh`, then remove only the hand-written row-count declaration and check while preserving the `diff -u` and format checks. Add focused probes in the same test script for extra rows, malformed row form, malformed summary form, and a non-21-row matching table. Run the table case, full preflight tests, mutation controls, shellcheck, and the grep acceptance check.",
+  "testCommand": "cargo test --offline",
+  "baseline": {
+    "exit": 101,
+    "timedOut": false,
+    "network": "none",
+    "envNames": [
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+      "PIP_DISABLE_PIP_VERSION_CHECK",
+      "NO_COLOR",
+      "TERM",
+      "CI",
+      "HOME",
+      "PATH",
+      "RUSTUP_HOME",
+      "CARGO_HOME",
+      "RUST_VERSION"
+    ]
+  },
+  "baselineExit": 101,
+  "status": "baseline tests fail",
+  "totalMs": 143581,
+  "timings": {
+    "brief": 2356,
+    "clone": 5565,
+    "install": 108856,
+    "baselineTests": 4103
+  },
+  "modelCalls": [
+    {
+      "what": "brief",
+      "ms": 2017,
+      "servedBy": "deepseek-v4p1-flash-1017-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0092
+    },
+    {
+      "what": "plan",
+      "ms": 2663,
+      "servedBy": "deepseek-v4p1-flash-1017-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0564
+    }
+  ],
+  "costUsd": 0.0564
+}
