@@ -40,6 +40,37 @@ function nearMissSection(nm) {
 <table><thead><tr><th class="n">#</th><th>Issue</th><th class="n">Reward</th><th>Failed check</th><th>Reason</th><th class="n">USD/h</th></tr></thead><tbody>${rows || `<tr><td colspan="6">No lead failed exactly one check.</td></tr>`}</tbody></table>`;
 }
 
+function attemptsSection(index) {
+  if (!index || !index.length) return "";
+  const rows = index.map((a) => {
+    const short = String(a.lead || "").replace("https://github.com/", "");
+    const models = (a.servedBy || []).join(", ") || "–";
+    return `<tr><td><a href="${esc(a.lead)}">${esc(short)}</a><div class="t">${esc(a.from)}</div></td><td>${esc(a.status)}</td><td class="n">${a.baselineExit ?? "–"}</td><td class="n">${(a.totalMs / 1000).toFixed(0)} s</td><td>${esc(models)}</td><td class="n">${a.costUsd ?? 0}</td></tr>`;
+  }).join("\n");
+  const green = index.filter((a) => a.status === "tests pass").length;
+  return `<h2>Solver attempts, in Docker</h2>
+<p class="t">Each lead cloned, dependencies installed with network, then every test run with network off, capabilities dropped, and no key or token in the container. 20 minutes per attempt. ${green} of ${index.length} ended with the model's tests passing. Diffs, test output and timings are in out/attempts/.</p>
+<table><thead><tr><th>Lead</th><th>Outcome</th><th class="n">Baseline exit</th><th class="n">Time</th><th>Model auto picked</th><th class="n">USD</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function speedSection(sp) {
+  if (!sp) return "";
+  const by = {};
+  for (const c of sp.calls || []) {
+    const k = c.servedBy || "unknown";
+    (by[k] ||= []).push(c.ms);
+  }
+  const rows = Object.entries(by).map(([k, list]) => {
+    list.sort((a, b) => a - b);
+    const mean = list.reduce((s, n) => s + n, 0) / list.length;
+    const median = list[Math.floor(list.length / 2)];
+    return `<tr><td>${esc(k)}</td><td class="n">${list.length}</td><td class="n">${(mean / 1000).toFixed(2)} s</td><td class="n">${(median / 1000).toFixed(2)} s</td><td class="n">${(list[list.length - 1] / 1000).toFixed(2)} s</td></tr>`;
+  }).join("\n");
+  return `<h2>Speed run: what the plan's model auto actually picked</h2>
+<p class="t">${sp.issues} scout model calls, ${sp.concurrency} at a time, on ${esc(sp.sample)}. The plan offers only model auto, so this is the time for each model auto picked, not a side-by-side of two chosen models. Run at ${esc(sp.ranAt)}.</p>
+<table><thead><tr><th>Model auto picked</th><th class="n">Calls</th><th class="n">Mean</th><th class="n">Median</th><th class="n">Slowest</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
 export function renderDashboard(run, extra = {}) {
   const briefFor = new Map((run.briefs || []).map((p) => [basename(p, ".md"), "briefs/" + basename(p)]));
   const slug = (l) => `${String(l.repo || "").replace("/", "__")}__${l.number}`;
@@ -109,6 +140,10 @@ ${raceSection(extra.race)}
 
 ${nearMissSection(run.nearMisses)}
 
+${attemptsSection(extra.attempts)}
+
+${speedSection(extra.speed)}
+
 ${guildSection(extra.guild)}
 
 <h2>Every dropped issue and why</h2>
@@ -123,7 +158,7 @@ export async function writeDashboard(inPath = "out/latest.json", outPath = "out/
   const run = JSON.parse(await readFile(inPath, "utf8"));
   const dir = dirname(inPath);
   const maybe = async (name) => { try { return JSON.parse(await readFile(join(dir, name), "utf8")); } catch { return null; } };
-  const extra = { guild: await maybe("guild-dryrun.json"), race: await maybe("race-clock.json") };
+  const extra = { guild: await maybe("guild-dryrun.json"), race: await maybe("race-clock.json"), attempts: await maybe("attempts/index.json"), speed: await maybe("speedrun.json") };
   await writeFile(outPath, renderDashboard(run, extra));
   return outPath;
 }

@@ -1,0 +1,66 @@
+===== baseline, before any change: python -m pytest -q tests/test_windows_miner_bundle.py (exit 4, 0.6 s, network none)
+2026-12-15 07:43:59,360 [ANTI-DOUBLE-MINING] ERROR: RustChain x402 migration failed: unable to open database file
+2026-12-15 07:43:59,360 [ANTI-DOUBLE-MINING] INFO: RustChain x402 module initialized
+2026-12-15 07:43:59,362 [ANTI-DOUBLE-MINING] ERROR: Beacon x402 migration failed: unable to open database file
+2026-12-15 07:43:59,363 [ANTI-DOUBLE-MINING] INFO: Beacon Atlas x402 module initialized
+2026-12-15 07:43:59,364 [ANTI-DOUBLE-MINING] INFO: Airdrop V2 database initialized
+2026-12-15 07:43:59,372 [ANTI-DOUBLE-MINING] INFO: RIP-302 Agent Economy tables initialized
+2026-12-15 07:43:59,372 [ANTI-DOUBLE-MINING] ERROR: RIP-302-SEC migration ALTER failed: no such table: agent_jobs (agent-economy posts may fail; rest of node unaffected)
+2026-12-15 07:43:59,372 [ANTI-DOUBLE-MINING] ERROR: RIP-302-SEC: require_signed_settlement column missing after migration; signed-settlement posts will fail until resolved (legacy unaffected).
+2026-12-15 07:43:59,374 [ANTI-DOUBLE-MINING] INFO: RIP-302 Agent Economy endpoints registered: /agent/jobs, /agent/reputation, /agent/stats
+2026-12-15 07:43:59,401 [ANTI-DOUBLE-MINING] INFO: [BoTTube Feed] RSS/Atom feed routes registered
+2026-12-15 07:43:59,423 [ANTI-DOUBLE-MINING] WARNING: [P2P] RC_P2P_KEY not set: legacy block-sync auth is disabled (all signed P2P requests rejected, sync loop idle).
+2026-12-15 07:43:59,423 [ANTI-DOUBLE-MINING] INFO: [OK] Secure P2P initialized with all security features
+2026-12-15 07:43:59,423 [ANTI-DOUBLE-MINING] INFO:    - HMAC request signing (RC-P2P-SYNC-v1, nonce + target bound)
+2026-12-15 07:43:59,423 [ANTI-DOUBLE-MINING] INFO:    - Rate limiting and DoS protection
+2026-12-15 07:43:59,423 [ANTI-DOUBLE-MINING] INFO:    - Block validation with signatures
+2026-12-15 07:43:59,423 [ANTI-DOUBLE-MINING] INFO:    - Sybil attack protection (max 50 peers)
+ERROR: file or directory not found: tests/test_windows_miner_bundle.py
+
+[HW_BIND_V2] Initialized hardware_bindings_v2 table
+[RIP-201] Fleet immune system not available: No module named 'fleet_immune_system'
+[INIT] [OK] Hardware proof validation module loaded
+[INIT] [OK] Warthog dual-mining verification loaded
+[RIP-305] Airdrop V2 module loaded
+[RIP-0305 Track C] Bridge API + Lock Ledger modules loaded
+[FEDERATION] Bridge federation read-only routes loaded
+[FEDERATION] Bridge reconciliation snapshots loaded (Layer 2)
+[BoTTube Feed] RSS/Atom feed module loaded
+[REPLAY_DEFENSE] Initialized replay attack defense schema
+[ISSUE #2276] Hardware fingerprint replay defense loaded
+[INIT] Hall of Rust blueprint registered
+[x402] RustChain wallet endpoints loaded
+[x402] Beacon premium endpoints loaded
+[RIP-305] Airdrop V2 endpoints registered
+[RIP-0305 Track C] Bridge API + Lock Ledger endpoints registered
+[FEDERATION] Bridge federation read-only endpoints registered
+[FEDERATION] Bridge reconciliation endpoints registered
+[RIP-302] Agent Economy endpoints registered
+[ANCHOR] Ergo anchor module not available: cannot import name 'canonical_json' from 'tests.mock_crypto' (/work/tests/mock_crypto.py)
+[api/v1] Canonical read API registered
+[P2P] [OK] Endpoints registered successfully
+[P2P] [OK] Block sync not started: not enabled (opt in with RUSTCHAIN_ENABLE_P2P_BLOCK_SYNC=1)
+[UTXO] Endpoints registered at /utxo/* (dual_write=OFF)
+
+no tests ran in 0.00s
+
+
+===== after round 2: python -m pytest -q tests/test_windows_miner_bundle.py (exit 1, 0.8 s, network none)
+.....F                                                                   [100%]
+=================================== FAILURES ===================================
+____________________ test_setup_bat_propagates_exe_failure _____________________
+
+    def test_setup_bat_propagates_exe_failure():
+        content = BAT_PATH.read_text(encoding="utf-8")
+>       assert "rustchain_windows_miner.exe" in content
+E       assert 'rustchain_windows_miner.exe' in '@echo off\nsetlocal enabledelayedexpansion\nset "SCRIPT_DIR=%~dp0"\nset "REQUIREMENTS=%SCRIPT_DIR%requirements-miner....A256!\n    del /f /q "%CRYPTO_SCRIPT%" >nul 2>&1\n    exit /b 1\n)\necho Crypto module checksum verified.\nexit /b 0\n'
+
+tests/test_windows_miner_bundle.py:108: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_windows_miner_bundle.py::test_setup_bat_propagates_exe_failure - assert 'rustchain_windows_miner.exe' in '@echo off\nsetlocal enabledelayedexpansion\nset "SCRIPT_DIR=%~dp0"\nset "REQUIREMENTS=%SCRIPT_DIR%requirements-miner....A256!\n    del /f /q "%CRYPTO_SCRIPT%" >nul 2>&1\n    exit /b 1\n)\necho Crypto module checksum verified.\nexit /b 0\n'
+1 failed, 5 passed in 0.18s
+
+
+===== after round 3: python -m pytest -q tests/test_windows_miner_bundle.py (exit 0, 0.8 s, network none)
+......                                                                   [100%]
+6 passed in 0.19s

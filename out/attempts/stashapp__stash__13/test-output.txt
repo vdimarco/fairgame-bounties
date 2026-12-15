@@ -1,0 +1,50 @@
+===== baseline, before any change: go test ./internal/api ./pkg/scene (exit 1, 7.8 s, network none)
+FAIL	github.com/stashapp/stash/internal/api [setup failed]
+# github.com/stashapp/stash/internal/api
+ui/ui.go:10:12: pattern v2.5/build: no matching files found
+ok  	github.com/stashapp/stash/pkg/scene	0.007s
+FAIL
+
+
+===== after round 2: go test ./internal/api ./pkg/scene (exit 1, 7.3 s, network none)
+# github.com/stashapp/stash/internal/api
+ui/ui.go:10:12: pattern v2.5/build: no matching files found
+FAIL	github.com/stashapp/stash/internal/api [setup failed]
+ok  	github.com/stashapp/stash/pkg/scene	0.006s
+FAIL
+
+
+===== after round 3: go test ./internal/api ./pkg/scene (exit 1, 37.2 s, network none)
+# github.com/stashapp/stash/internal/api [github.com/stashapp/stash/internal/api.test]
+internal/api/changeset_translator.go:265:51: undefined: BulkUpdateIds
+internal/api/changeset_translator.go:301:54: undefined: BulkUpdateStrings
+internal/api/changeset_translator.go:338:55: undefined: BulkUpdateStrings
+internal/api/changeset_translator.go:434:56: undefined: BulkUpdateIds
+internal/api/changeset_translator.go:455:48: undefined: GroupDescriptionInput
+internal/api/changeset_translator.go:475:59: undefined: GroupDescriptionInput
+internal/api/changeset_translator.go:484:65: undefined: GroupDescriptionInput
+internal/api/changeset_translator.go:500:67: undefined: BulkUpdateGroupDescriptionsInput
+internal/api/resolver.go:49:30: undefined: GalleryResolver
+internal/api/resolver.go:52:37: undefined: GalleryChapterResolver
+internal/api/resolver.go:52:37: too many errors
+FAIL	github.com/stashapp/stash/internal/api [build failed]
+ok  	github.com/stashapp/stash/pkg/scene	0.006s
+FAIL
+
+
+===== after round 4: go test ./internal/api ./pkg/scene (exit 1, 35.5 s, network none)
+# github.com/stashapp/stash/internal/api [github.com/stashapp/stash/internal/api.test]
+internal/api/changeset_translator.go:265:51: undefined: BulkUpdateIds
+internal/api/changeset_translator.go:301:54: undefined: BulkUpdateStrings
+internal/api/changeset_translator.go:338:55: undefined: BulkUpdateStrings
+internal/api/changeset_translator.go:434:56: undefined: BulkUpdateIds
+internal/api/changeset_translator.go:455:48: undefined: GroupDescriptionInput
+internal/api/changeset_translator.go:475:59: undefined: GroupDescriptionInput
+internal/api/changeset_translator.go:484:65: undefined: GroupDescriptionInput
+internal/api/changeset_translator.go:500:67: undefined: BulkUpdateGroupDescriptionsInput
+internal/api/resolver.go:49:30: undefined: GalleryResolver
+internal/api/resolver.go:52:37: undefined: GalleryChapterResolver
+internal/api/resolver.go:52:37: too many errors
+FAIL	github.com/stashapp/stash/internal/api [build failed]
+ok  	github.com/stashapp/stash/pkg/scene	0.007s
+FAIL

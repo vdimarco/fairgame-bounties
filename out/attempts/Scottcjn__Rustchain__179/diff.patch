@@ -1,0 +1,253 @@
+ miners/windows/build_windows_miner.ps1      |   2 +
+ miners/windows/rustchain_miner_setup.bat    |  13 ++++
+ miners/windows/rustchain_windows_miner.py   |  23 +++++-
+ miners/windows/rustchain_windows_miner.spec |  32 +++++++-
+ tests/test_windows_miner_bundle.py          | 113 ++++++++++++++++++++++++++++
+ 5 files changed, 180 insertions(+), 3 deletions(-)
+
+diff --git c/miners/windows/build_windows_miner.ps1 i/miners/windows/build_windows_miner.ps1
+index 742e75c..81e9185 100644
+--- c/miners/windows/build_windows_miner.ps1
++++ i/miners/windows/build_windows_miner.ps1
+@@ -13,8 +13,10 @@ pyinstaller `
+     --onefile `
+     --name rustchain_windows_miner `
+     --collect-submodules tkinter `
++    --collect-data tkinter `
+     --hidden-import tkinter `
+     --hidden-import tkinter.ttk `
++    --hidden-import tkinter.messagebox `
+     --hidden-import tkinter.scrolledtext `
+     rustchain_windows_miner.py
+ Write-Host "Build complete. Executable located at dist\rustchain_windows_miner.exe"
+diff --git c/miners/windows/rustchain_miner_setup.bat i/miners/windows/rustchain_miner_setup.bat
+index 695a6fc..29aea1f 100755
+--- c/miners/windows/rustchain_miner_setup.bat
++++ i/miners/windows/rustchain_miner_setup.bat
+@@ -89,6 +89,19 @@ echo    python "%MINER_SCRIPT%"
+ echo If you still get a tkinter error, run headless:
+ echo    python "%MINER_SCRIPT%" --headless --wallet YOUR_WALLET_ID --node https://rustchain.org
+ echo You can create a scheduled task or shortcut to keep it running.
++
++REM Verify the bundled exe starts. A nonzero exit code here means the
++REM bundle is broken (e.g. missing tkinter) and setup must fail loudly.
++if exist "%SCRIPT_DIR%rustchain_windows_miner.exe" (
++    echo Verifying bundled miner executable...
++    "%SCRIPT_DIR%rustchain_windows_miner.exe" --help >nul 2>&1
++    if errorlevel 1 (
++        echo.
++        echo ERROR: rustchain_windows_miner.exe failed to start.
++        echo        The bundle may be missing runtime dependencies.
++        exit /b 1
++    )
++)
+ goto :eof
+ 
+ :verify_miner
+diff --git c/miners/windows/rustchain_windows_miner.py i/miners/windows/rustchain_windows_miner.py
+index 377f070..a44a495 100644
+--- c/miners/windows/rustchain_windows_miner.py
++++ i/miners/windows/rustchain_windows_miner.py
+@@ -81,7 +81,7 @@ except ImportError as e:
+     address_from_pubkey = canonical_json = get_or_create_keypair = sign_payload = None
+ 
+ # Configuration
+-RUSTCHAIN_API = "http://50.28.86.131:8088"
++RUSTCHAIN_API = "https://50.28.86.131"
+ WALLET_DIR = Path.home() / ".rustchain"
+ CONFIG_FILE = WALLET_DIR / "config.json"
+ WALLET_FILE = WALLET_DIR / "wallet.json"
+@@ -839,6 +839,27 @@ class RustChainMiner:
+         except Exception as e:
+             return {"eligible": False, "reason": str(e)}
+ 
++    def check_health(self):
++        """Query the node's /health endpoint and return the parsed JSON body.
++
++        Returns the parsed dict on a 200 response, or a dict with
++        ``ok: False`` and an ``error`` key on any failure. Used by the
++        setup smoke test and by operators to confirm the node is reachable
++        before mining.
++        """
++        try:
++            response = requests.get(f"{self.node_url}/health", timeout=10)
++            if response.status_code == 200:
++                payload = response.json()
++                if isinstance(payload, dict):
++                    return payload
++            return {
++                "ok": False,
++                "error": f"HTTP {getattr(response, 'status_code', 'unknown')}",
++            }
++        except Exception as e:
++            return {"ok": False, "error": str(e)}
++
+     def generate_header(self, slot):
+         """Build the signed-header envelope accepted by the production node."""
+         if not CRYPTO_AVAILABLE or not self.keypair or not self.public_key:
+diff --git c/miners/windows/rustchain_windows_miner.spec i/miners/windows/rustchain_windows_miner.spec
+index 292ed43..1aad0b9 100644
+--- c/miners/windows/rustchain_windows_miner.spec
++++ i/miners/windows/rustchain_windows_miner.spec
+@@ -1,12 +1,40 @@
+ # -*- mode: python ; coding: utf-8 -*-
++import os
++
++
++# Tcl/Tk data files for tkinter GUI support. PyInstaller's tkinter hook
++# normally collects these, but the bundle must also work on machines where
++# the hook is skipped (e.g. cross-builds under Wine), so collect them
++# explicitly here.
++def _tcl_tk_datas():
++    datas = []
++    try:
++        import tkinter
++        tk_root = os.path.dirname(tkinter.__file__)
++        tcl_dir = os.path.join(tk_root, "tcl")
++        if os.path.isdir(tcl_dir):
++            for name in os.listdir(tcl_dir):
++                path = os.path.join(tcl_dir, name)
++                if os.path.isdir(path):
++                    datas.append((path, os.path.join("tcl", name)))
++    except Exception:
++        pass
++    return datas
+ 
+ 
+ a = Analysis(
+     ['rustchain_windows_miner.py'],
+     pathex=[],
+     binaries=[],
+-    datas=[],
+-    hiddenimports=[],
++    datas=_tcl_tk_datas(),
++    hiddenimports=[
++        'tkinter',
++        'tkinter.ttk',
++        'tkinter.messagebox',
++        'tkinter.scrolledtext',
++        'tkinter.filedialog',
++        'tkinter.constants',
++    ],
+     hookspath=[],
+     hooksconfig={},
+     runtime_hooks=[],
+diff --git c/tests/test_windows_miner_bundle.py i/tests/test_windows_miner_bundle.py
+new file mode 100644
+index 0000000..527b3b6
+--- /dev/null
++++ i/tests/test_windows_miner_bundle.py
+@@ -0,0 +1,113 @@
++# SPDX-License-Identifier: MIT
++"""Tests for the Windows miner bundle (issue #179).
++
++Covers the tkinter-optional CLI, the PyInstaller spec's tkinter/Tcl-Tk
++configuration, the default HTTPS node endpoint, the health-check helper,
++and the setup batch file's exit-code propagation.
++"""
++
++import importlib.util
++import sys
++from pathlib import Path
++from unittest.mock import patch
++
++import pytest
++
++
++REPO_ROOT = Path(__file__).resolve().parents[1]
++MINER_PATH = REPO_ROOT / "miners" / "windows" / "rustchain_windows_miner.py"
++SPEC_PATH = REPO_ROOT / "miners" / "windows" / "rustchain_windows_miner.spec"
++BAT_PATH = REPO_ROOT / "miners" / "windows" / "rustchain_miner_setup.bat"
++
++
++def load_miner_module(block_tkinter=False):
++    spec = importlib.util.spec_from_file_location(
++        "rustchain_windows_miner_bundle_test", MINER_PATH
++    )
++    module = importlib.util.module_from_spec(spec)
++    sys.modules[spec.name] = module
++    if block_tkinter:
++        with patch.dict(sys.modules, {"tkinter": None}):
++            spec.loader.exec_module(module)
++    else:
++        spec.loader.exec_module(module)
++    return module
++
++
++def test_cli_help_works_when_tkinter_is_unavailable(capsys):
++    module = load_miner_module(block_tkinter=True)
++    assert module.TK_AVAILABLE is False
++
++    with pytest.raises(SystemExit) as exc_info:
++        module.main(["--help"])
++
++    assert exc_info.value.code == 0
++    out = capsys.readouterr().out
++    assert "--headless" in out
++    assert "--node" in out
++    assert "--wallet" in out
++
++
++def test_spec_includes_tkinter_hidden_imports_and_tcl_data():
++    content = SPEC_PATH.read_text(encoding="utf-8")
++    for name in (
++        "tkinter",
++        "tkinter.ttk",
++        "tkinter.messagebox",
++        "tkinter.scrolledtext",
++    ):
++        assert name in content
++    # Tcl/Tk data collection must be wired into the Analysis datas.
++    assert "_tcl_tk_datas" in content
++    assert "datas=_tcl_tk_datas()" in content
++
++
++def test_default_endpoint_is_https_and_not_legacy_8088():
++    module = load_miner_module()
++    assert module.RUSTCHAIN_API == "https://50.28.86.131"
++    assert ":8088" not in module.RUSTCHAIN_API
++
++
++def test_check_health_parses_https_200_response():
++    module = load_miner_module()
++
++    class FakeResponse:
++        status_code = 200
++
++        def json(self):
++            return {"ok": True, "db_rw": True, "version": "2.2.1-rip200"}
++
++    miner = module.RustChainMiner.__new__(module.RustChainMiner)
++    miner.node_url = "https://50.28.86.131"
++
++    with patch.object(module.requests, "get", return_value=FakeResponse()) as get:
++        result = miner.check_health()
++
++    assert result["ok"] is True
++    assert result["db_rw"] is True
++    get.assert_called_once()
++    args, _kwargs = get.call_args
++    assert args[0] == "https://50.28.86.131/health"
++
++
++def test_check_health_reports_failure_on_connection_error():
++    module = load_miner_module()
++
++    miner = module.RustChainMiner.__new__(module.RustChainMiner)
++    miner.node_url = "https://50.28.86.131"
++
++    with patch.object(module.requests, "get", side_effect=OSError("offline")):
++        result = miner.check_health()
++
++    assert result["ok"] is False
++    assert "offline" in result["error"]
++
++
++def test_setup_bat_propagates_exe_failure():
++    content = BAT_PATH.read_text(encoding="utf-8")
++    assert "rustchain_windows_miner.exe" in content
++    assert "failed to start" in content
++    idx = content.index("rustchain_windows_miner.exe")
++    tail = content[idx:]
++    assert "if errorlevel 1" in tail
++    assert "exit /b 1" in tail

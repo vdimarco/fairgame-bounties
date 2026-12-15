@@ -1,0 +1,125 @@
+{
+  "ranAt": "2026-12-15T08:43:02.675Z",
+  "sample": "data/sample-2026-12-15.json",
+  "issues": 12,
+  "concurrency": 8,
+  "model": "auto",
+  "calls": [
+    {
+      "url": "https://github.com/revertinc/revert/issues/372",
+      "ms": 1045,
+      "servedBy": "deepseek-v4p1-flash-1017-ultrafast",
+      "ok": true,
+      "retried": false
+    },
+    {
+      "url": "https://github.com/onyx-dot-app/onyx/issues/2281",
+      "ms": 1162,
+      "servedBy": "deepseek-v4p1-flash-1017-ultrafast",
+      "ok": true,
+      "retried": false
+    },
+    {
+      "url": "https://github.com/outerbase/starbasedb/issues/71",
+      "ms": 1890,
+      "servedBy": "glm-5p3",
+      "ok": true,
+      "retried": false
+    },
+    {
+      "url": "https://github.com/PG-AGI/toingg-jarvis/issues/13",
+      "ms": 1982,
+      "servedBy": "deepseek-v4p1-flash-1017-ultrafast",
+      "ok": true,
+      "retried": false
+    },
+    {
+      "url": "https://github.com/speakers-in-tech/conference-data/issues/11",
+      "ms": 2222,
+      "servedBy": "deepseek-v4p1-flash-1017-ultrafast",
+      "ok": true,
+      "retried": false
+    },
+    {
+      "url": "https://github.com/SecureBananaLabs/bug-bounty/issues/1735",
+      "ms": 1258,
+      "servedBy": "glm-5p3-flash",
+      "ok": true,
+      "retried": false
+    },
+    {
+      "url": "https://github.com/flydelabs/flyde/issues/112",
+      "ms": 2378,
+      "servedBy": "deepseek-v4p1-flash-1017-ultrafast",
+      "ok": true,
+      "retried": false
+    },
+    {
+      "url": "https://github.com/arakoodev/EdgeChains/issues/290",
+      "ms": 2380,
+      "servedBy": "deepseek-v4p1-flash-1017-ultrafast",
+      "ok": true,
+      "retried": false
+    },
+    {
+      "url": "https://github.com/speakers-in-tech/conference-data/issues/10",
+      "ms": 2412,
+      "servedBy": "deepseek-v4p1-flash-1017-ultrafast",
+      "ok": true,
+      "retried": false
+    },
+    {
+      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/835",
+      "ms": 2172,
+      "servedBy": "deepseek-v4p1-flash-1017-ultrafast",
+      "ok": true,
+      "retried": false
+    },
+    {
+      "url": "https://github.com/ClankerNation/OpenAgents/issues/129",
+      "ms": 2382,
+      "servedBy": "deepseek-v4p1-flash-1017-ultrafast",
+      "ok": true,
+      "retried": false
+    },
+    {
+      "url": "https://github.com/UnsafeLabs/Bounty-Hunters/issues/829",
+      "ms": 5365,
+      "servedBy": "glm-5p3",
+      "ok": true,
+      "retried": false
+    }
+  ],
+  "wallMs": 6541,
+  "valid": 12,
+  "perModel": [
+    {
+      "model": "glm-5p3-flash",
+      "calls": 1,
+      "meanMs": 1258,
+      "medianMs": 1258,
+      "p90Ms": 1258,
+      "minMs": 1258,
+      "maxMs": 1258
+    },
+    {
+      "model": "deepseek-v4p1-flash-1017-ultrafast",
+      "calls": 9,
+      "meanMs": 2015,
+      "medianMs": 2222,
+      "p90Ms": 2388,
+      "minMs": 1045,
+      "maxMs": 2412
+    },
+    {
+      "model": "glm-5p3",
+      "calls": 2,
+      "meanMs": 3628,
+      "medianMs": 3628,
+      "p90Ms": 5018,
+      "minMs": 1890,
+      "maxMs": 5365
+    }
+  ],
+  "costUsd": 0.0377
+}

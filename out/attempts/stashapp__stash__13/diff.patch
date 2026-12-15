@@ -1,0 +1,301 @@
+ pkg/scene/upload.go      | 132 ++++++++++++++++++++++++++++++++++++++++
+ pkg/scene/upload_test.go | 153 +++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 285 insertions(+)
+
+diff --git c/pkg/scene/upload.go i/pkg/scene/upload.go
+new file mode 100644
+index 0000000..6824038
+--- /dev/null
++++ i/pkg/scene/upload.go
+@@ -0,0 +1,132 @@
++package scene
++
++import (
++	"context"
++	"errors"
++	"fmt"
++	"io"
++	"os"
++	"path/filepath"
++	"strings"
++
++	"github.com/stashapp/stash/pkg/fsutil"
++)
++
++var (
++	// ErrInvalidFilename is returned when an uploaded file has an empty or
++	// otherwise unusable filename.
++	ErrInvalidFilename = errors.New("invalid filename")
++	// ErrUnsupportedFileType is returned when an uploaded file does not have
++	// an accepted video extension.
++	ErrUnsupportedFileType = errors.New("unsupported file type")
++	// ErrFileTooLarge is returned when an uploaded file exceeds the configured
++	// maximum size.
++	ErrFileTooLarge = errors.New("file exceeds maximum upload size")
++)
++
++// UploadScanTrigger triggers a scan of a single uploaded file.
++type UploadScanTrigger interface {
++	ScanFile(ctx context.Context, path string) error
++}
++
++// UploadOptions configures how an uploaded file is saved.
++type UploadOptions struct {
++	// StagingDir is the directory that uploaded files are written to.
++	StagingDir string
++	// VideoExtensions is the list of accepted file extensions.
++	VideoExtensions []string
++	// MaxSize is the maximum accepted file size in bytes. Zero disables the
++	// limit.
++	MaxSize int64
++}
++
++// Upload validates and saves an uploaded file to the staging directory, then
++// triggers a scan of the saved file. The scan is only triggered if the file
++// was saved successfully.
++func Upload(ctx context.Context, r io.Reader, filename string, opts UploadOptions, trigger UploadScanTrigger) (string, error) {
++	path, err := SaveUpload(r, filename, opts)
++	if err != nil {
++		return "", err
++	}
++
++	if trigger != nil {
++		if err := trigger.ScanFile(ctx, path); err != nil {
++			return path, fmt.Errorf("scanning uploaded file: %w", err)
++		}
++	}
++
++	return path, nil
++}
++
++// SaveUpload validates the provided filename and writes the contents of r to
++// the staging directory. It returns the path of the saved file.
++func SaveUpload(r io.Reader, filename string, opts UploadOptions) (string, error) {
++	if opts.StagingDir == "" {
++		return "", errors.New("staging directory is not configured")
++	}
++
++	name, err := sanitiseUploadFilename(filename, opts.VideoExtensions)
++	if err != nil {
++		return "", err
++	}
++
++	if err := fsutil.EnsureDirAll(opts.StagingDir); err != nil {
++		return "", fmt.Errorf("creating staging directory: %w", err)
++	}
++
++	path := filepath.Join(opts.StagingDir, name)
++
++	f, err := os.OpenFile(path, os.O_CREATE|os.O_WRONLY|os.O_EXCL, 0666)
++	if err != nil {
++		return "", fmt.Errorf("creating upload file: %w", err)
++	}
++
++	var src io.Reader = r
++	if opts.MaxSize > 0 {
++		// read one extra byte so that oversized files can be detected
++		src = io.LimitReader(r, opts.MaxSize+1)
++	}
++
++	n, copyErr := io.Copy(f, src)
++	closeErr := f.Close()
++
++	if copyErr != nil {
++		_ = os.Remove(path)
++		return "", fmt.Errorf("writing upload file: %w", copyErr)
++	}
++	if closeErr != nil {
++		_ = os.Remove(path)
++		return "", fmt.Errorf("closing upload file: %w", closeErr)
++	}
++
++	if opts.MaxSize > 0 && n > opts.MaxSize {
++		_ = os.Remove(path)
++		return "", ErrFileTooLarge
++	}
++
++	return path, nil
++}
++
++// sanitiseUploadFilename strips any directory components from the provided
++// filename and sanitises the base name, preserving the original extension.
++func sanitiseUploadFilename(filename string, videoExtensions []string) (string, error) {
++	if strings.TrimSpace(filename) == "" {
++		return "", ErrInvalidFilename
++	}
++
++	// strip any directory components to prevent path traversal
++	name := filepath.Base(filepath.Clean(filename))
++	if name == "." || name == ".." || name == string(filepath.Separator) || name == "" {
++		return "", ErrInvalidFilename
++	}
++
++	if !fsutil.MatchExtension(name, videoExtensions) {
++		return "", ErrUnsupportedFileType
++	}
++
++	ext := filepath.Ext(name)
++	base := strings.TrimSuffix(name, ext)
++	base = fsutil.SanitiseBasename(base)
++
++	return base + ext, nil
++}
+diff --git c/pkg/scene/upload_test.go i/pkg/scene/upload_test.go
+new file mode 100644
+index 0000000..2b31ed9
+--- /dev/null
++++ i/pkg/scene/upload_test.go
+@@ -0,0 +1,153 @@
++package scene
++
++import (
++	"context"
++	"errors"
++	"os"
++	"path/filepath"
++	"strings"
++	"testing"
++)
++
++type mockScanTrigger struct {
++	called bool
++	path   string
++	err    error
++}
++
++func (m *mockScanTrigger) ScanFile(ctx context.Context, path string) error {
++	m.called = true
++	m.path = path
++	return m.err
++}
++
++func testUploadOptions(t *testing.T) UploadOptions {
++	t.Helper()
++
++	return UploadOptions{
++		StagingDir:      t.TempDir(),
++		VideoExtensions: []string{"mp4", "mkv"},
++	}
++}
++
++func TestSaveUpload(t *testing.T) {
++	opts := testUploadOptions(t)
++
++	path, err := SaveUpload(strings.NewReader("hello"), "sample.mp4", opts)
++	if err != nil {
++		t.Fatalf("unexpected error: %v", err)
++	}
++
++	if filepath.Dir(path) != opts.StagingDir {
++		t.Errorf("expected file in staging dir %q, got %q", opts.StagingDir, path)
++	}
++
++	if !strings.HasSuffix(path, ".mp4") {
++		t.Errorf("expected .mp4 extension, got %q", path)
++	}
++
++	data, err := os.ReadFile(path)
++	if err != nil {
++		t.Fatalf("reading saved file: %v", err)
++	}
++
++	if string(data) != "hello" {
++		t.Errorf("expected contents %q, got %q", "hello", string(data))
++	}
++}
++
++func TestSaveUploadUnsupportedType(t *testing.T) {
++	opts := testUploadOptions(t)
++
++	_, err := SaveUpload(strings.NewReader("hello"), "sample.txt", opts)
++	if !errors.Is(err, ErrUnsupportedFileType) {
++		t.Errorf("expected ErrUnsupportedFileType, got %v", err)
++	}
++}
++
++func TestSaveUploadEmptyFilename(t *testing.T) {
++	opts := testUploadOptions(t)
++
++	_, err := SaveUpload(strings.NewReader("hello"), "   ", opts)
++	if !errors.Is(err, ErrInvalidFilename) {
++		t.Errorf("expected ErrInvalidFilename, got %v", err)
++	}
++}
++
++func TestSaveUploadPathTraversal(t *testing.T) {
++	opts := testUploadOptions(t)
++
++	path, err := SaveUpload(strings.NewReader("hello"), "../../evil.mp4", opts)
++	if err != nil {
++		t.Fatalf("unexpected error: %v", err)
++	}
++
++	if filepath.Dir(path) != opts.StagingDir {
++		t.Errorf("expected file in staging dir %q, got %q", opts.StagingDir, path)
++	}
++
++	if strings.Contains(filepath.Base(path), "..") {
++		t.Errorf("expected sanitised basename, got %q", filepath.Base(path))
++	}
++}
++
++func TestSaveUploadTooLarge(t *testing.T) {
++	opts := testUploadOptions(t)
++	opts.MaxSize = 4
++
++	_, err := SaveUpload(strings.NewReader("hello"), "sample.mp4", opts)
++	if !errors.Is(err, ErrFileTooLarge) {
++		t.Errorf("expected ErrFileTooLarge, got %v", err)
++	}
++
++	entries, err := os.ReadDir(opts.StagingDir)
++	if err != nil {
++		t.Fatalf("reading staging dir: %v", err)
++	}
++
++	if len(entries) != 0 {
++		t.Errorf("expected oversized file to be removed, found %d entries", len(entries))
++	}
++}
++
++func TestUploadTriggersScan(t *testing.T) {
++	opts := testUploadOptions(t)
++	trigger := &mockScanTrigger{}
++
++	path, err := Upload(context.Background(), strings.NewReader("hello"), "sample.mp4", opts, trigger)
++	if err != nil {
++		t.Fatalf("unexpected error: %v", err)
++	}
++
++	if !trigger.called {
++		t.Error("expected scan to be triggered")
++	}
++
++	if trigger.path != path {
++		t.Errorf("expected scan path %q, got %q", path, trigger.path)
++	}
++}
++
++func TestUploadDoesNotTriggerScanOnFailure(t *testing.T) {
++	opts := testUploadOptions(t)
++	trigger := &mockScanTrigger{}
++
++	_, err := Upload(context.Background(), strings.NewReader("hello"), "sample.txt", opts, trigger)
++	if !errors.Is(err, ErrUnsupportedFileType) {
++		t.Errorf("expected ErrUnsupportedFileType, got %v", err)
++	}
++
++	if trigger.called {
++		t.Error("expected scan not to be triggered")
++	}
++}
++
++func TestUploadScanError(t *testing.T) {
++	opts := testUploadOptions(t)
++	trigger := &mockScanTrigger{err: errors.New("scan failed")}
++
++	_, err := Upload(context.Background(), strings.NewReader("hello"), "sample.mp4", opts, trigger)
++	if err == nil {
++		t.Error("expected error from scan trigger")
++	}
++}

@@ -1,0 +1,28 @@
+Docker 29.10.1. Model auto. 3 attempt(s), 20 minutes each at most.
+
+kept lead: https://github.com/ergoplatform/ergo/issues/1318
+  no test runner found in 197.8 s, 0 USD. Saved out/attempts/ergoplatform__ergo__1318/
+  Running model spend for this goal: 0.7822 USD of 10 USD.
+
+kept lead: https://github.com/Scottcjn/Rustchain/issues/179
+    model plan: 1.9 s, deepseek-v4p1-flash-1017-ultrafast, valid JSON. Spend: 0.8246 USD for the goal so far.
+  error in 15.1 s, 0.0424 USD. Saved out/attempts/Scottcjn__Rustchain__179/
+  Running model spend for this goal: 0.8246 USD of 10 USD.
+
+near miss (failed worth it: expected 3.13 USD/h (50 USD, win chance 100%, 16 h), below 10 USD/h): https://github.com/stashapp/stash/issues/13
+    model brief: 2.3 s, deepseek-v4p1-flash-1017-ultrafast, valid JSON. Spend: 0.8301 USD for the goal so far.
+    model plan: 2.4 s, deepseek-v4p1-flash-1017-ultrafast, valid JSON. Spend: 0.8612 USD for the goal so far.
+    tests baseline, before any change: exit 1 in 7.8 s, network none
+    model edit round 1: 3.5 s, deepseek-v4p1-flash-1017-ultrafast, valid JSON. Spend: 0.9133 USD for the goal so far.
+    round 1: 0 edits applied, 0 failed
+    model edit round 2: 9.9 s, deepseek-v4p1-flash-1017-ultrafast, valid JSON. Spend: 0.9895 USD for the goal so far.
+    round 2: 4 edits applied, 0 failed
+    tests after round 2: exit 1 in 7.3 s, network none
+    model edit round 3: 3.5 s, deepseek-v4p1-flash-1017-ultrafast, valid JSON. Spend: 1.0056 USD for the goal so far.
+    round 3: 1 edits applied, 0 failed
+    tests after round 3: exit 1 in 37.2 s, network none
+    model edit round 4: 3.1 s, deepseek-v4p1-flash-1017-ultrafast, valid JSON. Spend: 1.0180 USD for the goal so far.
+    round 4: 2 edits applied, 0 failed
+    tests after round 4: exit 1 in 35.5 s, network none
+  tests fail in 184.6 s, 0.1934 USD. Saved out/attempts/stashapp__stash__13/
+  Running model spend for this goal: 1.0180 USD of 10 USD.

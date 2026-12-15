@@ -1,0 +1,18 @@
+{
+  "lead": "https://github.com/ergoplatform/ergo/issues/1318",
+  "from": "kept lead",
+  "model": "auto",
+  "label": "",
+  "startedAt": "2026-12-15T07:11:33.805Z",
+  "limitMinutes": 20,
+  "commit": "c1a69f65df2228ce26b7d1c2360b472ef79fc55c",
+  "stack": null,
+  "status": "no test runner found",
+  "totalMs": 197818,
+  "timings": {
+    "brief": 195736,
+    "clone": 2082
+  },
+  "modelCalls": [],
+  "costUsd": 0
+}

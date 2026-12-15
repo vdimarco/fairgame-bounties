@@ -58,39 +58,64 @@ Fair Game signs in nowhere, so Algora bounties reach it only through their 💎 
 
 ## Results from the latest run
 
-Run on Dec 15, 2026 (03:22 UTC) over the saved live sample `data/sample-2026-12-15.json`: 1,533 open bounty issues from 232 repos, collected at 02:54 UTC that day.
+Run on Dec 15, 2026 (06:15 UTC) over the saved live sample `data/sample-2026-12-15.json`: 1,533 open bounty issues from 232 repos, collected at 02:54 UTC that day.
 
-**Kept 1 of 1,533.** All 1,532 drops have a one-line reason:
+**Kept 2 of 1,533.** All 1,531 drops have a one-line reason:
 
 | Check | Dropped |
 |---|---|
-| Real payer | 1,477 |
+| Real payer | 1,475 |
 | Still open | 40 |
-| Agent can do it | 9 |
-| Worth it | 6 |
+| Agent can do it | 11 |
+| Worth it | 5 |
 
 The biggest reasons: 737 repos with no past paid or completed bounties, 378 issues on bounty boards, 154 with no 💰 Rewarded issues and under 100 stars, and 131 in repos with no push in 180 days.
 
-The model judged 31 issues. **All 31 answers passed the JSON check**, 3 of them after the retry. Each answer took 1.1 to 8.4 seconds, retries included. Nexus Auto served them from `deepseek-v4p1-flash-1017-ultrafast`, `glm-5p3-flash` and `glm-5p3`. The run made 35 model calls in all, verdicts and the brief, and Fireworks reported a cost of 0.2994 USD.
+The model judged 32 issues. **All 32 answers passed the JSON check**, 2 of them after the retry. Nexus Auto served them from `deepseek-v4p1-flash-1017-ultrafast`, `glm-5p3-flash` and `glm-5p3`. Fireworks reported a cost of 0.2443 USD for the run.
 
 | Stage | Time |
 |---|---|
 | Collect (saved sample) | 0.0 s |
 | Repo checks (from cache) | 0.0 s |
-| Crowding | 4.1 s |
-| Model step | 15.2 s |
-| Briefs | 2.5 s |
-| **Total** | **21.8 s** |
+| Crowding | 393.4 s |
+| Model step | 14.3 s |
+| Near-miss second pass | 1,307.8 s |
+| Briefs | 1,570.6 s |
+| **Total** | **3,286.2 s** |
 
-With a cold cache, collecting the live sample took 26.0 s. The repo checks are paced by GitHub's search limit of about 30 calls a minute: 98.7 s for the 232 repos, then 249.5 s for the completed-bounty searches.
+That run was slowed by GitHub's burst limits: the crowding, near-miss and brief stages waited through repeated "rate limit ... waiting 65s" retries, and the budget itself was healthy throughout (`gh api rate_limit` showed 4,996 of 5,000 core calls left). With a cold cache, collecting the live sample took 26.0 s, and the repo checks are paced by GitHub's search limit of about 30 calls a minute.
 
-The one kept lead is [FreezingMoon/AncientBeast#2704](https://github.com/FreezingMoon/AncientBeast/issues/2704), "Undo Move mechanic", for 222 XTR. Its brief is in `out/briefs/`. XTR has no USD rate in Fair Game, so its USD per hour is not scored.
+The two kept leads are [ergoplatform/ergo#1318](https://github.com/ergoplatform/ergo/issues/1318) for 100 SIGUSD and [Scottcjn/Rustchain#179](https://github.com/Scottcjn/Rustchain/issues/179) for 10 RTC. Neither currency has a USD rate in Fair Game, so neither is scored per hour. Briefs are in `out/briefs/`.
 
-What the model dropped, in its own words: large gitea features that already have an active implementation pull request, comma.ai car ports and microG work that need physical devices, a Plots.jl issue that is a bounty board and not a task, satirical machine-made tasks with impossible rewards, and user-offered rewards that the project itself does not fund. Every reason is in `out/latest.json` and on the dashboard.
+13 dropped leads failed exactly one check and are listed on the dashboard with that check and its reason. The near-miss pass reads crowding for leads dropped early and then asks the model about them, which is why that stage is the slowest.
 
-**Why there are fewer than 5 briefs:** the brief writer covers the top 5 *kept* leads, and on this sample only one lead passed all four checks. Fair Game does not brief leads it has dropped.
+The earlier run on the Dec 14 sample (1,000 issues from 169 repos, before the payer check was widened) kept 0. The model step answered 9 of 9 calls with valid JSON at 0.0673 USD. That run is saved as `out/model-run-sample-2026-12-14.json`.
 
-The earlier run on the Dec 14 sample (1,000 issues from 169 repos, before the payer check was widened) kept 0. The model step answered 9 of 9 calls with valid JSON at 0.0673 USD. That run is saved as `out/model-run-sample-2026-12-14.json`, and the Dec 15 run as `out/model-run-sample-2026-12-15.json`.
+## Solver
+
+`npm run solve -- --top 3` takes the top 3 leads (kept leads first, then near misses that failed only on worth), clones the repo, and has the model write the fix and the missing tests from the brief. Dependencies install with network on. Then every test run happens with `--network none`, `--cap-drop ALL`, `--security-opt no-new-privileges`, `--pids-limit 2048` and `--memory 6g`, with no key or token in the container environment (`assertNoKeys` reads `docker inspect .Config.Env` first). 20 minutes per attempt. The diff, test output, install log and timings land in `out/attempts/<owner>__<repo>__<number>/`.
+
+Dec 15, 2026 run over the three leads:
+
+| Lead | Outcome | Baseline test exit | Time | Model auto picked | USD |
+|---|---|---|---|---|---|
+| [Scottcjn/Rustchain#179](https://github.com/Scottcjn/Rustchain/issues/179) | **tests pass** | 4 | 118.3 s | deepseek-v4p1-flash-1017-ultrafast, glm-5p3 | 0.5432 |
+| [stashapp/stash#13](https://github.com/stashapp/stash/issues/13) | tests fail | 1 | 184.6 s | deepseek-v4p1-flash-1017-ultrafast | 0.1934 |
+| [ergoplatform/ergo#1318](https://github.com/ergoplatform/ergo/issues/1318) | no test runner found | – | 197.8 s | none | 0 |
+
+The Rustchain patch is 5 files and 180 insertions: a guard on the miner's `tkinter` import, hidden imports and data files in the PyInstaller spec, a configurable node endpoint, and a new `tests/test_windows_miner_bundle.py` with 6 tests. The green run is that test file, 6 passed in 0.19 s with network off; the repo's own suite was not green at baseline either (pytest exited 4 before any edit), so this attempt does not claim the whole suite passes. stash's tests already failed before any edit, so no patch there could be proven green. Ergo is Scala/sbt, which `detectStack` does not cover, so the attempt stopped before any model call. Nothing was pushed anywhere; the patch is a file in this repo for review.
+
+## Speed run
+
+`node --env-file-if-exists=.env src/speedrun.mjs --issues 12` times the scout's model step on 12 issues, 8 at a time. This plan offers only model `auto`, so there is no ultra-fast-versus-standard pair to choose; the table reports the time for each model `auto` actually picked:
+
+| Model auto picked | Calls | Mean | Median | Slowest |
+|---|---|---|---|---|
+| glm-5p3-flash | 1 | 1.26 s | 1.26 s | 1.26 s |
+| deepseek-v4p1-flash-1017-ultrafast | 9 | 2.02 s | 2.22 s | 2.39 s |
+| glm-5p3 | 2 | 3.63 s | 3.63 s | 5.02 s |
+
+All 12 calls together took 6.5 s of wall time and all 12 answers were valid. The run cost 0.0377 USD. The solver's own calls, from the attempt logs, ran 1.8 s for a plan, 10.3 to 35.2 s for an edit round on `deepseek-v4p1-flash-1017-ultrafast`, and 17.1 s on `glm-5p3`.
 
 ## Guild dry run
 

@@ -1,0 +1,77 @@
+[
+  {
+    "lead": "https://github.com/ergoplatform/ergo/issues/1318",
+    "from": "kept lead",
+    "model": "auto",
+    "servedBy": [],
+    "label": "",
+    "status": "no test runner found",
+    "totalMs": 197818,
+    "timings": {
+      "brief": 195736,
+      "clone": 2082
+    },
+    "costUsd": 0,
+    "baselineExit": null,
+    "ranAt": "2026-12-15T07:11:33.805Z"
+  },
+  {
+    "lead": "https://github.com/stashapp/stash/issues/13",
+    "from": "near miss (failed worth it: expected 3.13 USD/h (50 USD, win chance 100%, 16 h), below 10 USD/h)",
+    "model": "auto",
+    "servedBy": [
+      "deepseek-v4p1-flash-1017-ultrafast"
+    ],
+    "label": "",
+    "status": "tests fail",
+    "totalMs": 184568,
+    "timings": {
+      "brief": 3127,
+      "clone": 1663,
+      "install": 26008,
+      "baselineTests": 8296,
+      "testsRound2": 7863,
+      "testsRound3": 37747,
+      "testsRound4": 36125
+    },
+    "costUsd": 0.1934,
+    "testCommand": "go test ./internal/api ./pkg/scene",
+    "baselineExit": 1,
+    "changedFiles": [
+      "pkg/scene/upload.go",
+      "pkg/scene/upload_test.go"
+    ],
+    "ranAt": "2026-12-15T07:15:06.743Z"
+  },
+  {
+    "lead": "https://github.com/Scottcjn/Rustchain/issues/179",
+    "from": "kept lead",
+    "model": "auto",
+    "servedBy": [
+      "deepseek-v4p1-flash-1017-ultrafast",
+      "glm-5p3"
+    ],
+    "label": "",
+    "status": "tests pass",
+    "totalMs": 118334,
+    "timings": {
+      "brief": 636,
+      "clone": 8551,
+      "install": 33219,
+      "baselineTests": 1507,
+      "testsRound2": 1589,
+      "testsRound3": 1384
+    },
+    "costUsd": 0.5432,
+    "testCommand": "python -m pytest -q tests/test_windows_miner_bundle.py",
+    "baselineExit": 4,
+    "changedFiles": [
+      "miners/windows/build_windows_miner.ps1",
+      "miners/windows/rustchain_miner_setup.bat",
+      "miners/windows/rustchain_windows_miner.py",
+      "miners/windows/rustchain_windows_miner.spec",
+      "tests/test_windows_miner_bundle.py"
+    ],
+    "ranAt": "2026-12-15T07:43:07.286Z"
+  }
+]

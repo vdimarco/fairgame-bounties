@@ -1,0 +1,112 @@
+{
+  "lead": "https://github.com/Scottcjn/Rustchain/issues/179",
+  "from": "kept lead",
+  "model": "auto",
+  "label": "",
+  "startedAt": "2026-12-15T07:43:07.286Z",
+  "limitMinutes": 20,
+  "commit": "e1f3d5e331ebb4b5fafe135a49b90de9c8fa605b",
+  "stack": {
+    "name": "python",
+    "image": "python:3.12-bookworm",
+    "install": "(pip install -e '.[test]' || pip install -e '.[dev]' || pip install -e . || true) && pip install -r requirements.txt && pip install pytest",
+    "test": "python -m pytest -q"
+  },
+  "install": {
+    "ok": true,
+    "exit": 0,
+    "timedOut": false,
+    "envNames": [
+      "HOME",
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+      "PIP_DISABLE_PIP_VERSION_CHECK",
+      "NO_COLOR",
+      "TERM",
+      "CI",
+      "PATH",
+      "LANG",
+      "GPG_KEY",
+      "PYTHON_VERSION",
+      "PYTHON_SHA256"
+    ],
+    "ms": 33219
+  },
+  "plan": "Inspect the Windows miner source, PyInstaller spec/build scripts, setup batch file, and existing miner tests to locate the tkinter import, bundle configuration, and default endpoint. Then make the CLI import tkinter lazily/optionally, add tkinter/Tcl-Tk hidden imports and data to the spec when GUI support is enabled, switch the default health endpoint to https://50.28.86.131, and ensure the setup batch propagates exe failures. Add focused pytest coverage for import/--help without tkinter, spec contents, endpoint selection, HTTPS health parsing, and batch exit-code propagation.",
+  "testCommand": "python -m pytest -q tests/test_windows_miner_bundle.py",
+  "baseline": {
+    "exit": 4,
+    "timedOut": false,
+    "network": "none",
+    "envNames": [
+      "TERM",
+      "CI",
+      "HOME",
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+      "PIP_DISABLE_PIP_VERSION_CHECK",
+      "NO_COLOR",
+      "PATH",
+      "LANG",
+      "GPG_KEY",
+      "PYTHON_VERSION",
+      "PYTHON_SHA256"
+    ]
+  },
+  "summary": "The batch-file edit previously failed to match (CRLF line endings), so the exe verification block was never added. Rewrote rustchain_miner_setup.bat in full with the added block that runs rustchain_windows_miner.exe --help and exits with code 1 if it fails to start, satisfying the exit-code propagation test.",
+  "changedFiles": [
+    "miners/windows/build_windows_miner.ps1",
+    "miners/windows/rustchain_miner_setup.bat",
+    "miners/windows/rustchain_windows_miner.py",
+    "miners/windows/rustchain_windows_miner.spec",
+    "tests/test_windows_miner_bundle.py"
+  ],
+  "finalTests": {
+    "exit": 0,
+    "timedOut": false,
+    "network": "none"
+  },
+  "status": "tests pass",
+  "totalMs": 118334,
+  "timings": {
+    "brief": 636,
+    "clone": 8551,
+    "install": 33219,
+    "baselineTests": 1507,
+    "testsRound2": 1589,
+    "testsRound3": 1384
+  },
+  "modelCalls": [
+    {
+      "what": "plan",
+      "ms": 1753,
+      "servedBy": "deepseek-v4p1-flash-1017-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0424
+    },
+    {
+      "what": "edit round 1",
+      "ms": 35159,
+      "servedBy": "deepseek-v4p1-flash-1017-ultrafast",
+      "ok": false,
+      "error": "no JSON object",
+      "costUsdSoFar": 0.3138
+    },
+    {
+      "what": "edit round 2",
+      "ms": 10349,
+      "servedBy": "deepseek-v4p1-flash-1017-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.4087
+    },
+    {
+      "what": "edit round 3",
+      "ms": 17106,
+      "servedBy": "glm-5p3",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.5432
+    }
+  ],
+  "costUsd": 0.5432
+}
