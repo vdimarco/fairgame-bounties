@@ -74,6 +74,8 @@ Fair Game signs in nowhere, so Algora bounties reach it only through their 💎 
 
 Run on Dec 15, 2026 (06:15 UTC) over the saved live sample `data/sample-2026-12-15.json`: 1,533 open bounty issues from 232 repos, collected at 02:54 UTC that day.
 
+That run predates the two-lane collection and GraphQL batching described above, so its stage times include long waits on GitHub burst limits. The same sample now needs about 20 GitHub requests; the Call budget section has the per-lane table.
+
 **Kept 2 of 1,533.** All 1,531 drops have a one-line reason:
 
 | Check | Dropped |
