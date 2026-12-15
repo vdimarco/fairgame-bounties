@@ -92,7 +92,6 @@
   "SecureBananaLabs/bug-bounty": {
     "repo": {
       "full_name": "SecureBananaLabs/bug-bounty",
-      "fork": false,
       "archived": false,
       "pushed_at": "2026-11-30T13:51:15Z",
       "parent": null,
@@ -100,17 +99,17 @@
         "login": "SecureBananaLabs",
         "type": "Organization"
       },
-      "stargazers_count": 346,
-      "language": "JavaScript"
+      "stargazers_count": 347,
+      "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866,
-    "doneCount": 1
+    "doneCount": 0,
+    "openBounties": 58,
+    "checkedAt": 1797361713546
   },
   "UnsafeLabs/Bounty-Hunters": {
     "repo": {
       "full_name": "UnsafeLabs/Bounty-Hunters",
-      "fork": false,
       "archived": false,
       "pushed_at": "2026-12-03T15:26:46Z",
       "parent": null,
@@ -119,16 +118,16 @@
         "type": "Organization"
       },
       "stargazers_count": 59,
-      "language": "TypeScript"
+      "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866,
-    "doneCount": 0
+    "doneCount": 0,
+    "openBounties": 182,
+    "checkedAt": 1797361713546
   },
   "ClankerNation/OpenAgents": {
     "repo": {
       "full_name": "ClankerNation/OpenAgents",
-      "fork": false,
       "archived": false,
       "pushed_at": "2026-12-02T09:42:24Z",
       "parent": null,
@@ -137,11 +136,12 @@
         "type": "Organization"
       },
       "stargazers_count": 16,
-      "language": "Solidity"
+      "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866,
-    "doneCount": 0
+    "doneCount": 0,
+    "openBounties": 201,
+    "checkedAt": 1797361713546
   },
   "getdozer/dozer": {
     "repo": {
@@ -164,7 +164,6 @@
   "tryabby/abby": {
     "repo": {
       "full_name": "tryabby/abby",
-      "fork": false,
       "archived": false,
       "pushed_at": "2025-07-24T12:59:53Z",
       "parent": null,
@@ -173,11 +172,12 @@
         "type": "Organization"
       },
       "stargazers_count": 166,
-      "language": "TypeScript"
+      "language": null
     },
-    "paidCount": 0,
-    "checkedAt": 1797274639866,
-    "doneCount": 0
+    "paidCount": 1,
+    "doneCount": 0,
+    "openBounties": 1,
+    "checkedAt": 1797361713546
   },
   "revertinc/revert": {
     "repo": {
@@ -290,7 +290,6 @@
   "javelin-anticheat/py-workedtask": {
     "repo": {
       "full_name": "javelin-anticheat/py-workedtask",
-      "fork": false,
       "archived": false,
       "pushed_at": "2025-08-18T19:38:14Z",
       "parent": null,
@@ -299,11 +298,12 @@
         "type": "Organization"
       },
       "stargazers_count": 1,
-      "language": "C++"
+      "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866,
-    "doneCount": 0
+    "doneCount": 0,
+    "openBounties": 2,
+    "checkedAt": 1797361713546
   },
   "madin-ll/bounty-pipeline-e2e-verify": {
     "repo": {
@@ -1172,7 +1172,6 @@
   "bshelby88/raen-bounties": {
     "repo": {
       "full_name": "bshelby88/raen-bounties",
-      "fork": false,
       "archived": false,
       "pushed_at": "2026-11-17T03:00:19Z",
       "parent": null,
@@ -1181,11 +1180,12 @@
         "type": "User"
       },
       "stargazers_count": 0,
-      "language": "Python"
+      "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866,
-    "doneCount": 3
+    "doneCount": 2,
+    "openBounties": 7,
+    "checkedAt": 1797361713546
   },
   "Spectral-Finance/lux": {
     "repo": {
@@ -1226,7 +1226,6 @@
   "claude-builders-bounty/claude-builders-bounty": {
     "repo": {
       "full_name": "claude-builders-bounty/claude-builders-bounty",
-      "fork": false,
       "archived": false,
       "pushed_at": "2026-03-27T15:57:49Z",
       "parent": null,
@@ -1234,12 +1233,13 @@
         "login": "claude-builders-bounty",
         "type": "Organization"
       },
-      "stargazers_count": 19,
+      "stargazers_count": 20,
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866,
-    "doneCount": 0
+    "doneCount": 0,
+    "openBounties": 5,
+    "checkedAt": 1797361713546
   },
   "opencodeiiita/lumen-browser": {
     "repo": {
@@ -1262,20 +1262,20 @@
   "siccfo/sic-escrow": {
     "repo": {
       "full_name": "siccfo/sic-escrow",
-      "fork": false,
       "archived": false,
-      "pushed_at": "2026-12-14T16:48:46Z",
+      "pushed_at": "2026-12-15T15:48:39Z",
       "parent": null,
       "owner": {
         "login": "siccfo",
         "type": "User"
       },
       "stargazers_count": 0,
-      "language": "Solidity"
+      "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866,
-    "doneCount": 0
+    "doneCount": 0,
+    "openBounties": 6,
+    "checkedAt": 1797361713546
   },
   "incidere/solana-agent-bounties": {
     "repo": {
@@ -1334,20 +1334,20 @@
   "Scottcjn/rustchain-bounties": {
     "repo": {
       "full_name": "Scottcjn/rustchain-bounties",
-      "fork": false,
       "archived": false,
-      "pushed_at": "2026-12-11T18:17:48Z",
+      "pushed_at": "2026-12-15T16:50:01Z",
       "parent": null,
       "owner": {
         "login": "Scottcjn",
         "type": "User"
       },
       "stargazers_count": 280,
-      "language": "Python"
+      "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866,
-    "doneCount": 197
+    "doneCount": 29,
+    "openBounties": 219,
+    "checkedAt": 1797361713546
   },
   "zoo-apps/papers": {
     "repo": {
@@ -1442,25 +1442,24 @@
   "relayhop/sn-monetization-runtime": {
     "repo": {
       "full_name": "relayhop/sn-monetization-runtime",
-      "fork": false,
       "archived": false,
-      "pushed_at": "2026-12-14T14:38:41Z",
+      "pushed_at": "2026-12-15T09:43:36Z",
       "parent": null,
       "owner": {
         "login": "relayhop",
         "type": "User"
       },
       "stargazers_count": 5,
-      "language": "JavaScript"
+      "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866,
-    "doneCount": 0
+    "doneCount": 0,
+    "openBounties": 676,
+    "checkedAt": 1797361713546
   },
   "hanzoai/research": {
     "repo": {
       "full_name": "hanzoai/research",
-      "fork": false,
       "archived": false,
       "pushed_at": "2026-12-10T20:53:48Z",
       "parent": null,
@@ -1469,11 +1468,12 @@
         "type": "Organization"
       },
       "stargazers_count": 4,
-      "language": "Go"
+      "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866,
-    "doneCount": 3
+    "doneCount": 3,
+    "openBounties": 5,
+    "checkedAt": 1797361713546
   },
   "hanzoai/benchmarks": {
     "repo": {
@@ -1496,20 +1496,20 @@
   "Ikalus1988/MisakaNet": {
     "repo": {
       "full_name": "Ikalus1988/MisakaNet",
-      "fork": false,
       "archived": false,
-      "pushed_at": "2026-12-14T18:41:22Z",
+      "pushed_at": "2026-12-15T19:01:02Z",
       "parent": null,
       "owner": {
         "login": "Ikalus1988",
         "type": "User"
       },
-      "stargazers_count": 569,
-      "language": "Python"
+      "stargazers_count": 546,
+      "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866,
-    "doneCount": 156
+    "doneCount": 0,
+    "openBounties": 58,
+    "checkedAt": 1797361713546
   },
   "sharmiaalono/go-github": {
     "repo": {
@@ -1568,20 +1568,20 @@
   "hanzoai/cloud": {
     "repo": {
       "full_name": "hanzoai/cloud",
-      "fork": false,
       "archived": false,
-      "pushed_at": "2026-12-14T18:52:49Z",
+      "pushed_at": "2026-12-15T13:25:02Z",
       "parent": null,
       "owner": {
         "login": "hanzoai",
         "type": "Organization"
       },
       "stargazers_count": 29,
-      "language": "Go"
+      "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866,
-    "doneCount": 16
+    "doneCount": 9,
+    "openBounties": 8,
+    "checkedAt": 1797361713546
   },
   "mergeos-bounties/mergeos": {
     "repo": {
@@ -1640,20 +1640,20 @@
   "hanzoai/engine": {
     "repo": {
       "full_name": "hanzoai/engine",
-      "fork": false,
       "archived": false,
-      "pushed_at": "2026-12-14T06:35:46Z",
+      "pushed_at": "2026-12-15T18:56:31Z",
       "parent": null,
       "owner": {
         "login": "hanzoai",
         "type": "Organization"
       },
       "stargazers_count": 24,
-      "language": "Rust"
+      "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866,
-    "doneCount": 3
+    "doneCount": 2,
+    "openBounties": 35,
+    "checkedAt": 1797361713546
   },
   "Fishers-Founders-United/Swapatron5000": {
     "repo": {
@@ -1820,7 +1820,6 @@
   "zhangjiayang6835-cyber/bounty-plaza": {
     "repo": {
       "full_name": "zhangjiayang6835-cyber/bounty-plaza",
-      "fork": false,
       "archived": false,
       "pushed_at": "2026-12-13T15:25:28Z",
       "parent": null,
@@ -1829,16 +1828,16 @@
         "type": "User"
       },
       "stargazers_count": 13,
-      "language": "Python"
+      "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866,
-    "doneCount": 23
+    "doneCount": 0,
+    "openBounties": 422,
+    "checkedAt": 1797361713546
   },
   "SPLURT-Station/S.P.L.U.R.T-tg": {
     "repo": {
       "full_name": "SPLURT-Station/S.P.L.U.R.T-tg",
-      "fork": false,
       "archived": false,
       "pushed_at": "2026-12-13T04:54:01Z",
       "parent": null,
@@ -1847,11 +1846,12 @@
         "type": "Organization"
       },
       "stargazers_count": 65,
-      "language": "DM"
+      "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866,
-    "doneCount": 23
+    "doneCount": 11,
+    "openBounties": 45,
+    "checkedAt": 1797361713546
   },
   "hanzoai/ci": {
     "repo": {
@@ -1946,7 +1946,6 @@
   "WholeTroutMedia/protocol-conformance-relay": {
     "repo": {
       "full_name": "WholeTroutMedia/protocol-conformance-relay",
-      "fork": false,
       "archived": false,
       "pushed_at": "2026-12-09T11:37:38Z",
       "parent": null,
@@ -1955,16 +1954,16 @@
         "type": "Organization"
       },
       "stargazers_count": 1,
-      "language": "Python"
+      "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866,
-    "doneCount": 0
+    "doneCount": 0,
+    "openBounties": 2,
+    "checkedAt": 1797361713546
   },
   "WholeTroutMedia/agent-conformance-quarantine": {
     "repo": {
       "full_name": "WholeTroutMedia/agent-conformance-quarantine",
-      "fork": false,
       "archived": false,
       "pushed_at": "2026-12-09T11:37:40Z",
       "parent": null,
@@ -1973,11 +1972,12 @@
         "type": "Organization"
       },
       "stargazers_count": 1,
-      "language": "Python"
+      "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866,
-    "doneCount": 0
+    "doneCount": 0,
+    "openBounties": 2,
+    "checkedAt": 1797361713546
   },
   "janzeerOrg/janzeer-sdk-python": {
     "repo": {
@@ -2180,7 +2180,6 @@
   "prasenjeet-symon/shipli-ai": {
     "repo": {
       "full_name": "prasenjeet-symon/shipli-ai",
-      "fork": false,
       "archived": false,
       "pushed_at": "2026-04-22T05:12:28Z",
       "parent": null,
@@ -2189,11 +2188,12 @@
         "type": "User"
       },
       "stargazers_count": 4,
-      "language": "JavaScript"
+      "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866,
-    "doneCount": 0
+    "doneCount": 0,
+    "openBounties": 2,
+    "checkedAt": 1797361713546
   },
   "Vikingr2023/awesome-agent-bounties": {
     "repo": {
@@ -2486,7 +2486,6 @@
   "INDIGOAZUL/la-tanda-web": {
     "repo": {
       "full_name": "INDIGOAZUL/la-tanda-web",
-      "fork": false,
       "archived": false,
       "pushed_at": "2026-12-06T01:24:42Z",
       "parent": null,
@@ -2495,11 +2494,12 @@
         "type": "User"
       },
       "stargazers_count": 6,
-      "language": "HTML"
+      "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866,
-    "doneCount": 18
+    "doneCount": 11,
+    "openBounties": 9,
+    "checkedAt": 1797361713546
   },
   "weilixiong/TentOfTrials": {
     "repo": {
@@ -2558,7 +2558,6 @@
   "aLexzzz430/Cognitive-OS": {
     "repo": {
       "full_name": "aLexzzz430/Cognitive-OS",
-      "fork": false,
       "archived": false,
       "pushed_at": "2026-04-30T01:19:51Z",
       "parent": null,
@@ -2567,29 +2566,30 @@
         "type": "User"
       },
       "stargazers_count": 3,
-      "language": "Python"
+      "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866,
-    "doneCount": 0
+    "doneCount": 0,
+    "openBounties": 1,
+    "checkedAt": 1797361713546
   },
   "jarvismorphe/jarvis-patches": {
     "repo": {
       "full_name": "jarvismorphe/jarvis-patches",
-      "fork": false,
       "archived": false,
-      "pushed_at": "2026-12-14T18:44:57Z",
+      "pushed_at": "2026-12-15T19:04:15Z",
       "parent": null,
       "owner": {
         "login": "jarvismorphe",
         "type": "User"
       },
       "stargazers_count": 1,
-      "language": "Kotlin"
+      "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866,
-    "doneCount": 0
+    "doneCount": 0,
+    "openBounties": 11,
+    "checkedAt": 1797361713546
   },
   "stabilitydao/inception-contracts": {
     "repo": {
@@ -3044,7 +3044,6 @@
   "fengking-li/group-buying-data-monitor": {
     "repo": {
       "full_name": "fengking-li/group-buying-data-monitor",
-      "fork": false,
       "archived": false,
       "pushed_at": "2026-03-05T04:01:53Z",
       "parent": null,
@@ -3056,8 +3055,9 @@
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797303285150,
-    "doneCount": 0
+    "doneCount": 0,
+    "openBounties": 1,
+    "checkedAt": 1797361713546
   },
   "hanzoai/dev": {
     "repo": {
@@ -4174,5 +4174,23 @@
     "paidCount": 0,
     "checkedAt": 1797303285150,
     "doneCount": 0
+  },
+  "XHToken/Spark-X2.6": {
+    "repo": {
+      "full_name": "XHToken/Spark-X2.6",
+      "archived": false,
+      "pushed_at": "2026-12-04T09:46:21Z",
+      "parent": null,
+      "owner": {
+        "login": "XHToken",
+        "type": "Organization"
+      },
+      "stargazers_count": 959,
+      "language": null
+    },
+    "paidCount": 0,
+    "doneCount": 0,
+    "openBounties": 1,
+    "checkedAt": 1797361713546
   }
 }

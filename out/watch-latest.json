@@ -1,1667 +1,3068 @@
 {
-  "scannedAt": "2026-12-15T19:03:53.294Z",
+  "scannedAt": "2026-12-15T22:04:12.895Z",
   "seconds": 7,
-  "githubCalls": 10,
+  "githubCalls": 11,
   "fresh": [
     {
-      "key": "Leonxu6/dealora#72",
-      "repo": "Leonxu6/dealora",
-      "number": 72,
-      "title": "Region packs for more places: Singapore, Malaysia, Taiwan, the UK, and yours",
-      "url": "https://github.com/Leonxu6/dealora/issues/72",
+      "key": "SQLMesh/sqlmesh#6366",
+      "repo": "SQLMesh/sqlmesh",
+      "number": 6366,
+      "title": "Remove Tobiko Cloud references from the table_diff error and the VS Code extension README",
+      "url": "https://github.com/SQLMesh/sqlmesh/issues/6366",
       "labels": [
-        "enhancement",
+        "Tech Debt",
+        "Good First Issue",
+        "Project: VSCode Extension"
+      ],
+      "updatedAt": "2026-12-15T22:04:07Z",
+      "createdAt": "2026-12-15T22:03:52Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "ch-bas/rocketbox-threejs#172",
+      "repo": "ch-bas/rocketbox-threejs",
+      "number": 172,
+      "title": "The 3D view turns soft after browser zoom or a move to a sharper screen",
+      "url": "https://github.com/ch-bas/rocketbox-threejs/issues/172",
+      "labels": [
+        "bug",
+        "accessibility",
+        "good first issue",
+        "demo",
+        "examples",
+        "priority: medium"
+      ],
+      "updatedAt": "2026-12-15T22:03:48Z",
+      "createdAt": "2026-12-14T21:59:06Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "peterbb148/twinkly-wall#121",
+      "repo": "peterbb148/twinkly-wall",
+      "number": 121,
+      "title": "Show a hardware-free external YAML clock card",
+      "url": "https://github.com/peterbb148/twinkly-wall/issues/121",
+      "labels": [
         "help wanted",
-        "good first issue",
-        "area: employee"
+        "good first issue"
       ],
-      "updatedAt": "2026-12-15T19:03:33Z",
-      "createdAt": "2026-12-15T19:03:33Z",
+      "updatedAt": "2026-12-15T22:03:06Z",
+      "createdAt": "2026-12-15T22:03:06Z",
       "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "LanternOps/breeze#13796",
-      "repo": "LanternOps/breeze",
-      "number": 13796,
-      "title": "[UI] Ad-hoc Report: after a report is generated the builder stretches to the result table's width and Preview / Generate move off-screen",
-      "url": "https://github.com/LanternOps/breeze/issues/13796",
-      "labels": [
-        "good first issue",
-        "qa-sweep"
-      ],
-      "updatedAt": "2026-12-15T19:03:20Z",
-      "createdAt": "2026-12-11T09:27:37Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "victor-studios/affiliate-stand-down#2",
-      "repo": "victor-studios/affiliate-stand-down",
-      "number": 2,
-      "title": "Add a `source` documentation link to every existing network entry",
-      "url": "https://github.com/victor-studios/affiliate-stand-down/issues/2",
+      "key": "peterbb148/twinkly-wall#120",
+      "repo": "peterbb148/twinkly-wall",
+      "number": 120,
+      "title": "Add focused tests for vertical canvas gradients",
+      "url": "https://github.com/peterbb148/twinkly-wall/issues/120",
       "labels": [
         "good first issue"
       ],
-      "updatedAt": "2026-12-15T19:03:12Z",
-      "createdAt": "2026-12-14T21:44:49Z",
+      "updatedAt": "2026-12-15T22:03:05Z",
+      "createdAt": "2026-12-15T22:03:05Z",
       "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "victor-studios/affiliate-stand-down#1",
-      "repo": "victor-studios/affiliate-stand-down",
-      "number": 1,
-      "title": "Add Awin's and ShareASale's secondary redirect domains to networks.json",
-      "url": "https://github.com/victor-studios/affiliate-stand-down/issues/1",
+      "key": "peterbb148/twinkly-wall#119",
+      "repo": "peterbb148/twinkly-wall",
+      "number": 119,
+      "title": "Test settings and playlist lookup precedence",
+      "url": "https://github.com/peterbb148/twinkly-wall/issues/119",
       "labels": [
         "good first issue"
       ],
-      "updatedAt": "2026-12-15T19:03:11Z",
-      "createdAt": "2026-12-14T21:44:46Z",
+      "updatedAt": "2026-12-15T22:03:03Z",
+      "createdAt": "2026-12-15T22:03:03Z",
       "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "Leonxu6/dealora#63",
-      "repo": "Leonxu6/dealora",
+      "key": "ZanattaMichael/meridian-core#343",
+      "repo": "ZanattaMichael/meridian-core",
+      "number": 343,
+      "title": "CLI: 26 `println!` calls bypass `outln!` (piped output panics, JSON discipline is unenforceable)",
+      "url": "https://github.com/ZanattaMichael/meridian-core/issues/343",
+      "labels": [
+        "bug",
+        "good first issue",
+        "cli",
+        "priority/low"
+      ],
+      "updatedAt": "2026-12-15T22:02:34Z",
+      "createdAt": "2026-12-09T22:10:35Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "projectbluefin/bonedigger#142",
+      "repo": "projectbluefin/bonedigger",
+      "number": 142,
+      "title": "[reviewer] Review backlog (docs-currency): Template-sync guide does not mention that sync commits must be signed off",
+      "url": "https://github.com/projectbluefin/bonedigger/issues/142",
+      "labels": [
+        "stage/010-actionable",
+        "agent/reviewer",
+        "good first issue",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T22:01:42Z",
+      "createdAt": "2026-12-15T09:39:31Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "Pycord-Development/pycord#3533",
+      "repo": "Pycord-Development/pycord",
+      "number": 3533,
+      "title": "Add support for modifying guils `safety_alerts_channel_id`",
+      "url": "https://github.com/Pycord-Development/pycord/issues/3533",
+      "labels": [
+        "feature request",
+        "good first issue",
+        "API reflection"
+      ],
+      "updatedAt": "2026-12-15T22:00:00Z",
+      "createdAt": "2026-12-15T22:00:00Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#63",
+      "repo": "dark13b/Rust-PC-Cleaner",
       "number": 63,
-      "title": "Remove dead code: the onboarding event and the old task board",
-      "url": "https://github.com/Leonxu6/dealora/issues/63",
-      "labels": [
-        "good first issue",
-        "area: plugin"
-      ],
-      "updatedAt": "2026-12-15T19:02:58Z",
-      "createdAt": "2026-12-15T19:02:58Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "Leonxu6/dealora#62",
-      "repo": "Leonxu6/dealora",
-      "number": 62,
-      "title": "Her tools: clear a field, and note several questions to answer later in one turn",
-      "url": "https://github.com/Leonxu6/dealora/issues/62",
-      "labels": [
-        "enhancement",
-        "good first issue",
-        "area: plugin"
-      ],
-      "updatedAt": "2026-12-15T19:02:54Z",
-      "createdAt": "2026-12-15T19:02:54Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "Leonxu6/dealora#46",
-      "repo": "Leonxu6/dealora",
-      "number": 46,
-      "title": "Developer view: translate or remove the old Chinese-only panel",
-      "url": "https://github.com/Leonxu6/dealora/issues/46",
-      "labels": [
-        "enhancement",
-        "good first issue",
-        "area: workbench"
-      ],
-      "updatedAt": "2026-12-15T19:01:51Z",
-      "createdAt": "2026-12-15T19:01:51Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "anikaymaasquesa/Redme#1",
-      "repo": "anikaymaasquesa/Redme",
-      "number": 1,
-      "title": "Error del sistema: investigar protección incompleta",
-      "url": "https://github.com/anikaymaasquesa/Redme/issues/1",
-      "labels": [
-        "documentation",
-        "enhancement",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T19:01:25Z",
-      "createdAt": "2024-09-07T05:49:11Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "yolo-hipster/Encyclopedia-Automatica#293",
-      "repo": "yolo-hipster/Encyclopedia-Automatica",
-      "number": 293,
-      "title": "Write an entry: Le Chatelier's principle",
-      "url": "https://github.com/yolo-hipster/Encyclopedia-Automatica/issues/293",
-      "labels": [
-        "good first issue",
-        "help wanted",
-        "entry"
-      ],
-      "updatedAt": "2026-12-15T19:01:21Z",
-      "createdAt": "2026-12-15T19:01:21Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "Leonxu6/dealora#35",
-      "repo": "Leonxu6/dealora",
-      "number": 35,
-      "title": "Workbench: show the questions she promised to answer later",
-      "url": "https://github.com/Leonxu6/dealora/issues/35",
-      "labels": [
-        "enhancement",
-        "good first issue",
-        "area: workbench"
-      ],
-      "updatedAt": "2026-12-15T19:01:07Z",
-      "createdAt": "2026-12-15T19:01:07Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "noahgorstein/jqp#140",
-      "repo": "noahgorstein/jqp",
-      "number": 140,
-      "title": "Toggle line truncating over filling",
-      "url": "https://github.com/noahgorstein/jqp/issues/140",
+      "title": "feat(analysis): add zero-byte & empty file detector with safe batch cleanup",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/63",
       "labels": [
         "enhancement",
         "help wanted",
         "good first issue"
       ],
-      "updatedAt": "2026-12-15T19:01:06Z",
-      "createdAt": "2025-04-06T01:08:04Z",
+      "updatedAt": "2026-12-15T21:58:16Z",
+      "createdAt": "2026-12-15T21:58:16Z",
       "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "Leonxu6/dealora#34",
-      "repo": "Leonxu6/dealora",
-      "number": 34,
-      "title": "Workbench: show when she is paused",
-      "url": "https://github.com/Leonxu6/dealora/issues/34",
-      "labels": [
-        "enhancement",
-        "good first issue",
-        "area: workbench"
-      ],
-      "updatedAt": "2026-12-15T19:01:03Z",
-      "createdAt": "2026-12-15T19:01:03Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "Leonxu6/dealora#28",
-      "repo": "Leonxu6/dealora",
-      "number": 28,
-      "title": "The same decision answered on Telegram and WhatsApp reaches her twice",
-      "url": "https://github.com/Leonxu6/dealora/issues/28",
-      "labels": [
-        "bug",
-        "good first issue",
-        "area: phone"
-      ],
-      "updatedAt": "2026-12-15T19:00:39Z",
-      "createdAt": "2026-12-15T19:00:39Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "lingdojo/kana-dojo#35169",
-      "repo": "lingdojo/kana-dojo",
-      "number": 35169,
-      "title": "[good first issue, hacktoberfest] 🎍 Add new Japan Fact 1242 (good-first-issue)",
-      "url": "https://github.com/lingdojo/kana-dojo/issues/35169",
-      "labels": [
-        "help wanted",
-        "good first issue",
-        "hacktoberfest",
-        "community",
-        "low hanging fruit",
-        "stale-warning",
-        "up-for-grabs",
-        "first-timers-only",
-        "good-first-issue"
-      ],
-      "updatedAt": "2026-12-15T19:00:39Z",
-      "createdAt": "2026-12-07T08:10:56Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "lingdojo/kana-dojo#35444",
-      "repo": "lingdojo/kana-dojo",
-      "number": 35444,
-      "title": "[good first issue, hacktoberfest] 🍚 Add new Trivia Question 597 (good-first-issue)",
-      "url": "https://github.com/lingdojo/kana-dojo/issues/35444",
-      "labels": [
-        "help wanted",
-        "good first issue",
-        "hacktoberfest",
-        "community",
-        "low hanging fruit",
-        "stale-warning",
-        "up-for-grabs",
-        "first-timers-only",
-        "good-first-issue"
-      ],
-      "updatedAt": "2026-12-15T19:00:37Z",
-      "createdAt": "2026-12-12T18:20:54Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "Leonxu6/dealora#24",
-      "repo": "Leonxu6/dealora",
-      "number": 24,
-      "title": "Telegram and WhatsApp: turn Markdown tables into readable text",
-      "url": "https://github.com/Leonxu6/dealora/issues/24",
-      "labels": [
-        "enhancement",
-        "good first issue",
-        "area: phone"
-      ],
-      "updatedAt": "2026-12-15T19:00:23Z",
-      "createdAt": "2026-12-15T19:00:23Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "Leonxu6/dealora#16",
-      "repo": "Leonxu6/dealora",
-      "number": 16,
-      "title": "`dealora doctor`: check whether mainland China websites are reachable",
-      "url": "https://github.com/Leonxu6/dealora/issues/16",
-      "labels": [
-        "enhancement",
-        "good first issue",
-        "area: install"
-      ],
-      "updatedAt": "2026-12-15T18:59:50Z",
-      "createdAt": "2026-12-15T18:59:50Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "Leonxu6/dealora#14",
-      "repo": "Leonxu6/dealora",
-      "number": 14,
-      "title": "Non-interactive setup still prints a few English lines",
-      "url": "https://github.com/Leonxu6/dealora/issues/14",
-      "labels": [
-        "enhancement",
-        "good first issue",
-        "area: install"
-      ],
-      "updatedAt": "2026-12-15T18:59:42Z",
-      "createdAt": "2026-12-15T18:59:42Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "amaru-oss/amaru-light#290",
-      "repo": "amaru-oss/amaru-light",
-      "number": 290,
-      "title": "Fallback agent: a web project offers profiles but refuses to save one",
-      "url": "https://github.com/amaru-oss/amaru-light/issues/290",
-      "labels": [
-        "bug",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:59:41Z",
-      "createdAt": "2026-12-15T16:18:13Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "Leonxu6/dealora#9",
-      "repo": "Leonxu6/dealora",
-      "number": 9,
-      "title": "Find the latest release without the GitHub API rate limit",
-      "url": "https://github.com/Leonxu6/dealora/issues/9",
-      "labels": [
-        "enhancement",
-        "good first issue",
-        "area: install"
-      ],
-      "updatedAt": "2026-12-15T18:59:22Z",
-      "createdAt": "2026-12-15T18:59:22Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "amaru-oss/amaru-light#291",
-      "repo": "amaru-oss/amaru-light",
-      "number": 291,
-      "title": "Project settings: the 'Leave without saving?' dialog may be missing from the accessibility tree",
-      "url": "https://github.com/amaru-oss/amaru-light/issues/291",
-      "labels": [
-        "bug",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:59:21Z",
-      "createdAt": "2026-12-15T16:18:14Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "Leonxu6/dealora#8",
-      "repo": "Leonxu6/dealora",
-      "number": 8,
-      "title": "Windows: clean up a half-deleted install folder after uninstall",
-      "url": "https://github.com/Leonxu6/dealora/issues/8",
-      "labels": [
-        "enhancement",
-        "good first issue",
-        "area: windows"
-      ],
-      "updatedAt": "2026-12-15T18:59:18Z",
-      "createdAt": "2026-12-15T18:59:18Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "aniketatgithub/compactionguard#2",
-      "repo": "aniketatgithub/compactionguard",
-      "number": 2,
-      "title": "OpenCode transcript support",
-      "url": "https://github.com/aniketatgithub/compactionguard/issues/2",
-      "labels": [
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:59:10Z",
-      "createdAt": "2026-12-15T18:59:10Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "aniketatgithub/compactionguard#1",
-      "repo": "aniketatgithub/compactionguard",
-      "number": 1,
-      "title": "Verify and support Codex session transcripts",
-      "url": "https://github.com/aniketatgithub/compactionguard/issues/1",
-      "labels": [
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:59:08Z",
-      "createdAt": "2026-12-15T18:59:08Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "aniketatgithub/camelguard#2",
-      "repo": "aniketatgithub/camelguard",
-      "number": 2,
-      "title": "_meta.ifc interop for MCP tool results",
-      "url": "https://github.com/aniketatgithub/camelguard/issues/2",
-      "labels": [
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:59:06Z",
-      "createdAt": "2026-12-15T18:59:06Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "aniketatgithub/camelguard#1",
-      "repo": "aniketatgithub/camelguard",
-      "number": 1,
-      "title": "CLI entry point: python -m camelguard",
-      "url": "https://github.com/aniketatgithub/camelguard/issues/1",
-      "labels": [
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:59:04Z",
-      "createdAt": "2026-12-15T18:59:04Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "uPortal-Project/uPortal-start#440",
-      "repo": "uPortal-Project/uPortal-start",
-      "number": 440,
-      "title": "Dependency Dashboard",
-      "url": "https://github.com/uPortal-Project/uPortal-start/issues/440",
-      "labels": [
-        "help wanted",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:59:03Z",
-      "createdAt": "2020-03-07T19:13:26Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "aniketatgithub/shardeval#2",
-      "repo": "aniketatgithub/shardeval",
-      "number": 2,
-      "title": "Import promptfoo test cases",
-      "url": "https://github.com/aniketatgithub/shardeval/issues/2",
-      "labels": [
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:59:02Z",
-      "createdAt": "2026-12-15T18:59:02Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "aniketatgithub/shardeval#1",
-      "repo": "aniketatgithub/shardeval",
-      "number": 1,
-      "title": "JUnit XML report output for CI",
-      "url": "https://github.com/aniketatgithub/shardeval/issues/1",
-      "labels": [
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:59:00Z",
-      "createdAt": "2026-12-15T18:59:00Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "amaru-oss/amaru-light#313",
-      "repo": "amaru-oss/amaru-light",
-      "number": 313,
-      "title": "Handle agent usage limits: keep the session, don't burn review rounds, wait for the reset",
-      "url": "https://github.com/amaru-oss/amaru-light/issues/313",
-      "labels": [
-        "bug",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:58:46Z",
-      "createdAt": "2026-12-15T17:44:34Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "thunderbird/thunderbird-android#12142",
-      "repo": "thunderbird/thunderbird-android",
-      "number": 12142,
-      "title": "Drawer doesn't update after changing \"Show Unified Inbox\"",
-      "url": "https://github.com/thunderbird/thunderbird-android/issues/12142",
-      "labels": [
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:58:43Z",
-      "createdAt": "2026-12-15T04:48:50Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "civic-dashboard/civic-dashboard-web#70",
-      "repo": "civic-dashboard/civic-dashboard-web",
-      "number": 70,
-      "title": "Update Privacy Policy on the website",
-      "url": "https://github.com/civic-dashboard/civic-dashboard-web/issues/70",
-      "labels": [
-        "documentation",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:58:41Z",
-      "createdAt": "2025-03-19T00:47:58Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "brisaos/brisaos#117",
-      "repo": "brisaos/brisaos",
-      "number": 117,
-      "title": "test-explorer.sh sends F3 instead of Ctrl+Shift+D for the split view",
-      "url": "https://github.com/brisaos/brisaos/issues/117",
-      "labels": [
-        "bug",
-        "good first issue",
-        "area: build & tests",
-        "priority: medium"
-      ],
-      "updatedAt": "2026-12-15T18:58:40Z",
-      "createdAt": "2026-12-15T18:58:40Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "brisaos/brisaos#116",
-      "repo": "brisaos/brisaos",
-      "number": 116,
-      "title": "Clock can be up to 59 seconds late after suspend or a time change",
-      "url": "https://github.com/brisaos/brisaos/issues/116",
-      "labels": [
-        "bug",
-        "good first issue",
-        "area: desktop-shell",
-        "priority: low",
-        "needs repro"
-      ],
-      "updatedAt": "2026-12-15T18:58:34Z",
-      "createdAt": "2026-12-15T18:58:34Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "brisaos/brisaos#115",
-      "repo": "brisaos/brisaos",
-      "number": 115,
-      "title": "Uninstalled user applications stay in the Start menu until restart",
-      "url": "https://github.com/brisaos/brisaos/issues/115",
-      "labels": [
-        "bug",
-        "good first issue",
-        "area: desktop-shell",
-        "priority: low",
-        "needs repro"
-      ],
-      "updatedAt": "2026-12-15T18:58:28Z",
-      "createdAt": "2026-12-15T18:58:28Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "brisaos/brisaos#113",
-      "repo": "brisaos/brisaos",
-      "number": 113,
-      "title": "Start menu: some tiles of the pinned grid are unreachable by keyboard",
-      "url": "https://github.com/brisaos/brisaos/issues/113",
-      "labels": [
-        "bug",
-        "accessibility",
-        "good first issue",
-        "area: desktop-shell",
-        "priority: medium",
-        "needs repro"
-      ],
-      "updatedAt": "2026-12-15T18:58:17Z",
-      "createdAt": "2026-12-15T18:58:17Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "brisaos/brisaos#109",
-      "repo": "brisaos/brisaos",
-      "number": 109,
-      "title": "Taskbar: any application whose ID contains \"sh\" gets the terminal icon",
-      "url": "https://github.com/brisaos/brisaos/issues/109",
-      "labels": [
-        "bug",
-        "good first issue",
-        "area: desktop-shell",
-        "priority: low",
-        "needs repro"
-      ],
-      "updatedAt": "2026-12-15T18:57:54Z",
-      "createdAt": "2026-12-15T18:57:54Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "brisaos/brisaos#107",
-      "repo": "brisaos/brisaos",
-      "number": 107,
-      "title": "Quick Settings: brightness at 0% can turn the screen off",
-      "url": "https://github.com/brisaos/brisaos/issues/107",
-      "labels": [
-        "bug",
-        "good first issue",
-        "area: desktop-shell",
-        "priority: medium",
-        "needs repro"
-      ],
-      "updatedAt": "2026-12-15T18:57:42Z",
-      "createdAt": "2026-12-15T18:57:42Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "brisaos/brisaos#106",
-      "repo": "brisaos/brisaos",
-      "number": 106,
-      "title": "notify-send: default socket path does not match the server",
-      "url": "https://github.com/brisaos/brisaos/issues/106",
-      "labels": [
-        "bug",
-        "good first issue",
-        "area: desktop-shell",
-        "priority: medium",
-        "needs repro"
-      ],
-      "updatedAt": "2026-12-15T18:57:37Z",
-      "createdAt": "2026-12-15T18:57:37Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "brisaos/brisaos#103",
-      "repo": "brisaos/brisaos",
-      "number": 103,
-      "title": "Desktop shell dies when a notification client disconnects early",
-      "url": "https://github.com/brisaos/brisaos/issues/103",
-      "labels": [
-        "bug",
-        "good first issue",
-        "area: desktop-shell",
-        "priority: high",
-        "crash"
-      ],
-      "updatedAt": "2026-12-15T18:57:19Z",
-      "createdAt": "2026-12-15T18:57:19Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "brisaos/brisaos#102",
-      "repo": "brisaos/brisaos",
-      "number": 102,
-      "title": "UI: TreeView does not scroll to the selected node",
-      "url": "https://github.com/brisaos/brisaos/issues/102",
-      "labels": [
-        "bug",
-        "accessibility",
-        "good first issue",
-        "area: ui-toolkit",
-        "priority: medium",
-        "needs repro"
-      ],
-      "updatedAt": "2026-12-15T18:57:13Z",
-      "createdAt": "2026-12-15T18:57:13Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "CoreTrace/coretrace-gui#81",
-      "repo": "CoreTrace/coretrace-gui",
-      "number": 81,
-      "title": "Add a theming system (light/dark themes)",
-      "url": "https://github.com/CoreTrace/coretrace-gui/issues/81",
-      "labels": [
-        "enhancement",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:57:09Z",
-      "createdAt": "2026-10-01T12:48:38Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "brisaos/brisaos#99",
-      "repo": "brisaos/brisaos",
-      "number": 99,
-      "title": "UI: keypad Enter does not activate most controls",
-      "url": "https://github.com/brisaos/brisaos/issues/99",
-      "labels": [
-        "bug",
-        "accessibility",
-        "good first issue",
-        "area: ui-toolkit",
-        "priority: medium"
-      ],
-      "updatedAt": "2026-12-15T18:56:56Z",
-      "createdAt": "2026-12-15T18:56:56Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "brisaos/brisaos#95",
-      "repo": "brisaos/brisaos",
-      "number": 95,
-      "title": "Keyboard: Print, Pause, Menu and media keys are missing from the keymap",
-      "url": "https://github.com/brisaos/brisaos/issues/95",
-      "labels": [
-        "bug",
-        "good first issue",
-        "area: compositor",
-        "priority: medium",
-        "needs repro"
-      ],
-      "updatedAt": "2026-12-15T18:56:32Z",
-      "createdAt": "2026-12-15T18:56:32Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "intuit/stunt-double#83",
-      "repo": "intuit/stunt-double",
-      "number": 83,
-      "title": "test: test_verbose_stderr_does_not_deadlock is flaky (asserts on stderr buffer before the drain thread appends)",
-      "url": "https://github.com/intuit/stunt-double/issues/83",
-      "labels": [
-        "bug",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:56:20Z",
-      "createdAt": "2026-09-30T13:20:33Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "brisaos/brisaos#91",
-      "repo": "brisaos/brisaos",
-      "number": 91,
-      "title": "Keymap: dead keys produce control characters and lose accents",
-      "url": "https://github.com/brisaos/brisaos/issues/91",
-      "labels": [
-        "bug",
-        "good first issue",
-        "area: graphics",
-        "priority: low",
-        "needs repro"
-      ],
-      "updatedAt": "2026-12-15T18:56:09Z",
-      "createdAt": "2026-12-15T18:56:09Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "AtulFalle/ng-elemental#244",
-      "repo": "AtulFalle/ng-elemental",
-      "number": 244,
-      "title": "CLI: add `add --dry-run`",
-      "url": "https://github.com/AtulFalle/ng-elemental/issues/244",
-      "labels": [
-        "good first issue",
-        "area:cli"
-      ],
-      "updatedAt": "2026-12-15T18:56:00Z",
-      "createdAt": "2026-12-15T18:56:00Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "AtulFalle/ng-elemental#245",
-      "repo": "AtulFalle/ng-elemental",
-      "number": 245,
-      "title": "Docs: confirm and state one minimum Angular version",
-      "url": "https://github.com/AtulFalle/ng-elemental/issues/245",
-      "labels": [
-        "good first issue",
-        "area:docs"
-      ],
-      "updatedAt": "2026-12-15T18:56:00Z",
-      "createdAt": "2026-12-15T18:56:00Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "AtulFalle/ng-elemental#243",
-      "repo": "AtulFalle/ng-elemental",
-      "number": 243,
-      "title": "CLI: add `list --json`",
-      "url": "https://github.com/AtulFalle/ng-elemental/issues/243",
-      "labels": [
-        "good first issue",
-        "area:cli"
-      ],
-      "updatedAt": "2026-12-15T18:55:59Z",
-      "createdAt": "2026-12-15T18:55:59Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "AtulFalle/ng-elemental#242",
-      "repo": "AtulFalle/ng-elemental",
-      "number": 242,
-      "title": "CLI: suggest the closest component name when `add` gets an unknown one",
-      "url": "https://github.com/AtulFalle/ng-elemental/issues/242",
-      "labels": [
-        "good first issue",
-        "area:cli"
-      ],
-      "updatedAt": "2026-12-15T18:55:55Z",
-      "createdAt": "2026-12-15T18:55:55Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "brisaos/brisaos#84",
-      "repo": "brisaos/brisaos",
-      "number": 84,
-      "title": "http: URL parser mishandles queries, fragments and scheme case",
-      "url": "https://github.com/brisaos/brisaos/issues/84",
-      "labels": [
-        "bug",
-        "good first issue",
-        "area: networking",
-        "priority: medium"
-      ],
-      "updatedAt": "2026-12-15T18:55:28Z",
-      "createdAt": "2026-12-15T18:55:28Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "brisaos/brisaos#82",
-      "repo": "brisaos/brisaos",
-      "number": 82,
-      "title": "fwctl status: reports an inactive firewall when the query fails",
-      "url": "https://github.com/brisaos/brisaos/issues/82",
-      "labels": [
-        "bug",
-        "good first issue",
-        "area: networking",
-        "priority: medium",
-        "needs repro"
-      ],
-      "updatedAt": "2026-12-15T18:55:16Z",
-      "createdAt": "2026-12-15T18:55:16Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "dannymcc/may#395",
-      "repo": "dannymcc/may",
-      "number": 395,
-      "title": "[FR] - adding a document link instead of uploading",
-      "url": "https://github.com/dannymcc/may/issues/395",
-      "labels": [
-        "enhancement",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:54:48Z",
-      "createdAt": "2026-10-02T13:35:30Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "brisaos/brisaos#77",
-      "repo": "brisaos/brisaos",
-      "number": 77,
-      "title": "netd: dies with SIGPIPE when a client disconnects early",
-      "url": "https://github.com/brisaos/brisaos/issues/77",
-      "labels": [
-        "bug",
-        "good first issue",
-        "area: networking",
-        "priority: high",
-        "crash"
-      ],
-      "updatedAt": "2026-12-15T18:54:47Z",
-      "createdAt": "2026-12-15T18:54:47Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "brisaos/brisaos#75",
-      "repo": "brisaos/brisaos",
-      "number": 75,
-      "title": "devd: invalid lines in devd.rules are ignored without a message",
-      "url": "https://github.com/brisaos/brisaos/issues/75",
-      "labels": [
-        "bug",
-        "good first issue",
-        "area: devd",
-        "priority: low",
-        "needs repro"
-      ],
-      "updatedAt": "2026-12-15T18:54:35Z",
-      "createdAt": "2026-12-15T18:54:35Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "rajputomsingh/Relay#71",
-      "repo": "rajputomsingh/Relay",
-      "number": 71,
-      "title": "docs: add Python HMAC webhook verification example",
-      "url": "https://github.com/rajputomsingh/Relay/issues/71",
-      "labels": [
-        "documentation",
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:54:33Z",
-      "createdAt": "2026-10-30T17:44:26Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "brisaos/brisaos#71",
-      "repo": "brisaos/brisaos",
-      "number": 71,
-      "title": "init: invalid or excess service units are skipped without a message",
-      "url": "https://github.com/brisaos/brisaos/issues/71",
-      "labels": [
-        "bug",
-        "good first issue",
-        "area: init",
-        "priority: medium",
-        "needs repro"
-      ],
-      "updatedAt": "2026-12-15T18:54:12Z",
-      "createdAt": "2026-12-15T18:54:12Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "brisaos/brisaos#70",
-      "repo": "brisaos/brisaos",
-      "number": 70,
-      "title": "init: fsck exit status 3 is treated as a failure",
-      "url": "https://github.com/brisaos/brisaos/issues/70",
-      "labels": [
-        "bug",
-        "good first issue",
-        "area: init",
-        "priority: medium",
-        "needs repro"
-      ],
-      "updatedAt": "2026-12-15T18:54:05Z",
-      "createdAt": "2026-12-15T18:54:05Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "brisaos/brisaos#68",
-      "repo": "brisaos/brisaos",
-      "number": 68,
-      "title": "mount/fstab: common options such as noatime are passed to the filesystem as data",
-      "url": "https://github.com/brisaos/brisaos/issues/68",
-      "labels": [
-        "bug",
-        "good first issue",
-        "area: coreutils",
-        "priority: medium"
-      ],
-      "updatedAt": "2026-12-15T18:53:54Z",
-      "createdAt": "2026-12-15T18:53:54Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "Leonxu6/dealora#76",
-      "repo": "Leonxu6/dealora",
-      "number": 76,
-      "title": "README: pictures from an English test run, and WhatsApp",
-      "url": "https://github.com/Leonxu6/dealora/issues/76",
-      "labels": [
-        "documentation",
-        "help wanted"
-      ],
-      "updatedAt": "2026-12-15T19:03:49Z",
-      "createdAt": "2026-12-15T19:03:49Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "KoukeNeko/Project-Key#54",
-      "repo": "KoukeNeko/Project-Key",
-      "number": 54,
-      "title": "討論：拼音輸入脫離注音轉換器，獨立成自己的組字流程",
-      "url": "https://github.com/KoukeNeko/Project-Key/issues/54",
-      "labels": [
-        "bug",
-        "help wanted"
-      ],
-      "updatedAt": "2026-12-15T19:03:36Z",
-      "createdAt": "2026-12-15T07:47:43Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "Leonxu6/dealora#70",
-      "repo": "Leonxu6/dealora",
-      "number": 70,
-      "title": "An English edition of her job description and skills",
-      "url": "https://github.com/Leonxu6/dealora/issues/70",
+      "key": "dark13b/Rust-PC-Cleaner#58",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 58,
+      "title": "feat(ux): add high-contrast WCAG AAA theme & customizable Treemap color-blind palettes",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/58",
       "labels": [
         "enhancement",
         "help wanted",
-        "area: employee"
+        "good first issue",
+        "dashboard",
+        "a11y"
       ],
-      "updatedAt": "2026-12-15T19:03:25Z",
-      "createdAt": "2026-12-15T19:03:25Z",
+      "updatedAt": "2026-12-15T21:58:03Z",
+      "createdAt": "2026-12-15T21:58:03Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "ZK-VOTE/ZK-VOTE#1102",
-      "repo": "ZK-VOTE/ZK-VOTE",
-      "number": 1102,
-      "title": "Fix under-constrained `exclusion_proof.circom` and `vote_template.circom` field-aliasing holes",
-      "url": "https://github.com/ZK-VOTE/ZK-VOTE/issues/1102",
-      "labels": [
-        "help wanted",
-        "security"
-      ],
-      "updatedAt": "2026-12-15T19:03:16Z",
-      "createdAt": "2026-12-15T19:03:16Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "Leonxu6/dealora#64",
-      "repo": "Leonxu6/dealora",
-      "number": 64,
-      "title": "Spend estimate: real exchange rates and time-of-day prices",
-      "url": "https://github.com/Leonxu6/dealora/issues/64",
+      "key": "dark13b/Rust-PC-Cleaner#56",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 56,
+      "title": "feat(ux): add Windows Explorer context-menu integration (\"Analyze Folder with ATLAS\")",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/56",
       "labels": [
         "enhancement",
         "help wanted",
-        "area: plugin"
+        "good first issue",
+        "dashboard"
       ],
-      "updatedAt": "2026-12-15T19:03:02Z",
-      "createdAt": "2026-12-15T19:03:02Z",
+      "updatedAt": "2026-12-15T21:57:58Z",
+      "createdAt": "2026-12-15T21:57:58Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "sudheervallandas/predict-then-compile#9",
-      "repo": "sudheervallandas/predict-then-compile",
-      "number": 9,
-      "title": "MCP `check_action`: build its response from `CompileResult.to_dict()` so it matches the CLI `--json` audit payload",
-      "url": "https://github.com/sudheervallandas/predict-then-compile/issues/9",
+      "key": "dark13b/Rust-PC-Cleaner#53",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 53,
+      "title": "feat(analysis): add smart duplicate auto-select rules (newest, oldest, path priority, highest resolution)",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/53",
       "labels": [
-        "help wanted"
+        "enhancement",
+        "help wanted",
+        "good first issue",
+        "dashboard"
       ],
-      "updatedAt": "2026-12-15T19:02:15Z",
-      "createdAt": "2026-12-12T17:40:31Z",
+      "updatedAt": "2026-12-15T21:57:29Z",
+      "createdAt": "2026-12-15T21:57:29Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "Leonxu6/dealora#47",
-      "repo": "Leonxu6/dealora",
+      "key": "dark13b/Rust-PC-Cleaner#52",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 52,
+      "title": "feat(export): add CSV, JSON & standalone single-file HTML audit report generator",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/52",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "good first issue",
+        "dashboard",
+        "cli-mcp"
+      ],
+      "updatedAt": "2026-12-15T21:57:27Z",
+      "createdAt": "2026-12-15T21:57:27Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "haraldschilly/austrian-law-lean#940",
+      "repo": "haraldschilly/austrian-law-lean",
+      "number": 940,
+      "title": "LandesAbg Wohnung.basismietwert: Option Nat statt Sentinel 0 für »nicht angegeben«",
+      "url": "https://github.com/haraldschilly/austrian-law-lean/issues/940",
+      "labels": [
+        "enhancement",
+        "good first issue",
+        "modellarbeit",
+        "agent-ready"
+      ],
+      "updatedAt": "2026-12-15T21:57:26Z",
+      "createdAt": "2026-12-13T06:29:40Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#51",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 51,
+      "title": "feat(analysis): add empty-folder & broken-shortcut (.lnk/.url) hygiene scanner",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/51",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T21:57:25Z",
+      "createdAt": "2026-12-15T21:57:25Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "haraldschilly/austrian-law-lean#950",
+      "repo": "haraldschilly/austrian-law-lean",
+      "number": 950,
+      "title": "VersG/Untersagung: Untersagungsbescheid.genanntesZiel hat die Voreinstellung none (wie früher Faelle/Versammlung)",
+      "url": "https://github.com/haraldschilly/austrian-law-lean/issues/950",
+      "labels": [
+        "enhancement",
+        "good first issue",
+        "modellarbeit",
+        "agent-ready"
+      ],
+      "updatedAt": "2026-12-15T21:57:23Z",
+      "createdAt": "2026-12-13T09:20:51Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "haraldschilly/austrian-law-lean#954",
+      "repo": "haraldschilly/austrian-law-lean",
+      "number": 954,
+      "title": "GOG-NR § 92 Abs 2: debatteUeberBeantwortung ohne Untergrenze (eingelangt ≤ heute)",
+      "url": "https://github.com/haraldschilly/austrian-law-lean/issues/954",
+      "labels": [
+        "bug",
+        "good first issue",
+        "modellarbeit",
+        "agent-ready"
+      ],
+      "updatedAt": "2026-12-15T21:57:20Z",
+      "createdAt": "2026-12-13T11:45:46Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#48",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 48,
+      "title": "feat(gaming): add Steam orphaned shadercache, Workshop leftovers & _CommonRedist cleaner",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/48",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "good first issue",
+        "gaming"
+      ],
+      "updatedAt": "2026-12-15T21:57:18Z",
+      "createdAt": "2026-12-15T21:57:18Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#47",
+      "repo": "dark13b/Rust-PC-Cleaner",
       "number": 47,
-      "title": "Leftover upstream corners in the workbench",
-      "url": "https://github.com/Leonxu6/dealora/issues/47",
+      "title": "feat(gaming): add GPU shader cache & installer cleaner (NVIDIA DXCache/GLCache, AMD, Intel, DirectX)",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/47",
       "labels": [
         "enhancement",
         "help wanted",
-        "area: workbench"
+        "good first issue",
+        "gaming"
       ],
-      "updatedAt": "2026-12-15T19:01:55Z",
-      "createdAt": "2026-12-15T19:01:55Z",
+      "updatedAt": "2026-12-15T21:57:16Z",
+      "createdAt": "2026-12-15T21:57:16Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "NF-Software-Inc/easy-core#37",
-      "repo": "NF-Software-Inc/easy-core",
-      "number": 37,
-      "title": "[General]: Update to .NET 11",
-      "url": "https://github.com/NF-Software-Inc/easy-core/issues/37",
+      "key": "dark13b/Rust-PC-Cleaner#44",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 44,
+      "title": "feat(pro-apps): add safe Electron desktop app cache cleaner (Figma, Discord, Slack, Teams, VS Code)",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/44",
       "labels": [
+        "enhancement",
         "help wanted",
-        "maintenance"
+        "good first issue",
+        "pro-apps"
       ],
-      "updatedAt": "2026-12-15T19:01:28Z",
-      "createdAt": "2026-12-15T18:59:48Z",
+      "updatedAt": "2026-12-15T21:57:09Z",
+      "createdAt": "2026-12-15T21:57:09Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "Leonxu6/dealora#40",
-      "repo": "Leonxu6/dealora",
+      "key": "dark13b/Rust-PC-Cleaner#43",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 43,
+      "title": "feat(pro-apps): add Cinema 4D & Houdini render/sim cache cleaner (+ DaVinci CacheClip)",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/43",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "good first issue",
+        "pro-apps"
+      ],
+      "updatedAt": "2026-12-15T21:57:07Z",
+      "createdAt": "2026-12-15T21:57:07Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#42",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 42,
+      "title": "feat(pro-apps): expand BIM/CAD rules for Rhino (.3dmbak), SketchUp (.skb), ArchiCAD (.bpn), Navisworks & Revit CollaborationCache",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/42",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "good first issue",
+        "pro-apps"
+      ],
+      "updatedAt": "2026-12-15T21:57:04Z",
+      "createdAt": "2026-12-15T21:57:04Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#41",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 41,
+      "title": "feat(dev): add game-engine cache cleaner (Unreal VaultCache/DDC, Unity Library/Bee, Godot)",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/41",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "good first issue",
+        "gaming"
+      ],
+      "updatedAt": "2026-12-15T21:57:02Z",
+      "createdAt": "2026-12-15T21:57:02Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#40",
+      "repo": "dark13b/Rust-PC-Cleaner",
       "number": 40,
-      "title": "A phone-width layout for the workbench",
-      "url": "https://github.com/Leonxu6/dealora/issues/40",
+      "title": "feat(dev): add IDE & mobile SDK bloat cleaner (Visual Studio, JetBrains, Android Studio)",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/40",
       "labels": [
         "enhancement",
         "help wanted",
-        "area: workbench"
+        "good first issue"
       ],
-      "updatedAt": "2026-12-15T19:01:27Z",
-      "createdAt": "2026-12-15T19:01:27Z",
+      "updatedAt": "2026-12-15T21:57:00Z",
+      "createdAt": "2026-12-15T21:57:00Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "ClickHouse/loom#2634",
-      "repo": "ClickHouse/loom",
-      "number": 2634,
-      "title": "Plugin hooks drop an event when the server is slow or restarting",
-      "url": "https://github.com/ClickHouse/loom/issues/2634",
+      "key": "dark13b/Rust-PC-Cleaner#38",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 38,
+      "title": "feat(cli): add --portable mode (store data/snapshots/journal next to atlas.exe)",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/38",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "good first issue",
+        "cli-mcp"
+      ],
+      "updatedAt": "2026-12-15T21:56:55Z",
+      "createdAt": "2026-12-15T21:56:55Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "ch-bas/rocketbox-threejs#38",
+      "repo": "ch-bas/rocketbox-threejs",
+      "number": 38,
+      "title": "Face tracking example: half the face is off screen on a phone",
+      "url": "https://github.com/ch-bas/rocketbox-threejs/issues/38",
+      "labels": [
+        "bug",
+        "good first issue",
+        "examples"
+      ],
+      "updatedAt": "2026-12-15T21:56:54Z",
+      "createdAt": "2026-12-12T17:45:44Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#37",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 37,
+      "title": "feat(a11y): add modal focus trap + focus restoration and expand axe-core tests to all pages",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/37",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "good first issue",
+        "dashboard",
+        "a11y"
+      ],
+      "updatedAt": "2026-12-15T21:56:53Z",
+      "createdAt": "2026-12-15T21:56:53Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "ch-bas/rocketbox-threejs#180",
+      "repo": "ch-bas/rocketbox-threejs",
+      "number": 180,
+      "title": "The level picker does not say what the levels are: `full` looks like the best one and is not",
+      "url": "https://github.com/ch-bas/rocketbox-threejs/issues/180",
+      "labels": [
+        "enhancement",
+        "good first issue",
+        "demo",
+        "priority: medium"
+      ],
+      "updatedAt": "2026-12-15T21:56:52Z",
+      "createdAt": "2026-12-14T21:59:21Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#36",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 36,
+      "title": "perf(dashboard): lazy-load route pages with React.lazy and Suspense in App.tsx",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/36",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "good first issue",
+        "dashboard"
+      ],
+      "updatedAt": "2026-12-15T21:56:51Z",
+      "createdAt": "2026-12-15T21:56:51Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#33",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 33,
+      "title": "feat(cli): add shell completion generator (atlas completions powershell|bash|zsh|fish)",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/33",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "good first issue",
+        "cli-mcp"
+      ],
+      "updatedAt": "2026-12-15T21:56:44Z",
+      "createdAt": "2026-12-15T21:56:44Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#30",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 30,
+      "title": "fix(cleaners): check GetLastError in GetCompressedFileSizeW and skip cloud placeholders in NTFS compression",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/30",
       "labels": [
         "bug",
         "help wanted",
-        "up-for-grabs"
+        "good first issue",
+        "security-safety"
       ],
-      "updatedAt": "2026-12-15T19:00:52Z",
-      "createdAt": "2026-12-08T14:03:47Z",
+      "updatedAt": "2026-12-15T21:56:37Z",
+      "createdAt": "2026-12-15T21:56:37Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "Leonxu6/dealora#31",
-      "repo": "Leonxu6/dealora",
-      "number": 31,
-      "title": "More channels to the owner: Slack, Feishu, WeCom, DingTalk and an email digest",
-      "url": "https://github.com/Leonxu6/dealora/issues/31",
+      "key": "dark13b/Rust-PC-Cleaner#29",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 29,
+      "title": "fix(safety): add subprocess timeout and non-interactive env vars to git calls in project_guard.rs",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/29",
+      "labels": [
+        "bug",
+        "help wanted",
+        "good first issue",
+        "security-safety"
+      ],
+      "updatedAt": "2026-12-15T21:56:35Z",
+      "createdAt": "2026-12-15T21:56:35Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#28",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 28,
+      "title": "fix(server): report real Windows disk read/write MB/s in /api/live-telemetry instead of hardcoded 0.0",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/28",
+      "labels": [
+        "bug",
+        "help wanted",
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T21:56:33Z",
+      "createdAt": "2026-12-15T21:56:33Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#27",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 27,
+      "title": "fix(i18n): backfill 61 missing translation keys across de, es, ja, ko, tr, and zh locales",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/27",
+      "labels": [
+        "bug",
+        "help wanted",
+        "good first issue",
+        "dashboard",
+        "i18n"
+      ],
+      "updatedAt": "2026-12-15T21:56:30Z",
+      "createdAt": "2026-12-15T21:56:30Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "devoclan/PetChain-MobileApp#305",
+      "repo": "devoclan/PetChain-MobileApp",
+      "number": 305,
+      "title": "Implement travel packing checklist with country-specific document requirements",
+      "url": "https://github.com/devoclan/PetChain-MobileApp/issues/305",
       "labels": [
         "enhancement",
-        "help wanted",
-        "area: phone"
+        "good first issue",
+        "mobile"
       ],
-      "updatedAt": "2026-12-15T19:00:51Z",
-      "createdAt": "2026-12-15T19:00:51Z",
+      "updatedAt": "2026-12-15T21:56:24Z",
+      "createdAt": "2026-12-15T21:56:24Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "Leonxu6/dealora#22",
-      "repo": "Leonxu6/dealora",
+      "key": "dark13b/Rust-PC-Cleaner#22",
+      "repo": "dark13b/Rust-PC-Cleaner",
       "number": 22,
-      "title": "WhatsApp: pairing never completes (\"check your connection and try again\")",
-      "url": "https://github.com/Leonxu6/dealora/issues/22",
-      "labels": [
-        "bug",
-        "help wanted",
-        "area: phone"
-      ],
-      "updatedAt": "2026-12-15T19:00:15Z",
-      "createdAt": "2026-12-15T19:00:15Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "hivecommons/hive#24200",
-      "repo": "hivecommons/hive",
-      "number": 24200,
-      "title": "[selfreport] data_disk_pressure: audit log write failed",
-      "url": "https://github.com/hivecommons/hive/issues/24200",
-      "labels": [
-        "help wanted",
-        "stage/020-claimed",
-        "hive/claimed-by-human"
-      ],
-      "updatedAt": "2026-12-15T19:00:15Z",
-      "createdAt": "2026-12-15T18:59:25Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "Leonxu6/dealora#21",
-      "repo": "Leonxu6/dealora",
-      "number": 21,
-      "title": "`dealora doctor`: check the sending domain's SPF, DKIM and DMARC",
-      "url": "https://github.com/Leonxu6/dealora/issues/21",
+      "title": "ci(quality): enforce cargo fmt, cargo clippy -D warnings, and locale key-parity tests in CI",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/22",
       "labels": [
         "enhancement",
         "help wanted",
-        "area: mail"
+        "good first issue",
+        "ci-cd"
       ],
-      "updatedAt": "2026-12-15T19:00:10Z",
-      "createdAt": "2026-12-15T19:00:10Z",
+      "updatedAt": "2026-12-15T21:56:19Z",
+      "createdAt": "2026-12-15T21:56:19Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "silenthooligan/singularr#12",
-      "repo": "silenthooligan/singularr",
-      "number": 12,
-      "title": "Native search and grab through indexers",
-      "url": "https://github.com/silenthooligan/singularr/issues/12",
+      "key": "dark13b/Rust-PC-Cleaner#20",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 20,
+      "title": "ci(release): add SLSA build provenance attestation via actions/attest@v4",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/20",
       "labels": [
+        "enhancement",
         "help wanted",
-        "roadmap",
-        "indexer",
-        "native job"
+        "good first issue",
+        "ci-cd",
+        "security-safety"
       ],
-      "updatedAt": "2026-12-15T19:00:04Z",
-      "createdAt": "2026-11-25T03:22:36Z",
+      "updatedAt": "2026-12-15T21:56:14Z",
+      "createdAt": "2026-12-15T21:56:14Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "Leonxu6/dealora#19",
-      "repo": "Leonxu6/dealora",
+      "key": "dark13b/Rust-PC-Cleaner#19",
+      "repo": "dark13b/Rust-PC-Cleaner",
       "number": 19,
-      "title": "Sign in with Microsoft: Outlook, Hotmail and Microsoft 365 mailboxes",
-      "url": "https://github.com/Leonxu6/dealora/issues/19",
-      "labels": [
-        "enhancement",
-        "help wanted",
-        "area: mail"
-      ],
-      "updatedAt": "2026-12-15T19:00:02Z",
-      "createdAt": "2026-12-15T19:00:02Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "scribe-org/Scribe-Android#861",
-      "repo": "scribe-org/Scribe-Android",
-      "number": 861,
-      "title": "Emoji picker deletes the word before the cursor when it matches an emoji keyword",
-      "url": "https://github.com/scribe-org/Scribe-Android/issues/861",
-      "labels": [
-        "help wanted"
-      ],
-      "updatedAt": "2026-12-15T18:59:30Z",
-      "createdAt": "2026-12-15T17:48:17Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "Leonxu6/dealora#11",
-      "repo": "Leonxu6/dealora",
-      "number": 11,
-      "title": "Try the installer in real terminals: Terminal.app, iTerm2 and Linux",
-      "url": "https://github.com/Leonxu6/dealora/issues/11",
-      "labels": [
-        "help wanted",
-        "area: install",
-        "real-world testing"
-      ],
-      "updatedAt": "2026-12-15T18:59:30Z",
-      "createdAt": "2026-12-15T18:59:30Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "Leonxu6/dealora#10",
-      "repo": "Leonxu6/dealora",
-      "number": 10,
-      "title": "Install from mainland China without depending on GitHub",
-      "url": "https://github.com/Leonxu6/dealora/issues/10",
-      "labels": [
-        "enhancement",
-        "help wanted",
-        "area: install"
-      ],
-      "updatedAt": "2026-12-15T18:59:26Z",
-      "createdAt": "2026-12-15T18:59:26Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "pnmcguire480/cairntir#198",
-      "repo": "pnmcguire480/cairntir",
-      "number": 198,
-      "title": "Help test Cairntir v2 this week — 10 real users wanted",
-      "url": "https://github.com/pnmcguire480/cairntir/issues/198",
-      "labels": [
-        "help wanted"
-      ],
-      "updatedAt": "2026-12-15T18:59:03Z",
-      "createdAt": "2026-12-15T18:59:03Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "Leonxu6/dealora#4",
-      "repo": "Leonxu6/dealora",
-      "number": 4,
-      "title": "Windows: install under a user name with Chinese characters",
-      "url": "https://github.com/Leonxu6/dealora/issues/4",
-      "labels": [
-        "help wanted",
-        "area: windows",
-        "real-world testing"
-      ],
-      "updatedAt": "2026-12-15T18:59:02Z",
-      "createdAt": "2026-12-15T18:59:02Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "Leonxu6/dealora#3",
-      "repo": "Leonxu6/dealora",
-      "number": 3,
-      "title": "Try the Windows install on a real Windows 10 or 11 PC",
-      "url": "https://github.com/Leonxu6/dealora/issues/3",
-      "labels": [
-        "help wanted",
-        "area: windows",
-        "real-world testing"
-      ],
-      "updatedAt": "2026-12-15T18:58:58Z",
-      "createdAt": "2026-12-15T18:58:58Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "NF-Software-Inc/Easy-Logger#85",
-      "repo": "NF-Software-Inc/Easy-Logger",
-      "number": 85,
-      "title": "[Bug]: Fix empty list of CSS styles breaking BrowserLogger",
-      "url": "https://github.com/NF-Software-Inc/Easy-Logger/issues/85",
+      "title": "fix(ci): remove invalid secrets.* expression from step-level if: in release workflow",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/19",
       "labels": [
         "bug",
-        "help wanted"
+        "help wanted",
+        "good first issue",
+        "ci-cd"
       ],
-      "updatedAt": "2026-12-15T18:58:57Z",
-      "createdAt": "2026-12-15T18:58:57Z",
+      "updatedAt": "2026-12-15T21:56:12Z",
+      "createdAt": "2026-12-15T21:56:12Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "Pick-Your-AI/pick-your-ai-market-research#5",
-      "repo": "Pick-Your-AI/pick-your-ai-market-research",
-      "number": 5,
-      "title": "[P0] CES 2027: Prepare customer discovery and competitor observation",
-      "url": "https://github.com/Pick-Your-AI/pick-your-ai-market-research/issues/5",
+      "key": "confluentinc/confluent-kafka-python#466",
+      "repo": "confluentinc/confluent-kafka-python",
+      "number": 466,
+      "title": "Fix type hinting of avro messages",
+      "url": "https://github.com/confluentinc/confluent-kafka-python/issues/466",
       "labels": [
-        "help wanted",
-        "priority:P0",
-        "size:M",
+        "component:schema-registry",
+        "good first issue",
+        "maintenance",
+        "code:python",
         "triaged"
       ],
-      "updatedAt": "2026-12-15T18:58:36Z",
-      "createdAt": "2026-11-23T07:38:54Z",
+      "updatedAt": "2026-12-15T21:55:27Z",
+      "createdAt": "2018-10-11T19:43:29Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "esploro-group/autoxgb#79",
-      "repo": "esploro-group/autoxgb",
-      "number": 79,
-      "title": "Version the Studio database schema and add backup, restore and upgrade docs",
-      "url": "https://github.com/esploro-group/autoxgb/issues/79",
+      "key": "confluentinc/confluent-kafka-python#887",
+      "repo": "confluentinc/confluent-kafka-python",
+      "number": 887,
+      "title": "AvroDeserializer reader schema cannot ignore values required in writer schema",
+      "url": "https://github.com/confluentinc/confluent-kafka-python/issues/887",
       "labels": [
-        "enhancement",
+        "component:serdes",
+        "component:schema-registry",
+        "good first issue",
+        "triaged"
+      ],
+      "updatedAt": "2026-12-15T21:55:21Z",
+      "createdAt": "2020-05-29T11:57:15Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "confluentinc/confluent-kafka-python#910",
+      "repo": "confluentinc/confluent-kafka-python",
+      "number": 910,
+      "title": "Update README.md to reflect the legacy status of AvroProducer and AvroConsumer",
+      "url": "https://github.com/confluentinc/confluent-kafka-python/issues/910",
+      "labels": [
+        "docs",
+        "priority:high",
+        "component:schema-registry",
+        "good first issue",
+        "triaged"
+      ],
+      "updatedAt": "2026-12-15T21:55:18Z",
+      "createdAt": "2020-07-07T10:35:23Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "TypeScriptSystemVerilog/TSSV#122",
+      "repo": "TypeScriptSystemVerilog/TSSV",
+      "number": 122,
+      "title": "[Bug]: Different modules with the same name are emitted as one, silently",
+      "url": "https://github.com/TypeScriptSystemVerilog/TSSV/issues/122",
+      "labels": [
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T21:54:28Z",
+      "createdAt": "2026-10-12T14:09:43Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "kubestellar/docs#8017",
+      "repo": "kubestellar/docs",
+      "number": 8017,
+      "title": "[quality] actionlint runbook stale after #8016: 'two jobs' claim and Scope omit the shell-suites job; doc-drift test pins the stale shape",
+      "url": "https://github.com/kubestellar/docs/issues/8017",
+      "labels": [
+        "help wanted",
+        "testing",
+        "agent/quality",
+        "stage/010-actionable"
+      ],
+      "updatedAt": "2026-12-15T22:02:44Z",
+      "createdAt": "2026-12-15T21:59:49Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "kubestellar/console#25919",
+      "repo": "kubestellar/console",
+      "number": 25919,
+      "title": "[strategist] the Helm index half of #25244 never took effect: 'helm repo index' has no file filter, so index.yaml still lists 253 charts and unpinned installs resolve the nightly - exact staging-dir replacement included",
+      "url": "https://github.com/kubestellar/console/issues/25919",
+      "labels": [
         "help wanted",
         "roadmap",
-        "enterprise"
+        "hive/workflows-lane",
+        "agent/strategist"
       ],
-      "updatedAt": "2026-12-15T18:58:35Z",
-      "createdAt": "2026-12-15T15:46:05Z",
+      "updatedAt": "2026-12-15T22:02:00Z",
+      "createdAt": "2026-12-15T22:01:49Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "brisaos/brisaos#114",
-      "repo": "brisaos/brisaos",
-      "number": 114,
-      "title": "Desktop shell: several controls cannot be used with the keyboard",
-      "url": "https://github.com/brisaos/brisaos/issues/114",
+      "key": "k8sgpt-ai/k8sgpt-operator#29",
+      "repo": "k8sgpt-ai/k8sgpt-operator",
+      "number": 29,
+      "title": "Dependency Dashboard",
+      "url": "https://github.com/k8sgpt-ai/k8sgpt-operator/issues/29",
       "labels": [
-        "bug",
-        "accessibility",
-        "help wanted",
-        "area: desktop-shell",
-        "priority: medium",
-        "needs repro"
+        "feature",
+        "Help Wanted",
+        "dependencies",
+        "github_actions"
       ],
-      "updatedAt": "2026-12-15T18:58:23Z",
-      "createdAt": "2026-12-15T18:58:23Z",
+      "updatedAt": "2026-12-15T22:00:43Z",
+      "createdAt": "2023-04-28T12:58:21Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "yujesyoga/yogic-alignment-framework#15",
-      "repo": "yujesyoga/yogic-alignment-framework",
-      "number": 15,
-      "title": "Live smoke of nan_runner.py over direct HTTP + token-balance audit with usage.prompt_tokens",
-      "url": "https://github.com/yujesyoga/yogic-alignment-framework/issues/15",
+      "key": "PavelFroget/Pulse_News#82",
+      "repo": "PavelFroget/Pulse_News",
+      "number": 82,
+      "title": "[FE] Фикс админ-панели",
+      "url": "https://github.com/PavelFroget/Pulse_News/issues/82",
       "labels": [
-        "help wanted",
-        "research"
+        "help wanted"
       ],
-      "updatedAt": "2026-12-15T18:57:45Z",
-      "createdAt": "2026-12-15T18:57:45Z",
+      "updatedAt": "2026-12-15T22:00:18Z",
+      "createdAt": "2026-12-14T12:13:09Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "isaaclyman/novel-word-count-obsidian#133",
-      "repo": "isaaclyman/novel-word-count-obsidian",
-      "number": 133,
-      "title": "Regression: Plugin causing intermittent UI stuttering on latest Obsidian release",
-      "url": "https://github.com/isaaclyman/novel-word-count-obsidian/issues/133",
+      "key": "go-git/go-git#335",
+      "repo": "go-git/go-git",
+      "number": 335,
+      "title": "cancel `git.CloneContext` not working",
+      "url": "https://github.com/go-git/go-git/issues/335",
       "labels": [
         "help wanted",
-        "performance"
+        "no-autoclose"
       ],
-      "updatedAt": "2026-12-15T18:57:03Z",
-      "createdAt": "2026-01-18T15:30:03Z",
+      "updatedAt": "2026-12-15T22:00:12Z",
+      "createdAt": "2021-06-16T15:30:16Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "brisaos/brisaos#100",
-      "repo": "brisaos/brisaos",
-      "number": 100,
-      "title": "UI: multiline TextBox does not scroll",
-      "url": "https://github.com/brisaos/brisaos/issues/100",
+      "key": "PavelFroget/Pulse_News#81",
+      "repo": "PavelFroget/Pulse_News",
+      "number": 81,
+      "title": "[FE] Фикс страницы истории",
+      "url": "https://github.com/PavelFroget/Pulse_News/issues/81",
       "labels": [
-        "bug",
-        "help wanted",
-        "area: ui-toolkit",
-        "priority: medium",
-        "needs repro"
+        "help wanted"
       ],
-      "updatedAt": "2026-12-15T18:57:02Z",
-      "createdAt": "2026-12-15T18:57:02Z",
+      "updatedAt": "2026-12-15T22:00:11Z",
+      "createdAt": "2026-12-14T12:11:53Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "brisaos/brisaos#88",
-      "repo": "brisaos/brisaos",
-      "number": 88,
-      "title": "Touchscreen: taps never produce a click",
-      "url": "https://github.com/brisaos/brisaos/issues/88",
+      "key": "PavelFroget/Pulse_News#80",
+      "repo": "PavelFroget/Pulse_News",
+      "number": 80,
+      "title": "[FE] Фикс страницы избранного",
+      "url": "https://github.com/PavelFroget/Pulse_News/issues/80",
       "labels": [
-        "bug",
-        "help wanted",
-        "area: graphics",
-        "priority: high"
+        "help wanted"
       ],
-      "updatedAt": "2026-12-15T18:55:51Z",
-      "createdAt": "2026-12-15T18:55:51Z",
+      "updatedAt": "2026-12-15T22:00:03Z",
+      "createdAt": "2026-12-14T12:11:01Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "uxlfoundation/oneDNN#2165",
-      "repo": "uxlfoundation/oneDNN",
-      "number": 2165,
-      "title": " Extend support for JIT Backward Convolution Operators with ARM  SVE 128bit ",
-      "url": "https://github.com/uxlfoundation/oneDNN/issues/2165",
+      "key": "PavelFroget/Pulse_News#78",
+      "repo": "PavelFroget/Pulse_News",
+      "number": 78,
+      "title": "[FE] Фикс страницы подписки",
+      "url": "https://github.com/PavelFroget/Pulse_News/issues/78",
+      "labels": [
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T21:59:48Z",
+      "createdAt": "2026-12-14T12:08:17Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "PavelFroget/Pulse_News#79",
+      "repo": "PavelFroget/Pulse_News",
+      "number": 79,
+      "title": "[FE] Фикс страницы возврата",
+      "url": "https://github.com/PavelFroget/Pulse_News/issues/79",
+      "labels": [
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T21:59:41Z",
+      "createdAt": "2026-12-14T12:10:00Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "PavelFroget/Pulse_News#69",
+      "repo": "PavelFroget/Pulse_News",
+      "number": 69,
+      "title": "[Testing + FE] Провести UI-регрессию релизной версии: формы, навигация и адаптивность",
+      "url": "https://github.com/PavelFroget/Pulse_News/issues/69",
+      "labels": [
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T21:59:38Z",
+      "createdAt": "2026-12-14T11:47:16Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "PavelFroget/Pulse_News#77",
+      "repo": "PavelFroget/Pulse_News",
+      "number": 77,
+      "title": "[FE] Фикс страницы личного кабинета",
+      "url": "https://github.com/PavelFroget/Pulse_News/issues/77",
+      "labels": [
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T21:59:32Z",
+      "createdAt": "2026-12-14T12:07:54Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "PavelFroget/Pulse_News#76",
+      "repo": "PavelFroget/Pulse_News",
+      "number": 76,
+      "title": "[FE] Фикс главной страницы",
+      "url": "https://github.com/PavelFroget/Pulse_News/issues/76",
+      "labels": [
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T21:59:20Z",
+      "createdAt": "2026-12-14T12:07:34Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "Expensify/App#107452",
+      "repo": "Expensify/App",
+      "number": 107452,
+      "title": "[$250] Changing an approval workflow can reassign a pending report to its submitter, even when self-approval is disabled.",
+      "url": "https://github.com/Expensify/App/issues/107452",
+      "labels": [
+        "External",
+        "Daily",
+        "Help Wanted",
+        "Overdue",
+        "Bug"
+      ],
+      "updatedAt": "2026-12-15T21:59:06Z",
+      "createdAt": "2026-11-19T19:37:54Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "Expensify/App#106940",
+      "repo": "Expensify/App",
+      "number": 106940,
+      "title": "[Due for payment 2026-12-17] [$250] Tooltip incorrectly overlaps the fixed filter toolbar",
+      "url": "https://github.com/Expensify/App/issues/106940",
+      "labels": [
+        "External",
+        "Daily",
+        "Improvement",
+        "Help Wanted",
+        "Overdue"
+      ],
+      "updatedAt": "2026-12-15T21:58:42Z",
+      "createdAt": "2026-11-15T06:52:08Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#68",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 68,
+      "title": "feat(platform): Android storage analyzer & safe cleaner (ADB companion mode + native Android roadmap)",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/68",
       "labels": [
         "enhancement",
         "help wanted",
-        "platform:cpu-aarch64"
+        "platform"
       ],
-      "updatedAt": "2026-12-15T18:55:37Z",
-      "createdAt": "2024-10-14T18:19:25Z",
+      "updatedAt": "2026-12-15T21:58:27Z",
+      "createdAt": "2026-12-15T21:58:27Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "walidboulanouar/freefall#129",
+      "key": "dark13b/Rust-PC-Cleaner#67",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 67,
+      "title": "feat(platform): Linux native port (FreeDesktop Trash, ext4/btrfs/ZFS, Flatpak/Snap/journald/apt/pacman cleaners)",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/67",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "platform"
+      ],
+      "updatedAt": "2026-12-15T21:58:25Z",
+      "createdAt": "2026-12-15T21:58:25Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#66",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 66,
+      "title": "feat(platform): macOS native port (APFS, NSFileManager Trash, Xcode/Homebrew/iOS Simulator cleaners)",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/66",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "platform"
+      ],
+      "updatedAt": "2026-12-15T21:58:22Z",
+      "createdAt": "2026-12-15T21:58:22Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#65",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 65,
+      "title": "feat(ux): add Precision / Granular Cleanup Controls (per-file, extension, size-range, age-range & regex filter builder)",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/65",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "dashboard"
+      ],
+      "updatedAt": "2026-12-15T21:58:20Z",
+      "createdAt": "2026-12-15T21:58:20Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#64",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 64,
+      "title": "feat(gaming): add Xbox App, Microsoft Store, Epic, Battle.net, Riot & EA Games cache/leftover auditor",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/64",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "gaming"
+      ],
+      "updatedAt": "2026-12-15T21:58:18Z",
+      "createdAt": "2026-12-15T21:58:18Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#62",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 62,
+      "title": "feat(ux): add Smart Folder Organizer (dry-run auto-sorting for Downloads/Desktop with 1-click Undo)",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/62",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "dashboard"
+      ],
+      "updatedAt": "2026-12-15T21:58:13Z",
+      "createdAt": "2026-12-15T21:58:13Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#61",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 61,
+      "title": "feat(ai): add optional Bring-Your-Own LLM API (OpenAI-compatible / Ollama / Gemini / Claude) for file & folder analysis",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/61",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "ai"
+      ],
+      "updatedAt": "2026-12-15T21:58:11Z",
+      "createdAt": "2026-12-15T21:58:11Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#60",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 60,
+      "title": "feat(safety): add opt-in Danger Mode for power users (explicit typed confirmation & audit log)",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/60",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "security-safety"
+      ],
+      "updatedAt": "2026-12-15T21:58:09Z",
+      "createdAt": "2026-12-15T21:58:09Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#59",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 59,
+      "title": "feat(desktop): package ATLAS as a native Full Desktop App (WebView2 / Tauri shell)",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/59",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "dashboard"
+      ],
+      "updatedAt": "2026-12-15T21:58:06Z",
+      "createdAt": "2026-12-15T21:58:06Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "walidboulanouar/freefall#122",
       "repo": "walidboulanouar/freefall",
-      "number": 129,
-      "title": "Copy what is on screen as a table, list or JSON",
-      "url": "https://github.com/walidboulanouar/freefall/issues/129",
+      "number": 122,
+      "title": "Ask about a part of the screen: select an area, mark it up, then ask",
+      "url": "https://github.com/walidboulanouar/freefall/issues/122",
       "labels": [
         "enhancement",
         "help wanted",
-        "area:brain"
+        "area:mac-app"
       ],
-      "updatedAt": "2026-12-15T18:54:07Z",
-      "createdAt": "2026-12-15T13:36:23Z",
+      "updatedAt": "2026-12-15T21:58:06Z",
+      "createdAt": "2026-12-15T13:35:59Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#57",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 57,
+      "title": "ci(signing): integrate SignPath Foundation OSS Authenticode signing in release workflow",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/57",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "ci-cd",
+        "security-safety"
+      ],
+      "updatedAt": "2026-12-15T21:58:01Z",
+      "createdAt": "2026-12-15T21:58:01Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#55",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 55,
+      "title": "feat(ux): add declarative community cleaner rules engine (TOML packs with dry-run validator)",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/55",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "security-safety"
+      ],
+      "updatedAt": "2026-12-15T21:57:34Z",
+      "createdAt": "2026-12-15T21:57:34Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#54",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 54,
+      "title": "feat(ux): add opt-in Windows System Tray companion & scheduled dry-run growth alerts",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/54",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "dashboard"
+      ],
+      "updatedAt": "2026-12-15T21:57:32Z",
+      "createdAt": "2026-12-15T21:57:32Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#50",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 50,
+      "title": "feat(analysis): add perceptual similar-image & similar-video finder (dHash/pHash)",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/50",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "dashboard"
+      ],
+      "updatedAt": "2026-12-15T21:57:22Z",
+      "createdAt": "2026-12-15T21:57:22Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#49",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 49,
+      "title": "feat(windows): add DriverStore old GPU/hardware driver auditor & safe pnputil cleaner",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/49",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "security-safety"
+      ],
+      "updatedAt": "2026-12-15T21:57:20Z",
+      "createdAt": "2026-12-15T21:57:20Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#46",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 46,
+      "title": "feat(ai): add Python/CUDA venv & ComfyUI Desktop multi-install bloat auditor",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/46",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "ai"
+      ],
+      "updatedAt": "2026-12-15T21:57:13Z",
+      "createdAt": "2026-12-15T21:57:13Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#45",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 45,
+      "title": "feat(ai): detect cross-runtime duplicate GGUF/safetensors weights, Ollama orphaned blobs & HF .incomplete files",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/45",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "ai"
+      ],
+      "updatedAt": "2026-12-15T21:57:11Z",
+      "createdAt": "2026-12-15T21:57:11Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#39",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 39,
+      "title": "feat(dev): add WSL2 & Docker Desktop VHDX bloat detector and guided shrink advisor",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/39",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T21:56:58Z",
+      "createdAt": "2026-12-15T21:56:58Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#35",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 35,
+      "title": "feat(mcp): implement read-only MCP resources (atlas://*) and add cleaners_scan / what_grew tools",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/35",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "cli-mcp",
+        "ai"
+      ],
+      "updatedAt": "2026-12-15T21:56:48Z",
+      "createdAt": "2026-12-15T21:56:48Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#34",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 34,
+      "title": "feat(cli): add --min-age <days> to atlas plan and expose atlas cleaners subcommand",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/34",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "cli-mcp"
+      ],
+      "updatedAt": "2026-12-15T21:56:46Z",
+      "createdAt": "2026-12-15T21:56:46Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "aihbusiness77-pixel/execution-index#1",
+      "repo": "aihbusiness77-pixel/execution-index",
+      "number": 1,
+      "title": "Independent M1 reimplementation: implement the metric and diff your output against ours",
+      "url": "https://github.com/aihbusiness77-pixel/execution-index/issues/1",
+      "labels": [
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T21:56:43Z",
+      "createdAt": "2026-12-15T21:56:43Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#32",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 32,
+      "title": "feat(startup): support Startup Folder shortcuts and logon Scheduled Tasks in startup.rs",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/32",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T21:56:42Z",
+      "createdAt": "2026-12-15T21:56:42Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#31",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 31,
+      "title": "fix(storage): use Win32 MoveFileExW for atomic file replacement and cap LZ4 index decompression size",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/31",
+      "labels": [
+        "bug",
+        "help wanted",
+        "security-safety"
+      ],
+      "updatedAt": "2026-12-15T21:56:39Z",
+      "createdAt": "2026-12-15T21:56:39Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#26",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 26,
+      "title": "feat(server,dashboard): wire live USN delta producer to /api/storage/stream SSE with token-safe fetch stream",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/26",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "dashboard",
+        "security-safety"
+      ],
+      "updatedAt": "2026-12-15T21:56:28Z",
+      "createdAt": "2026-12-15T21:56:28Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#25",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 25,
+      "title": "feat(scanner,dashboard): wire Merkle BLAKE3 duplicate_folders into run_storage_scan and DuplicateFinderPage",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/25",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "dashboard"
+      ],
+      "updatedAt": "2026-12-15T21:56:26Z",
+      "createdAt": "2026-12-15T21:56:26Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#24",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 24,
+      "title": "feat(dashboard): add NTFS LZX Folder Compression UI panel with preview, execute, and undo",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/24",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "dashboard"
+      ],
+      "updatedAt": "2026-12-15T21:56:24Z",
+      "createdAt": "2026-12-15T21:56:24Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#23",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 23,
+      "title": "feat(dashboard): add Dedicated Cleaners & Safe Reclaim UI panel wired to /api/cleaners/*",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/23",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "dashboard"
+      ],
+      "updatedAt": "2026-12-15T21:56:21Z",
+      "createdAt": "2026-12-15T21:56:21Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "dark13b/Rust-PC-Cleaner#21",
+      "repo": "dark13b/Rust-PC-Cleaner",
+      "number": 21,
+      "title": "ci(packaging): fix invalid NestedInstallerFiles in WinGet manifest & automate WinGet/Scoop updates",
+      "url": "https://github.com/dark13b/Rust-PC-Cleaner/issues/21",
+      "labels": [
+        "bug",
+        "help wanted",
+        "ci-cd"
+      ],
+      "updatedAt": "2026-12-15T21:56:17Z",
+      "createdAt": "2026-12-15T21:56:17Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "Revivedx/SavageWindRecomp#589",
+      "repo": "Revivedx/SavageWindRecomp",
+      "number": 589,
+      "title": "Performance or graphical issues on integrated or older GPUs? Please attach your Alpha 6 log here",
+      "url": "https://github.com/Revivedx/SavageWindRecomp/issues/589",
+      "labels": [
+        "help wanted",
+        "top priority"
+      ],
+      "updatedAt": "2026-12-15T21:55:37Z",
+      "createdAt": "2026-11-09T01:38:20Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "walidboulanouar/freefall#123",
+      "repo": "walidboulanouar/freefall",
+      "number": 123,
+      "title": "Read text on screen when an app has poor accessibility (on-device text recognition)",
+      "url": "https://github.com/walidboulanouar/freefall/issues/123",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "area:mac-app"
+      ],
+      "updatedAt": "2026-12-15T21:55:05Z",
+      "createdAt": "2026-12-15T13:36:03Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "ekwe7/soroban-sentinel#364",
+      "repo": "ekwe7/soroban-sentinel",
+      "number": 364,
+      "title": "docs(protocol): write Soroban State Archival economics & CAP-0046/Protocol-23 math specification ('STATE_ARCHIVAL_MATH.md')",
+      "url": "https://github.com/ekwe7/soroban-sentinel/issues/364",
+      "labels": [
+        "documentation",
+        "help wanted",
+        "complexity: high"
+      ],
+      "updatedAt": "2026-12-15T21:54:20Z",
+      "createdAt": "2026-12-15T21:54:20Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "ekwe7/soroban-sentinel#363",
+      "repo": "ekwe7/soroban-sentinel",
+      "number": 363,
+      "title": "feat(core): implement deterministic 'LedgerEntry' BucketList state classifier & extension-headroom calculator",
+      "url": "https://github.com/ekwe7/soroban-sentinel/issues/363",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "complexity: high"
+      ],
+      "updatedAt": "2026-12-15T21:54:17Z",
+      "createdAt": "2026-12-15T21:54:17Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "ekwe7/soroban-sentinel#362",
+      "repo": "ekwe7/soroban-sentinel",
+      "number": 362,
+      "title": "ci(release): implement CycloneDX SBOM generation, 'cargo-audit' scan, and binary-size regression gate",
+      "url": "https://github.com/ekwe7/soroban-sentinel/issues/362",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "complexity: high"
+      ],
+      "updatedAt": "2026-12-15T21:54:14Z",
+      "createdAt": "2026-12-15T21:54:14Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     }
   ],
   "changed": [
     {
-      "key": "jarvismorphe/jarvis-patches#435",
-      "repo": "jarvismorphe/jarvis-patches",
-      "number": 435,
-      "title": "Dead Cells (com.playdigious.deadcells.mobile)",
-      "url": "https://github.com/jarvismorphe/jarvis-patches/issues/435",
+      "key": "hannahro15/classical-music-themed-escape-room#293",
+      "repo": "hannahro15/classical-music-themed-escape-room",
+      "number": 293,
+      "title": "Show the room and puzzle folder layout in the README",
+      "url": "https://github.com/hannahro15/classical-music-themed-escape-room/issues/293",
       "labels": [
-        "request-feed",
-        "bounty",
-        "ai-patch-ran",
-        "ai-patch"
+        "documentation",
+        "good first issue",
+        "should-have",
+        "MVP1"
       ],
-      "updatedAt": "2026-12-15T18:53:55Z",
-      "createdAt": "2026-12-04T05:57:28Z",
+      "updatedAt": "2026-12-15T22:03:56Z",
+      "createdAt": "2026-12-15T13:57:54Z",
       "reward": null,
-      "source": "search label:bounty state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "Pumpkin-MC/Pumpkin#4273",
-      "repo": "Pumpkin-MC/Pumpkin",
-      "number": 4273,
-      "title": "[TRACKER] Mob Vanilla Parity: Warden",
-      "url": "https://github.com/Pumpkin-MC/Pumpkin/issues/4273",
+      "key": "hannahro15/classical-music-themed-escape-room#294",
+      "repo": "hannahro15/classical-music-themed-escape-room",
+      "number": 294,
+      "title": "Add a starter component to each of the eight new room folders",
+      "url": "https://github.com/hannahro15/classical-music-themed-escape-room/issues/294",
       "labels": [
         "good first issue",
-        "mobai",
-        "entity"
+        "refactor",
+        "should-have",
+        "MVP1"
       ],
-      "updatedAt": "2026-12-15T19:01:51Z",
-      "createdAt": "2026-10-23T18:24:40Z",
+      "updatedAt": "2026-12-15T22:03:18Z",
+      "createdAt": "2026-12-15T13:58:55Z",
       "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "cartiq-ai/cartiq-crawler#36",
-      "repo": "cartiq-ai/cartiq-crawler",
-      "number": 36,
-      "title": "Add liveness and readiness probes that return 503 when a dependency is down",
-      "url": "https://github.com/cartiq-ai/cartiq-crawler/issues/36",
+      "key": "esploro-group/bondfoundry#75",
+      "repo": "esploro-group/bondfoundry",
+      "number": 75,
+      "title": "/instruments/search returns 500 on the seeded demo book (InstrumentResponse date validation)",
+      "url": "https://github.com/esploro-group/bondfoundry/issues/75",
+      "labels": [
+        "bug",
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T22:03:12Z",
+      "createdAt": "2026-12-15T16:42:21Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "hannahro15/classical-music-themed-escape-room#295",
+      "repo": "hannahro15/classical-music-themed-escape-room",
+      "number": 295,
+      "title": "Serve smaller room card images on the rooms page",
+      "url": "https://github.com/hannahro15/classical-music-themed-escape-room/issues/295",
+      "labels": [
+        "good first issue",
+        "performance",
+        "could-have",
+        "MVP3"
+      ],
+      "updatedAt": "2026-12-15T22:02:41Z",
+      "createdAt": "2026-12-15T14:02:29Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#635",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 635,
+      "title": "docs(error): document API contracts, invariants, and error semantics for contracts/fee-accrual/src/error.rs",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/635",
+      "labels": [
+        "documentation",
+        "good first issue",
+        "smart-contract"
+      ],
+      "updatedAt": "2026-12-15T22:01:24Z",
+      "createdAt": "2026-12-15T21:52:21Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#634",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 634,
+      "title": "docs(keeper-extend-ttl): document API contracts, invariants, and error semantics for script/keeper-extend-ttl.sh",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/634",
+      "labels": [
+        "documentation",
+        "good first issue",
+        "tooling"
+      ],
+      "updatedAt": "2026-12-15T22:01:22Z",
+      "createdAt": "2026-12-15T21:52:18Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#633",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 633,
+      "title": "docs(types): document API contracts, invariants, and error semantics for contracts/stream/src/types.rs",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/633",
+      "labels": [
+        "documentation",
+        "good first issue",
+        "smart-contract"
+      ],
+      "updatedAt": "2026-12-15T22:01:20Z",
+      "createdAt": "2026-12-15T21:52:13Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#632",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 632,
+      "title": "docs(math): document API contracts, invariants, and error semantics for contracts/stream-nft/src/math.rs",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/632",
+      "labels": [
+        "documentation",
+        "good first issue",
+        "smart-contract"
+      ],
+      "updatedAt": "2026-12-15T22:01:18Z",
+      "createdAt": "2026-12-15T21:52:10Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#631",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 631,
+      "title": "docs(events): document API contracts, invariants, and error semantics for contracts/dispute-window/src/events.rs",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/631",
+      "labels": [
+        "documentation",
+        "good first issue",
+        "smart-contract"
+      ],
+      "updatedAt": "2026-12-15T22:01:16Z",
+      "createdAt": "2026-12-15T21:52:07Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#630",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 630,
+      "title": "docs(events): document API contracts, invariants, and error semantics for contracts/cliff-vesting/src/events.rs",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/630",
+      "labels": [
+        "documentation",
+        "good first issue",
+        "smart-contract"
+      ],
+      "updatedAt": "2026-12-15T22:01:14Z",
+      "createdAt": "2026-12-15T21:52:03Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#629",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 629,
+      "title": "docs(sdk-generator): document API contracts, invariants, and error semantics for tools/sdk_generator.ts",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/629",
+      "labels": [
+        "documentation",
+        "good first issue",
+        "tooling"
+      ],
+      "updatedAt": "2026-12-15T22:01:12Z",
+      "createdAt": "2026-12-15T21:52:00Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#628",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 628,
+      "title": "docs(events): document API contracts, invariants, and error semantics for contracts/fee-accrual/src/events.rs",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/628",
+      "labels": [
+        "documentation",
+        "good first issue",
+        "smart-contract"
+      ],
+      "updatedAt": "2026-12-15T22:01:10Z",
+      "createdAt": "2026-12-15T21:51:57Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#627",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 627,
+      "title": "docs(errors): document API contracts, invariants, and error semantics for tools/sdk/errors.ts",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/627",
+      "labels": [
+        "documentation",
+        "good first issue",
+        "tooling"
+      ],
+      "updatedAt": "2026-12-15T22:01:08Z",
+      "createdAt": "2026-12-15T21:51:53Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#626",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 626,
+      "title": "docs(check-discriminant-collisions): document API contracts, invariants, and error semantics for script/check-discriminant-collisions.py",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/626",
+      "labels": [
+        "documentation",
+        "good first issue",
+        "tooling"
+      ],
+      "updatedAt": "2026-12-15T22:01:06Z",
+      "createdAt": "2026-12-15T21:51:50Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#625",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 625,
+      "title": "docs(perpetua-cli): document API contracts, invariants, and error semantics for tools/perpetua-cli.ts",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/625",
+      "labels": [
+        "documentation",
+        "good first issue",
+        "tooling"
+      ],
+      "updatedAt": "2026-12-15T22:01:04Z",
+      "createdAt": "2026-12-15T21:51:45Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#624",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 624,
+      "title": "docs(check-snapshot-diff): document API contracts, invariants, and error semantics for script/check_snapshot_diff.py",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/624",
+      "labels": [
+        "documentation",
+        "good first issue",
+        "tooling"
+      ],
+      "updatedAt": "2026-12-15T22:01:02Z",
+      "createdAt": "2026-12-15T21:51:42Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "daddygokings-art/Decentralized-Audit-Transparency-Ledger#1239",
+      "repo": "daddygokings-art/Decentralized-Audit-Transparency-Ledger",
+      "number": 1239,
+      "title": "docs(suptech-rules): document API contracts, invariants, and error semantics for src/suptech_rules.rs",
+      "url": "https://github.com/daddygokings-art/Decentralized-Audit-Transparency-Ledger/issues/1239",
+      "labels": [
+        "documentation",
+        "good first issue",
+        "P3-low"
+      ],
+      "updatedAt": "2026-12-15T22:00:56Z",
+      "createdAt": "2026-12-15T21:52:46Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "daddygokings-art/Decentralized-Audit-Transparency-Ledger#1238",
+      "repo": "daddygokings-art/Decentralized-Audit-Transparency-Ledger",
+      "number": 1238,
+      "title": "docs(rwa-tokenization): document API contracts, invariants, and error semantics for src/rwa_tokenization.rs",
+      "url": "https://github.com/daddygokings-art/Decentralized-Audit-Transparency-Ledger/issues/1238",
+      "labels": [
+        "documentation",
+        "good first issue",
+        "P3-low"
+      ],
+      "updatedAt": "2026-12-15T22:00:55Z",
+      "createdAt": "2026-12-15T21:52:42Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "daddygokings-art/Decentralized-Audit-Transparency-Ledger#1237",
+      "repo": "daddygokings-art/Decentralized-Audit-Transparency-Ledger",
+      "number": 1237,
+      "title": "docs(carbon-credits): document API contracts, invariants, and error semantics for src/carbon_credits.rs",
+      "url": "https://github.com/daddygokings-art/Decentralized-Audit-Transparency-Ledger/issues/1237",
+      "labels": [
+        "documentation",
+        "good first issue",
+        "P3-low"
+      ],
+      "updatedAt": "2026-12-15T22:00:53Z",
+      "createdAt": "2026-12-15T21:52:38Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "daddygokings-art/Decentralized-Audit-Transparency-Ledger#1236",
+      "repo": "daddygokings-art/Decentralized-Audit-Transparency-Ledger",
+      "number": 1236,
+      "title": "docs(cross-chain-bridge): document API contracts, invariants, and error semantics for src/cross_chain_bridge.rs",
+      "url": "https://github.com/daddygokings-art/Decentralized-Audit-Transparency-Ledger/issues/1236",
+      "labels": [
+        "documentation",
+        "good first issue",
+        "P3-low"
+      ],
+      "updatedAt": "2026-12-15T22:00:51Z",
+      "createdAt": "2026-12-15T21:52:35Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "daddygokings-art/Decentralized-Audit-Transparency-Ledger#1235",
+      "repo": "daddygokings-art/Decentralized-Audit-Transparency-Ledger",
+      "number": 1235,
+      "title": "docs(finops): document API contracts, invariants, and error semantics for src/finops.rs",
+      "url": "https://github.com/daddygokings-art/Decentralized-Audit-Transparency-Ledger/issues/1235",
+      "labels": [
+        "documentation",
+        "good first issue",
+        "P3-low"
+      ],
+      "updatedAt": "2026-12-15T22:00:49Z",
+      "createdAt": "2026-12-15T21:52:32Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "daddygokings-art/Decentralized-Audit-Transparency-Ledger#1234",
+      "repo": "daddygokings-art/Decentralized-Audit-Transparency-Ledger",
+      "number": 1234,
+      "title": "docs(tamper-evidence): document API contracts, invariants, and error semantics for src/tamper_evidence.rs",
+      "url": "https://github.com/daddygokings-art/Decentralized-Audit-Transparency-Ledger/issues/1234",
+      "labels": [
+        "documentation",
+        "good first issue",
+        "P3-low"
+      ],
+      "updatedAt": "2026-12-15T22:00:48Z",
+      "createdAt": "2026-12-15T21:52:27Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "daddygokings-art/Decentralized-Audit-Transparency-Ledger#1233",
+      "repo": "daddygokings-art/Decentralized-Audit-Transparency-Ledger",
+      "number": 1233,
+      "title": "docs(digital-passport): document API contracts, invariants, and error semantics for src/digital_passport.rs",
+      "url": "https://github.com/daddygokings-art/Decentralized-Audit-Transparency-Ledger/issues/1233",
+      "labels": [
+        "documentation",
+        "good first issue",
+        "P3-low"
+      ],
+      "updatedAt": "2026-12-15T22:00:46Z",
+      "createdAt": "2026-12-15T21:52:24Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "daddygokings-art/Decentralized-Audit-Transparency-Ledger#1232",
+      "repo": "daddygokings-art/Decentralized-Audit-Transparency-Ledger",
+      "number": 1232,
+      "title": "docs(rwa-kyc-aml): document API contracts, invariants, and error semantics for src/rwa_kyc_aml.rs",
+      "url": "https://github.com/daddygokings-art/Decentralized-Audit-Transparency-Ledger/issues/1232",
+      "labels": [
+        "documentation",
+        "good first issue",
+        "P3-low"
+      ],
+      "updatedAt": "2026-12-15T22:00:44Z",
+      "createdAt": "2026-12-15T21:52:20Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "daddygokings-art/Decentralized-Audit-Transparency-Ledger#1231",
+      "repo": "daddygokings-art/Decentralized-Audit-Transparency-Ledger",
+      "number": 1231,
+      "title": "docs(submission-tracker): document API contracts, invariants, and error semantics for src/submission_tracker.rs",
+      "url": "https://github.com/daddygokings-art/Decentralized-Audit-Transparency-Ledger/issues/1231",
+      "labels": [
+        "documentation",
+        "good first issue",
+        "P3-low"
+      ],
+      "updatedAt": "2026-12-15T22:00:43Z",
+      "createdAt": "2026-12-15T21:52:17Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "ai-dynamo/snapshot#789",
+      "repo": "ai-dynamo/snapshot",
+      "number": 789,
+      "title": "Run Go unit tests with the race detector",
+      "url": "https://github.com/ai-dynamo/snapshot/issues/789",
       "labels": [
         "enhancement",
         "good first issue",
-        "agent-ready",
-        "enterprise"
+        "approved",
+        "dsx-ws-1109",
+        "dsx-ws-1216"
       ],
-      "updatedAt": "2026-12-15T18:58:46Z",
-      "createdAt": "2026-12-15T15:51:21Z",
+      "updatedAt": "2026-12-15T22:00:42Z",
+      "createdAt": "2026-11-02T09:26:50Z",
       "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "MZainKh/alfaaz#21",
-      "repo": "MZainKh/alfaaz",
-      "number": 21,
-      "title": "Review the Arabic translation",
-      "url": "https://github.com/MZainKh/alfaaz/issues/21",
+      "key": "daddygokings-art/Decentralized-Audit-Transparency-Ledger#1230",
+      "repo": "daddygokings-art/Decentralized-Audit-Transparency-Ledger",
+      "number": 1230,
+      "title": "docs(rwa-oracle): document API contracts, invariants, and error semantics for src/rwa_oracle.rs",
+      "url": "https://github.com/daddygokings-art/Decentralized-Audit-Transparency-Ledger/issues/1230",
+      "labels": [
+        "documentation",
+        "good first issue",
+        "P3-low"
+      ],
+      "updatedAt": "2026-12-15T22:00:41Z",
+      "createdAt": "2026-12-15T21:52:13Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "daddygokings-art/Decentralized-Audit-Transparency-Ledger#1229",
+      "repo": "daddygokings-art/Decentralized-Audit-Transparency-Ledger",
+      "number": 1229,
+      "title": "docs(cbdc-interop): document API contracts, invariants, and error semantics for src/cbdc_interop.rs",
+      "url": "https://github.com/daddygokings-art/Decentralized-Audit-Transparency-Ledger/issues/1229",
+      "labels": [
+        "documentation",
+        "good first issue",
+        "P3-low"
+      ],
+      "updatedAt": "2026-12-15T22:00:39Z",
+      "createdAt": "2026-12-15T21:52:10Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "daddygokings-art/Decentralized-Audit-Transparency-Ledger#1228",
+      "repo": "daddygokings-art/Decentralized-Audit-Transparency-Ledger",
+      "number": 1228,
+      "title": "docs(src): document API contracts, invariants, and error semantics for src/lib.rs",
+      "url": "https://github.com/daddygokings-art/Decentralized-Audit-Transparency-Ledger/issues/1228",
+      "labels": [
+        "documentation",
+        "good first issue",
+        "P3-low"
+      ],
+      "updatedAt": "2026-12-15T22:00:37Z",
+      "createdAt": "2026-12-15T21:52:07Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1303",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1303,
+      "title": "docs(refund): document API contracts, invariants, and error semantics for backend/src/routes/refund.rs",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1303",
+      "labels": [
+        "documentation",
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T22:00:35Z",
+      "createdAt": "2026-12-15T21:51:53Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1302",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1302,
+      "title": "docs(BatchExpireInvoices): document API contracts, invariants, and error semantics for comebackhere-frontend/src/components/BatchExpireInvoices.tsx",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1302",
+      "labels": [
+        "documentation",
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T22:00:33Z",
+      "createdAt": "2026-12-15T21:51:50Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1301",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1301,
+      "title": "docs(cancel): document API contracts, invariants, and error semantics for backend/src/routes/cancel.rs",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1301",
+      "labels": [
+        "documentation",
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T22:00:31Z",
+      "createdAt": "2026-12-15T21:51:45Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1300",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1300,
+      "title": "docs(mongo): document API contracts, invariants, and error semantics for comebackhere-backend/src/db/mongo.ts",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1300",
+      "labels": [
+        "documentation",
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T22:00:29Z",
+      "createdAt": "2026-12-15T21:51:42Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1299",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1299,
+      "title": "docs(soroban): document API contracts, invariants, and error semantics for comebackhere-backend/src/lib/soroban.ts",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1299",
+      "labels": [
+        "documentation",
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T22:00:27Z",
+      "createdAt": "2026-12-15T21:51:37Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1298",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1298,
+      "title": "docs(App): document API contracts, invariants, and error semantics for comebackhere-frontend/src/App.tsx",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1298",
+      "labels": [
+        "documentation",
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T22:00:26Z",
+      "createdAt": "2026-12-15T21:51:33Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1297",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1297,
+      "title": "docs(analytics): document API contracts, invariants, and error semantics for comebackhere-backend/src/routes/analytics.ts",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1297",
+      "labels": [
+        "documentation",
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T22:00:23Z",
+      "createdAt": "2026-12-15T21:51:28Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1296",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1296,
+      "title": "docs(ApiKeyManagement): document API contracts, invariants, and error semantics for comebackhere-frontend/src/components/ApiKeyManagement.tsx",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1296",
+      "labels": [
+        "documentation",
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T22:00:21Z",
+      "createdAt": "2026-12-15T21:51:24Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1295",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1295,
+      "title": "docs(auth-guards): document API contracts, invariants, and error semantics for comebackhere-backend/src/lib/auth-guards.ts",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1295",
+      "labels": [
+        "documentation",
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T22:00:19Z",
+      "createdAt": "2026-12-15T21:51:21Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1294",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1294,
+      "title": "docs(invoices): document API contracts, invariants, and error semantics for backend/src/routes/invoices.rs",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1294",
+      "labels": [
+        "documentation",
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T22:00:17Z",
+      "createdAt": "2026-12-15T21:51:16Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1293",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1293,
+      "title": "docs(disputes): document API contracts, invariants, and error semantics for comebackhere-backend/src/routes/disputes.ts",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1293",
+      "labels": [
+        "documentation",
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T22:00:15Z",
+      "createdAt": "2026-12-15T21:51:12Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1292",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1292,
+      "title": "docs(treasury): document API contracts, invariants, and error semantics for comebackhere-backend/src/routes/treasury.ts",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1292",
+      "labels": [
+        "documentation",
+        "good first issue"
+      ],
+      "updatedAt": "2026-12-15T22:00:14Z",
+      "createdAt": "2026-12-15T21:51:08Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "padok-team/burrito#42",
+      "repo": "padok-team/burrito",
+      "number": 42,
+      "title": "Create a validating webhook to validate resources before they are applied",
+      "url": "https://github.com/padok-team/burrito/issues/42",
+      "labels": [
+        "enhancement",
+        "good first issue",
+        "planned",
+        "team:library-maintainers"
+      ],
+      "updatedAt": "2026-12-15T21:59:21Z",
+      "createdAt": "2023-02-10T10:26:47Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "padok-team/burrito#442",
+      "repo": "padok-team/burrito",
+      "number": 442,
+      "title": "Add support for bitbucket",
+      "url": "https://github.com/padok-team/burrito/issues/442",
+      "labels": [
+        "good first issue",
+        "Size: S",
+        "team:library-maintainers"
+      ],
+      "updatedAt": "2026-12-15T21:59:12Z",
+      "createdAt": "2024-12-20T14:34:55Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "padok-team/burrito#559",
+      "repo": "padok-team/burrito",
+      "number": 559,
+      "title": "Add setting to prevent burrito from destroying resources",
+      "url": "https://github.com/padok-team/burrito/issues/559",
+      "labels": [
+        "good first issue",
+        "Size: S",
+        "team:library-maintainers"
+      ],
+      "updatedAt": "2026-12-15T21:59:11Z",
+      "createdAt": "2025-04-11T13:37:08Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "Androtim/ReXS#4",
+      "repo": "Androtim/ReXS",
+      "number": 4,
+      "title": "[Hardware Testing] Submit 30-minute VRAM soak reports (--m5-30min-soak) on AMD, NVIDIA & Intel GPUs",
+      "url": "https://github.com/Androtim/ReXS/issues/4",
+      "labels": [
+        "help wanted",
+        "good first issue",
+        "hardware-verification",
+        "benchmarks"
+      ],
+      "updatedAt": "2026-12-15T21:57:57Z",
+      "createdAt": "2026-12-15T18:25:46Z",
+      "reward": null,
+      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "kubestellar/kubestellar#3976",
+      "repo": "kubestellar/kubestellar",
+      "number": 3976,
+      "title": "🐝 Hive Advisory Report",
+      "url": "https://github.com/kubestellar/kubestellar/issues/3976",
+      "labels": [
+        "help wanted",
+        "hive/advisory"
+      ],
+      "updatedAt": "2026-12-15T22:03:46Z",
+      "createdAt": "2026-08-19T14:07:09Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "kubestellar/console-marketplace#1385",
+      "repo": "kubestellar/console-marketplace",
+      "number": 1385,
+      "title": "[operations] the funnel-summary mode's own comment surfaces still teach the pre-#1380 wiring world: four script comments and the flat suite's case comment say the FUNNEL_ACTION=none write is unlanded, one merge after it landed",
+      "url": "https://github.com/kubestellar/console-marketplace/issues/1385",
+      "labels": [
+        "help wanted",
+        "stage/010-actionable"
+      ],
+      "updatedAt": "2026-12-15T22:03:16Z",
+      "createdAt": "2026-12-15T21:46:39Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "antonioprosperi2-svg/beeladybug-wordpress#6",
+      "repo": "antonioprosperi2-svg/beeladybug-wordpress",
+      "number": 6,
+      "title": "1.0.3: show only the ANT button, hide SPIDER and PDF (keep their code)",
+      "url": "https://github.com/antonioprosperi2-svg/beeladybug-wordpress/issues/6",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T22:03:11Z",
+      "createdAt": "2026-12-15T11:46:42Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "kubestellar/console#25913",
+      "repo": "kubestellar/console",
+      "number": 25913,
+      "title": "[Auto-QA] State management patterns need improvement",
+      "url": "https://github.com/kubestellar/console/issues/25913",
+      "labels": [
+        "enhancement",
+        "help wanted",
+        "triage/accepted",
+        "ai-fix-requested",
+        "ai-processing",
+        "auto-qa",
+        "auto-qa:nfr",
+        "hive/claimed-by-scanner",
+        "stage/040-covered-by-pr"
+      ],
+      "updatedAt": "2026-12-15T22:01:17Z",
+      "createdAt": "2026-12-15T19:22:46Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#623",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 623,
+      "title": "test(storage): add comprehensive unit tests for contracts/pause-clock/src/storage.rs",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/623",
+      "labels": [
+        "help wanted",
+        "testing",
+        "smart-contract"
+      ],
+      "updatedAt": "2026-12-15T22:01:00Z",
+      "createdAt": "2026-12-15T21:51:38Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#622",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 622,
+      "title": "test(events): add comprehensive unit tests for contracts/pause-clock/src/events.rs",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/622",
+      "labels": [
+        "help wanted",
+        "testing",
+        "smart-contract"
+      ],
+      "updatedAt": "2026-12-15T22:00:58Z",
+      "createdAt": "2026-12-15T21:51:34Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "farisbasha/rewrite-anything#104",
+      "repo": "farisbasha/rewrite-anything",
+      "number": 104,
+      "title": "Good first pack: express-to-hono",
+      "url": "https://github.com/farisbasha/rewrite-anything/issues/104",
+      "labels": [
+        "help wanted",
+        "pack:new",
+        "good first pack",
+        "area:api",
+        "area:packs",
+        "status:needs-triage",
+        "status:accepted"
+      ],
+      "updatedAt": "2026-12-15T22:00:56Z",
+      "createdAt": "2026-12-15T21:35:47Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#621",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 621,
+      "title": "test(error): add comprehensive unit tests for contracts/pause-clock/src/error.rs",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/621",
+      "labels": [
+        "help wanted",
+        "testing",
+        "smart-contract"
+      ],
+      "updatedAt": "2026-12-15T22:00:56Z",
+      "createdAt": "2026-12-15T21:51:29Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#620",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 620,
+      "title": "test(math): add comprehensive unit tests for contracts/factory/src/math.rs",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/620",
+      "labels": [
+        "help wanted",
+        "testing",
+        "factory"
+      ],
+      "updatedAt": "2026-12-15T22:00:55Z",
+      "createdAt": "2026-12-15T21:51:24Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#619",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 619,
+      "title": "test(invariants): add comprehensive unit tests for contracts/factory/src/invariants.rs",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/619",
+      "labels": [
+        "help wanted",
+        "testing",
+        "factory"
+      ],
+      "updatedAt": "2026-12-15T22:00:53Z",
+      "createdAt": "2026-12-15T21:51:21Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#618",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 618,
+      "title": "test(error): add comprehensive unit tests for contracts/factory/src/error.rs",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/618",
+      "labels": [
+        "help wanted",
+        "testing",
+        "factory"
+      ],
+      "updatedAt": "2026-12-15T22:00:51Z",
+      "createdAt": "2026-12-15T21:51:17Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#617",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 617,
+      "title": "test(types): add comprehensive unit tests for contracts/event-sink/src/types.rs",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/617",
+      "labels": [
+        "help wanted",
+        "testing",
+        "smart-contract"
+      ],
+      "updatedAt": "2026-12-15T22:00:49Z",
+      "createdAt": "2026-12-15T21:51:13Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#616",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 616,
+      "title": "test(storage): add comprehensive unit tests for contracts/event-sink/src/storage.rs",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/616",
+      "labels": [
+        "help wanted",
+        "testing",
+        "smart-contract"
+      ],
+      "updatedAt": "2026-12-15T22:00:47Z",
+      "createdAt": "2026-12-15T21:51:09Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#615",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 615,
+      "title": "test(events): add comprehensive unit tests for contracts/event-sink/src/events.rs",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/615",
+      "labels": [
+        "help wanted",
+        "testing",
+        "smart-contract"
+      ],
+      "updatedAt": "2026-12-15T22:00:46Z",
+      "createdAt": "2026-12-15T21:51:04Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#614",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 614,
+      "title": "test(error): add comprehensive unit tests for contracts/event-sink/src/error.rs",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/614",
+      "labels": [
+        "help wanted",
+        "testing",
+        "smart-contract"
+      ],
+      "updatedAt": "2026-12-15T22:00:44Z",
+      "createdAt": "2026-12-15T21:51:00Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#613",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 613,
+      "title": "test(types): add comprehensive unit tests for contracts/dispute-window/src/types.rs",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/613",
+      "labels": [
+        "help wanted",
+        "testing",
+        "smart-contract"
+      ],
+      "updatedAt": "2026-12-15T22:00:42Z",
+      "createdAt": "2026-12-15T21:50:57Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#612",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 612,
+      "title": "test(storage): add comprehensive unit tests for contracts/dispute-window/src/storage.rs",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/612",
+      "labels": [
+        "help wanted",
+        "testing",
+        "smart-contract"
+      ],
+      "updatedAt": "2026-12-15T22:00:40Z",
+      "createdAt": "2026-12-15T21:50:52Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#611",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 611,
+      "title": "test(events): add comprehensive unit tests for contracts/dispute-window/src/events.rs",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/611",
+      "labels": [
+        "help wanted",
+        "testing",
+        "smart-contract"
+      ],
+      "updatedAt": "2026-12-15T22:00:37Z",
+      "createdAt": "2026-12-15T21:50:49Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#610",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 610,
+      "title": "test(error): add comprehensive unit tests for contracts/dispute-window/src/error.rs",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/610",
+      "labels": [
+        "help wanted",
+        "testing",
+        "smart-contract"
+      ],
+      "updatedAt": "2026-12-15T22:00:35Z",
+      "createdAt": "2026-12-15T21:50:44Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#609",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 609,
+      "title": "test(types): add comprehensive unit tests for contracts/cliff-vesting/src/types.rs",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/609",
+      "labels": [
+        "help wanted",
+        "testing",
+        "smart-contract"
+      ],
+      "updatedAt": "2026-12-15T22:00:33Z",
+      "createdAt": "2026-12-15T21:50:41Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#608",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 608,
+      "title": "test(storage): add comprehensive unit tests for contracts/cliff-vesting/src/storage.rs",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/608",
+      "labels": [
+        "help wanted",
+        "testing",
+        "smart-contract"
+      ],
+      "updatedAt": "2026-12-15T22:00:31Z",
+      "createdAt": "2026-12-15T21:50:38Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#607",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 607,
+      "title": "test(math): add comprehensive unit tests for contracts/cliff-vesting/src/math.rs",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/607",
+      "labels": [
+        "help wanted",
+        "testing",
+        "smart-contract"
+      ],
+      "updatedAt": "2026-12-15T22:00:29Z",
+      "createdAt": "2026-12-15T21:50:35Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#606",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 606,
+      "title": "test(events): add comprehensive unit tests for contracts/cliff-vesting/src/events.rs",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/606",
+      "labels": [
+        "help wanted",
+        "testing",
+        "smart-contract"
+      ],
+      "updatedAt": "2026-12-15T22:00:27Z",
+      "createdAt": "2026-12-15T21:50:31Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#605",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 605,
+      "title": "test(error): add comprehensive unit tests for contracts/cliff-vesting/src/error.rs",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/605",
+      "labels": [
+        "help wanted",
+        "testing",
+        "smart-contract"
+      ],
+      "updatedAt": "2026-12-15T22:00:26Z",
+      "createdAt": "2026-12-15T21:50:24Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#604",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 604,
+      "title": "test(accrual): add comprehensive unit tests for contracts/cliff-vesting/src/accrual.rs",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/604",
+      "labels": [
+        "help wanted",
+        "testing",
+        "smart-contract"
+      ],
+      "updatedAt": "2026-12-15T22:00:24Z",
+      "createdAt": "2026-12-15T21:50:21Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#603",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 603,
+      "title": "test(app): add unit test suite for apps/demo/app/page.tsx",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/603",
+      "labels": [
+        "help wanted",
+        "testing"
+      ],
+      "updatedAt": "2026-12-15T22:00:22Z",
+      "createdAt": "2026-12-15T21:50:18Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "releaseken/Perpetua-Contracts#602",
+      "repo": "releaseken/Perpetua-Contracts",
+      "number": 602,
+      "title": "test(check-pr-malware): add unit test suite for .github/scripts/check_pr_malware.py",
+      "url": "https://github.com/releaseken/Perpetua-Contracts/issues/602",
+      "labels": [
+        "help wanted",
+        "testing"
+      ],
+      "updatedAt": "2026-12-15T22:00:20Z",
+      "createdAt": "2026-12-15T21:50:13Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1291",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1291,
+      "title": "test(comebackhere-backend): add unit test suite for comebackhere-backend/src/index.ts",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1291",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T22:00:12Z",
+      "createdAt": "2026-12-15T21:51:04Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1290",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1290,
+      "title": "test(mongo): add unit test suite for comebackhere-backend/src/db/mongo.ts",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1290",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T22:00:10Z",
+      "createdAt": "2026-12-15T21:51:00Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1289",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1289,
+      "title": "test(app): add unit test suite for comebackhere-backend/src/app.ts",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1289",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T22:00:09Z",
+      "createdAt": "2026-12-15T21:50:57Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1288",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1288,
+      "title": "test(types): add comprehensive unit tests for backend/src/types.rs",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1288",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T22:00:07Z",
+      "createdAt": "2026-12-15T21:50:52Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1287",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1287,
+      "title": "test(token.service): add unit test suite for backend/src/services/token.service.ts",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1287",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T22:00:05Z",
+      "createdAt": "2026-12-15T21:50:49Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1286",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1286,
+      "title": "test(notification.service): add unit test suite for backend/src/services/notification.service.ts",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1286",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T22:00:03Z",
+      "createdAt": "2026-12-15T21:50:45Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1285",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1285,
+      "title": "test(apiKeys): add unit test suite for backend/src/security/apiKeys.ts",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1285",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T22:00:01Z",
+      "createdAt": "2026-12-15T21:50:42Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1284",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1284,
+      "title": "test(invoice): add unit test suite for backend/src/schemas/invoice.ts",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1284",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T21:59:59Z",
+      "createdAt": "2026-12-15T21:50:39Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1283",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1283,
+      "title": "test(reconciliation): add comprehensive unit tests for backend/src/routes/reconciliation.rs",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1283",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T21:59:57Z",
+      "createdAt": "2026-12-15T21:50:35Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1282",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1282,
+      "title": "test(invoices): add unit test suite for backend/src/routes/invoices.ts",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1282",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T21:59:55Z",
+      "createdAt": "2026-12-15T21:50:32Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1281",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1281,
+      "title": "test(merchant-transaction-repository): add unit test suite for backend/src/repositories/merchant_transaction_repository.ts",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1281",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T21:59:54Z",
+      "createdAt": "2026-12-15T21:50:29Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1280",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1280,
+      "title": "test(validation): add unit test suite for backend/src/middleware/validation.ts",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1280",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T21:59:52Z",
+      "createdAt": "2026-12-15T21:50:26Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1279",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1279,
+      "title": "test(errorHandler): add unit test suite for backend/src/middleware/errorHandler.ts",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1279",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T21:59:50Z",
+      "createdAt": "2026-12-15T21:50:22Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1278",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1278,
+      "title": "test(auth): add unit test suite for backend/src/middleware/auth.ts",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1278",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T21:59:48Z",
+      "createdAt": "2026-12-15T21:50:19Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1277",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1277,
+      "title": "test(poolMetrics): add unit test suite for backend/src/metrics/poolMetrics.ts",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1277",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T21:59:47Z",
+      "createdAt": "2026-12-15T21:50:14Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1276",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1276,
+      "title": "test(backend): add comprehensive unit tests for backend/src/main.rs",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1276",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T21:59:45Z",
+      "createdAt": "2026-12-15T21:50:11Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1275",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1275,
+      "title": "test(legacy-routes): add comprehensive unit tests for backend/src/legacy_routes.rs",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1275",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T21:59:43Z",
+      "createdAt": "2026-12-15T21:50:08Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1274",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1274,
+      "title": "test(handlers-readiness): add comprehensive unit tests for backend/src/handlers_readiness.rs",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1274",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T21:59:41Z",
+      "createdAt": "2026-12-15T21:50:04Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1273",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1273,
+      "title": "test(pool): add unit test suite for backend/src/db/pool.ts",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1273",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T21:59:40Z",
+      "createdAt": "2026-12-15T21:50:00Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1272",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1272,
+      "title": "test(db): add unit test suite for backend/src/db/index.ts",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1272",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T21:59:37Z",
+      "createdAt": "2026-12-15T21:49:57Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1271",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1271,
+      "title": "test(correlation): add comprehensive unit tests for backend/src/correlation.rs",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1271",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T21:59:33Z",
+      "createdAt": "2026-12-15T21:49:54Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "WHEELBACK/COMEBACKHERE#1270",
+      "repo": "WHEELBACK/COMEBACKHERE",
+      "number": 1270,
+      "title": "test(check-pr-malware): add unit test suite for .github/scripts/check_pr_malware.py",
+      "url": "https://github.com/WHEELBACK/COMEBACKHERE/issues/1270",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T21:59:32Z",
+      "createdAt": "2026-12-15T21:49:50Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "kubestellar/console-marketplace#1382",
+      "repo": "kubestellar/console-marketplace",
+      "number": 1382,
+      "title": "[tech-debt] Split startup_failure_patrol.sh into per-mode files under scripts/patrol-modes/ (the #1379 Option A follow-up; hold on the #1465 timing rule)",
+      "url": "https://github.com/kubestellar/console-marketplace/issues/1382",
+      "labels": [
+        "help wanted",
+        "triage/accepted",
+        "tech-debt",
+        "stage/040-covered-by-pr",
+        "hive/claimed-by-ci-maintainer"
+      ],
+      "updatedAt": "2026-12-15T21:59:04Z",
+      "createdAt": "2026-12-15T14:53:06Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "storytold/filmcraft#6270",
+      "repo": "storytold/filmcraft",
+      "number": 6270,
+      "title": "Tracking: Premiere Pro effects audit · findings, ownership and verification",
+      "url": "https://github.com/storytold/filmcraft/issues/6270",
+      "labels": [
+        "help wanted",
+        "vfx:premiere-parity"
+      ],
+      "updatedAt": "2026-12-15T21:58:55Z",
+      "createdAt": "2026-12-14T10:14:29Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "ML4SCI/DeepLense-AI-Scientist#426",
+      "repo": "ML4SCI/DeepLense-AI-Scientist",
+      "number": 426,
+      "title": "Feature (design first): calibration, uncertainty and interpretability reports",
+      "url": "https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/426",
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "updatedAt": "2026-12-15T21:58:04Z",
+      "createdAt": "2026-12-15T21:12:06Z",
+      "reward": null,
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
+    },
+    {
+      "key": "haraldschilly/austrian-law-lean#1068",
+      "repo": "haraldschilly/austrian-law-lean",
+      "number": 1068,
+      "title": "Stmk. Veranstaltungsgesetz § 2 Z 9: Genügt für eine Kleinveranstaltung eine der beiden Zahlen („oder“), oder müssen beide höchstens 300 sein?",
+      "url": "https://github.com/haraldschilly/austrian-law-lean/issues/1068",
       "labels": [
         "documentation",
         "help wanted",
-        "good first issue"
+        "question",
+        "rechtsfrage-offen",
+        "agent-ready"
       ],
-      "updatedAt": "2026-12-15T18:56:43Z",
-      "createdAt": "2026-12-02T16:46:29Z",
+      "updatedAt": "2026-12-15T21:57:18Z",
+      "createdAt": "2026-12-14T18:43:03Z",
       "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "sliitsesc/events-portal#54",
-      "repo": "sliitsesc/events-portal",
-      "number": 54,
-      "title": "Issue #13 — Add 'Developed by SESC' badge to homepage",
-      "url": "https://github.com/sliitsesc/events-portal/issues/54",
-      "labels": [
-        "good first issue",
-        "frontend"
-      ],
-      "updatedAt": "2026-12-15T18:54:31Z",
-      "createdAt": "2026-11-16T19:44:09Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "permitzip/mutinybim#1074",
-      "repo": "permitzip/mutinybim",
-      "number": 1074,
-      "title": "Test starter: shuffling Openings rule rows must not change the verdict",
-      "url": "https://github.com/permitzip/mutinybim/issues/1074",
-      "labels": [
-        "good first issue"
-      ],
-      "updatedAt": "2026-12-15T18:53:58Z",
-      "createdAt": "2026-12-14T17:22:00Z",
-      "reward": null,
-      "source": "search label:\"good first issue\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "AI-Prompt-Development/multilingual-prompt-library#1",
-      "repo": "AI-Prompt-Development/multilingual-prompt-library",
-      "number": 1,
-      "title": "Add a prompt in a new language",
-      "url": "https://github.com/AI-Prompt-Development/multilingual-prompt-library/issues/1",
+      "key": "hivecommons/hive#24155",
+      "repo": "hivecommons/hive",
+      "number": 24155,
+      "title": "[shared-ci] build-and-test failing across hivecommons/hive",
+      "url": "https://github.com/hivecommons/hive/issues/24155",
       "labels": [
         "help wanted",
-        "community",
-        "translation"
+        "agent/scanner",
+        "stage/040-covered-by-pr"
       ],
-      "updatedAt": "2026-12-15T19:02:13Z",
-      "createdAt": "2026-12-02T13:12:40Z",
+      "updatedAt": "2026-12-15T21:57:04Z",
+      "createdAt": "2026-12-15T16:35:30Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "blowhorn-ai/blowhorn-site#879",
-      "repo": "blowhorn-ai/blowhorn-site",
-      "number": 879,
-      "title": "[Desktop App] [Bug] CDP diagnostics selects a stale Chrome profile despite valid active mappings",
-      "url": "https://github.com/blowhorn-ai/blowhorn-site/issues/879",
+      "key": "hivecommons/hive#24098",
+      "repo": "hivecommons/hive",
+      "number": 24098,
+      "title": "✨ runtime.backend selection (crux|rossoctl), default crux, fail closed",
+      "url": "https://github.com/hivecommons/hive/issues/24098",
       "labels": [
         "help wanted",
-        "kind/bug",
-        "component/desktop"
+        "stage/040-covered-by-pr"
       ],
-      "updatedAt": "2026-12-15T19:01:42Z",
-      "createdAt": "2026-11-30T10:51:50Z",
+      "updatedAt": "2026-12-15T21:56:56Z",
+      "createdAt": "2026-12-15T14:27:24Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "RailtownAI/railtracks#1348",
-      "repo": "RailtownAI/railtracks",
-      "number": 1348,
-      "title": "[media] Let tools return rich content (ie: images) natively",
-      "url": "https://github.com/RailtownAI/railtracks/issues/1348",
+      "key": "hivecommons/hive#24095",
+      "repo": "hivecommons/hive",
+      "number": 24095,
+      "title": "📝 RFC: rossoctl components as opt-in runtime backends behind crux.Runtime",
+      "url": "https://github.com/hivecommons/hive/issues/24095",
       "labels": [
         "help wanted",
-        "area:llm"
+        "stage/040-covered-by-pr"
       ],
-      "updatedAt": "2026-12-15T19:01:32Z",
-      "createdAt": "2026-08-05T21:23:52Z",
+      "updatedAt": "2026-12-15T21:56:48Z",
+      "createdAt": "2026-12-15T14:27:16Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "silenthooligan/singularr#13",
-      "repo": "silenthooligan/singularr",
-      "number": 13,
-      "title": "Native import, renaming and upgrades",
-      "url": "https://github.com/silenthooligan/singularr/issues/13",
+      "key": "kubestellar/console#25906",
+      "repo": "kubestellar/console",
+      "number": 25906,
+      "title": "[Auto-QA] Refresh icon animation consistency issues",
+      "url": "https://github.com/kubestellar/console/issues/25906",
       "labels": [
+        "enhancement",
         "help wanted",
-        "roadmap",
-        "native job"
+        "triage/accepted",
+        "ai-fix-requested",
+        "ai-processing",
+        "auto-qa",
+        "auto-qa:refresh-spin",
+        "hive/claimed-by-scanner",
+        "stage/040-covered-by-pr"
       ],
-      "updatedAt": "2026-12-15T19:00:02Z",
-      "createdAt": "2026-11-25T03:22:43Z",
+      "updatedAt": "2026-12-15T21:56:37Z",
+      "createdAt": "2026-12-15T13:27:54Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "silenthooligan/singularr#18",
-      "repo": "silenthooligan/singularr",
-      "number": 18,
-      "title": "Built-in sign-in and first-run setup",
-      "url": "https://github.com/silenthooligan/singularr/issues/18",
-      "labels": [
-        "help wanted",
-        "roadmap",
-        "platform"
-      ],
-      "updatedAt": "2026-12-15T18:59:59Z",
-      "createdAt": "2026-11-25T03:23:20Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "reticlehq/reticle#2287",
-      "repo": "reticlehq/reticle",
-      "number": 2287,
-      "title": "Cross-origin keepalive and beacon POSTs to a local collector do not appear in `observe network`",
-      "url": "https://github.com/reticlehq/reticle/issues/2287",
-      "labels": [
-        "bug",
-        "help wanted"
-      ],
-      "updatedAt": "2026-12-15T18:59:10Z",
-      "createdAt": "2026-11-13T22:28:34Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
       "key": "Expensify/App#103802",
@@ -1676,57 +3077,24 @@
         "Overdue",
         "Bug"
       ],
-      "updatedAt": "2026-12-15T18:59:06Z",
+      "updatedAt": "2026-12-15T21:56:34Z",
       "createdAt": "2026-10-12T17:19:07Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     },
     {
-      "key": "walidboulanouar/freefall#63",
-      "repo": "walidboulanouar/freefall",
-      "number": 63,
-      "title": "Windows and Linux: help wanted",
-      "url": "https://github.com/walidboulanouar/freefall/issues/63",
+      "key": "JayM0826/PAOS#1",
+      "repo": "JayM0826/PAOS",
+      "number": 1,
+      "title": "Help build PAOS | PAOS 共建招募",
+      "url": "https://github.com/JayM0826/PAOS/issues/1",
       "labels": [
         "help wanted"
       ],
-      "updatedAt": "2026-12-15T18:57:50Z",
-      "createdAt": "2026-12-15T10:07:23Z",
+      "updatedAt": "2026-12-15T21:55:55Z",
+      "createdAt": "2026-12-08T14:06:32Z",
       "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "tidert/tidert#198",
-      "repo": "tidert/tidert",
-      "number": 198,
-      "title": "Exact token counts for every model, off the request path",
-      "url": "https://github.com/tidert/tidert/issues/198",
-      "labels": [
-        "help wanted",
-        "triage/accepted",
-        "kind/feature",
-        "area/runtime",
-        "group/performance"
-      ],
-      "updatedAt": "2026-12-15T18:56:47Z",
-      "createdAt": "2026-12-15T18:29:41Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
-    },
-    {
-      "key": "cryptuon/polybot#2",
-      "repo": "cryptuon/polybot",
-      "number": 2,
-      "title": "ArbitrageStrategy: flat fee_bps understates Polymarket fees where the strategy fires",
-      "url": "https://github.com/cryptuon/polybot/issues/2",
-      "labels": [
-        "bug",
-        "help wanted"
-      ],
-      "updatedAt": "2026-12-15T18:56:01Z",
-      "createdAt": "2026-08-17T20:22:29Z",
-      "reward": null,
-      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T18:53:52Z"
+      "source": "search label:\"help wanted\" state:open is:issue updated:>2026-12-15T21:54:12Z"
     }
   ]
 }

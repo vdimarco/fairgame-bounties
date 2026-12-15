@@ -1,0 +1,101 @@
+1
+00:00:00,245 --> 00:00:03,355
+1,533 GitHub bounties.
+
+2
+00:00:03,635 --> 00:00:04,845
+One made the cut.
+
+3
+00:00:05,095 --> 00:00:05,805
+Here’s why.
+
+4
+00:00:06,015 --> 00:00:08,445
+This issue offers $8,000.
+
+5
+00:00:08,735 --> 00:00:10,995
+Looks great, until you check the repo.
+
+6
+00:00:11,415 --> 00:00:13,445
+No record of a single payout.
+
+7
+00:00:13,695 --> 00:00:15,355
+I built Fair Game to catch that
+
+8
+00:00:15,395 --> 00:00:17,675
+before my coding agent wastes a day.
+
+9
+00:00:18,085 --> 00:00:19,935
+One command checks payout history
+
+10
+00:00:19,995 --> 00:00:21,935
+and competing pull requests.
+
+11
+00:00:22,145 --> 00:00:23,475
+Is the job still open?
+
+12
+00:00:23,675 --> 00:00:24,855
+Can an agent do it?
+
+13
+00:00:25,085 --> 00:00:26,345
+Is it worth the time?
+
+14
+00:00:26,635 --> 00:00:30,265
+My favorite feature about
+Fireworks Nexus is Auto routing.
+
+15
+00:00:30,545 --> 00:00:34,105
+One setting gave me both DeepSeek and GLM.
+
+16
+00:00:34,385 --> 00:00:37,215
+All 28 verdicts passed the JSON check.
+
+17
+00:00:37,475 --> 00:00:40,395
+The whole run took 53.7 seconds
+
+18
+00:00:40,435 --> 00:00:42,445
+and cost about 53 cents.
+
+19
+00:00:42,675 --> 00:00:45,855
+Here’s the lead, the brief,
+and the tests to add.
+
+20
+00:00:46,125 --> 00:00:47,365
+On an earlier issue,
+
+21
+00:00:47,425 --> 00:00:49,735
+my solver used Nexus to write a patch.
+
+22
+00:00:49,995 --> 00:00:52,305
+Six new tests passed offline.
+
+23
+00:00:52,565 --> 00:00:54,145
+That’s just the new test file.
+
+24
+00:00:54,405 --> 00:00:56,635
+Nothing gets posted or claimed.
+
+25
+00:00:56,835 --> 00:00:58,675
+I review every patch myself.
