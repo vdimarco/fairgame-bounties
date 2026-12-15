@@ -16,6 +16,9 @@ const opt = (name, fallback) => {
 };
 
 const gh = makeGithub({ log: (m) => console.log("  " + m) });
+if (!process.env.GITHUB_TOKEN && !process.env.GH_TOKEN) {
+  console.log("GITHUB_TOKEN is not set, so GitHub sees these calls as anonymous: 60 requests an hour, shared by this IP. Set it, or a live run will stop in the repo-check or monitoring stage.");
+}
 const ranker = args.includes("--no-model") ? null : makeRanker();
 if (!args.includes("--no-model") && !ranker.ready) console.log("FIREWORKS_API_KEY is not set, so the model step is skipped.");
 

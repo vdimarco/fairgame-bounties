@@ -49,10 +49,11 @@ export function makeGithub({ token = process.env.GITHUB_TOKEN || process.env.GH_
         body: JSON.stringify({ query }),
       });
       if (res.status === 429 || (res.status === 403 && (res.headers.get("x-ratelimit-remaining") === "0" || res.headers.get("retry-after")))) {
+        const text = await res.text().catch(() => "");
         const reset = Number(res.headers.get("x-ratelimit-reset")) * 1000;
         const retryAfter = Number(res.headers.get("retry-after")) * 1000;
-        const wait = Math.min(65_000, Math.max(1_000, retryAfter || (reset ? reset - Date.now() + 1_000 : 10_000)));
-        log(`GitHub graphql rate limit, waiting ${Math.round(wait / 1000)}s`);
+        const wait = Math.min(5 * 60_000, Math.max(1_000, retryAfter || (reset ? reset - Date.now() + 1_000 : 10_000)));
+        log(`GitHub graphql rate limit (${text.slice(0, 120).replace(/\s+/g, " ") || "no body"}), waiting ${Math.round(wait / 1000)}s${reset ? ", resets " + new Date(reset).toISOString() : ""}`);
         await new Promise((r) => setTimeout(r, wait));
         continue;
       }
