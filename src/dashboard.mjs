@@ -124,6 +124,7 @@ footer{color:var(--mute);font-size:13px;margin-top:36px}
 <div class="tile"><b>${run.counts?.dropped ?? 0}</b><span>dropped, each with a reason</span></div>
 <div class="tile"><b>${secs(total)}</b><span>total time</span></div>
 </div>
+${run.counts?.sources ? `<p class="t">Collected by lane: ${Object.entries(run.counts.sources).map(([s, n]) => `${n} ${esc(s)}`).join(", ")}.</p>` : ""}
 
 <h2>Kept leads, best first</h2>
 <table><thead><tr><th class="n">#</th><th>Issue</th><th class="n">Reward</th><th>Crowd</th><th class="n">Win</th><th class="n">Hours</th><th class="n">USD/h</th><th>Brief</th></tr></thead>

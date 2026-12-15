@@ -6,7 +6,7 @@ const run = {
   ranAt: "2026-12-15T00:00:00Z",
   timingsMs: { collect: 100, repoChecks: 2000, crowding: 1500, model: 9000, briefs: 800 },
   githubCalls: 42, model: "3 calls",
-  counts: { collected: 3, kept: 1, dropped: 2 },
+  counts: { collected: 3, kept: 1, dropped: 2, sources: { "github-search": 2, "repo-poll": 1 } },
   checkCounts: { "real payer": 1, "still open": 0, "agent can do it": 0, "worth it": 1 },
   dropCounts: { "real payer: archived repo": 1, "worth it: no reward": 1 },
   briefs: ["out/briefs/o__r__7.md"],
@@ -33,4 +33,9 @@ test("dashboard shows the Guild dry run with each outcome and reason", () => {
   assert.match(html, /Guild dry run/);
   assert.match(html, /refuse<\/td>.*payer score below 2/);
   assert.match(html, /6af982e/);
+});
+
+test("dashboard names the two collection lanes", () => {
+  const html = renderDashboard(run);
+  assert.match(html, /Collected by lane: 2 github-search, 1 repo-poll/);
 });
