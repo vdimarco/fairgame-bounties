@@ -19,6 +19,16 @@ function guildSection(g) {
 <table><thead><tr><th>Guild</th><th>Lead</th><th>Reason</th><th class="n">Payer score</th><th>Escrow</th></tr></thead><tbody>${rows || `<tr><td colspan="5">No leads in the payload.</td></tr>`}</tbody></table>`;
 }
 
+function raceSection(rc) {
+  if (!rc) return "";
+  const row = (name, s) => `<tr><td>${name}</td><td class="n">${s.n}</td><td class="n"><b>${s.median ?? "–"}</b></td><td class="n">${s.p10 ?? "–"}</td><td class="n">${s.p25 ?? "–"}</td><td class="n">${s.p75 ?? "–"}</td><td class="n">${s.p90 ?? "–"}</td></tr>`;
+  return `<h2>Race clock: how fast bounties get taken</h2>
+<p class="t">From the timelines of ${rc.issuesRead} closed ${esc("💎 Bounty")} issues (most recently updated first, closed ${esc(String(rc.closedFrom || "").slice(0, 10))} to ${esc(String(rc.closedTo || "").slice(0, 10))}). ${rc.measured} had a bounty label event and a merged linked pull request; ${rc.skipped?.noMergedLinkedPr ?? 0} had no merged linked pull request in the timeline and are left out. ${rc.prBeforeLabel} had a pull request opened before the label, so they are left out of the first row. Hours, measured from the bounty label. Run at ${esc(rc.ranAt)}.</p>
+<table><thead><tr><th>From the bounty label to</th><th class="n">Issues</th><th class="n">Median</th><th class="n">p10</th><th class="n">p25</th><th class="n">p75</th><th class="n">p90</th></tr></thead>
+<tbody>${row("first linked pull request opened", rc.labelToFirstPrHours)}
+${row("first linked pull request merged", rc.labelToMergeHours)}</tbody></table>`;
+}
+
 function nearMissSection(nm) {
   if (!nm) return "";
   const rows = (nm.top || []).map((n, i) => {
@@ -95,6 +105,8 @@ footer{color:var(--mute);font-size:13px;margin-top:36px}
 <p class="t">Model step: ${esc(run.model)}. GitHub calls: ${esc(run.githubCalls)}.</p></section>
 </div>
 
+${raceSection(extra.race)}
+
 ${nearMissSection(run.nearMisses)}
 
 ${guildSection(extra.guild)}
@@ -111,7 +123,7 @@ export async function writeDashboard(inPath = "out/latest.json", outPath = "out/
   const run = JSON.parse(await readFile(inPath, "utf8"));
   const dir = dirname(inPath);
   const maybe = async (name) => { try { return JSON.parse(await readFile(join(dir, name), "utf8")); } catch { return null; } };
-  const extra = { guild: await maybe("guild-dryrun.json") };
+  const extra = { guild: await maybe("guild-dryrun.json"), race: await maybe("race-clock.json") };
   await writeFile(outPath, renderDashboard(run, extra));
   return outPath;
 }

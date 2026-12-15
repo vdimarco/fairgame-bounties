@@ -55,9 +55,18 @@ footer{color:var(--mute);font-size:13px;margin-top:36px}
 <tr><td>Repo checks</td><td class="n">0.0 s</td><td class="bar"><span style="width:0%"></span></td></tr>
 <tr><td>Crowding</td><td class="n">4.1 s</td><td class="bar"><span style="width:27%"></span></td></tr>
 <tr><td>Model step</td><td class="n">15.2 s</td><td class="bar"><span style="width:100%"></span></td></tr>
+<tr><td>Near-miss pass</td><td class="n">0.0 s</td><td class="bar"><span style="width:0%"></span></td></tr>
 <tr><td>Briefs</td><td class="n">2.5 s</td><td class="bar"><span style="width:17%"></span></td></tr></tbody></table>
 <p class="t">Model step: 31 calls, 31 valid JSON (3 after retry), 0 failed, served by deepseek-v4p1-flash-1017-ultrafast, glm-5p3-flash, glm-5p3. GitHub calls: 81.</p></section>
 </div>
+
+<h2>Race clock: how fast bounties get taken</h2>
+<p class="t">From the timelines of 600 closed 💎 Bounty issues (most recently updated first, closed 2023-03-18 to 2026-10-30). 416 had a bounty label event and a merged linked pull request; 184 had no merged linked pull request in the timeline and are left out. 26 had a pull request opened before the label, so they are left out of the first row. Hours, measured from the bounty label. Run at 2026-12-15T03:47:41.405Z.</p>
+<table><thead><tr><th>From the bounty label to</th><th class="n">Issues</th><th class="n">Median</th><th class="n">p10</th><th class="n">p25</th><th class="n">p75</th><th class="n">p90</th></tr></thead>
+<tbody><tr><td>first linked pull request opened</td><td class="n">390</td><td class="n"><b>4.1</b></td><td class="n">0.5</td><td class="n">1.4</td><td class="n">24.4</td><td class="n">199.6</td></tr>
+<tr><td>first linked pull request merged</td><td class="n">410</td><td class="n"><b>152.7</b></td><td class="n">15.6</td><td class="n">46.5</td><td class="n">571.6</td><td class="n">1998.5</td></tr></tbody></table>
+
+
 
 <h2>Guild dry run, on this computer</h2>
 <p class="t">out/guild-leads.json fed to the vendored Clanksmith Guild import code (commit 6af982e) with an empty job store. Nothing was sent. 0 accepted, 1 refused. Run at 2026-12-15T03:41:14.923Z.</p>

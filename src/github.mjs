@@ -45,6 +45,7 @@ export function makeGithub({ token = process.env.GITHUB_TOKEN || process.env.GH_
       get(`/search/repositories?q=${encodeURIComponent(names.map((n) => "repo:" + n).join(" ") + " fork:true")}&per_page=100`),
     comments: (fullName, number) => get(`/repos/${fullName}/issues/${number}/comments?per_page=100`),
     timeline: (fullName, number) => get(`/repos/${fullName}/issues/${number}/timeline?per_page=100`),
+    timelinePage: (fullName, number, page = 1) => get(`/repos/${fullName}/issues/${number}/timeline?per_page=100&page=${page}`),
   };
 }
 
