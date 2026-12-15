@@ -37,7 +37,7 @@ Output:
 
 ## Steps
 
-1. **Collect:** GitHub search for open issues with Algora's 💎 Bounty label, then the plain `bounty` label. The query drops assigned issues and issues already marked 💰 Rewarded, because the issue checks would drop them anyway and every dropped issue saves the repo lookups behind it.
+1. **Collect, in two lanes:** discovery and monitoring. Discovery runs GitHub search, the scarce bucket at about 30 calls a minute, only to find repos and fresh issues; once `data/known-repos.json` holds a watermark it adds `updated:>=<date>` so it sees only what changed since the last run. Monitoring then polls every known repo's open bounty issues in one GraphQL request per 40 repos, in the points bucket, so coverage does not depend on the search limit. Two label connections per repo stand in for an OR, because the REST issues endpoint's labels parameter is AND. Both lanes drop assigned issues and issues already marked 💰 Rewarded, because the issue checks would drop them anyway and every dropped issue saves the repo lookups behind it. Every lead keeps its `source`: `github-search` or `repo-poll`.
 2. **Repo checks (real payer):** one GraphQL request per 40 repos, covering repo facts, the 💰 Rewarded count and the completed-bounty count together. GraphQL bills points, not requests, so 232 repos cost 6 requests where the old one-search-per-repo path cost 312. Drops archived repos, forks and repos with no push in 180 days. A repo counts as a payer if it has 💰 Rewarded issues, or if it has bounty issues closed with a linked pull request. The second sign counts only for repos with 100 or more stars and fewer than 20 open bounties in the sample, so bounty boards and empty copies do not pass. It is an approximation: the newest 50 closed bounty issues per label are checked for a linked pull request, because GraphQL connections cannot filter by one. Results are cached for a day in `data/repo-cache.json`.
 3. **Issue checks (still open):** drops issues that are assigned or already marked paid.
 4. **Crowding (still open):** reads the comments and timeline of each survivor, eight issues at a time. Counts the distinct people who posted `/attempt` or `/claim`, and linked pull requests. Drops an issue whose linked pull request is merged.
@@ -54,7 +54,7 @@ GitHub issue search is the only lead source. Algora was checked on Dec 15, 2026 
 - The public org page, `https://algora.io/<org>/bounties`, shows completed bounties only, with or without `?status=open`. For tscircuit it listed 20 completed bounties while GitHub had 18 open 💎 Bounty issues for that org.
 - The public API, `https://console.algora.io/api/trpc/bounty.list`, answers without a sign-in but always returns an empty list. Its controller is hard-coded to `bounties: []`.
 
-Fair Game signs in nowhere, so Algora bounties reach it only through their 💎 Bounty label on GitHub. Every lead keeps `source: "github-search"`.
+Fair Game signs in nowhere, so Algora bounties reach it only through their 💎 Bounty label on GitHub. Every lead keeps `source: "github-search"` or `"repo-poll"`.
 
 ## Results from the latest run
 

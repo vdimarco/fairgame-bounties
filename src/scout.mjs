@@ -1,7 +1,7 @@
 // The Fair Game pipeline: collect, cheap checks, crowding, model step, rank, Guild payload.
 
 import { readFile, writeFile, mkdir } from "node:fs/promises";
-import { dirname } from "node:path";
+import { dirname, join } from "node:path";
 import { repoOfIssue } from "./github.mjs";
 import { IDLE_DAYS, parseReward, checkRepo, checkIssue, countCrowd, checkCrowd, checkWorth, worthPerHour, winChance, oneLine, CHECKS, MIN_WORTH_PER_HOUR, MIN_EXPECTED_USD, PAID_LABEL, BOUNTY_LABEL } from "./checks.mjs";
 import { guildPayload } from "./guild.mjs";
@@ -19,12 +19,32 @@ export const DEFAULT_QUERIES = [
 ];
 const CACHE_TTL = 24 * 3_600_000;
 
+// Repos Fair Game never collects or polls: machine-made task feeds.
+export const EXCLUDED_REPOS = new Set(["limitlessprojects/Go-Hybrid"]);
+
 async function readJson(path, fallback) {
   try { return JSON.parse(await readFile(path, "utf8")); } catch { return fallback; }
 }
 async function writeJson(path, value) {
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, JSON.stringify(value, null, 2) + "\n");
+}
+
+function normalizeIssue(i, source) {
+  return {
+    source,
+    url: i.html_url,
+    repo: repoOfIssue(i),
+    number: i.number,
+    title: i.title,
+    body: String(i.body || "").slice(0, 8000),
+    labels: (i.labels || []).map((l) => l.name),
+    state: i.state,
+    assignees: (i.assignees || []).map((a) => ({ login: a.login })),
+    comments_count: i.comments,
+    updated_at: i.updated_at,
+    created_at: i.created_at,
+  };
 }
 
 export async function collect(gh, { queries = DEFAULT_QUERIES, limit = 200 } = {}) {
@@ -40,20 +60,76 @@ export async function collect(gh, { queries = DEFAULT_QUERIES, limit = 200 } = {
     }
     if (seen.size >= limit) break;
   }
-  return [...seen.values()].slice(0, limit).map((i) => ({
-    source: "github-search",
-    url: i.html_url,
-    repo: repoOfIssue(i),
-    number: i.number,
-    title: i.title,
-    body: String(i.body || "").slice(0, 8000),
-    labels: (i.labels || []).map((l) => l.name),
-    state: i.state,
-    assignees: (i.assignees || []).map((a) => ({ login: a.login })),
-    comments_count: i.comments,
-    updated_at: i.updated_at,
-    created_at: i.created_at,
-  }));
+  return [...seen.values()].slice(0, limit).map((i) => normalizeIssue(i, "github-search"));
+}
+
+// Discovery: GitHub search, the scarce bucket (about 30 calls a minute). Its job is to find repos
+// and new issues. With a `since` watermark (YYYY-MM-DD) it only sees issues updated since then;
+// monitoring covers the rest of every known repo.
+export async function discover(gh, { queries = DEFAULT_QUERIES, limit = 200, since = null } = {}) {
+  const effective = since ? queries.map((x) => `${x} updated:>=${since}`) : queries;
+  const issues = await collect(gh, { queries: effective, limit });
+  return { issues, repos: [...new Set(issues.map((i) => i.repo).filter(Boolean))] };
+}
+
+const ISSUE_BITS = `fragment IssueBits on Issue {
+  number title body url state updatedAt createdAt
+  repository { nameWithOwner }
+  assignees(first: 100) { nodes { login } }
+  labels(first: 30) { nodes { name } }
+  comments { totalCount }
+}`;
+
+function issueFromGql(n, source) {
+  return {
+    source,
+    url: n.url,
+    repo: n.repository?.nameWithOwner || null,
+    number: n.number,
+    title: n.title,
+    body: String(n.body || "").slice(0, 8000),
+    labels: (n.labels?.nodes || []).map((l) => l.name),
+    state: String(n.state || "").toLowerCase(),
+    assignees: (n.assignees?.nodes || []).map((a) => ({ login: a.login })),
+    comments_count: n.comments?.totalCount,
+    updated_at: n.updatedAt,
+    created_at: n.createdAt,
+  };
+}
+
+// Monitoring: every known repo's open bounty issues, one GraphQL request per REPO_BATCH repos.
+// GraphQL bills points, not requests, so this lives in the wide bucket while search stays scarce.
+// Two label connections per repo stand in for an OR: the REST issues endpoint's labels parameter
+// is AND, so one call cannot ask for both labels. Assigned, paid and closed issues are skipped
+// here, mirroring the discovery query.
+export async function monitor(gh, repos, { log = () => {} } = {}) {
+  const todo = repos.filter((r) => r && !EXCLUDED_REPOS.has(r));
+  const out = [];
+  for (let i = 0; i < todo.length; i += REPO_BATCH) {
+    const batch = todo.slice(i, i + REPO_BATCH);
+    const parts = batch.map((name, idx) => {
+      const [owner, repo] = name.split("/");
+      return `m${idx}: repository(owner: ${q(owner)}, name: ${q(repo)}) {
+        a: issues(labels: [${q(BOUNTY_LABEL)}], states: [OPEN], first: 100, orderBy: { field: CREATED_AT, direction: DESC }) { nodes { ...IssueBits } }
+        b: issues(labels: ["bounty"], states: [OPEN], first: 100, orderBy: { field: CREATED_AT, direction: DESC }) { nodes { ...IssueBits } }
+      }`;
+    });
+    const data = await gh.graphql(`query { ${parts.join(" ")} } ${ISSUE_BITS}`);
+    batch.forEach((name, idx) => {
+      const r = data?.[`m${idx}`];
+      if (!r) return;
+      const seen = new Set();
+      for (const n of [...(r.a?.nodes || []), ...(r.b?.nodes || [])]) {
+        const issue = issueFromGql(n, "repo-poll");
+        if (!issue.url || seen.has(issue.url)) continue;
+        seen.add(issue.url);
+        if (issue.state !== "open" || issue.assignees.length || issue.labels.includes(PAID_LABEL)) continue;
+        out.push(issue);
+      }
+    });
+    log(`  ${Math.min(i + REPO_BATCH, todo.length)} of ${todo.length} known repos polled`);
+  }
+  return out;
 }
 
 // Repo facts come from one GraphQL request per ~40 repos: repo metadata, the paid count and the
@@ -153,11 +229,24 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, crowdCon
 
   let start = Date.now();
   let issues;
+  const universePath = join(dirname(cachePath), "known-repos.json");
   if (sample) {
     issues = (await readJson(sample, null))?.issues;
     if (!issues) throw new Error(`Could not read the sample at ${sample}`);
   } else {
-    issues = await collect(gh, { limit });
+    // Discovery finds repos and fresh issues in the search bucket; monitoring reads every known
+    // repo in the points bucket. The universe file remembers the repos and the watermark.
+    const universe = await readJson(universePath, { repos: [], discoveredAt: null });
+    const since = universe.discoveredAt ? String(universe.discoveredAt).slice(0, 10) : null;
+    const disc = await discover(gh, { limit, since });
+    const polled = await monitor(gh, universe.repos, { log });
+    const byUrl = new Map();
+    for (const i of [...disc.issues, ...polled]) if (!byUrl.has(i.url)) byUrl.set(i.url, i);
+    issues = [...byUrl.values()];
+    universe.repos = [...new Set([...universe.repos, ...disc.repos])].sort();
+    universe.discoveredAt = new Date(now).toISOString();
+    await writeJson(universePath, universe);
+    log(`Discovery: ${disc.issues.length} issues from search (${since ? "updated since " + since : "full sweep"}); monitoring: ${polled.length} issues from ${universe.repos.length} known repos.`);
     if (saveSample) await writeJson(saveSample, { queries: DEFAULT_QUERIES, savedAt: new Date(now).toISOString(), issues });
   }
   mark("collect", start);
