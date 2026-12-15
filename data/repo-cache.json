@@ -14,7 +14,8 @@
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "flydelabs/flyde": {
     "repo": {
@@ -31,7 +32,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "arakoodev/EdgeChains": {
     "repo": {
@@ -48,7 +50,8 @@
       "language": "JavaScript"
     },
     "paidCount": 3,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "PG-AGI/toingg-jarvis": {
     "repo": {
@@ -65,7 +68,8 @@
       "language": "Python"
     },
     "paidCount": 1,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "onyx-dot-app/onyx": {
     "repo": {
@@ -82,7 +86,8 @@
       "language": "Python"
     },
     "paidCount": 4,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "SecureBananaLabs/bug-bounty": {
     "repo": {
@@ -99,7 +104,8 @@
       "language": "JavaScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 1
   },
   "UnsafeLabs/Bounty-Hunters": {
     "repo": {
@@ -116,7 +122,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "ClankerNation/OpenAgents": {
     "repo": {
@@ -133,7 +140,8 @@
       "language": "Solidity"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "getdozer/dozer": {
     "repo": {
@@ -150,7 +158,8 @@
       "language": "Rust"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "tryabby/abby": {
     "repo": {
@@ -167,7 +176,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "revertinc/revert": {
     "repo": {
@@ -184,7 +194,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "highlight/highlight": {
     "repo": {
@@ -201,7 +212,8 @@
       "language": "TypeScript"
     },
     "paidCount": 29,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "WillSmithTE/qdrant-qdrant": {
     "repo": {
@@ -218,7 +230,8 @@
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "caley-io/marketing": {
     "repo": {
@@ -235,7 +248,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "lablab-ai/community-content": {
     "repo": {
@@ -252,7 +266,8 @@
       "language": "MDX"
     },
     "paidCount": 55,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "BAWES-Universe/workadventure-universe": {
     "repo": {
@@ -269,7 +284,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "javelin-anticheat/py-workedtask": {
     "repo": {
@@ -286,7 +302,8 @@
       "language": "C++"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "madin-ll/bounty-pipeline-e2e-verify": {
     "repo": {
@@ -303,7 +320,8 @@
       "language": "Python"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "tine1117/oss-hunter-livefire": {
     "repo": {
@@ -320,7 +338,8 @@
       "language": "Python"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "scratchdata/scratchdata": {
     "repo": {
@@ -337,7 +356,8 @@
       "language": "Go"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "go-gitea/gitea": {
     "repo": {
@@ -354,7 +374,8 @@
       "language": "Go"
     },
     "paidCount": 5,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "kolotikwoan/robot-001": {
     "repo": {
@@ -371,7 +392,8 @@
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "outerbase/starbasedb": {
     "repo": {
@@ -388,7 +410,8 @@
       "language": "TypeScript"
     },
     "paidCount": 1,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "TheSolaAI/sola-application": {
     "repo": {
@@ -405,7 +428,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "tscircuit/pcb-viewer": {
     "repo": {
@@ -422,7 +446,8 @@
       "language": "TypeScript"
     },
     "paidCount": 20,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "tscircuit/template-api-fake": {
     "repo": {
@@ -439,7 +464,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "tscircuit/file-server": {
     "repo": {
@@ -456,7 +482,8 @@
       "language": "TypeScript"
     },
     "paidCount": 1,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "mohan-bee/curve": {
     "repo": {
@@ -473,7 +500,8 @@
       "language": "JavaScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "ApexOpsStudio/ai-gitops-test-target": {
     "repo": {
@@ -490,7 +518,8 @@
       "language": "Python"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "Bu1ldTh3Futur3/bounty-hunter-test": {
     "repo": {
@@ -507,7 +536,8 @@
       "language": "JavaScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "daytona/content": {
     "repo": {
@@ -524,7 +554,8 @@
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "UnsafeLabs/RFC-5322": {
     "repo": {
@@ -541,7 +572,8 @@
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "Fahad-Dezloper/ProjectHunt": {
     "repo": {
@@ -558,7 +590,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "UnsafeLabs/Coolify-Rust-v4": {
     "repo": {
@@ -575,7 +608,8 @@
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "rohitdash08/FinMind": {
     "repo": {
@@ -592,7 +626,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "organization2025/Project": {
     "repo": {
@@ -609,7 +644,8 @@
       "language": "JavaScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "ProKelly/mychart": {
     "repo": {
@@ -626,7 +662,8 @@
       "language": "Python"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "Fahad-Dezloper/Crowdify": {
     "repo": {
@@ -643,7 +680,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "samdev-ctrl/test2": {
     "repo": {
@@ -660,7 +698,8 @@
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "192600/fishwww": {
     "repo": {
@@ -677,7 +716,8 @@
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "18605041367/gogo": {
     "repo": {
@@ -694,7 +734,8 @@
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "18540233512/gggg": {
     "repo": {
@@ -711,7 +752,8 @@
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "19224421664/robot": {
     "repo": {
@@ -728,7 +770,8 @@
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "gerderanvogdsde5587/gggg": {
     "repo": {
@@ -745,7 +788,8 @@
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "ccgjjnsvatk/fly": {
     "repo": {
@@ -762,7 +806,8 @@
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "sudhakarbaghel/test": {
     "repo": {
@@ -779,7 +824,8 @@
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "reorproject/reor": {
     "repo": {
@@ -796,7 +842,8 @@
       "language": "JavaScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "CaravanaCloud/ubi-java": {
     "repo": {
@@ -813,7 +860,8 @@
       "language": "Dockerfile"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "ylc8037/ylc8037": {
     "repo": {
@@ -830,7 +878,8 @@
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "tscircuit/docs-old": {
     "repo": {
@@ -847,7 +896,8 @@
       "language": "MDX"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "tscircuit/autorouting": {
     "repo": {
@@ -864,7 +914,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "CaravanaCloud/blink": {
     "repo": {
@@ -881,7 +932,8 @@
       "language": "HTML"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "CaravanaCloud/sitting-ducks": {
     "repo": {
@@ -898,7 +950,8 @@
       "language": "Java"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "ituoga/php-invproject": {
     "repo": {
@@ -915,7 +968,8 @@
       "language": "CSS"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "tailcallhq/graphql-benchmarks": {
     "repo": {
@@ -932,7 +986,8 @@
       "language": "Shell"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "xeymxmkf/aaa": {
     "repo": {
@@ -949,7 +1004,8 @@
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "zio-archive/zio-jdbc": {
     "repo": {
@@ -966,7 +1022,8 @@
       "language": "Scala"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "CaravanaCloud/pet-feeder": {
     "repo": {
@@ -983,7 +1040,8 @@
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "CaravanaCloud/ecomarkets": {
     "repo": {
@@ -1000,7 +1058,8 @@
       "language": "HTML"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "CaravanaCloud/.github": {
     "repo": {
@@ -1017,7 +1076,8 @@
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "smallcloudai/refact-sublime": {
     "repo": {
@@ -1034,7 +1094,8 @@
       "language": "Python"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "respace-labs/bot-test": {
     "repo": {
@@ -1051,7 +1112,8 @@
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "CaravanaCloud/rinha-de-backend-2024-q1-impl": {
     "repo": {
@@ -1068,7 +1130,8 @@
       "language": "HTML"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "zbdpay/zbd-node": {
     "repo": {
@@ -1085,7 +1148,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "zio-archive/zio-nio": {
     "repo": {
@@ -1102,7 +1166,8 @@
       "language": "Scala"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "bshelby88/raen-bounties": {
     "repo": {
@@ -1119,7 +1184,8 @@
       "language": "Python"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 3
   },
   "Spectral-Finance/lux": {
     "repo": {
@@ -1136,7 +1202,8 @@
       "language": "Elixir"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "BrianSeong99/journeyman": {
     "repo": {
@@ -1153,7 +1220,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 36
   },
   "claude-builders-bounty/claude-builders-bounty": {
     "repo": {
@@ -1170,7 +1238,8 @@
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "opencodeiiita/lumen-browser": {
     "repo": {
@@ -1187,7 +1256,8 @@
       "language": "Rust"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "siccfo/sic-escrow": {
     "repo": {
@@ -1204,7 +1274,8 @@
       "language": "Solidity"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "incidere/solana-agent-bounties": {
     "repo": {
@@ -1221,7 +1292,8 @@
       "language": "JavaScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "JuliaPlots/Plots.jl": {
     "repo": {
@@ -1238,7 +1310,8 @@
       "language": "Julia"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 3
   },
   "janzeerOrg/janzeer-docs": {
     "repo": {
@@ -1255,7 +1328,8 @@
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "Scottcjn/rustchain-bounties": {
     "repo": {
@@ -1272,7 +1346,8 @@
       "language": "Python"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 197
   },
   "zoo-apps/papers": {
     "repo": {
@@ -1289,7 +1364,8 @@
       "language": "TeX"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "HHS/simpler-grants-gov": {
     "repo": {
@@ -1306,7 +1382,8 @@
       "language": "Python"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 1
   },
   "lizTheDeveloper/privacy-the-game": {
     "repo": {
@@ -1323,7 +1400,8 @@
       "language": "JavaScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "tradermarketcap/tradermarketcap-open": {
     "repo": {
@@ -1340,7 +1418,8 @@
       "language": "JavaScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 39
   },
   "Mantitup-Org/vista": {
     "repo": {
@@ -1357,7 +1436,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "relayhop/sn-monetization-runtime": {
     "repo": {
@@ -1374,7 +1454,8 @@
       "language": "JavaScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "hanzoai/research": {
     "repo": {
@@ -1391,7 +1472,8 @@
       "language": "Go"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 3
   },
   "hanzoai/benchmarks": {
     "repo": {
@@ -1408,7 +1490,8 @@
       "language": "Python"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "Ikalus1988/MisakaNet": {
     "repo": {
@@ -1425,7 +1508,8 @@
       "language": "Python"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 156
   },
   "sharmiaalono/go-github": {
     "repo": {
@@ -1442,7 +1526,8 @@
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "tadanobutubutu/screeps": {
     "repo": {
@@ -1459,7 +1544,8 @@
       "language": "JavaScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "microg/GmsCore": {
     "repo": {
@@ -1476,7 +1562,8 @@
       "language": "Java"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 2
   },
   "hanzoai/cloud": {
     "repo": {
@@ -1493,7 +1580,8 @@
       "language": "Go"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 16
   },
   "mergeos-bounties/mergeos": {
     "repo": {
@@ -1510,7 +1598,8 @@
       "language": "Vue"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 22
   },
   "mergeos-bounties/NeraJob": {
     "repo": {
@@ -1527,7 +1616,8 @@
       "language": "Python"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 30
   },
   "FreezingMoon/AncientBeast": {
     "repo": {
@@ -1544,7 +1634,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 81
   },
   "hanzoai/engine": {
     "repo": {
@@ -1561,7 +1652,8 @@
       "language": "Rust"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 3
   },
   "Fishers-Founders-United/Swapatron5000": {
     "repo": {
@@ -1578,7 +1670,8 @@
       "language": "Python"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "quicksilverj2/openbuild-gallery": {
     "repo": {
@@ -1595,7 +1688,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "OphirPay/OphirPay": {
     "repo": {
@@ -1612,7 +1706,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 298
   },
   "janzeerOrg/janzeer-node": {
     "repo": {
@@ -1629,7 +1724,8 @@
       "language": "Dockerfile"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 1
   },
   "hanzoai/extension": {
     "repo": {
@@ -1646,7 +1742,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 1
   },
   "alfrexo95/bounty-bot": {
     "repo": {
@@ -1663,7 +1760,8 @@
       "language": "Python"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "hanzoai/mcp": {
     "repo": {
@@ -1680,7 +1778,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 10
   },
   "hanzoai/vfs": {
     "repo": {
@@ -1697,7 +1796,8 @@
       "language": "Go"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 6
   },
   "tenstorrent/tt-metal": {
     "repo": {
@@ -1714,7 +1814,8 @@
       "language": "Python"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 118
   },
   "zhangjiayang6835-cyber/bounty-plaza": {
     "repo": {
@@ -1731,7 +1832,8 @@
       "language": "Python"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 23
   },
   "SPLURT-Station/S.P.L.U.R.T-tg": {
     "repo": {
@@ -1748,7 +1850,8 @@
       "language": "DM"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 23
   },
   "hanzoai/ci": {
     "repo": {
@@ -1765,7 +1868,8 @@
       "language": "Shell"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 2
   },
   "QubesOS/qubes-issues": {
     "repo": {
@@ -1782,7 +1886,8 @@
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 2
   },
   "janzeerOrg/janzeer-cli": {
     "repo": {
@@ -1799,7 +1904,8 @@
       "language": "Kotlin"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 4
   },
   "copperheadhq/copperhead": {
     "repo": {
@@ -1816,7 +1922,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "commaai/opendbc": {
     "repo": {
@@ -1833,7 +1940,8 @@
       "language": "Python"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 5
   },
   "WholeTroutMedia/protocol-conformance-relay": {
     "repo": {
@@ -1850,7 +1958,8 @@
       "language": "Python"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "WholeTroutMedia/agent-conformance-quarantine": {
     "repo": {
@@ -1867,7 +1976,8 @@
       "language": "Python"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "janzeerOrg/janzeer-sdk-python": {
     "repo": {
@@ -1884,7 +1994,8 @@
       "language": "Python"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 2
   },
   "hanzoai/agents": {
     "repo": {
@@ -1901,7 +2012,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 13
   },
   "jenkinsci/build-monitor-plugin": {
     "repo": {
@@ -1918,7 +2030,8 @@
       "language": "Java"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "hanzoai/bot": {
     "repo": {
@@ -1935,7 +2048,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 1
   },
   "hanzoai/base": {
     "repo": {
@@ -1952,7 +2066,8 @@
       "language": "Go"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "blake-guthrie/GLASS": {
     "repo": {
@@ -1969,7 +2084,8 @@
       "language": "JavaScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "PhanKhoa95/oss-bot-trap-benchmark": {
     "repo": {
@@ -1986,7 +2102,8 @@
       "language": "Python"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "shanalikhan/code-settings-sync": {
     "repo": {
@@ -2003,7 +2120,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "ajv-validator/ajv": {
     "repo": {
@@ -2020,7 +2138,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 1
   },
   "alwaystrueio/devx-bounties": {
     "repo": {
@@ -2037,7 +2156,8 @@
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "stride3d/stride": {
     "repo": {
@@ -2054,7 +2174,8 @@
       "language": "C#"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 1
   },
   "prasenjeet-symon/shipli-ai": {
     "repo": {
@@ -2071,7 +2192,8 @@
       "language": "JavaScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "Vikingr2023/awesome-agent-bounties": {
     "repo": {
@@ -2088,7 +2210,8 @@
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "dionyziz/Automata": {
     "repo": {
@@ -2105,7 +2228,8 @@
       "language": "JavaScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "dmarzzz/bounty-tmplpath": {
     "repo": {
@@ -2122,7 +2246,8 @@
       "language": "Python"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "sybil-solutions/local-ai-registry": {
     "repo": {
@@ -2139,7 +2264,8 @@
       "language": "Python"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 6
   },
   "decentralpark1/bounty-tmplseek": {
     "repo": {
@@ -2156,7 +2282,8 @@
       "language": "Python"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "janzeerOrg/janzeer-sdk-ts": {
     "repo": {
@@ -2173,7 +2300,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 3
   },
   "coreguard-global/CoreGuard": {
     "repo": {
@@ -2190,7 +2318,8 @@
       "language": "JavaScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 1
   },
   "hanzoai/hips": {
     "repo": {
@@ -2207,7 +2336,8 @@
       "language": "Python"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "iii123iii/Crystal-PDF": {
     "repo": {
@@ -2224,7 +2354,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "hanzoai/cyber": {
     "repo": {
@@ -2241,7 +2372,8 @@
       "language": "Python"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "hanzoai/ml": {
     "repo": {
@@ -2258,7 +2390,8 @@
       "language": "Rust"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 5
   },
   "hanzoai/index": {
     "repo": {
@@ -2275,7 +2408,8 @@
       "language": "Rust"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 11
   },
   "hanzoai/enso": {
     "repo": {
@@ -2292,7 +2426,8 @@
       "language": "Rust"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "warpspeedopen-source/warpspeed-bounties": {
     "repo": {
@@ -2309,7 +2444,8 @@
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "daydreamsai/agent-bounties": {
     "repo": {
@@ -2326,7 +2462,8 @@
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "hanzoai/gen": {
     "repo": {
@@ -2343,7 +2480,8 @@
       "language": "Rust"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 2
   },
   "INDIGOAZUL/la-tanda-web": {
     "repo": {
@@ -2360,7 +2498,8 @@
       "language": "HTML"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 18
   },
   "weilixiong/TentOfTrials": {
     "repo": {
@@ -2377,7 +2516,8 @@
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "blitzcrieg1/agentmetry-guard": {
     "repo": {
@@ -2394,7 +2534,8 @@
       "language": "Rust"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "CornelParsch21/client-go": {
     "repo": {
@@ -2411,7 +2552,8 @@
       "language": "Go"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 1
   },
   "aLexzzz430/Cognitive-OS": {
     "repo": {
@@ -2428,7 +2570,8 @@
       "language": "Python"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "jarvismorphe/jarvis-patches": {
     "repo": {
@@ -2445,7 +2588,8 @@
       "language": "Kotlin"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "stabilitydao/inception-contracts": {
     "repo": {
@@ -2462,7 +2606,8 @@
       "language": "Solidity"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "SharedStake/Contracts": {
     "repo": {
@@ -2479,7 +2624,8 @@
       "language": "Solidity"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "Galxe/galxe-contracts": {
     "repo": {
@@ -2496,7 +2642,8 @@
       "language": "Solidity"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "hanzoai/vm": {
     "repo": {
@@ -2513,7 +2660,8 @@
       "language": "Rust"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "Fractal-Neurons/pacta": {
     "repo": {
@@ -2530,7 +2678,8 @@
       "language": "Python"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 6
   },
   "stashapp/stash": {
     "repo": {
@@ -2547,7 +2696,8 @@
       "language": "Go"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 34
   },
   "theselfish/SlopStation13": {
     "repo": {
@@ -2564,7 +2714,8 @@
       "language": "DM"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "Scottcjn/trashclaw": {
     "repo": {
@@ -2581,7 +2732,8 @@
       "language": "Python"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 18
   },
   "jakaramelod/go-git": {
     "repo": {
@@ -2598,7 +2750,8 @@
       "language": "Go"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 1
   },
   "Scottcjn/Rustchain": {
     "repo": {
@@ -2615,7 +2768,8 @@
       "language": "Python"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 45
   },
   "livepeer/go-livepeer": {
     "repo": {
@@ -2632,7 +2786,8 @@
       "language": "Go"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "Opty-Fi/defi-adapters": {
     "repo": {
@@ -2649,7 +2804,8 @@
       "language": "Solidity"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "AstralDeep/AstralProjection": {
     "repo": {
@@ -2666,7 +2822,8 @@
       "language": "Swift"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 6
   },
   "blitzcrieg1/agentmetry": {
     "repo": {
@@ -2683,7 +2840,8 @@
       "language": "Python"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 12
   },
   "sorosave-protocol/frontend": {
     "repo": {
@@ -2700,7 +2858,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "ergoplatform/ergo": {
     "repo": {
@@ -2717,7 +2876,8 @@
       "language": "Scala"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 9
   },
   "Reqrefusion/FreeCAD-Documentation-Project": {
     "repo": {
@@ -2734,7 +2894,8 @@
       "language": "PHP"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "hanzoai/iam": {
     "repo": {
@@ -2751,7 +2912,8 @@
       "language": "Go"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "odiseo159-beep/mergit-demo": {
     "repo": {
@@ -2768,7 +2930,8 @@
       "language": "JavaScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 15
   },
   "hanzoai/chat": {
     "repo": {
@@ -2785,7 +2948,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "hanzoai/app": {
     "repo": {
@@ -2802,7 +2966,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "maitebloger111/Apache-Arrow": {
     "repo": {
@@ -2819,7 +2984,8 @@
       "language": null
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "hanzoai/mobile": {
     "repo": {
@@ -2836,7 +3002,8 @@
       "language": "TypeScript"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
   },
   "tari-project/universe": {
     "repo": {
@@ -2853,7 +3020,8 @@
       "language": "Rust"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 15
   },
   "mjg-foundation/passport2-monero": {
     "repo": {
@@ -2870,6 +3038,1141 @@
       "language": "C"
     },
     "paidCount": 0,
-    "checkedAt": 1797274639866
+    "checkedAt": 1797274639866,
+    "doneCount": 0
+  },
+  "fengking-li/group-buying-data-monitor": {
+    "repo": {
+      "full_name": "fengking-li/group-buying-data-monitor",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-03-05T04:01:53Z",
+      "parent": null,
+      "owner": {
+        "login": "fengking-li",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "hanzoai/dev": {
+    "repo": {
+      "full_name": "hanzoai/dev",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-13T08:37:17Z",
+      "parent": null,
+      "owner": {
+        "login": "hanzoai",
+        "type": "Organization"
+      },
+      "stargazers_count": 3,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 1
+  },
+  "hanzoai/visor": {
+    "repo": {
+      "full_name": "hanzoai/visor",
+      "fork": true,
+      "archived": false,
+      "pushed_at": "2026-12-04T03:32:53Z",
+      "parent": null,
+      "owner": {
+        "login": "hanzoai",
+        "type": "Organization"
+      },
+      "stargazers_count": 3,
+      "language": "Go"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "incidere/vloop-free-openai-mcp": {
+    "repo": {
+      "full_name": "incidere/vloop-free-openai-mcp",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-11-24T18:58:35Z",
+      "parent": null,
+      "owner": {
+        "login": "incidere",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "Opty-Fi/Bounties": {
+    "repo": {
+      "full_name": "Opty-Fi/Bounties",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2021-09-28T21:18:31Z",
+      "parent": null,
+      "owner": {
+        "login": "Opty-Fi",
+        "type": "Organization"
+      },
+      "stargazers_count": 0,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "better-feedback/better-rotki": {
+    "repo": {
+      "full_name": "better-feedback/better-rotki",
+      "fork": true,
+      "archived": false,
+      "pushed_at": "2022-11-25T09:30:38Z",
+      "parent": null,
+      "owner": {
+        "login": "better-feedback",
+        "type": "Organization"
+      },
+      "stargazers_count": 0,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "stakwork/sphinx-ios-v2": {
+    "repo": {
+      "full_name": "stakwork/sphinx-ios-v2",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-11-30T12:56:03Z",
+      "parent": null,
+      "owner": {
+        "login": "stakwork",
+        "type": "Organization"
+      },
+      "stargazers_count": 1,
+      "language": "Swift"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "NSPG13/agent-bounties": {
+    "repo": {
+      "full_name": "NSPG13/agent-bounties",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-15T01:26:48Z",
+      "parent": null,
+      "owner": {
+        "login": "NSPG13",
+        "type": "User"
+      },
+      "stargazers_count": 23,
+      "language": "Rust"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 43
+  },
+  "EliCunninghamDev/haiku-core": {
+    "repo": {
+      "full_name": "EliCunninghamDev/haiku-core",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-11-23T17:14:44Z",
+      "parent": null,
+      "owner": {
+        "login": "EliCunninghamDev",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "HTML"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "SolFoundry/solfoundry": {
+    "repo": {
+      "full_name": "SolFoundry/solfoundry",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-04-04T17:43:49Z",
+      "parent": null,
+      "owner": {
+        "login": "SolFoundry",
+        "type": "Organization"
+      },
+      "stargazers_count": 33,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "amiller/bounty-arcade": {
+    "repo": {
+      "full_name": "amiller/bounty-arcade",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-11-19T17:38:47Z",
+      "parent": null,
+      "owner": {
+        "login": "amiller",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "JavaScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "vedantdadhich21/orvyn": {
+    "repo": {
+      "full_name": "vedantdadhich21/orvyn",
+      "fork": true,
+      "archived": false,
+      "pushed_at": "2026-12-07T13:00:38Z",
+      "parent": null,
+      "owner": {
+        "login": "vedantdadhich21",
+        "type": "User"
+      },
+      "stargazers_count": 2,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "aozorayama45/Traefik": {
+    "repo": {
+      "full_name": "aozorayama45/Traefik",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-06-05T17:02:55Z",
+      "parent": null,
+      "owner": {
+        "login": "aozorayama45",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "Go"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "andrewsiah/agentswarm-examples": {
+    "repo": {
+      "full_name": "andrewsiah/agentswarm-examples",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-11-13T06:26:51Z",
+      "parent": null,
+      "owner": {
+        "login": "andrewsiah",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 10
+  },
+  "BernhardPierno25/kafka-go": {
+    "repo": {
+      "full_name": "BernhardPierno25/kafka-go",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-08-22T10:09:42Z",
+      "parent": null,
+      "owner": {
+        "login": "BernhardPierno25",
+        "type": "User"
+      },
+      "stargazers_count": 1,
+      "language": "Go"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "rachelealicek/chi": {
+    "repo": {
+      "full_name": "rachelealicek/chi",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-07-23T07:56:16Z",
+      "parent": null,
+      "owner": {
+        "login": "rachelealicek",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "Go"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "NashKara96/fx": {
+    "repo": {
+      "full_name": "NashKara96/fx",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-07-21T14:53:38Z",
+      "parent": null,
+      "owner": {
+        "login": "NashKara96",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "Go"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "Kristywvs22/chi": {
+    "repo": {
+      "full_name": "Kristywvs22/chi",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-07-20T03:34:52Z",
+      "parent": null,
+      "owner": {
+        "login": "Kristywvs22",
+        "type": "User"
+      },
+      "stargazers_count": 1,
+      "language": "Go"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "EstefanyLonsway6/traefik": {
+    "repo": {
+      "full_name": "EstefanyLonsway6/traefik",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-08-12T07:33:27Z",
+      "parent": null,
+      "owner": {
+        "login": "EstefanyLonsway6",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "Go"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 1
+  },
+  "heathivorjocelyn6/gitea": {
+    "repo": {
+      "full_name": "heathivorjocelyn6/gitea",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-07-23T11:30:37Z",
+      "parent": null,
+      "owner": {
+        "login": "heathivorjocelyn6",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "Go"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "Kristywvs22/zap": {
+    "repo": {
+      "full_name": "Kristywvs22/zap",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-07-20T04:14:09Z",
+      "parent": null,
+      "owner": {
+        "login": "Kristywvs22",
+        "type": "User"
+      },
+      "stargazers_count": 1,
+      "language": "Go"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "Kristywvs22/gin": {
+    "repo": {
+      "full_name": "Kristywvs22/gin",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-07-20T04:16:46Z",
+      "parent": null,
+      "owner": {
+        "login": "Kristywvs22",
+        "type": "User"
+      },
+      "stargazers_count": 1,
+      "language": "Go"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "NashKara96/resty": {
+    "repo": {
+      "full_name": "NashKara96/resty",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-07-21T15:18:20Z",
+      "parent": null,
+      "owner": {
+        "login": "NashKara96",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "Go"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "MariaThomasxt0/gocron": {
+    "repo": {
+      "full_name": "MariaThomasxt0/gocron",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-07-20T13:15:27Z",
+      "parent": null,
+      "owner": {
+        "login": "MariaThomasxt0",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "Go"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "AstralDeep/AstralDeep": {
+    "repo": {
+      "full_name": "AstralDeep/AstralDeep",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-11-20T22:39:49Z",
+      "parent": null,
+      "owner": {
+        "login": "AstralDeep",
+        "type": "Organization"
+      },
+      "stargazers_count": 3,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 40
+  },
+  "Gain-Station-13/GS13-Blubberstation": {
+    "repo": {
+      "full_name": "Gain-Station-13/GS13-Blubberstation",
+      "fork": true,
+      "archived": false,
+      "pushed_at": "2026-12-14T12:20:25Z",
+      "parent": null,
+      "owner": {
+        "login": "Gain-Station-13",
+        "type": "Organization"
+      },
+      "stargazers_count": 9,
+      "language": "DM"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "Element-Ventures-Canada-Ltd/openchokepoint": {
+    "repo": {
+      "full_name": "Element-Ventures-Canada-Ltd/openchokepoint",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-07T00:52:03Z",
+      "parent": null,
+      "owner": {
+        "login": "Element-Ventures-Canada-Ltd",
+        "type": "Organization"
+      },
+      "stargazers_count": 0,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "dwebagents/AgentPipe": {
+    "repo": {
+      "full_name": "dwebagents/AgentPipe",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T15:35:38Z",
+      "parent": null,
+      "owner": {
+        "login": "dwebagents",
+        "type": "Organization"
+      },
+      "stargazers_count": 205,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 3
+  },
+  "hanzoai/graph": {
+    "repo": {
+      "full_name": "hanzoai/graph",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-11-27T13:35:31Z",
+      "parent": null,
+      "owner": {
+        "login": "hanzoai",
+        "type": "Organization"
+      },
+      "stargazers_count": 3,
+      "language": "Go"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 2
+  },
+  "zoo-apps/gym": {
+    "repo": {
+      "full_name": "zoo-apps/gym",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-11-10T22:09:26Z",
+      "parent": null,
+      "owner": {
+        "login": "zoo-apps",
+        "type": "Organization"
+      },
+      "stargazers_count": 0,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "cuentaprueba244w-dotcom/TentOfTrials": {
+    "repo": {
+      "full_name": "cuentaprueba244w-dotcom/TentOfTrials",
+      "fork": true,
+      "archived": false,
+      "pushed_at": "2026-06-18T19:17:58Z",
+      "parent": null,
+      "owner": {
+        "login": "cuentaprueba244w-dotcom",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "illbnm/homelab-stack": {
+    "repo": {
+      "full_name": "illbnm/homelab-stack",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-03-17T19:29:18Z",
+      "parent": null,
+      "owner": {
+        "login": "illbnm",
+        "type": "User"
+      },
+      "stargazers_count": 14,
+      "language": "Shell"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "mergeos-bounties/NokaMan": {
+    "repo": {
+      "full_name": "mergeos-bounties/NokaMan",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-07-21T10:49:20Z",
+      "parent": null,
+      "owner": {
+        "login": "mergeos-bounties",
+        "type": "Organization"
+      },
+      "stargazers_count": 14,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 32
+  },
+  "mergeos-bounties/Loru": {
+    "repo": {
+      "full_name": "mergeos-bounties/Loru",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-07-22T03:25:50Z",
+      "parent": null,
+      "owner": {
+        "login": "mergeos-bounties",
+        "type": "Organization"
+      },
+      "stargazers_count": 16,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 53
+  },
+  "mergeos-bounties/mt5-mcp": {
+    "repo": {
+      "full_name": "mergeos-bounties/mt5-mcp",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-07-21T01:15:52Z",
+      "parent": null,
+      "owner": {
+        "login": "mergeos-bounties",
+        "type": "Organization"
+      },
+      "stargazers_count": 4,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 11
+  },
+  "zsxh1990/pr-genius": {
+    "repo": {
+      "full_name": "zsxh1990/pr-genius",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-11-30T06:07:16Z",
+      "parent": null,
+      "owner": {
+        "login": "zsxh1990",
+        "type": "User"
+      },
+      "stargazers_count": 4,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "MicahHeneveld/bros-analysis": {
+    "repo": {
+      "full_name": "MicahHeneveld/bros-analysis",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-10-27T01:15:30Z",
+      "parent": null,
+      "owner": {
+        "login": "MicahHeneveld",
+        "type": "User"
+      },
+      "stargazers_count": 1,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 3
+  },
+  "andrewsiah/agentswarm-cli": {
+    "repo": {
+      "full_name": "andrewsiah/agentswarm-cli",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-11-13T00:16:26Z",
+      "parent": null,
+      "owner": {
+        "login": "andrewsiah",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 1
+  },
+  "andrewsiah/agentswarm-mcp": {
+    "repo": {
+      "full_name": "andrewsiah/agentswarm-mcp",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-11-13T06:08:26Z",
+      "parent": null,
+      "owner": {
+        "login": "andrewsiah",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "JavaScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 5
+  },
+  "andrewsiah/agentswarm-pi": {
+    "repo": {
+      "full_name": "andrewsiah/agentswarm-pi",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-11-13T00:18:12Z",
+      "parent": null,
+      "owner": {
+        "login": "andrewsiah",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 2
+  },
+  "weilixiong/zeroeye": {
+    "repo": {
+      "full_name": "weilixiong/zeroeye",
+      "fork": true,
+      "archived": false,
+      "pushed_at": "2026-06-18T19:02:01Z",
+      "parent": null,
+      "owner": {
+        "login": "weilixiong",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "Dipraise1/Engram": {
+    "repo": {
+      "full_name": "Dipraise1/Engram",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-07-13T21:51:35Z",
+      "parent": null,
+      "owner": {
+        "login": "Dipraise1",
+        "type": "User"
+      },
+      "stargazers_count": 14,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "dmb4086/agentwork-infrastructure": {
+    "repo": {
+      "full_name": "dmb4086/agentwork-infrastructure",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-03-10T00:22:22Z",
+      "parent": null,
+      "owner": {
+        "login": "dmb4086",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "mergeos-bounties/PlantGuide": {
+    "repo": {
+      "full_name": "mergeos-bounties/PlantGuide",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-07-21T10:21:59Z",
+      "parent": null,
+      "owner": {
+        "login": "mergeos-bounties",
+        "type": "Organization"
+      },
+      "stargazers_count": 24,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 130
+  },
+  "mergeos-bounties/PoseGuide": {
+    "repo": {
+      "full_name": "mergeos-bounties/PoseGuide",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-07-21T22:08:04Z",
+      "parent": null,
+      "owner": {
+        "login": "mergeos-bounties",
+        "type": "Organization"
+      },
+      "stargazers_count": 15,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 22
+  },
+  "nomos-spec/spec": {
+    "repo": {
+      "full_name": "nomos-spec/spec",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-08T17:16:01Z",
+      "parent": null,
+      "owner": {
+        "login": "nomos-spec",
+        "type": "Organization"
+      },
+      "stargazers_count": 0,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 1
+  },
+  "Bitcoindefi/OpenAO": {
+    "repo": {
+      "full_name": "Bitcoindefi/OpenAO",
+      "fork": true,
+      "archived": false,
+      "pushed_at": "2026-09-16T15:35:55Z",
+      "parent": null,
+      "owner": {
+        "login": "Bitcoindefi",
+        "type": "Organization"
+      },
+      "stargazers_count": 3,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "solorion-dev/quantum": {
+    "repo": {
+      "full_name": "solorion-dev/quantum",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T16:49:02Z",
+      "parent": null,
+      "owner": {
+        "login": "solorion-dev",
+        "type": "Organization"
+      },
+      "stargazers_count": 0,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "Zimb/bounty": {
+    "repo": {
+      "full_name": "Zimb/bounty",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-09-17T10:25:34Z",
+      "parent": null,
+      "owner": {
+        "login": "Zimb",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "commaai/openpilot": {
+    "repo": {
+      "full_name": "commaai/openpilot",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-15T02:12:01Z",
+      "parent": null,
+      "owner": {
+        "login": "commaai",
+        "type": "Organization"
+      },
+      "stargazers_count": 64397,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 46
+  },
+  "maaltarifi97-maker/aioa-playground": {
+    "repo": {
+      "full_name": "maaltarifi97-maker/aioa-playground",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-09-13T05:19:33Z",
+      "parent": null,
+      "owner": {
+        "login": "maaltarifi97-maker",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "JavaScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "bodycount0/stellar-drips-protocol": {
+    "repo": {
+      "full_name": "bodycount0/stellar-drips-protocol",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-08-08T11:41:24Z",
+      "parent": null,
+      "owner": {
+        "login": "bodycount0",
+        "type": "Organization"
+      },
+      "stargazers_count": 0,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "ditto-assistant/ditto-subnet": {
+    "repo": {
+      "full_name": "ditto-assistant/ditto-subnet",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-12-14T18:18:48Z",
+      "parent": null,
+      "owner": {
+        "login": "ditto-assistant",
+        "type": "Organization"
+      },
+      "stargazers_count": 10,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 2
+  },
+  "LiliannaBruflat83/chi": {
+    "repo": {
+      "full_name": "LiliannaBruflat83/chi",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-08-18T04:38:11Z",
+      "parent": null,
+      "owner": {
+        "login": "LiliannaBruflat83",
+        "type": "User"
+      },
+      "stargazers_count": 1,
+      "language": "Go"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "MetaFam/Fork-The-World": {
+    "repo": {
+      "full_name": "MetaFam/Fork-The-World",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2021-09-08T10:54:22Z",
+      "parent": null,
+      "owner": {
+        "login": "MetaFam",
+        "type": "Organization"
+      },
+      "stargazers_count": 3,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "skndash96/bountic": {
+    "repo": {
+      "full_name": "skndash96/bountic",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-07-27T06:39:40Z",
+      "parent": null,
+      "owner": {
+        "login": "skndash96",
+        "type": "User"
+      },
+      "stargazers_count": 1,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 4
+  },
+  "VARUN3WARE/textkit-bounty": {
+    "repo": {
+      "full_name": "VARUN3WARE/textkit-bounty",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-10-12T08:06:06Z",
+      "parent": null,
+      "owner": {
+        "login": "VARUN3WARE",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "rasoolharlym8/CockroachDB": {
+    "repo": {
+      "full_name": "rasoolharlym8/CockroachDB",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-08-03T08:39:58Z",
+      "parent": null,
+      "owner": {
+        "login": "rasoolharlym8",
+        "type": "User"
+      },
+      "stargazers_count": 0,
+      "language": "Go"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 1
+  },
+  "stakwork/sphinx-mac-v2": {
+    "repo": {
+      "full_name": "stakwork/sphinx-mac-v2",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-11-30T12:58:06Z",
+      "parent": null,
+      "owner": {
+        "login": "stakwork",
+        "type": "Organization"
+      },
+      "stargazers_count": 2,
+      "language": "Swift"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "ULCproject/ulcproject.github.io": {
+    "repo": {
+      "full_name": "ULCproject/ulcproject.github.io",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2020-09-16T15:40:47Z",
+      "parent": null,
+      "owner": {
+        "login": "ULCproject",
+        "type": "Organization"
+      },
+      "stargazers_count": 3,
+      "language": "HTML"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "Clawland-AI/clawland-kits": {
+    "repo": {
+      "full_name": "Clawland-AI/clawland-kits",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-04-03T09:50:58Z",
+      "parent": null,
+      "owner": {
+        "login": "Clawland-AI",
+        "type": "Organization"
+      },
+      "stargazers_count": 0,
+      "language": null
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
+  },
+  "aadarwal/swarmstatus-bounties": {
+    "repo": {
+      "full_name": "aadarwal/swarmstatus-bounties",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-09-05T20:39:01Z",
+      "parent": null,
+      "owner": {
+        "login": "aadarwal",
+        "type": "User"
+      },
+      "stargazers_count": 1,
+      "language": "Python"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 4
+  },
+  "bountydotnew/bounty.new": {
+    "repo": {
+      "full_name": "bountydotnew/bounty.new",
+      "fork": false,
+      "archived": false,
+      "pushed_at": "2026-05-15T00:11:32Z",
+      "parent": null,
+      "owner": {
+        "login": "bountydotnew",
+        "type": "Organization"
+      },
+      "stargazers_count": 159,
+      "language": "TypeScript"
+    },
+    "paidCount": 0,
+    "checkedAt": 1797303285150,
+    "doneCount": 0
   }
 }

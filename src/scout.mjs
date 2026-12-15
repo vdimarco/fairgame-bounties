@@ -88,6 +88,21 @@ export async function repoFacts(gh, names, cachePath, now = Date.now(), log = ()
     checked += 1;
     if (checked % 25 === 0) { await writeJson(cachePath, cache); log(`  ${checked} repos checked so far`); }
   }
+  // Second payer signal, for live repos with no 💰 Rewarded issues: past bounty issues closed as
+  // completed with a linked pull request. Fills in older cache entries that lack it.
+  let doneChecked = 0;
+  for (const name of names) {
+    const f = cache[name];
+    if (!f || f.doneCount != null) continue;
+    const idle = f.repo && now - Date.parse(f.repo.pushed_at || 0) > IDLE_DAYS * 86_400_000;
+    f.doneCount = 0;
+    if (f.repo && !f.repo.fork && !f.repo.archived && !idle && !(f.paidCount > 0)) {
+      const res = await gh.searchIssues(`repo:${name} is:issue is:closed reason:completed linked:pr label:bounty,"${BOUNTY_LABEL}"`, 1, 1);
+      f.doneCount = res?.total_count || 0;
+      doneChecked += 1;
+      if (doneChecked % 25 === 0) { await writeJson(cachePath, cache); log(`  ${doneChecked} repos checked for completed bounties`); }
+    }
+  }
   await writeJson(cachePath, cache);
   return { cache, fetched: todo.length };
 }
@@ -114,16 +129,19 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, crowdCon
   mark("repoChecks", start);
   log(`Checked ${names.length} repos (${fetched} new, ${names.length - fetched} from cache).`);
 
+  const openBounties = {};
+  for (const i of issues) openBounties[i.repo] = (openBounties[i.repo] || 0) + 1;
   const leads = issues.map((i) => {
-    const facts = cache[i.repo] || { repo: null, paidCount: 0 };
-    const repoCheck = checkRepo(facts.repo, facts.paidCount, now);
+    const facts = cache[i.repo] || { repo: null, paidCount: 0, doneCount: 0 };
+    const repoCheck = checkRepo(facts.repo, facts.paidCount, now, facts.doneCount || 0, openBounties[i.repo] || 0);
     const issueCheck = checkIssue(i);
     const drop = !repoCheck.ok ? repoCheck.reason : !issueCheck.ok ? issueCheck.reason : null;
     const dropCheck = !repoCheck.ok ? "payer" : !issueCheck.ok ? "open" : null;
     return {
       ...i,
       paidCount: facts.paidCount,
-      repoFacts: facts.repo ? `${facts.repo.owner?.type || "?"} repo, ${facts.repo.stargazers_count || 0} stars, ${facts.repo.language || "unknown language"}, last push ${String(facts.repo.pushed_at || "").slice(0, 10)}, ${facts.paidCount} paid bounties` : "repo not found",
+      doneCount: facts.doneCount || 0,
+      repoFacts: facts.repo ? `${facts.repo.owner?.type || "?"} repo, ${facts.repo.stargazers_count || 0} stars, ${facts.repo.language || "unknown language"}, last push ${String(facts.repo.pushed_at || "").slice(0, 10)}, ${facts.paidCount} paid bounties (💰 Rewarded), ${facts.doneCount || 0} bounty issues closed as completed with a linked PR` : "repo not found",
       reward: parseReward(i),
       crowd: { attempts: 0, claims: 0, openPrs: 0, mergedPrs: 0 },
       dropped: drop,
@@ -192,7 +210,7 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, crowdCon
   const dropCounts = {};
   const checkCounts = Object.fromEntries(Object.values(CHECKS).map((c) => [c, 0]));
   for (const l of droppedLeads) {
-    const general = l.droppedAt === "model" ? "model: " + l.dropCheck.replace("payer", "payer not real").replace("open", "not open").replace("agent", "too unclear or big for an agent") : l.dropped.replace(/ \d{4}-\d{2}-\d{2}$/, "").replace(/^copy of .*/, "copy of another repo (fork)").replace(/^assigned to .*/, "assigned to someone").replace(/^expected payout .*/, `expected payout below ${MIN_EXPECTED_USD} USD (crowded or small)`).replace(/^expected [0-9].*/, `expected USD/h below ${MIN_WORTH_PER_HOUR}`);
+    const general = l.droppedAt === "model" ? "model: " + l.dropCheck.replace("payer", "payer not real").replace("open", "not open").replace("agent", "too unclear or big for an agent") : l.dropped.replace(/ \d{4}-\d{2}-\d{2}$/, "").replace(/^copy of .*/, "copy of another repo (fork)").replace(/^bounty board: .*/, "bounty board (20+ open bounties, none paid)").replace(/^assigned to .*/, "assigned to someone").replace(/^expected payout .*/, `expected payout below ${MIN_EXPECTED_USD} USD (crowded or small)`).replace(/^expected [0-9].*/, `expected USD/h below ${MIN_WORTH_PER_HOUR}`);
     const key = `${CHECKS[l.dropCheck]}: ${general}`;
     dropCounts[key] = (dropCounts[key] || 0) + 1;
     checkCounts[CHECKS[l.dropCheck]] += 1;

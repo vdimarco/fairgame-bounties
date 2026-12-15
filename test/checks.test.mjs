@@ -12,6 +12,7 @@ test("parseReward reads labels, title and body", () => {
   assert.deepEqual(parseReward({ title: "x", body: "## 💎 $2k bounty" }), { amount: 2000, currency: "USD" });
   assert.deepEqual(parseReward({ title: "x", body: "Reward: 300 USDC" }), { amount: 300, currency: "USDC" });
   assert.equal(parseReward({ title: "no money here", body: "" }), null);
+  assert.equal(parseReward({ title: "$10000000000000000000000000000000000000000 bounty" }), null);
 });
 
 test("checkRepo drops forks, archived, idle and unpaid repos with a reason", () => {
@@ -20,7 +21,11 @@ test("checkRepo drops forks, archived, idle and unpaid repos with a reason", () 
   assert.equal(checkRepo({ ...base, archived: true }, 3, NOW).reason, "archived repo");
   assert.equal(checkRepo({ ...base, fork: true, parent: { full_name: "a/b" } }, 3, NOW).reason, "copy of a/b (fork)");
   assert.equal(checkRepo({ ...base, pushed_at: "2026-01-02T00:00:00Z" }, 3, NOW).reason, "no code pushed since 2026-01-02");
-  assert.equal(checkRepo(base, 0, NOW).reason, "no past paid bounties in the repo");
+  assert.equal(checkRepo(base, 0, NOW).reason, "no past paid or completed bounties in the repo");
+  assert.equal(checkRepo({ ...base, stargazers_count: 500 }, 0, NOW, 2, 3).ok, true); // completed bounty issues with linked PRs count as a payer
+  assert.match(checkRepo({ ...base, stargazers_count: 500 }, 0, NOW, 23, 135).reason, /^bounty board: 135 open/);
+  assert.match(checkRepo({ ...base, stargazers_count: 0 }, 0, NOW, 2, 1).reason, /under 100 stars/);
+  assert.equal(checkRepo({ ...base, stargazers_count: 0 }, 3, NOW, 0, 40).ok, true); // 💰 Rewarded path is unchanged
   assert.equal(checkRepo(base, 4, NOW).ok, true);
 });
 

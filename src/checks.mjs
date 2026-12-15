@@ -13,6 +13,8 @@ function labelNames(issue) {
 
 // Reward as the issue states it. Looks at labels, then the title, then the body.
 // Returns { amount, currency } or null. Never guesses a figure.
+// Amounts above MAX_REWARD are treated as not stated: they are typos, jokes or machine-made.
+export const MAX_REWARD = 100_000;
 export function parseReward(issue) {
   const texts = [...labelNames(issue), issue?.title || "", String(issue?.body || "").slice(0, 4000)];
   for (const text of texts) {
@@ -20,12 +22,12 @@ export function parseReward(issue) {
     if (usd) {
       let amount = Number(usd[1].replace(/,/g, "") + (usd[2] ? "." + usd[2] : ""));
       if (usd[3]) amount *= 1000;
-      if (amount > 0) return { amount, currency: "USD" };
+      if (amount > 0 && amount <= MAX_REWARD) return { amount, currency: "USD" };
     }
     const coded = text.match(/\b(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\s*(USDC|USDT|USD|DAI|EUR|CAD)\b/i);
     if (coded) {
       const amount = Number(coded[1].replace(/,/g, "") + (coded[2] ? "." + coded[2] : ""));
-      if (amount > 0) return { amount, currency: coded[3].toUpperCase() };
+      if (amount > 0 && amount <= MAX_REWARD) return { amount, currency: coded[3].toUpperCase() };
     }
   }
   return null;
@@ -33,7 +35,13 @@ export function parseReward(issue) {
 
 // Repo-level check: is this a real payer?
 // repo is the GitHub repo object (or null if gone); paidCount is the number of 💰 Rewarded issues.
-export function checkRepo(repo, paidCount, now = Date.now()) {
+// doneCount is the number of bounty issues closed as completed with a linked pull request,
+// a second sign of a real payer for repos that do not use the 💰 Rewarded label.
+// That second sign is trusted only for repos with at least DONE_MIN_STARS stars and fewer than
+// BOARD_SIZE open bounties in the sample, so bounty boards and empty copies do not pass on it.
+export const DONE_MIN_STARS = 100;
+export const BOARD_SIZE = 20;
+export function checkRepo(repo, paidCount, now = Date.now(), doneCount = 0, openBounties = 0) {
   if (!repo) return { ok: false, reason: "repo is gone or private" };
   if (repo.archived) return { ok: false, reason: "archived repo" };
   if (repo.fork) return { ok: false, reason: `copy of ${repo.parent?.full_name || "another repo"} (fork)` };
@@ -41,8 +49,12 @@ export function checkRepo(repo, paidCount, now = Date.now()) {
   if (Number.isFinite(pushed) && now - pushed > IDLE_DAYS * DAY) {
     return { ok: false, reason: `no code pushed since ${repo.pushed_at.slice(0, 10)}` };
   }
-  if (!(paidCount > 0)) return { ok: false, reason: "no past paid bounties in the repo" };
-  return { ok: true, paidCount, owner: repo.owner?.login || "", ownerType: repo.owner?.type || "", stars: repo.stargazers_count || 0, language: repo.language || "" };
+  if (!(paidCount > 0) && !(doneCount > 0)) return { ok: false, reason: "no past paid or completed bounties in the repo" };
+  if (!(paidCount > 0)) {
+    if (openBounties >= BOARD_SIZE) return { ok: false, reason: `bounty board: ${openBounties} open bounties in one repo and no 💰 Rewarded issues` };
+    if ((repo.stargazers_count || 0) < DONE_MIN_STARS) return { ok: false, reason: `no 💰 Rewarded issues and under ${DONE_MIN_STARS} stars` };
+  }
+  return { ok: true, paidCount, doneCount, owner: repo.owner?.login || "", ownerType: repo.owner?.type || "", stars: repo.stargazers_count || 0, language: repo.language || "" };
 }
 
 // Issue-level check from the search result alone: is it still open to a newcomer?
