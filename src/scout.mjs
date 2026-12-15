@@ -56,16 +56,6 @@ export async function collect(gh, { queries = DEFAULT_QUERIES, limit = 200 } = {
   }));
 }
 
-function trimRepo(r) {
-  if (!r) return null;
-  return {
-    full_name: r.full_name, fork: r.fork, archived: r.archived, pushed_at: r.pushed_at,
-    parent: r.parent ? { full_name: r.parent.full_name } : null,
-    owner: { login: r.owner?.login, type: r.owner?.type },
-    stargazers_count: r.stargazers_count, language: r.language,
-  };
-}
-
 // Repo facts come from one GraphQL request per ~40 repos: repo metadata, the paid count and the
 // completed-bounty count in one aliased query. GraphQL bills points, not requests, so this
 // replaces roughly one REST search call per repo.

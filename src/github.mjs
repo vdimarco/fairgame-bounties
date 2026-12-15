@@ -80,9 +80,6 @@ export function makeGithub({ token = process.env.GITHUB_TOKEN || process.env.GH_
     searchIssues: (q, page = 1, perPage = 100) =>
       get(`/search/issues?q=${encodeURIComponent(q)}&sort=updated&order=desc&per_page=${perPage}&page=${page}`),
     repo: (fullName) => get(`/repos/${fullName}`),
-    // Several repos in one search call. Includes forks. Missing repos are simply absent.
-    searchRepos: (names) =>
-      get(`/search/repositories?q=${encodeURIComponent(names.map((n) => "repo:" + n).join(" ") + " fork:true")}&per_page=100`),
     comments: (fullName, number) => get(`/repos/${fullName}/issues/${number}/comments?per_page=100`),
     timeline: (fullName, number) => get(`/repos/${fullName}/issues/${number}/timeline?per_page=100`),
     timelinePage: (fullName, number, page = 1) => get(`/repos/${fullName}/issues/${number}/timeline?per_page=100&page=${page}`),
