@@ -1,6 +1,6 @@
 {
   "capUsd": 10,
-  "totalUsd": 3.1623,
+  "totalUsd": 3.2588,
   "runs": [
     {
       "at": "2026-12-15T06:15:13.694Z",
@@ -151,6 +151,12 @@
       "label": "scout auto",
       "calls": 74,
       "costUsd": 0.5329
+    },
+    {
+      "at": "2026-12-15T18:15:49.605Z",
+      "label": "scout auto",
+      "calls": 48,
+      "costUsd": 0.0965
     }
   ]
 }

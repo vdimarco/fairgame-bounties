@@ -1,0 +1,29 @@
+{
+  "repos": [
+    "ApexOpsStudio/ai-gitops-test-target",
+    "BAWES-Universe/workadventure-universe",
+    "Bu1ldTh3Futur3/bounty-hunter-test",
+    "ClankerNation/OpenAgents",
+    "PG-AGI/toingg-jarvis",
+    "SecureBananaLabs/bug-bounty",
+    "UnsafeLabs/Bounty-Hunters",
+    "UnsafeLabs/RFC-5322",
+    "arakoodev/EdgeChains",
+    "caley-io/marketing",
+    "daytona/content",
+    "flydelabs/flyde",
+    "getdozer/dozer",
+    "go-gitea/gitea",
+    "highlight/highlight",
+    "javelin-anticheat/py-workedtask",
+    "kolotikwoan/robot-001",
+    "lablab-ai/community-content",
+    "madin-ll/bounty-pipeline-e2e-verify",
+    "onyx-dot-app/onyx",
+    "speakers-in-tech/conference-data",
+    "tine1117/oss-hunter-livefire",
+    "tryabby/abby",
+    "tscircuit/pcb-viewer"
+  ],
+  "discoveredAt": "2026-12-15T18:15:15.308Z"
+}

@@ -1,27 +1,4 @@
 {
   "dryRun": true,
-  "leads": [
-    {
-      "url": "https://github.com/ergoplatform/ergo/issues/1318",
-      "title": "Unsupported HTTP method: HTTP method too long",
-      "kind": "code_bounty",
-      "reward": "100 SIGUSD posted reward",
-      "currency": "SIGUSD",
-      "payer": "ergoplatform/ergo",
-      "payerScore": 1,
-      "platform": "",
-      "notes": "Real Ergo bounty for a small logging fix, but several commenters and four open PRs are already attempting it. | crowd: 0 attempts, 4 open PRs"
-    },
-    {
-      "url": "https://github.com/Scottcjn/Rustchain/issues/179",
-      "title": "[BOUNTY] Test Windows Miner Bundle win-miner-2026-02 (10 RTC each, Pool: 200 RTC)",
-      "kind": "code_bounty",
-      "reward": "10 RTC posted reward",
-      "currency": "RTC",
-      "payer": "Scottcjn/Rustchain",
-      "payerScore": 1,
-      "platform": "",
-      "notes": "Real Rustchain testing bounty with maintainer payouts in RTC; multiple testers still submit Windows proofs, but it needs a real Windows run and claims are centralized in another issue. | crowd: 1 attempts, 2 open PRs"
-    }
-  ]
+  "leads": []
 }
