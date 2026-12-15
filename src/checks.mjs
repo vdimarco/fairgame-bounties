@@ -163,16 +163,19 @@ export const MIN_EXPECTED_USD = 0.5;
 export function checkWorth(reward, crowd, hours) {
   if (!reward) return { ok: false, reason: "no reward stated in the issue, labels or bounty bot comment" };
   const rate = USD_RATE[reward.currency || ""];
+  // The win chance counts only recent competition; say so, so the reason matches the number used.
+  const r = crowd?.recent || crowd;
+  const rivals = `${r.attempts} trying and ${r.openPrs} open PRs in the last 30 days`;
   if (rate != null) {
     const chance = winChance(crowd);
     const expected = Math.round(reward.amount * rate * chance * 100) / 100;
     if (expected < MIN_EXPECTED_USD) {
-      return { ok: false, reason: `expected payout ${expected} USD (${reward.amount} ${reward.currency} x ${Math.round(chance * 100)}% win chance with ${crowd.attempts} trying and ${crowd.openPrs} open PRs), below ${MIN_EXPECTED_USD} USD` };
+      return { ok: false, reason: `expected payout ${expected} USD (${reward.amount} ${reward.currency} x ${Math.round(chance * 100)}% win chance with ${rivals}), below ${MIN_EXPECTED_USD} USD` };
     }
   }
   const perHour = worthPerHour(reward, crowd, hours);
   if (perHour != null && perHour < MIN_WORTH_PER_HOUR) {
-    return { ok: false, reason: `expected ${perHour} USD/h (${reward.amount} ${reward.currency}, win chance ${Math.round(winChance(crowd) * 100)}%, ${hours} h), below ${MIN_WORTH_PER_HOUR} USD/h` };
+    return { ok: false, reason: `expected ${perHour} USD/h (${reward.amount} ${reward.currency}, win chance ${Math.round(winChance(crowd) * 100)}% with ${rivals}, ${hours} h), below ${MIN_WORTH_PER_HOUR} USD/h` };
   }
   return { ok: true, perHour };
 }
