@@ -67,8 +67,8 @@ test("runScout reports near misses after a second pass and keeps the kept list u
   await writeFile(join(dir, "s.json"), JSON.stringify({ issues }));
   const live = { full_name: "o/live", fork: false, archived: false, pushed_at: "2026-12-01T00:00:00Z", stargazers_count: 500, owner: { login: "o", type: "Organization" } };
   await writeFile(join(dir, "cache.json"), JSON.stringify({
-    "o/new": { repo: { ...live, full_name: "o/new" }, paidCount: 0, doneCount: 0, openBounties: 0, checkedAt: NOW },
-    "o/live": { repo: live, paidCount: 3, doneCount: 0, openBounties: 0, checkedAt: NOW },
+    "o/new": { repo: { ...live, full_name: "o/new" }, paidCount: 0, doneCount: 0, openBounties: 0, lastPaidAt: "2026-12-01T00:00:00Z", checkedAt: NOW },
+    "o/live": { repo: live, paidCount: 3, doneCount: 0, openBounties: 0, lastPaidAt: "2026-12-01T00:00:00Z", checkedAt: NOW },
   }));
   const reads = [];
   const gh = { comments: async (r, n) => { reads.push(n); return []; }, timeline: async () => [], calls: () => 0 };

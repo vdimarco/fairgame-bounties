@@ -41,7 +41,9 @@ export function parseReward(issue) {
 // BOARD_SIZE open bounties in the sample, so bounty boards and empty copies do not pass on it.
 export const DONE_MIN_STARS = 100;
 export const BOARD_SIZE = 20;
-export function checkRepo(repo, paidCount, now = Date.now(), doneCount = 0, openBounties = 0) {
+// Payment evidence older than this is history: a repo that paid once years ago is not a payer now.
+export const PAYER_RECENCY_DAYS = 548;
+export function checkRepo(repo, paidCount, now = Date.now(), doneCount = 0, openBounties = 0, lastPaidAt = null) {
   if (!repo) return { ok: false, reason: "repo is gone or private" };
   if (repo.archived) return { ok: false, reason: "archived repo" };
   if (repo.fork) return { ok: false, reason: `copy of ${repo.parent?.full_name || "another repo"} (fork)` };
@@ -50,6 +52,10 @@ export function checkRepo(repo, paidCount, now = Date.now(), doneCount = 0, open
     return { ok: false, reason: `no code pushed since ${repo.pushed_at.slice(0, 10)}` };
   }
   if (!(paidCount > 0) && !(doneCount > 0)) return { ok: false, reason: "no past paid or completed bounties in the repo" };
+  const last = Date.parse(lastPaidAt || "");
+  if (Number.isFinite(last) && now - last > PAYER_RECENCY_DAYS * DAY) {
+    return { ok: false, reason: `last paid bounty ${String(lastPaidAt).slice(0, 10)}, over ${Math.round(PAYER_RECENCY_DAYS / 30)} months ago` };
+  }
   if (!(paidCount > 0)) {
     if (openBounties >= BOARD_SIZE) return { ok: false, reason: `bounty board: ${openBounties} open bounties in one repo and no 💰 Rewarded issues` };
     if ((repo.stargazers_count || 0) < DONE_MIN_STARS) return { ok: false, reason: `no 💰 Rewarded issues and under ${DONE_MIN_STARS} stars` };

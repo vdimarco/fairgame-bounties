@@ -106,3 +106,13 @@ test("toGuildLead passes the Guild gate shape", () => {
   assert.equal(g.payerScore, 2);
   assert.match(g.reward, /^150 USD/);
 });
+
+test("checkRepo drops a repo whose payment evidence is older than 18 months", () => {
+  const now = Date.parse("2026-12-15T00:00:00Z");
+  const repo = { fork: false, archived: false, pushed_at: "2026-12-10T00:00:00Z", stargazers_count: 500, owner: { login: "o", type: "Organization" } };
+  assert.equal(checkRepo(repo, 3, now, 0, 0, "2026-12-01T00:00:00Z").ok, true, "recent payment passes");
+  const stale = checkRepo(repo, 3, now, 0, 0, "2023-12-20T00:00:00Z");
+  assert.equal(stale.ok, false);
+  assert.match(stale.reason, /last paid bounty 2023-12-20, over 18 months ago/);
+  assert.equal(checkRepo(repo, 3, now, 0, 0, null).ok, true, "no date recorded keeps the old behaviour");
+});
