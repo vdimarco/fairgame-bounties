@@ -200,7 +200,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] || "").href) {
     state,
     discover: !args.includes("--poll-only"),
     poll: !args.includes("--discover-only"),
-    maxRepos: Number((args[args.indexOf("--max-repos") + 1] || "").trim() || 40),
+    maxRepos: args.indexOf("--max-repos") >= 0 ? Number(args[args.indexOf("--max-repos") + 1]) || 40 : 40,
     log: (m) => console.log(m),
   });
   await mkdir("out", { recursive: true });

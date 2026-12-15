@@ -7,7 +7,7 @@ export function makeGithub({ token = process.env.GITHUB_TOKEN || process.env.GH_
   let calls = 0;
 
   async function get(path, { accept = "application/vnd.github+json" } = {}) {
-    for (let attempt = 0; attempt < 4; attempt += 1) {
+    for (let attempt = 0; attempt < 7; attempt += 1) {
       calls += 1;
       const res = await fetchImpl(API + path, {
         headers: {
@@ -37,7 +37,7 @@ export function makeGithub({ token = process.env.GITHUB_TOKEN || process.env.GH_
   // One POST to /graphql. Points-based, so many repos fit in one request.
   // On a rate-limit error or a 403, waits and retries like get().
   async function graphql(query) {
-    for (let attempt = 0; attempt < 4; attempt += 1) {
+    for (let attempt = 0; attempt < 7; attempt += 1) {
       calls += 1;
       const res = await fetchImpl(API + "/graphql", {
         method: "POST",
