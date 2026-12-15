@@ -1,0 +1,82 @@
+===== baseline, before any change: cargo test --offline -p sorocron-example-counter (exit 0, 9.3 s, network none)
+   Compiling libc v0.2.189
+   Compiling once_cell v1.21.4
+   Compiling ahash v0.8.12
+   Compiling getrandom v0.2.17
+   Compiling rand_core v0.6.4
+   Compiling rand_chacha v0.3.1
+   Compiling ff v0.13.1
+   Compiling signature v2.2.0
+   Compiling crypto-bigint v0.5.5
+   Compiling ed25519 v2.2.3
+   Compiling group v0.13.0
+   Compiling ed25519-dalek v2.2.0
+   Compiling rand v0.8.8
+   Compiling ark-std v0.5.0
+   Compiling ark-serialize v0.5.0
+   Compiling elliptic-curve v0.13.8
+   Compiling ark-ff v0.5.0
+   Compiling ecdsa v0.16.9
+   Compiling primeorder v0.13.6
+   Compiling p256 v0.13.2
+   Compiling k256 v0.13.4
+   Compiling ark-poly v0.5.0
+   Compiling ark-ec v0.5.0
+   Compiling ark-bls12-381 v0.5.0
+   Compiling ark-bn254 v0.5.0
+   Compiling soroban-env-host v30.0.1
+   Compiling soroban-ledger-snapshot v30.0.0
+   Compiling soroban-sdk v30.0.0
+   Compiling sorocron-example-counter v0.3.0 (/work/contracts/examples/counter)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.04s
+     Running unittests src/lib.rs (target/debug/build/sorocron-example-counter/e28cdd68d3a2a88e/out/sorocron_example_counter-e28cdd68d3a2a88e)
+
+running 1 test
+test test::increments ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+
+===== after round 1: cargo test --offline -p sorocron-example-counter (exit 0, 11.0 s, network none)
+   Compiling libc v0.2.189
+   Compiling once_cell v1.21.4
+   Compiling ahash v0.8.12
+   Compiling getrandom v0.2.17
+   Compiling rand_core v0.6.4
+   Compiling rand_chacha v0.3.1
+   Compiling ff v0.13.1
+   Compiling crypto-bigint v0.5.5
+   Compiling signature v2.2.0
+   Compiling ed25519 v2.2.3
+   Compiling group v0.13.0
+   Compiling ed25519-dalek v2.2.0
+   Compiling rand v0.8.8
+   Compiling ark-std v0.5.0
+   Compiling ark-serialize v0.5.0
+   Compiling elliptic-curve v0.13.8
+   Compiling ark-ff v0.5.0
+   Compiling ecdsa v0.16.9
+   Compiling primeorder v0.13.6
+   Compiling k256 v0.13.4
+   Compiling p256 v0.13.2
+   Compiling ark-poly v0.5.0
+   Compiling ark-ec v0.5.0
+   Compiling ark-bls12-381 v0.5.0
+   Compiling ark-bn254 v0.5.0
+   Compiling soroban-env-host v30.0.1
+   Compiling soroban-ledger-snapshot v30.0.0
+   Compiling soroban-sdk v30.0.0
+   Compiling sorocron-registry v0.3.0 (/work/contracts/registry)
+   Compiling sorocron-executor v0.3.0 (/work/contracts/executor)
+   Compiling sorocron-testkit v0.3.0 (/work/contracts/testkit)
+   Compiling sorocron-example-counter v0.3.0 (/work/contracts/examples/counter)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.75s
+     Running unittests src/lib.rs (target/debug/build/sorocron-example-counter/8dbec82f8642d4e8/out/sorocron_example_counter-8dbec82f8642d4e8)
+
+running 2 tests
+test test::increments ... ok
+test test::scheduled_increment_runs_through_registry ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+

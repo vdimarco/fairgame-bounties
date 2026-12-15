@@ -1,0 +1,59 @@
+ contracts/examples/counter/Cargo.toml |  1 +
+ contracts/examples/counter/src/lib.rs | 30 +++++++++++++++++++++++++++++-
+ 2 files changed, 30 insertions(+), 1 deletion(-)
+
+diff --git c/contracts/examples/counter/Cargo.toml i/contracts/examples/counter/Cargo.toml
+index 17c59bc..8add9e8 100644
+--- c/contracts/examples/counter/Cargo.toml
++++ i/contracts/examples/counter/Cargo.toml
+@@ -17,3 +17,4 @@ soroban-sdk = { workspace = true }
+ 
+ [dev-dependencies]
+ soroban-sdk = { workspace = true, features = ["testutils"] }
++sorocron-testkit = { path = "../../testkit" }
+diff --git c/contracts/examples/counter/src/lib.rs i/contracts/examples/counter/src/lib.rs
+index 47e9236..0879275 100644
+--- c/contracts/examples/counter/src/lib.rs
++++ i/contracts/examples/counter/src/lib.rs
+@@ -30,7 +30,8 @@ impl Counter {
+ #[cfg(test)]
+ mod test {
+     use super::{Counter, CounterClient};
+-    use soroban_sdk::Env;
++    use soroban_sdk::{vec, Env, IntoVal, Symbol};
++    use sorocron_testkit::{Harness, FEE, START};
+ 
+     #[test]
+     fn increments() {
+@@ -41,4 +42,31 @@ mod test {
+         assert_eq!(client.increment(&3), 5);
+         assert_eq!(client.count(), 5);
+     }
++
++    #[test]
++    fn scheduled_increment_runs_through_registry() {
++        let h = Harness::new();
++        let counter = CounterClient::new(&h.env, &h.env.register(Counter, ()));
++        let args = vec![&h.env, 1u32.into_val(&h.env)];
++        let job = h.schedule(&counter.address, "increment", args, 60);
++
++        let state = h.job(job);
++        assert_eq!(state.runs, 0);
++        assert_eq!(state.balance, FEE * 100);
++        assert_eq!(state.function, Symbol::new(&h.env, "increment"));
++        assert_eq!(state.target, counter.address);
++        assert_eq!(state.next_run, START);
++        assert_eq!(counter.count(), 0);
++
++        h.run(job);
++        assert_eq!(counter.count(), 1);
++
++        h.advance(60);
++        h.run(job);
++        assert_eq!(counter.count(), 2);
++
++        h.advance(60);
++        h.run(job);
++        assert_eq!(counter.count(), 3);
++    }
+ }

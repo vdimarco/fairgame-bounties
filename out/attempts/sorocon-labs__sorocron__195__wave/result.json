@@ -1,0 +1,98 @@
+{
+  "lead": "https://github.com/sorocon-labs/sorocron/issues/195",
+  "from": "watch",
+  "model": "auto",
+  "label": "wave",
+  "startedAt": "2026-12-15T19:24:26.102Z",
+  "limitMinutes": 20,
+  "commit": "9724ac5fa563abc5f688a169709eabebb854da9f",
+  "stack": {
+    "name": "rust",
+    "image": "rust:1-bookworm",
+    "install": "cargo fetch && (cargo build --tests || true)",
+    "test": "cargo test --offline"
+  },
+  "install": {
+    "ok": true,
+    "exit": 0,
+    "timedOut": false,
+    "envNames": [
+      "NO_COLOR",
+      "TERM",
+      "CI",
+      "HOME",
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+      "PIP_DISABLE_PIP_VERSION_CHECK",
+      "PATH",
+      "RUSTUP_HOME",
+      "CARGO_HOME",
+      "RUST_VERSION"
+    ],
+    "ms": 37140
+  },
+  "plan": "Inspect the counter contract, its Cargo manifest, and the testkit API to see how jobs are scheduled and executed through the registry. Then add a focused test in the counter crate that schedules increment(1), verifies pre-execution state, executes twice, and checks repeated execution behavior while preserving the existing direct-call test. Run the counter crate tests first, then the workspace suite if needed.",
+  "testCommand": "cargo test --offline -p sorocron-example-counter",
+  "baseline": {
+    "exit": 0,
+    "timedOut": false,
+    "network": "none",
+    "envNames": [
+      "PIP_DISABLE_PIP_VERSION_CHECK",
+      "NO_COLOR",
+      "TERM",
+      "CI",
+      "HOME",
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+      "PATH",
+      "RUSTUP_HOME",
+      "CARGO_HOME",
+      "RUST_VERSION"
+    ]
+  },
+  "summary": "Added a testkit-backed test in the counter crate that schedules increment(1) through the registry, verifies the job state before execution, and checks the counter after two and three executions. Added sorocron-testkit as a dev-dependency for the counter crate.",
+  "changedFiles": [
+    "contracts/examples/counter/Cargo.toml",
+    "contracts/examples/counter/src/lib.rs"
+  ],
+  "finalTests": {
+    "exit": 0,
+    "timedOut": false,
+    "network": "none"
+  },
+  "status": "tests pass",
+  "totalMs": 107012,
+  "timings": {
+    "brief": 2862,
+    "clone": 1805,
+    "install": 52938,
+    "baselineTests": 9891,
+    "testsRound1": 11325
+  },
+  "modelCalls": [
+    {
+      "what": "brief",
+      "ms": 2619,
+      "servedBy": "deepseek-v4p1-flash-1214-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0007
+    },
+    {
+      "what": "plan",
+      "ms": 1076,
+      "servedBy": "deepseek-v4p1-flash-1214-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0024
+    },
+    {
+      "what": "edit round 1",
+      "ms": 4011,
+      "servedBy": "deepseek-v4p1-flash-1214-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0162
+    }
+  ],
+  "costUsd": 0.0162
+}

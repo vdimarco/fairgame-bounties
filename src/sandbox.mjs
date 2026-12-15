@@ -65,6 +65,17 @@ export function detectStack(dir) {
   return node;
 }
 
+// A repo can hold two stacks: a Rust workspace with an npm wrapper, or a Go service beside a
+// JS tool. detectStack picks one, but the model's test command names the stack the task lives in.
+// When the command is another language the repo also carries, return that stack so the attempt
+// installs and runs in the right image instead of failing with "cargo: not found".
+export function stackForCommand(dir, cmd) {
+  const has = (f) => existsSync(join(dir, f));
+  if (/^cargo test\b/.test(cmd) && has("Cargo.toml")) return { name: "rust", image: "rust:1-bookworm", install: "cargo fetch && (cargo build --tests || true)", test: "cargo test --offline" };
+  if (/^go test\b/.test(cmd) && has("go.mod")) return { name: "go", image: "golang:1-bookworm", install: "go mod download && (go build ./... || true)", test: "go test ./..." };
+  return null;
+}
+
 // A test command the model proposes is used only if it starts with a known test runner and has
 // no shell control characters, so it can only narrow the repo's own tests, not run anything else.
 const RUNNERS = /^(npm|pnpm|yarn|bun|npx vitest|npx jest|npx mocha|node --test|python -m pytest|pytest|go test|cargo test)\b/;
@@ -121,7 +132,11 @@ export async function runTests({ dir, image, command, tag, timeoutMs }) {
   const env = await inspectEnv(name);
   assertNoKeys(env);
   const net = await run("docker", ["inspect", "--format", "{{.HostConfig.NetworkMode}}", name], { timeoutMs: 20_000 });
-  await run("docker", ["cp", `${dir}/.`, `${name}:/work`], { timeoutMs: 300_000 });
+  // docker cp keeps the host uid (1000) on /work, and with --cap-drop ALL the container's root
+  // has no DAC_OVERRIDE, so a test that writes a file in the repo (soroban snapshot tests do)
+  // gets EACCES. A tar stream with owner 0 makes /work root-owned, which root can write.
+  const q = (s) => `'${String(s).replace(/'/g, `'\\''`)}'`;
+  await run("sh", ["-c", `tar --owner=0 --group=0 --transform='s,^\\.,work,' -C ${q(dir)} -cf - . | docker cp - ${q(name)}:/`], { timeoutMs: 300_000 });
   const r = await run("docker", ["start", "-a", name], { timeoutMs: timeoutMs + 15_000 });
   if (r.timedOut) await run("docker", ["kill", name], { timeoutMs: 30_000 });
   await run("docker", ["rm", "-f", name], { timeoutMs: 60_000 });

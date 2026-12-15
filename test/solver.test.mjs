@@ -4,7 +4,7 @@ import { mkdtemp, writeFile, readFile, mkdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pickLeads, applyEdits, safePath, parseJson } from "../src/solver.mjs";
-import { safeTestCommand, detectStack, assertNoKeys } from "../src/sandbox.mjs";
+import { safeTestCommand, detectStack, stackForCommand, assertNoKeys } from "../src/sandbox.mjs";
 import { guard } from "../src/spend.mjs";
 import { CHECKS } from "../src/checks.mjs";
 
@@ -77,6 +77,18 @@ test("detectStack falls through a package.json with no test script to the repo's
   await rm(join(dir, "pyproject.toml"));
   const onlyNode = detectStack(dir);
   assert.deepEqual([onlyNode.name, onlyNode.test], ["node-npm", null], "nothing else fits, so the node stack is still returned");
+});
+
+test("stackForCommand switches to the language the planned test command uses when the repo has it", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "fg-mixed-"));
+  await writeFile(join(dir, "package.json"), JSON.stringify({ scripts: { test: "npm test --workspaces" } }));
+  await writeFile(join(dir, "Cargo.toml"), "");
+  assert.equal(detectStack(dir).name, "node-npm");
+  assert.equal(stackForCommand(dir, "cargo test --offline -p foo").name, "rust");
+  assert.equal(stackForCommand(dir, "npm test"), null, "the chosen stack already runs npm");
+  assert.equal(stackForCommand(dir, "go test ./..."), null, "no go.mod in this repo");
+  await writeFile(join(dir, "go.mod"), "");
+  assert.equal(stackForCommand(dir, "go test ./pkg/...").name, "go");
 });
 
 test("assertNoKeys refuses a container environment with key-like names", () => {

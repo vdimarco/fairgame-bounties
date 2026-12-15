@@ -18,7 +18,7 @@ import { makeGithub } from "./github.mjs";
 import { makeRanker } from "./rank.mjs";
 import { BRIEF_SYSTEM, briefPrompt, parseBrief, briefFromIssue, renderBrief, extractRules, slug } from "./briefs.mjs";
 import { parseReward, CHECKS } from "./checks.mjs";
-import { run, dockerReady, detectStack, safeTestCommand, installDeps, runTests, removeImage } from "./sandbox.mjs";
+import { run, dockerReady, detectStack, stackForCommand, safeTestCommand, installDeps, runTests, removeImage } from "./sandbox.mjs";
 import { readSpend, addSpend, guard } from "./spend.mjs";
 
 export const LIMIT_MS = 20 * 60_000;
@@ -213,7 +213,7 @@ export async function attempt({ lead, gh, ranker, outRoot = "out/attempts", labe
     const files = (await run("git", ["-C", dir, "ls-files"])).out.split("\n").filter(Boolean);
     timings.clone = Date.now() - s;
 
-    const stack = detectStack(dir);
+    let stack = detectStack(dir);
     result.stack = stack;
     if (!stack?.test) return await finish("no test runner found", {});
 
@@ -235,6 +235,21 @@ export async function attempt({ lead, gh, ranker, outRoot = "out/attempts", labe
     const testCommand = safeTestCommand(plan.value.test_command, stack.test);
     result.plan = String(plan.value.plan || "").slice(0, 1000);
     result.testCommand = testCommand;
+
+    // A mixed repo (Rust workspace with an npm wrapper, Go service beside a JS tool): the plan
+    // named the language the task lives in, so install and run in that stack's image.
+    const alt = stackForCommand(dir, testCommand);
+    if (alt && alt.name !== stack.name) {
+      log(`    test command uses ${alt.name}; installing that stack instead of ${stack.name}`);
+      const altInstall = await installDeps({ dir, stack: alt, tag: `${tag}-alt`, timeoutMs: Math.min(left(), 10 * 60_000) });
+      timings.install += altInstall.ms;
+      result.install = { ok: altInstall.ok, exit: altInstall.installExit, timedOut: altInstall.timedOut, envNames: altInstall.envNames, ms: altInstall.ms };
+      await writeFile(join(outDir, "install-output.txt"), tail(altInstall.out, 200_000));
+      if (!altInstall.ok) return await finish("install failed", {});
+      stack = alt;
+      install.image = altInstall.image;
+      result.stack = alt;
+    }
 
     const test = async (name) => {
       const r = await runTests({ dir, image: install.image, command: testCommand, tag, timeoutMs: Math.max(30_000, left() - 15_000) });
