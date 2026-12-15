@@ -34,8 +34,48 @@ export function makeGithub({ token = process.env.GITHUB_TOKEN || process.env.GH_
     throw new Error(`GitHub kept refusing ${path.split("?")[0]}`);
   }
 
+  // One POST to /graphql. Points-based, so many repos fit in one request.
+  // On a rate-limit error or a 403, waits and retries like get().
+  async function graphql(query) {
+    for (let attempt = 0; attempt < 4; attempt += 1) {
+      calls += 1;
+      const res = await fetchImpl(API + "/graphql", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "user-agent": "fairgame-bounties",
+          ...(token ? { authorization: "Bearer " + token } : {}),
+        },
+        body: JSON.stringify({ query }),
+      });
+      if (res.status === 429 || (res.status === 403 && (res.headers.get("x-ratelimit-remaining") === "0" || res.headers.get("retry-after")))) {
+        const reset = Number(res.headers.get("x-ratelimit-reset")) * 1000;
+        const retryAfter = Number(res.headers.get("retry-after")) * 1000;
+        const wait = Math.min(65_000, Math.max(1_000, retryAfter || (reset ? reset - Date.now() + 1_000 : 10_000)));
+        log(`GitHub graphql rate limit, waiting ${Math.round(wait / 1000)}s`);
+        await new Promise((r) => setTimeout(r, wait));
+        continue;
+      }
+      if (!res.ok) {
+        const text = await res.text().catch(() => "");
+        throw new Error(`GitHub graphql ${res.status}${text ? ": " + text.slice(0, 200) : ""}`);
+      }
+      const body = await res.json();
+      const limited = (body.errors || []).some((e) => e?.type === "RATE_LIMITED" || /rate limit/i.test(e?.message || ""));
+      if (limited && attempt < 3) {
+        log("GitHub graphql points exhausted, waiting 60s");
+        await new Promise((r) => setTimeout(r, 60_000));
+        continue;
+      }
+      // Field errors (a missing repo, a denied field) leave that alias null; the rest of the data stands.
+      return body.data || {};
+    }
+    throw new Error("GitHub graphql kept refusing");
+  }
+
   return {
     get,
+    graphql,
     calls: () => calls,
     searchIssues: (q, page = 1, perPage = 100) =>
       get(`/search/issues?q=${encodeURIComponent(q)}&sort=updated&order=desc&per_page=${perPage}&page=${page}`),

@@ -10,10 +10,12 @@ import { writeBriefs } from "./briefs.mjs";
 import { nearMisses, secondPassCandidates } from "./nearmiss.mjs";
 
 // Algora's 💎 Bounty label first, then the plain "bounty" label to fill the sample.
+// Assigned and already-paid issues are dropped by the query itself: checkIssue would drop them
+// anyway, and every dropped issue saves the repo lookups behind it.
 // One repo of machine-made tasks is left out to save calls.
 export const DEFAULT_QUERIES = [
-  `label:"${BOUNTY_LABEL}" state:open is:issue -repo:limitlessprojects/Go-Hybrid`,
-  `label:bounty state:open is:issue -repo:limitlessprojects/Go-Hybrid`,
+  `label:"${BOUNTY_LABEL}" state:open is:issue no:assignee -label:"${PAID_LABEL}" -repo:limitlessprojects/Go-Hybrid`,
+  `label:bounty state:open is:issue no:assignee -label:"${PAID_LABEL}" -repo:limitlessprojects/Go-Hybrid`,
 ];
 const CACHE_TTL = 24 * 3_600_000;
 
@@ -64,46 +66,79 @@ function trimRepo(r) {
   };
 }
 
-// Repo facts come from repository search, several repos per call, so a run needs few calls.
-// Paid count is one issue search per live repo. Results are cached for a day.
+// Repo facts come from one GraphQL request per ~40 repos: repo metadata, the paid count and the
+// completed-bounty count in one aliased query. GraphQL bills points, not requests, so this
+// replaces roughly one REST search call per repo.
+// The completed-bounty count is an approximation of the REST search's
+// `is:closed reason:completed linked:pr` count: GraphQL connections cannot filter by linked PR,
+// so it counts the newest 50 closed bounty issues per label that a pull request reference closed.
+// Two label connections stand in for the search's OR, and the larger count wins so an issue with
+// both labels is not counted twice.
+export const REPO_BATCH = 40;
+
+function repoFromGql(r) {
+  if (!r) return null;
+  return {
+    full_name: r.nameWithOwner,
+    fork: r.fork,
+    archived: r.isArchived,
+    pushed_at: r.pushedAt,
+    parent: r.parent ? { full_name: r.parent.nameWithOwner } : null,
+    owner: { login: r.owner?.login, type: r.owner?.__typename },
+    stargazers_count: r.stargazerCount,
+    language: r.language?.name || null,
+  };
+}
+
+const q = (s) => JSON.stringify(String(s));
+
+// One aliased query per batch of repos. Missing repos come back null and are cached as gone.
+function repoQueryBatch(names) {
+  const parts = names.map((name, i) => {
+    const [owner, repo] = name.split("/");
+    return `r${i}: repository(owner: ${q(owner)}, name: ${q(repo)}) {
+      nameWithOwner isFork isArchived pushedAt stargazerCount
+      owner { login __typename } parent { nameWithOwner } primaryLanguage { name }
+      paid: issues(labels: [${q(PAID_LABEL)}], states: [OPEN, CLOSED]) { totalCount }
+      closedA: issues(labels: ["bounty"], states: [CLOSED], first: 50, orderBy: { field: CREATED_AT, direction: DESC }) {
+        totalCount nodes { closedByPullRequestsReferences(first: 1) { totalCount } }
+      }
+      closedB: issues(labels: [${q(BOUNTY_LABEL)}], states: [CLOSED], first: 50, orderBy: { field: CREATED_AT, direction: DESC }) {
+        totalCount nodes { closedByPullRequestsReferences(first: 1) { totalCount } }
+      }
+    }`;
+  });
+  return `query { ${parts.join(" ")} }`;
+}
+
+function linkedPrCount(conn) {
+  return (conn?.nodes || []).filter((n) => (n?.closedByPullRequestsReferences?.totalCount || 0) > 0).length;
+}
+
+function factsFromGql(r, now) {
+  const repo = repoFromGql(r);
+  if (!r) return { repo, paidCount: 0, doneCount: 0 };
+  const idle = now - Date.parse(r.pushedAt || 0) > IDLE_DAYS * 86_400_000;
+  const paidCount = r.paid?.totalCount || 0;
+  let doneCount = 0;
+  if (!r.fork && !r.isArchived && !idle && paidCount === 0) {
+    doneCount = Math.max(linkedPrCount(r.closedA), linkedPrCount(r.closedB));
+  }
+  return { repo, paidCount, doneCount };
+}
+
 export async function repoFacts(gh, names, cachePath, now = Date.now(), log = () => {}) {
   const cache = await readJson(cachePath, {});
-  const todo = names.filter((n) => !(cache[n] && now - cache[n].checkedAt < CACHE_TTL));
-  const found = new Map();
-  for (let i = 0; i < todo.length; ) {
-    const batch = [];
-    while (i < todo.length && (batch.join(" ").length + todo[i].length < 200)) batch.push(todo[i++]);
-    if (!batch.length) batch.push(todo[i++]);
-    const res = await gh.searchRepos(batch);
-    for (const r of res?.items || []) found.set(r.full_name.toLowerCase(), trimRepo(r));
-  }
-  let checked = 0;
-  for (const name of todo) {
-    const repo = found.get(name.toLowerCase()) || null;
-    const idle = repo && now - Date.parse(repo.pushed_at || 0) > IDLE_DAYS * 86_400_000;
-    let paidCount = 0;
-    if (repo && !repo.fork && !repo.archived && !idle) {
-      const res = await gh.searchIssues(`repo:${name} label:"${PAID_LABEL}" is:issue`, 1, 1);
-      paidCount = res?.total_count || 0;
-    }
-    cache[name] = { repo, paidCount, checkedAt: now };
-    checked += 1;
-    if (checked % 25 === 0) { await writeJson(cachePath, cache); log(`  ${checked} repos checked so far`); }
-  }
-  // Second payer signal, for live repos with no 💰 Rewarded issues: past bounty issues closed as
-  // completed with a linked pull request. Fills in older cache entries that lack it.
-  let doneChecked = 0;
-  for (const name of names) {
-    const f = cache[name];
-    if (!f || f.doneCount != null) continue;
-    const idle = f.repo && now - Date.parse(f.repo.pushed_at || 0) > IDLE_DAYS * 86_400_000;
-    f.doneCount = 0;
-    if (f.repo && !f.repo.fork && !f.repo.archived && !idle && !(f.paidCount > 0)) {
-      const res = await gh.searchIssues(`repo:${name} is:issue is:closed reason:completed linked:pr label:bounty,"${BOUNTY_LABEL}"`, 1, 1);
-      f.doneCount = res?.total_count || 0;
-      doneChecked += 1;
-      if (doneChecked % 25 === 0) { await writeJson(cachePath, cache); log(`  ${doneChecked} repos checked for completed bounties`); }
-    }
+  // A cache entry missing doneCount is from an older run; it is re-checked once.
+  const todo = names.filter((n) => !(cache[n] && now - cache[n].checkedAt < CACHE_TTL && cache[n].doneCount != null));
+  for (let i = 0; i < todo.length; i += REPO_BATCH) {
+    const batch = todo.slice(i, i + REPO_BATCH);
+    const data = await gh.graphql(repoQueryBatch(batch));
+    batch.forEach((name, idx) => {
+      cache[name] = { ...factsFromGql(data?.[`r${idx}`] || null, now), checkedAt: now };
+    });
+    await writeJson(cachePath, cache);
+    log(`  ${Math.min(i + REPO_BATCH, todo.length)} of ${todo.length} repos checked`);
   }
   await writeJson(cachePath, cache);
   return { cache, fetched: todo.length };
