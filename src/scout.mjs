@@ -158,6 +158,10 @@ function repoFromGql(r) {
 const q = (s) => JSON.stringify(String(s));
 
 // One aliased query per batch of repos. Missing repos come back null and are cached as gone.
+// The completed-bounty signal counts only closed bounty issues whose closing pull request was
+// merged: a linked PR that was never merged is not evidence of a payer. The open-bounty count
+// comes from the repo itself, not from the sample, so a bounty board cannot hide extra issues
+// outside the sample.
 function repoQueryBatch(names) {
   const parts = names.map((name, i) => {
     const [owner, repo] = name.split("/");
@@ -165,37 +169,40 @@ function repoQueryBatch(names) {
       nameWithOwner isFork isArchived pushedAt stargazerCount
       owner { login __typename } parent { nameWithOwner } primaryLanguage { name }
       paid: issues(labels: [${q(PAID_LABEL)}], states: [OPEN, CLOSED]) { totalCount }
+      openA: issues(labels: ["bounty"], states: [OPEN]) { totalCount }
+      openB: issues(labels: [${q(BOUNTY_LABEL)}], states: [OPEN]) { totalCount }
       closedA: issues(labels: ["bounty"], states: [CLOSED], first: 50, orderBy: { field: CREATED_AT, direction: DESC }) {
-        totalCount nodes { closedByPullRequestsReferences(first: 1) { totalCount } }
+        totalCount nodes { closedByPullRequestsReferences(first: 3) { nodes { merged } } }
       }
       closedB: issues(labels: [${q(BOUNTY_LABEL)}], states: [CLOSED], first: 50, orderBy: { field: CREATED_AT, direction: DESC }) {
-        totalCount nodes { closedByPullRequestsReferences(first: 1) { totalCount } }
+        totalCount nodes { closedByPullRequestsReferences(first: 3) { nodes { merged } } }
       }
     }`;
   });
   return `query { ${parts.join(" ")} }`;
 }
 
-function linkedPrCount(conn) {
-  return (conn?.nodes || []).filter((n) => (n?.closedByPullRequestsReferences?.totalCount || 0) > 0).length;
+function mergedCloseCount(conn) {
+  return (conn?.nodes || []).filter((n) => (n?.closedByPullRequestsReferences?.nodes || []).some((p) => p?.merged === true)).length;
 }
 
 function factsFromGql(r, now) {
   const repo = repoFromGql(r);
-  if (!r) return { repo, paidCount: 0, doneCount: 0 };
+  if (!r) return { repo, paidCount: 0, doneCount: 0, openBounties: 0 };
   const idle = now - Date.parse(r.pushedAt || 0) > IDLE_DAYS * 86_400_000;
   const paidCount = r.paid?.totalCount || 0;
+  const openBounties = Math.max(r.openA?.totalCount || 0, r.openB?.totalCount || 0);
   let doneCount = 0;
   if (!r.fork && !r.isArchived && !idle && paidCount === 0) {
-    doneCount = Math.max(linkedPrCount(r.closedA), linkedPrCount(r.closedB));
+    doneCount = Math.max(mergedCloseCount(r.closedA), mergedCloseCount(r.closedB));
   }
-  return { repo, paidCount, doneCount };
+  return { repo, paidCount, doneCount, openBounties };
 }
 
 export async function repoFacts(gh, names, cachePath, now = Date.now(), log = () => {}) {
   const cache = await readJson(cachePath, {});
-  // A cache entry missing doneCount is from an older run; it is re-checked once.
-  const todo = names.filter((n) => !(cache[n] && now - cache[n].checkedAt < CACHE_TTL && cache[n].doneCount != null));
+  // A cache entry missing doneCount or openBounties is from an older run; it is re-checked once.
+  const todo = names.filter((n) => !(cache[n] && now - cache[n].checkedAt < CACHE_TTL && cache[n].doneCount != null && cache[n].openBounties != null));
   for (let i = 0; i < todo.length; i += REPO_BATCH) {
     const batch = todo.slice(i, i + REPO_BATCH);
     const data = await gh.graphql(repoQueryBatch(batch));
@@ -340,7 +347,8 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, fullDisc
   for (const i of issues) openBounties[i.repo] = (openBounties[i.repo] || 0) + 1;
   const leads = issues.map((i) => {
     const facts = cache[i.repo] || { repo: null, paidCount: 0, doneCount: 0 };
-    const repoCheck = checkRepo(facts.repo, facts.paidCount, now, facts.doneCount || 0, openBounties[i.repo] || 0);
+    const repoOpen = Math.max(openBounties[i.repo] || 0, facts.openBounties || 0);
+    const repoCheck = checkRepo(facts.repo, facts.paidCount, now, facts.doneCount || 0, repoOpen);
     const issueCheck = checkIssue(i);
     const drop = !repoCheck.ok ? repoCheck.reason : !issueCheck.ok ? issueCheck.reason : null;
     const dropCheck = !repoCheck.ok ? "payer" : !issueCheck.ok ? "open" : null;
@@ -352,7 +360,7 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, fullDisc
       issueFail: issueCheck.ok ? null : issueCheck.reason,
       paidCount: facts.paidCount,
       doneCount: facts.doneCount || 0,
-      repoFacts: facts.repo ? `${facts.repo.owner?.type || "?"} repo, ${facts.repo.stargazers_count || 0} stars, ${facts.repo.language || "unknown language"}, last push ${String(facts.repo.pushed_at || "").slice(0, 10)}, ${facts.paidCount} paid bounties (💰 Rewarded), ${facts.doneCount || 0} bounty issues closed as completed with a linked PR` : "repo not found",
+      repoFacts: facts.repo ? `${facts.repo.owner?.type || "?"} repo, ${facts.repo.stargazers_count || 0} stars, ${facts.repo.language || "unknown language"}, last push ${String(facts.repo.pushed_at || "").slice(0, 10)}, ${facts.paidCount} paid bounties (💰 Rewarded), ${facts.doneCount || 0} bounty issues closed by a merged PR, ${repoOpen} open bounty issues` : "repo not found",
       reward: parseReward(i),
       crowd: { attempts: 0, claims: 0, openPrs: 0, mergedPrs: 0 },
       dropped: drop,

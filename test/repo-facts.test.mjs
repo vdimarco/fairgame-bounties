@@ -22,7 +22,15 @@ function fakeGh() {
           pushedAt: "2026-12-10T00:00:00Z", stargazerCount: 500,
           owner: { login: owner, __typename: "Organization" }, parent: null, language: { name: "JavaScript" },
           paid: { totalCount: name === "r0" ? 2 : 0 },
-          closedA: { totalCount: 1, nodes: [{ closedByPullRequestsReferences: { totalCount: name === "r1" ? 1 : 0 } }] },
+          openA: { totalCount: name === "r2" ? 25 : 0 },
+          openB: { totalCount: 0 },
+          closedA: {
+            totalCount: 2,
+            nodes: [
+              { closedByPullRequestsReferences: { nodes: [{ merged: name === "r1" }] } },
+              { closedByPullRequestsReferences: { nodes: [{ merged: false }] } },
+            ],
+          },
           closedB: { totalCount: 0, nodes: [] },
         };
       }
@@ -41,8 +49,9 @@ test("repoFacts batches repos into one graphql request per REPO_BATCH", async ()
   assert.equal(Object.keys(cache).length, names.length);
   assert.equal(cache["o/r0"].paidCount, 2);
   assert.equal(cache["o/r0"].doneCount, 0, "a repo with paid bounties skips the completed count");
-  assert.equal(cache["o/r1"].doneCount, 1, "a closed bounty issue with a linked PR counts");
-  assert.equal(cache["o/r2"].doneCount, 0);
+  assert.equal(cache["o/r1"].doneCount, 1, "only a closed bounty issue whose closing PR was merged counts");
+  assert.equal(cache["o/r2"].doneCount, 0, "an unmerged closing PR does not count");
+  assert.equal(cache["o/r2"].openBounties, 25, "the repo own open bounty count is stored");
   assert.equal(cache["o/r2"].repo.full_name, "o/r2");
   assert.equal(cache["o/r2"].repo.archived, false);
   assert.equal(cache["o/r2"].repo.owner.type, "Organization");

@@ -46,8 +46,8 @@ test("every dropped lead names one of the four checks and has a one-line reason"
   await writeFile(join(dir, "s.json"), JSON.stringify({ issues }));
   const live = { full_name: "o/live", fork: false, archived: false, pushed_at: "2026-12-01T00:00:00Z", owner: { login: "o", type: "Organization" } };
   await writeFile(join(dir, "cache.json"), JSON.stringify({
-    "o/dead": { repo: { ...live, full_name: "o/dead", archived: true }, paidCount: 3, doneCount: 0, checkedAt: NOW },
-    "o/live": { repo: live, paidCount: 3, doneCount: 0, checkedAt: NOW },
+    "o/dead": { repo: { ...live, full_name: "o/dead", archived: true }, paidCount: 3, doneCount: 0, openBounties: 0, checkedAt: NOW },
+    "o/live": { repo: live, paidCount: 3, doneCount: 0, openBounties: 0, checkedAt: NOW },
   }));
   const gh = { comments: async () => [], timeline: async () => [], calls: () => 0 };
   const verdicts = { u3: { ...good, agent_can_do: "no", reason: "Needs\nhardware access." }, u4: good, u5: { ...good, reward: 0, currency: "" }, u6: { ...good, reward: 5 } };
