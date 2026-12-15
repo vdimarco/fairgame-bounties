@@ -4,10 +4,13 @@
   "private": true,
   "type": "module",
   "description": "Fair Game: a trust filter for agent work. Reads GitHub bounty issues, drops fake, stale and crowded ones with a reason, and ranks the rest.",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "scout": "node src/cli.mjs",
-    "sample": "node src/cli.mjs --limit 1000 --save-sample data/sample.json --no-model"
+    "sample": "node src/cli.mjs --limit 1000 --save-sample data/sample.json --no-model",
+    "dashboard": "node src/dashboard.mjs out/latest.json out/index.html"
   }
 }

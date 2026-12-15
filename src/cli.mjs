@@ -6,6 +6,7 @@
 import { makeGithub } from "./github.mjs";
 import { makeRanker } from "./rank.mjs";
 import { runScout } from "./scout.mjs";
+import { writeDashboard } from "./dashboard.mjs";
 
 const args = process.argv.slice(2);
 const opt = (name, fallback) => {
@@ -52,4 +53,5 @@ for (const l of run.kept.slice(0, 15)) {
   if (l.verdict?.reason) console.log(`                 ${l.verdict.reason}`);
 }
 console.log("");
-console.log("Wrote out/latest.json and out/guild-leads.json (Guild payload, dryRun true, not sent).");
+await writeDashboard("out/latest.json", "out/index.html");
+console.log("Wrote out/latest.json, out/index.html (dashboard), out/briefs/ and out/guild-leads.json (Guild payload, dryRun true, not sent).");
