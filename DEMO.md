@@ -50,6 +50,6 @@ Say: "It only reads public data. It never posts, comments or claims, and it trea
 
 ## If something goes wrong on camera
 
-- **The run stops on "GitHub rate limit":** the cache was cold. Stop, do step 2 of "Before recording", then record again.
+- **The run pauses on "GitHub rate limit ... waiting":** the cache was cold. Stop, do step 2 of "Before recording", then record again.
 - **The model line shows failed answers:** the run still finishes, and those leads stay in the list without a model reason. Record again, or show the saved Dec 15 run: `cp out/model-run-sample-2026-12-15.json out/latest.json && npm run dashboard`.
 - **To record with no model cost:** add `--no-model`. The model step and "agent can do it" drops will not appear, so the kept list will be longer and less accurate. Say so in the voiceover.
