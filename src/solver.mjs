@@ -284,7 +284,12 @@ if (import.meta.url === pathToFileURL(process.argv[1] || "").href) {
   const latest = JSON.parse(await readFile("out/latest.json", "utf8"));
   const leadUrl = opt("--lead", null);
   const pool = pickLeads(latest, 50);
-  const leads = leadUrl ? pool.filter((l) => l.url === leadUrl) : pool.slice(0, Number(opt("--top", 3)));
+  // A lead that already has a passing attempt is not retried unless --redo is passed.
+  let prior = [];
+  try { prior = JSON.parse(await readFile("out/attempts/index.json", "utf8")); } catch {}
+  const solved = new Set(prior.filter((x) => x.status === "tests pass").map((x) => x.lead));
+  const wanted = leadUrl ? pool.filter((l) => l.url === leadUrl) : pool.slice(0, Number(opt("--top", 3)));
+  const leads = opt("--redo", null) ? wanted : wanted.filter((l) => !solved.has(l.url));
   if (!leads.length) { console.log("No lead to attempt."); process.exit(1); }
   console.log(`Docker ${docker}. Model ${model}. ${leads.length} attempt(s), 20 minutes each at most.`);
   const results = [];
