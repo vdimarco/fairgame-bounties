@@ -1,0 +1,114 @@
+{
+  "lead": "https://github.com/sorocon-labs/sorocron/issues/231",
+  "from": "watch",
+  "model": "auto",
+  "label": "wave",
+  "startedAt": "2026-12-15T19:44:04.211Z",
+  "limitMinutes": 20,
+  "commit": "9724ac5fa563abc5f688a169709eabebb854da9f",
+  "stack": {
+    "name": "node-npm",
+    "image": "node:22-bookworm",
+    "install": "npm ci || npm install",
+    "test": "npm test"
+  },
+  "install": {
+    "ok": true,
+    "exit": 0,
+    "timedOut": false,
+    "envNames": [
+      "TERM",
+      "CI",
+      "HOME",
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+      "PIP_DISABLE_PIP_VERSION_CHECK",
+      "NO_COLOR",
+      "PATH",
+      "NODE_VERSION",
+      "YARN_VERSION"
+    ],
+    "ms": 9995
+  },
+  "plan": "Read Overview.tsx, Registry.tsx, existing page tests (Handover.test.tsx, NewJob.test.tsx), fixtures.ts, and the registry state provider to understand the fixture config shape and pending upgrade representation. Then add Overview.test.tsx and Registry.test.tsx under app/src/pages mirroring existing test setup, covering summary values, admin settings, pending upgrade, no-upgrade, and partial config cases.",
+  "testCommand": "npm test",
+  "baseline": {
+    "exit": 0,
+    "timedOut": false,
+    "network": "none",
+    "envNames": [
+      "CI",
+      "HOME",
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+      "PIP_DISABLE_PIP_VERSION_CHECK",
+      "NO_COLOR",
+      "TERM",
+      "PATH",
+      "NODE_VERSION",
+      "YARN_VERSION"
+    ]
+  },
+  "summary": "Fixed the two test bugs: Overview asserted the job function as \"job1()\" when the page renders \"job1\", and Registry's `fact` helper matched duplicate labels (\"Executor\" also appears in the Contracts table), so it is now scoped to the Configuration card.",
+  "changedFiles": [
+    "app/src/pages/Overview.test.tsx",
+    "app/src/pages/Registry.test.tsx",
+    "app/src/test/fixtures.ts"
+  ],
+  "finalTests": {
+    "exit": 0,
+    "timedOut": false,
+    "network": "none"
+  },
+  "status": "tests pass",
+  "totalMs": 48381,
+  "timings": {
+    "brief": 2190,
+    "clone": 679,
+    "install": 9995,
+    "baselineTests": 6155,
+    "testsRound2": 4567,
+    "testsRound3": 4643
+  },
+  "modelCalls": [
+    {
+      "what": "brief",
+      "ms": 2066,
+      "servedBy": "deepseek-v4p1-flash-1214-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0006
+    },
+    {
+      "what": "plan",
+      "ms": 2619,
+      "servedBy": "glm-5p3",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0055
+    },
+    {
+      "what": "edit round 1",
+      "ms": 1187,
+      "servedBy": "deepseek-v4p1-flash-1214-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.011
+    },
+    {
+      "what": "edit round 2",
+      "ms": 11013,
+      "servedBy": "deepseek-v4p1-flash-1214-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0311
+    },
+    {
+      "what": "edit round 3",
+      "ms": 3306,
+      "servedBy": "deepseek-v4p1-flash-1214-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0389
+    }
+  ],
+  "costUsd": 0.0389
+}

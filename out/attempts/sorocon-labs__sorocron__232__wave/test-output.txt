@@ -1,0 +1,356 @@
+===== baseline, before any change: npm test --workspace app -- --run src/pages/JobDetail.test.tsx (exit 1, 0.4 s, network none)
+
+> sorocron-app@0.3.0 test
+> vitest run --run src/pages/JobDetail.test.tsx
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./vite.config" without a file extension (vitest.config.ts:2:24). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 /work/app
+
+No test files found, exiting with code 1
+
+filter: src/pages/JobDetail.test.tsx
+include: **/*.{test,spec}.?(c|m)[jt]s?(x)
+exclude:  **/node_modules/**, **/.git/**
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /work/app
+npm error workspace sorocron-app@0.3.0
+npm error location /work/app
+npm error command failed
+npm error command sh -c vitest run --run src/pages/JobDetail.test.tsx
+
+
+===== baseline, before any change (repo default): npm test (exit 0, 4.2 s, network none)
+
+> test
+> npm test --workspaces --if-present
+
+
+> @sorocron/sdk@0.3.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /work/packages/sdk
+
+ ✓ src/schedule.test.ts (23 tests) 8ms
+ ✓ src/auth.test.ts (3 tests) 12ms
+ ✓ src/registryEvents.test.ts (4 tests) 23ms
+ ✓ src/sdk.test.ts (17 tests) 9ms
+ ✓ src/fees.test.ts (3 tests) 36ms
+ ✓ src/args.test.ts (32 tests) 9ms
+
+ Test Files  6 passed (6)
+      Tests  82 passed (82)
+   Start at  19:46:59
+   Duration  314ms (import 72%, transform 19%, tests 8%, worker 1%)
+
+
+> @sorocron/react@0.3.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /work/packages/react
+
+ ✓ src/hooks.test.tsx (8 tests) 581ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  19:46:59
+   Duration  1.19s (tests 52%, environment 25%, import 16%, transform 7%)
+
+
+> sorocron-keeper-bot@0.3.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /work/keeper-bot
+
+ ✓ src/endpoints.test.ts (10 tests) 4ms
+ ✓ src/fees.test.ts (6 tests) 5ms
+ ✓ src/retry.test.ts (5 tests) 4ms
+ ✓ src/upgrades.test.ts (2 tests) 3ms
+ ✓ src/contractErrors.test.ts (5 tests) 3ms
+ ✓ src/logger.test.ts (2 tests) 4ms
+ ✓ src/alerts.test.ts (4 tests) 14ms
+ ✓ src/topup.test.ts (6 tests) 5ms
+ ✓ src/channels.test.ts (5 tests) 27ms
+ ✓ src/metrics.test.ts (8 tests) 28ms
+ ✓ src/cli.test.ts (7 tests) 10ms
+ ✓ src/jobIndex.test.ts (6 tests) 13ms
+ ✓ src/balance.test.ts (5 tests) 6ms
+ ✓ src/tick.test.ts (21 tests) 20ms
+ ✓ src/ownerAlerts.test.ts (6 tests) 5ms
+ ✓ src/watch.test.ts (5 tests) 10ms
+ ✓ src/views.test.ts (5 tests) 3ms
+
+ Test Files  17 passed (17)
+      Tests  108 passed (108)
+   Start at  19:47:01
+   Duration  447ms (import 57%, transform 35%, tests 6%, worker 2%)
+
+
+> sorocron-app@0.3.0 test
+> vitest run
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./vite.config" without a file extension (vitest.config.ts:2:24). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 /work/app
+
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+ ✓ src/pages/JobStatus.test.tsx (10 tests) 285ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+ ✓ src/pages/Handover.test.tsx (7 tests) 402ms
+ ✓ src/pages/NewJob.test.tsx (6 tests) 467ms
+ ✓ src/components/a11y.test.tsx (6 tests) 494ms
+
+ Test Files  4 passed (4)
+      Tests  29 passed (29)
+   Start at  19:47:01
+   Duration  1.23s (tests 38%, environment 28%, import 23%, transform 11%)
+
+
+
+===== after round 1: npm test (exit 1, 4.2 s, network none)
+
+> test
+> npm test --workspaces --if-present
+
+
+> @sorocron/sdk@0.3.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /work/packages/sdk
+
+ ✓ src/schedule.test.ts (23 tests) 5ms
+ ✓ src/args.test.ts (32 tests) 8ms
+ ✓ src/auth.test.ts (3 tests) 4ms
+ ✓ src/registryEvents.test.ts (4 tests) 8ms
+ ✓ src/fees.test.ts (3 tests) 30ms
+ ✓ src/sdk.test.ts (17 tests) 8ms
+
+ Test Files  6 passed (6)
+      Tests  82 passed (82)
+   Start at  19:47:10
+   Duration  314ms (import 75%, transform 18%, tests 6%, worker 1%)
+
+
+> @sorocron/react@0.3.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /work/packages/react
+
+ ✓ src/hooks.test.tsx (8 tests) 567ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  19:47:10
+   Duration  1.19s (tests 51%, environment 25%, import 16%, transform 8%)
+
+
+> sorocron-keeper-bot@0.3.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /work/keeper-bot
+
+ ✓ src/fees.test.ts (6 tests) 3ms
+ ✓ src/endpoints.test.ts (10 tests) 4ms
+ ✓ src/logger.test.ts (2 tests) 4ms
+ ✓ src/retry.test.ts (5 tests) 7ms
+ ✓ src/alerts.test.ts (4 tests) 15ms
+ ✓ src/contractErrors.test.ts (5 tests) 4ms
+ ✓ src/upgrades.test.ts (2 tests) 5ms
+ ✓ src/topup.test.ts (6 tests) 5ms
+ ✓ src/channels.test.ts (5 tests) 23ms
+ ✓ src/metrics.test.ts (8 tests) 23ms
+ ✓ src/views.test.ts (5 tests) 5ms
+ ✓ src/cli.test.ts (7 tests) 4ms
+ ✓ src/jobIndex.test.ts (6 tests) 4ms
+ ✓ src/ownerAlerts.test.ts (6 tests) 5ms
+ ✓ src/balance.test.ts (5 tests) 3ms
+ ✓ src/watch.test.ts (5 tests) 4ms
+ ✓ src/tick.test.ts (21 tests) 18ms
+
+ Test Files  17 passed (17)
+      Tests  108 passed (108)
+   Start at  19:47:12
+   Duration  398ms (import 62%, transform 30%, tests 6%, worker 2%)
+
+
+> sorocron-app@0.3.0 test
+> vitest run
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./vite.config" without a file extension (vitest.config.ts:2:24). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 /work/app
+
+ ✓ src/pages/HaltedTarget.test.tsx (4 tests) 133ms
+ ✓ src/pages/JobStatus.test.tsx (10 tests) 208ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+ ❯ src/pages/Handover.test.tsx (7 tests | 4 failed) 179ms
+   ❯ job handover (#131) (5)
+     × lets the owner offer the job to another address 27ms
+     × shows the owner a pending handover they can withdraw 7ms
+     × asks the new owner to accept 7ms
+     × doesn't show a handover to anyone else 15ms
+     ✓ lists jobs waiting for the connected account on My jobs 110ms
+   ✓ upgrade banner (#131) (2)
+     ✓ shows an announced upgrade with a countdown 10ms
+     ✓ says when the upgrade can be applied now, and hides with none pending 2ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+ ✓ src/pages/NewJob.test.tsx (6 tests) 455ms
+ ❯ src/components/a11y.test.tsx (6 tests | 1 failed) 479ms
+   ❯ no axe violations (3)
+     ✓ on every step of the New Job form 288ms
+     × on the Jobs and Job detail pages 76ms
+     ✓ with a select, a date picker and a dialog open 63ms
+   ✓ keyboard (3)
+     ✓ operates the select without a mouse 7ms
+     ✓ moves through the calendar with arrow keys and returns focus on Escape 40ms
+     ✓ closes the dialog with Escape and gives focus back to what opened it 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/a11y.test.tsx > no axe violations > on the Jobs and Job detail pages
+ FAIL  src/pages/Handover.test.tsx > job handover (#131) > lets the owner offer the job to another address
+ FAIL  src/pages/Handover.test.tsx > job handover (#131) > shows the owner a pending handover they can withdraw
+ FAIL  src/pages/Handover.test.tsx > job handover (#131) > asks the new owner to accept
+ FAIL  src/pages/Handover.test.tsx > job handover (#131) > doesn't show a handover to anyone else
+TypeError: cron.isTargetHalted is not a function
+ ❯ src/pages/JobDetail.tsx:27:8
+     25|     let cancelled = false;
+     26|     cron
+     27|       .isTargetHalted(target)
+       |        ^
+     28|       .then((halted) => {
+     29|         if (!cancelled) setTargetHalted(halted === true);
+ ❯ Object.react_stack_bottom_frame ../node_modules/react-dom/cjs/react-dom-client.development.js:28656:20
+ ❯ runWithFiberInDEV ../node_modules/react-dom/cjs/react-dom-client.development.js:1048:13
+ ❯ commitHookEffectListMount ../node_modules/react-dom/cjs/react-dom-client.development.js:13748:29
+ ❯ commitHookPassiveMountEffects ../node_modules/react-dom/cjs/react-dom-client.development.js:13835:11
+ ❯ commitPassiveMountOnFiber ../node_modules/react-dom/cjs/react-dom-client.development.js:16906:13
+ ❯ recursivelyTraversePassiveMountEffects ../node_modules/react-dom/cjs/react-dom-client.development.js:16851:13
+ ❯ commitPassiveMountOnFiber ../node_modules/react-dom/cjs/react-dom-client.development.js:16941:11
+ ❯ flushPassiveEffects ../node_modules/react-dom/cjs/react-dom-client.development.js:20134:9
+ ❯ ../node_modules/react-dom/cjs/react-dom-client.development.js:19558:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  2 failed | 3 passed (5)
+      Tests  5 failed | 28 passed (33)
+   Start at  19:47:12
+   Duration  1.22s (environment 34%, tests 31%, import 26%, transform 10%)
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /work/app
+npm error workspace sorocron-app@0.3.0
+npm error location /work/app
+npm error command failed
+npm error command sh -c vitest run
+
+
+===== after round 2: npm test (exit 0, 4.3 s, network none)
+
+> test
+> npm test --workspaces --if-present
+
+
+> @sorocron/sdk@0.3.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /work/packages/sdk
+
+ ✓ src/schedule.test.ts (23 tests) 5ms
+ ✓ src/auth.test.ts (3 tests) 4ms
+ ✓ src/args.test.ts (32 tests) 8ms
+ ✓ src/registryEvents.test.ts (4 tests) 10ms
+ ✓ src/sdk.test.ts (17 tests) 17ms
+ ✓ src/fees.test.ts (3 tests) 22ms
+
+ Test Files  6 passed (6)
+      Tests  82 passed (82)
+   Start at  19:47:17
+   Duration  343ms (import 75%, transform 17%, tests 6%, worker 2%)
+
+
+> @sorocron/react@0.3.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /work/packages/react
+
+ ✓ src/hooks.test.tsx (8 tests) 577ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  19:47:17
+   Duration  1.21s (tests 50%, environment 25%, import 15%, transform 9%)
+
+
+> sorocron-keeper-bot@0.3.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /work/keeper-bot
+
+ ✓ src/fees.test.ts (6 tests) 3ms
+ ✓ src/endpoints.test.ts (10 tests) 5ms
+ ✓ src/retry.test.ts (5 tests) 7ms
+ ✓ src/topup.test.ts (6 tests) 4ms
+ ✓ src/upgrades.test.ts (2 tests) 3ms
+ ✓ src/contractErrors.test.ts (5 tests) 4ms
+ ✓ src/metrics.test.ts (8 tests) 19ms
+ ✓ src/logger.test.ts (2 tests) 4ms
+ ✓ src/channels.test.ts (5 tests) 22ms
+ ✓ src/alerts.test.ts (4 tests) 22ms
+ ✓ src/watch.test.ts (5 tests) 3ms
+ ✓ src/cli.test.ts (7 tests) 4ms
+ ✓ src/jobIndex.test.ts (6 tests) 7ms
+ ✓ src/balance.test.ts (5 tests) 3ms
+ ✓ src/tick.test.ts (21 tests) 29ms
+ ✓ src/views.test.ts (5 tests) 3ms
+ ✓ src/ownerAlerts.test.ts (6 tests) 6ms
+
+ Test Files  17 passed (17)
+      Tests  108 passed (108)
+   Start at  19:47:18
+   Duration  389ms (import 61%, transform 31%, tests 6%, worker 2%)
+
+
+> sorocron-app@0.3.0 test
+> vitest run
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./vite.config" without a file extension (vitest.config.ts:2:24). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 /work/app
+
+ ✓ src/pages/HaltedTarget.test.tsx (4 tests) 155ms
+ ✓ src/pages/JobStatus.test.tsx (10 tests) 217ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+ ✓ src/pages/NewJob.test.tsx (6 tests) 425ms
+ ✓ src/pages/Handover.test.tsx (7 tests) 459ms
+ ✓ src/components/a11y.test.tsx (6 tests) 536ms
+   ✓ no axe violations (3)
+     ✓ on every step of the New Job form 326ms
+
+ Test Files  5 passed (5)
+      Tests  33 passed (33)
+   Start at  19:47:19
+   Duration  1.29s (tests 35%, environment 30%, import 26%, transform 10%)
+

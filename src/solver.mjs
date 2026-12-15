@@ -232,7 +232,7 @@ export async function attempt({ lead, gh, ranker, outRoot = "out/attempts", labe
     await writeFile(join(outDir, "install-output.txt"), tail(install.out, 200_000));
     if (!install.ok) return await finish("install failed", {});
     if (!plan.ok) return await finish("model plan failed", {});
-    const testCommand = safeTestCommand(plan.value.test_command, stack.test);
+    let testCommand = safeTestCommand(plan.value.test_command, stack.test);
     result.plan = String(plan.value.plan || "").slice(0, 1000);
     result.testCommand = testCommand;
 
@@ -259,7 +259,16 @@ export async function attempt({ lead, gh, ranker, outRoot = "out/attempts", labe
     };
 
     s = Date.now();
-    const baseline = await test("baseline, before any change");
+    let baseline = await test("baseline, before any change");
+    // A test-only issue names the test files the patch will create, so the narrowed command finds
+    // nothing before the change. Fall back to the repo's default command, which also verifies the
+    // new tests once they exist.
+    if (baseline.exit !== 0 && !baseline.timedOut && testCommand !== stack.test && /no test files found|no tests to run|no test files/i.test(baseline.out)) {
+      testCommand = stack.test;
+      result.testCommand = testCommand;
+      log(`    no matching test files yet; using the repo's default command: ${testCommand}`);
+      baseline = await test("baseline, before any change (repo default)");
+    }
     timings.baselineTests = Date.now() - s;
     result.baseline = { exit: baseline.exit, timedOut: baseline.timedOut, network: baseline.network, envNames: baseline.envNames };
     // A repo whose own tests fail before any change cannot prove a patch, so no model money

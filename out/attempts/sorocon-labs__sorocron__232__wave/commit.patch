@@ -1,0 +1,147 @@
+From 305f393135025fd153f1309fcf51c0377577a041 Mon Sep 17 00:00:00 2001
+From: Vaughn DiMarco <v@ug.hn>
+Date: Tue, 15 Dec 2026 14:47:26 -0500
+Subject: [PATCH] feat(app): warn on the job page when the admin halted the
+ target
+
+JobDetail calls isTargetHalted(job.target) and shows a warning banner
+when the target is halted, with tests for the halted and healthy cases.
+Closes #232
+---
+ app/src/pages/HaltedTarget.test.tsx | 71 +++++++++++++++++++++++++++++
+ app/src/pages/JobDetail.tsx         | 30 +++++++++++-
+ 2 files changed, 100 insertions(+), 1 deletion(-)
+ create mode 100644 app/src/pages/HaltedTarget.test.tsx
+
+diff --git a/app/src/pages/HaltedTarget.test.tsx b/app/src/pages/HaltedTarget.test.tsx
+new file mode 100644
+index 0000000..1386564
+--- /dev/null
++++ b/app/src/pages/HaltedTarget.test.tsx
+@@ -0,0 +1,71 @@
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
++import { job } from "../test/fixtures";
++import { JobDetail } from "./JobDetail";
++
++const TARGET = "C" + "A".repeat(55);
++
++const state = vi.hoisted(() => ({ registry: {} as Record<string, unknown> }));
++
++vi.mock("../state/registry", async () => {
++  const { TESTNET } = await import("@sorocron/sdk");
++  const { NOW } = await import("../test/fixtures");
++  return {
++    NETWORK: TESTNET,
++    useRegistry: () => state.registry,
++    useNow: () => NOW,
++    describe: (err: unknown) => String(err),
++  };
++});
++vi.mock("../state/wallet", () => ({
++  useWallet: () => ({ account: undefined, promptConnect: vi.fn() }),
++}));
++
++function setup(isTargetHalted: (target: string) => Promise<boolean>) {
++  const cron = { isTargetHalted: vi.fn(isTargetHalted) };
++  state.registry = { jobs: [job(1, { target: TARGET })], loading: false, refresh: vi.fn(), cron };
++  return cron;
++}
++
++afterEach(cleanup);
++
++describe("halted target warning", () => {
++  it("warns when the job's target is halted", async () => {
++    const cron = setup(async () => true);
++    render(<JobDetail id={1n} />);
++
++    const banner = await screen.findByRole("region", { name: "Target halted" });
++    expect(banner.textContent).toMatch(/admin has halted this job's target/i);
++    expect(banner.textContent).toMatch(/withdrawing funds and cancelling the job still work/i);
++    expect(cron.isTargetHalted).toHaveBeenCalledWith(TARGET);
++  });
++
++  it("does not warn when the target is not halted", async () => {
++    const cron = setup(async () => false);
++    render(<JobDetail id={1n} />);
++
++    await waitFor(() => expect(cron.isTargetHalted).toHaveBeenCalledWith(TARGET));
++    expect(screen.queryByRole("region", { name: "Target halted" })).toBeNull();
++  });
++
++  it("does not warn while the check is loading", () => {
++    const cron = setup(() => new Promise<boolean>(() => {}));
++    render(<JobDetail id={1n} />);
++
++    expect(cron.isTargetHalted).toHaveBeenCalledWith(TARGET);
++    expect(screen.queryByRole("region", { name: "Target halted" })).toBeNull();
++  });
++
++  it("does not warn when the check fails", async () => {
++    const cron = setup(async () => {
++      throw new Error("rpc down");
++    });
++    render(<JobDetail id={1n} />);
++
++    await waitFor(() => expect(cron.isTargetHalted).toHaveBeenCalledWith(TARGET));
++    await act(async () => {
++      await Promise.resolve();
++    });
++    expect(screen.queryByRole("region", { name: "Target halted" })).toBeNull();
++  });
++});
+diff --git a/app/src/pages/JobDetail.tsx b/app/src/pages/JobDetail.tsx
+index 07395dc..ff651e2 100644
+--- a/app/src/pages/JobDetail.tsx
++++ b/app/src/pages/JobDetail.tsx
+@@ -1,4 +1,4 @@
+-import { useState } from "react";
++import { useEffect, useState } from "react";
+ import { currentFee, describeSchedule, formatAmount, formatDuration, jobStatus, runsRemaining, type Job } from "@sorocron/sdk";
+ import { Icon } from "../components/Icon";
+ import { Address, Badge, Button, Card, Empty, Facts, Meter, PageHeader, Skeleton, StatusBadge, relative } from "../components/ui";
+@@ -16,6 +16,25 @@ export function JobDetail({ id }: { id: bigint }) {
+   const now = useNow();
+   const [dialog, setDialog] = useState<Dialog>(null);
+   const job = jobs.find((j) => j.id === id);
++  const target = job?.target;
++  const [targetHalted, setTargetHalted] = useState(false);
++
++  useEffect(() => {
++    setTargetHalted(false);
++    if (!cron || !target || typeof cron.isTargetHalted !== "function") return;
++    let cancelled = false;
++    cron
++      .isTargetHalted(target)
++      .then((halted) => {
++        if (!cancelled) setTargetHalted(halted === true);
++      })
++      .catch(() => {
++        if (!cancelled) setTargetHalted(false);
++      });
++    return () => {
++      cancelled = true;
++    };
++  }, [cron, target]);
+ 
+   const crumbs = (
+     <span className="crumbs">
+@@ -97,6 +116,15 @@ export function JobDetail({ id }: { id: bigint }) {
+         }
+       />
+ 
++      {targetHalted && (
++        <div className="callout" role="region" aria-label="Target halted">
++          <Icon name="alert" size={16} />
++          <span>
++            The admin has halted this job's target. Keepers can't run it until the halt is lifted, but withdrawing funds and cancelling the job still work.
++          </span>
++        </div>
++      )}
++
+       {offeredToMe && (
+         <div className="callout handover" role="region" aria-label="Job handover">
+           <Icon name="user" size={16} />
+-- 
+2.56.1
+

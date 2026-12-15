@@ -1,0 +1,223 @@
+From b2e1c7e677bd230c5ffc76ff49fb2794b216e40a Mon Sep 17 00:00:00 2001
+From: Vaughn DiMarco <v@ug.hn>
+Date: Tue, 15 Dec 2026 14:46:37 -0500
+Subject: [PATCH] feat(app): show the assigned keeper and window end on the job
+ page
+
+When assigned windows are on, JobDetail shows the assigned keeper from
+the SDK's assignedKeeper and when the grace window ends, with a test for
+both the on and off cases. Closes #233
+---
+ .../pages/JobDetail.assignedKeeper.test.tsx   | 86 +++++++++++++++++++
+ app/src/pages/JobDetail.tsx                   | 81 ++++++++++++++++-
+ 2 files changed, 163 insertions(+), 4 deletions(-)
+ create mode 100644 app/src/pages/JobDetail.assignedKeeper.test.tsx
+
+diff --git a/app/src/pages/JobDetail.assignedKeeper.test.tsx b/app/src/pages/JobDetail.assignedKeeper.test.tsx
+new file mode 100644
+index 0000000..580dada
+--- /dev/null
++++ b/app/src/pages/JobDetail.assignedKeeper.test.tsx
+@@ -0,0 +1,86 @@
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { cleanup, render, screen, within } from "@testing-library/react";
++import type { Config } from "@sorocron/sdk";
++import { NOW, job } from "../test/fixtures";
++import { JobDetail } from "./JobDetail";
++
++const KEEPER = "GDVEU3DD4KOFECV66VIHWEZOYX4ZKR3WV27L464SIIPOU2IUI3JCZA57";
++
++const state = vi.hoisted(() => ({ registry: {} as Record<string, unknown> }));
++
++vi.mock("../state/registry", async () => {
++  const { TESTNET } = await import("@sorocron/sdk");
++  const { NOW } = await import("../test/fixtures");
++  return {
++    NETWORK: TESTNET,
++    useRegistry: () => state.registry,
++    useNow: () => NOW,
++    describe: (err: unknown) => (err instanceof Error ? err.message : String(err)),
++  };
++});
++vi.mock("../state/wallet", () => ({
++  useWallet: () => ({ account: undefined, promptConnect: vi.fn() }),
++}));
++
++function setup({
++  grace = 300n,
++  assigned,
++  cron = true,
++  config = true,
++}: { grace?: bigint; assigned?: string | null; cron?: boolean; config?: boolean } = {}) {
++  const assignedKeeper = vi.fn(async () => assigned ?? undefined);
++  state.registry = {
++    jobs: [job(1)],
++    loading: false,
++    refresh: vi.fn(),
++    config: config ? ({ grace_period: grace } as unknown as Config) : undefined,
++    cron: cron ? { assignedKeeper } : undefined,
++  };
++  return { assignedKeeper };
++}
++
++afterEach(cleanup);
++
++describe("Job detail assigned keeper", () => {
++  it("shows the assigned keeper and window end when windows are on", async () => {
++    const { assignedKeeper } = setup({ grace: 300n, assigned: KEEPER });
++    render(<JobDetail id={1n} />);
++    const card = (await screen.findByRole("heading", { name: "Assigned keeper" })).closest("section")!;
++    expect(assignedKeeper).toHaveBeenCalledWith(1n);
++    expect(card.textContent).toContain(KEEPER.slice(0, 4));
++    const end = NOW - 10n + 300n;
++    const expected = new Date(Number(end) * 1000).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
++    expect(within(card).getByText(expected)).toBeTruthy();
++  });
++
++  it("does not render the assigned-keeper section when windows are off", () => {
++    const { assignedKeeper } = setup({ grace: 0n });
++    render(<JobDetail id={1n} />);
++    expect(screen.queryByRole("heading", { name: "Assigned keeper" })).toBeNull();
++    expect(assignedKeeper).not.toHaveBeenCalled();
++  });
++
++  it("does not render while the registry config is unavailable", () => {
++    setup({ config: false });
++    render(<JobDetail id={1n} />);
++    expect(screen.queryByRole("heading", { name: "Assigned keeper" })).toBeNull();
++  });
++
++  it("handles a missing assigned keeper without crashing", async () => {
++    setup({ assigned: undefined });
++    render(<JobDetail id={1n} />);
++    const card = (await screen.findByRole("heading", { name: "Assigned keeper" })).closest("section")!;
++    expect(await within(card).findByText("No keeper assigned")).toBeTruthy();
++  });
++
++  it("shows loading while the SDK is unavailable and an error if the lookup fails", async () => {
++    setup({ cron: false });
++    const { rerender } = render(<JobDetail id={1n} />);
++    expect(screen.getByText("Loading assigned keeper…")).toBeTruthy();
++
++    const { assignedKeeper } = setup();
++    assignedKeeper.mockRejectedValueOnce(new Error("rpc down"));
++    rerender(<JobDetail id={1n} />);
++    expect(await screen.findByText("Couldn't load assigned keeper: rpc down")).toBeTruthy();
++  });
++});
+diff --git a/app/src/pages/JobDetail.tsx b/app/src/pages/JobDetail.tsx
+index 07395dc..1aef5ea 100644
+--- a/app/src/pages/JobDetail.tsx
++++ b/app/src/pages/JobDetail.tsx
+@@ -1,17 +1,17 @@
+-import { useState } from "react";
+-import { currentFee, describeSchedule, formatAmount, formatDuration, jobStatus, runsRemaining, type Job } from "@sorocron/sdk";
++import { useEffect, useState } from "react";
++import { currentFee, describeSchedule, formatAmount, formatDuration, jobStatus, runsRemaining, type Job, type SoroCron } from "@sorocron/sdk";
+ import { Icon } from "../components/Icon";
+ import { Address, Badge, Button, Card, Empty, Facts, Meter, PageHeader, Skeleton, StatusBadge, relative } from "../components/ui";
+ import { Modal } from "../components/Modal";
+ import { AmountModal, ConfirmModal, TransferModal } from "../modals";
+ import { Link, navigate } from "../router";
+-import { useNow, useRegistry } from "../state/registry";
++import { describe, useNow, useRegistry } from "../state/registry";
+ import { useWallet } from "../state/wallet";
+ 
+ type Dialog = "fund" | "withdraw" | "pause" | "cancel" | "manage" | "transfer" | "withdraw-offer" | "accept" | null;
+ 
+ export function JobDetail({ id }: { id: bigint }) {
+-  const { jobs, loading, cron, handovers } = useRegistry();
++  const { jobs, loading, cron, handovers, config } = useRegistry();
+   const { account, promptConnect } = useWallet();
+   const now = useNow();
+   const [dialog, setDialog] = useState<Dialog>(null);
+@@ -122,6 +122,10 @@ export function JobDetail({ id }: { id: bigint }) {
+       <div className="bento">
+         <ScheduleCard job={job} now={now} />
+ 
++        {config && config.grace_period > 0n && (
++          <AssignedKeeperCard cron={cron} jobId={job.id} nextRun={job.next_run} gracePeriod={config.grace_period} />
++        )}
++
+         <Card title="Funding">
+           <div className="big-figure">
+             {formatAmount(job.balance)} <span>XLM</span>
+@@ -329,6 +333,75 @@ export function JobDetail({ id }: { id: bigint }) {
+   );
+ }
+ 
++function AssignedKeeperCard({
++  cron,
++  jobId,
++  nextRun,
++  gracePeriod,
++}: {
++  cron?: SoroCron;
++  jobId: bigint;
++  nextRun: bigint;
++  gracePeriod: bigint;
++}) {
++  const [keeper, setKeeper] = useState<string | null | undefined>(undefined);
++  const [error, setError] = useState<string>();
++  const [loading, setLoading] = useState(true);
++
++  useEffect(() => {
++    if (!cron) {
++      setKeeper(undefined);
++      setError(undefined);
++      setLoading(true);
++      return;
++    }
++    let cancelled = false;
++    setLoading(true);
++    setError(undefined);
++    cron
++      .assignedKeeper(jobId)
++      .then((value) => {
++        if (cancelled) return;
++        setKeeper(value ?? null);
++        setLoading(false);
++      })
++      .catch((err) => {
++        if (cancelled) return;
++        setError(describe(err));
++        setLoading(false);
++      });
++    return () => {
++      cancelled = true;
++    };
++  }, [cron, jobId]);
++
++  const windowEnd = nextRun + gracePeriod;
++  const windowEndLabel = new Date(Number(windowEnd) * 1000).toLocaleString(undefined, {
++    dateStyle: "medium",
++    timeStyle: "short",
++  });
++
++  return (
++    <Card title="Assigned keeper">
++      {loading ? (
++        <p className="muted-cell">Loading assigned keeper…</p>
++      ) : error ? (
++        <p className="note">
++          <Icon name="info" size={15} />
++          <span>Couldn't load assigned keeper: {error}</span>
++        </p>
++      ) : (
++        <Facts
++          items={[
++            ["Keeper", keeper ? <Address key="k" value={keeper} /> : "No keeper assigned"],
++            ["Window ends", windowEndLabel],
++          ]}
++        />
++      )}
++    </Card>
++  );
++}
++
+ function ScheduleCard({ job, now }: { job: Job; now: bigint }) {
+   const status = jobStatus(job, now);
+   const live = status === "due" || status === "scheduled";
+-- 
+2.56.1
+

@@ -1,0 +1,279 @@
+From d28e996994a9a3ce9707d37b1aedce3ed65464d2 Mon Sep 17 00:00:00 2001
+From: Vaughn DiMarco <v@ug.hn>
+Date: Tue, 15 Dec 2026 14:44:56 -0500
+Subject: [PATCH] test(app): render tests for Overview and Registry pages
+
+Adds Overview.test.tsx and Registry.test.tsx with fixture config,
+including a pending upgrade state. Closes #231
+---
+ app/src/pages/Overview.test.tsx |  90 ++++++++++++++++++++++++
+ app/src/pages/Registry.test.tsx | 120 ++++++++++++++++++++++++++++++++
+ app/src/test/fixtures.ts        |  27 ++++++-
+ 3 files changed, 236 insertions(+), 1 deletion(-)
+ create mode 100644 app/src/pages/Overview.test.tsx
+ create mode 100644 app/src/pages/Registry.test.tsx
+
+diff --git a/app/src/pages/Overview.test.tsx b/app/src/pages/Overview.test.tsx
+new file mode 100644
+index 0000000..061ed0c
+--- /dev/null
++++ b/app/src/pages/Overview.test.tsx
+@@ -0,0 +1,90 @@
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import { cleanup, render, screen, within } from "@testing-library/react";
++import { formatAmount, formatDuration } from "@sorocron/sdk";
++import { BY_STATUS, config } from "../test/fixtures";
++import { Overview } from "./Overview";
++
++const state = vi.hoisted(() => ({
++  registry: {} as Record<string, unknown>,
++  account: undefined as string | undefined,
++}));
++
++vi.mock("../state/registry", async () => {
++  const { TESTNET } = await import("@sorocron/sdk");
++  const { NOW } = await import("../test/fixtures");
++  return {
++    NETWORK: TESTNET,
++    REPO_URL: "https://github.com/sorocon-labs/sorocron",
++    DOCS_URL: "https://sorocon-labs.github.io/sorocron/docs/",
++    useRegistry: () => state.registry,
++    useNow: () => NOW,
++    describe: (err: unknown) => String(err),
++  };
++});
++vi.mock("../state/wallet", () => ({ useWallet: () => ({ account: state.account, promptConnect: vi.fn() }) }));
++
++const CONTRACT = "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2KM";
++const jobs = Object.values(BY_STATUS);
++const escrow = jobs.reduce((sum, j) => sum + j.balance, 0n);
++
++function setup(overrides: Record<string, unknown> = {}) {
++  state.registry = {
++    jobs,
++    config: config(),
++    version: 5,
++    loading: false,
++    cron: { contractId: CONTRACT },
++    refresh: vi.fn(),
++    ...overrides,
++  };
++}
++
++beforeEach(() => setup());
++afterEach(cleanup);
++
++const statValue = (label: string) =>
++  (screen.getByText(label).closest(".stat") as HTMLElement).querySelector(".stat-value")!.textContent;
++
++describe("Overview", () => {
++  it("summarises the fixture jobs", () => {
++    render(<Overview />);
++    expect(statValue("Live jobs")).toBe(String(jobs.length));
++    expect(statValue("Due now")).toBe("1");
++    expect(statValue("Escrowed")).toBe(`${formatAmount(escrow)} XLM`);
++    expect(statValue("Need attention")).toBe("2");
++  });
++
++  it("lists the jobs that are due or scheduled next", () => {
++    render(<Overview />);
++    const nextUp = screen.getByRole("heading", { name: "Next up" }).closest("section")!;
++    expect(within(nextUp).getByText("#1")).toBeTruthy();
++    expect(within(nextUp).getByText("job1")).toBeTruthy();
++    expect(within(nextUp).getByText("#2")).toBeTruthy();
++    expect(within(nextUp).queryByText("#3")).toBeNull();
++  });
++
++  it("shows the registry settings from the fixture config", () => {
++    render(<Overview />);
++    const card = screen.getByRole("heading", { name: "Registry" }).closest("section")!;
++    expect(card.textContent).toContain("Running");
++    expect(card.textContent).toContain("v5");
++    expect(card.textContent).toContain(`${formatAmount(config().min_stake)} XLM`);
++    expect(card.textContent).toContain(formatDuration(config().unbonding_period));
++    expect(within(card).getByRole("link").getAttribute("href")).toContain(CONTRACT);
++  });
++
++  it("shows a paused registry", () => {
++    setup({ config: config({ paused: true }) });
++    render(<Overview />);
++    const card = screen.getByRole("heading", { name: "Registry" }).closest("section")!;
++    expect(card.textContent).toContain("Paused");
++  });
++
++  it("shows placeholders while loading and without a config", () => {
++    setup({ loading: true, config: undefined });
++    render(<Overview />);
++    expect(statValue("Live jobs")).toBe("—");
++    expect(statValue("Due now")).toBe("—");
++    expect(screen.getAllByLabelText("Loading")).toHaveLength(2);
++  });
++});
+diff --git a/app/src/pages/Registry.test.tsx b/app/src/pages/Registry.test.tsx
+new file mode 100644
+index 0000000..367b12a
+--- /dev/null
++++ b/app/src/pages/Registry.test.tsx
+@@ -0,0 +1,120 @@
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import { cleanup, render, screen, within } from "@testing-library/react";
++import { formatAmount, formatDuration } from "@sorocron/sdk";
++import { CONTRACT_ID, NOW, OWNER, config } from "../test/fixtures";
++import { Registry } from "./Registry";
++
++const state = vi.hoisted(() => ({ registry: {} as Record<string, unknown> }));
++
++vi.mock("../state/registry", async () => {
++  const { TESTNET } = await import("@sorocron/sdk");
++  return {
++    NETWORK: TESTNET,
++    REPO_URL: "https://github.com/sorocon-labs/sorocron",
++    DOCS_URL: "https://sorocon-labs.github.io/sorocron/docs/",
++    useRegistry: () => state.registry,
++    useNow: () => NOW,
++    describe: (err: unknown) => String(err),
++  };
++});
++vi.mock("../state/wallet", () => ({ useWallet: () => ({ account: undefined, promptConnect: vi.fn() }) }));
++
++const CONTRACT = "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2KM";
++const HASH = new Uint8Array(32).fill(0x1f);
++const HEX = "1f".repeat(32);
++
++function setup(overrides: Record<string, unknown> = {}) {
++  state.registry = {
++    config: config(),
++    version: 5,
++    cron: { contractId: CONTRACT },
++    pendingUpgrade: undefined,
++    upgradeDelay: 86_400n,
++    jobs: [],
++    loading: false,
++    refresh: vi.fn(),
++    ...overrides,
++  };
++}
++
++beforeEach(() => setup());
++afterEach(cleanup);
++
++const configCard = () => screen.getByRole("heading", { name: "Configuration" }).closest("section")!;
++const fact = (label: string) => within(configCard()).getByText(label).nextElementSibling as HTMLElement;
++
++describe("Registry", () => {
++  it("shows the admin settings from the fixture config", () => {
++    render(<Registry />);
++    expect(fact("Status").textContent).toBe("Running");
++    expect(fact("Interface version").textContent).toBe("v5");
++    expect(within(fact("Admin")).getByRole("link").getAttribute("href")).toContain(OWNER);
++    expect(fact("Minimum keeper stake").textContent).toBe(`${formatAmount(config().min_stake)} XLM`);
++    expect(fact("Unbonding period").textContent).toBe(formatDuration(config().unbonding_period));
++    expect(fact("Minimum interval").textContent).toBe(formatDuration(config().min_interval));
++    expect(fact("Maximum arguments").textContent).toBe("8");
++    expect(fact("Protocol fee").textContent).toBe("2.5% of each fee");
++    expect(fact("Assigned keeper windows").textContent).toBe(`${formatDuration(config().grace_period)}, misses recorded`);
++    expect(fact("Pause after failures").textContent).toBe("3 in a row");
++    expect(fact("Unbonding epochs").textContent).toBe("Off");
++    expect(within(fact("Executor")).getByRole("link").getAttribute("href")).toContain(CONTRACT_ID);
++  });
++
++  it("shows a pending upgrade and its details", () => {
++    setup({ pendingUpgrade: { wasm_hash: HASH, proposed_at: NOW - 60n, available_at: NOW + 5_400n } });
++    render(<Registry />);
++    expect(fact("Upgrade delay").textContent).toBe(formatDuration(86_400n));
++    const announced = fact("Announced upgrade");
++    expect(announced.textContent).toContain(HEX);
++    expect(announced.textContent).toContain(", from ");
++    expect(announced.textContent).not.toBe("None");
++  });
++
++  it("says no upgrade is pending when there is none", () => {
++    render(<Registry />);
++    expect(fact("Announced upgrade").textContent).toBe("None");
++  });
++
++  it("hides the upgrade rows before v5", () => {
++    setup({ version: 4 });
++    render(<Registry />);
++    expect(screen.queryByText("Announced upgrade")).toBeNull();
++    expect(screen.queryByText("Upgrade delay")).toBeNull();
++  });
++
++  it("handles a partial config without crashing", () => {
++    setup({
++      config: config({
++        executor: null,
++        min_interval: 0n,
++        max_args: 0,
++        protocol_fee_bps: 0,
++        grace_period: 0n,
++        max_failures: 0,
++        unbonding_epoch: 0n,
++      }),
++    });
++    render(<Registry />);
++    expect(fact("Minimum interval").textContent).toBe("None");
++    expect(fact("Maximum arguments").textContent).toBe("No limit");
++    expect(fact("Protocol fee").textContent).toBe("None");
++    expect(fact("Assigned keeper windows").textContent).toBe("Off");
++    expect(fact("Pause after failures").textContent).toBe("Never");
++    expect(fact("Unbonding epochs").textContent).toBe("Off");
++    expect(fact("Executor").textContent).toBe("Not connected");
++  });
++
++  it("shows a paused registry", () => {
++    setup({ config: config({ paused: true }) });
++    render(<Registry />);
++    expect(fact("Status").textContent).toBe("Paused");
++  });
++
++  it("shows a loading placeholder without a config", () => {
++    setup({ config: undefined });
++    render(<Registry />);
++    expect(screen.getByLabelText("Loading")).toBeTruthy();
++    expect(screen.queryByText("Admin")).toBeNull();
++    expect(screen.getByRole("table", { name: "Contracts" })).toBeTruthy();
++  });
++});
+diff --git a/app/src/test/fixtures.ts b/app/src/test/fixtures.ts
+index 299f5a3..3217392 100644
+--- a/app/src/test/fixtures.ts
++++ b/app/src/test/fixtures.ts
+@@ -1,4 +1,4 @@
+-import { TESTNET, schedule, type Job, type JobStatus } from "@sorocron/sdk";
++import { TESTNET, schedule, type Config, type Job, type JobStatus } from "@sorocron/sdk";
+ 
+ /** Fixed "now" for the tests, in Unix seconds. */
+ export const NOW = 1_800_000_000n;
+@@ -52,3 +52,28 @@ export const LABEL: Record<JobStatus, string> = {
+   expired: "Expired",
+   completed: "Completed",
+ };
++
++/** A contract address used for the fixture config's token and executor. */
++export const CONTRACT_ID = "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA";
++
++/** A registry config with every field set, for the Overview and Registry pages. */
++export function config(overrides: Partial<Config> = {}): Config {
++  return {
++    admin: OWNER,
++    fee_token: CONTRACT_ID,
++    stake_token: CONTRACT_ID,
++    min_stake: 100n * FEE,
++    unbonding_period: 86_400n,
++    paused: false,
++    executor: CONTRACT_ID,
++    min_interval: 60n,
++    max_args: 8,
++    protocol_fee_bps: 250,
++    treasury: OWNER,
++    max_failures: 3,
++    grace_period: 300n,
++    slash_bps: 0,
++    unbonding_epoch: 0n,
++    ...overrides,
++  };
++}
+-- 
+2.56.1
+

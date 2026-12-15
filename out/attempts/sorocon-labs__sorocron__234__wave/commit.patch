@@ -1,0 +1,217 @@
+From 3176a0018936e5a4a0e45fa002d399d66f2f19ad Mon Sep 17 00:00:00 2001
+From: Vaughn DiMarco <v@ug.hn>
+Date: Tue, 15 Dec 2026 14:45:45 -0500
+Subject: [PATCH] feat(app): pause registry polling while the tab is hidden
+
+Skips the refresh interval while document.visibilityState is hidden and
+refreshes once when the tab becomes visible again, with tests using a
+mocked visibility state. Closes #234
+---
+ app/src/state/registry.test.tsx | 163 ++++++++++++++++++++++++++++++++
+ app/src/state/registry.tsx      |  20 +++-
+ 2 files changed, 180 insertions(+), 3 deletions(-)
+ create mode 100644 app/src/state/registry.test.tsx
+
+diff --git a/app/src/state/registry.test.tsx b/app/src/state/registry.test.tsx
+new file mode 100644
+index 0000000..c23cdd3
+--- /dev/null
++++ b/app/src/state/registry.test.tsx
+@@ -0,0 +1,163 @@
++import { act, cleanup, render } from "@testing-library/react";
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import { RegistryProvider } from "./registry";
++
++const mocks = vi.hoisted(() => {
++  const client = {
++    contractId: "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2KM",
++    config: vi.fn(),
++    allJobs: vi.fn(),
++    version: vi.fn(),
++    getKeeper: vi.fn(),
++    keeperStats: vi.fn(),
++    pendingUpgrade: vi.fn(),
++    upgradeDelay: vi.fn(),
++    pendingJobOwner: vi.fn(),
++    handoversTo: vi.fn(),
++  };
++  return { client, connect: vi.fn(async () => client) };
++});
++
++vi.mock("@sorocron/sdk", () => ({
++  SoroCron: { connect: mocks.connect },
++  TESTNET: { contracts: {} },
++}));
++vi.mock("@stellar/freighter-api", () => ({ signTransaction: vi.fn() }));
++
++const REFRESH_MS = 15_000;
++let visibility: DocumentVisibilityState = "visible";
++
++function setVisibility(next: DocumentVisibilityState) {
++  visibility = next;
++  Object.defineProperty(document, "visibilityState", { configurable: true, get: () => visibility });
++}
++
++function dispatchVisibility(next: DocumentVisibilityState) {
++  setVisibility(next);
++  document.dispatchEvent(new Event("visibilitychange"));
++}
++
++async function settle() {
++  for (let i = 0; i < 6; i++) {
++    await act(async () => {
++      await Promise.resolve();
++    });
++  }
++}
++
++async function advance(ms: number) {
++  await act(async () => {
++    await vi.advanceTimersByTimeAsync(ms);
++  });
++}
++
++function renderProvider() {
++  return render(
++    <RegistryProvider>
++      <div />
++    </RegistryProvider>,
++  );
++}
++
++beforeEach(() => {
++  vi.useFakeTimers();
++  setVisibility("visible");
++  mocks.connect.mockClear();
++  mocks.client.config.mockReset().mockResolvedValue({
++    paused: false,
++    admin: "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF",
++    min_stake: 0n,
++    unbonding_period: 0n,
++    min_interval: 0n,
++    max_args: 0,
++    protocol_fee_bps: 0,
++    grace_period: 0,
++    max_failures: 0,
++    unbonding_epoch: 0,
++    executor: undefined,
++  });
++  mocks.client.allJobs.mockReset().mockResolvedValue([]);
++  mocks.client.version.mockReset().mockResolvedValue(4);
++  mocks.client.getKeeper.mockReset().mockResolvedValue(undefined);
++  mocks.client.keeperStats.mockReset().mockResolvedValue(undefined);
++  mocks.client.pendingUpgrade.mockReset().mockResolvedValue(undefined);
++  mocks.client.upgradeDelay.mockReset().mockResolvedValue(undefined);
++  mocks.client.pendingJobOwner.mockReset().mockResolvedValue(undefined);
++  mocks.client.handoversTo.mockReset().mockResolvedValue([]);
++});
++
++afterEach(() => {
++  cleanup();
++  vi.useRealTimers();
++});
++
++describe("RegistryProvider polling", () => {
++  it("skips refreshes while hidden and refreshes once on return", async () => {
++    renderProvider();
++    await settle();
++    expect(mocks.client.config).toHaveBeenCalledTimes(1);
++
++    dispatchVisibility("hidden");
++    await advance(REFRESH_MS * 3);
++    expect(mocks.client.config).toHaveBeenCalledTimes(1);
++
++    dispatchVisibility("visible");
++    await settle();
++    expect(mocks.client.config).toHaveBeenCalledTimes(2);
++  });
++
++  it("does not refresh again when visibilitychange fires while already visible", async () => {
++    renderProvider();
++    await settle();
++    expect(mocks.client.config).toHaveBeenCalledTimes(1);
++
++    dispatchVisibility("visible");
++    await settle();
++    expect(mocks.client.config).toHaveBeenCalledTimes(1);
++  });
++
++  it("resumes normal interval polling after returning to visible", async () => {
++    renderProvider();
++    await settle();
++    expect(mocks.client.config).toHaveBeenCalledTimes(1);
++
++    dispatchVisibility("hidden");
++    await advance(REFRESH_MS * 2);
++    dispatchVisibility("visible");
++    await settle();
++    expect(mocks.client.config).toHaveBeenCalledTimes(2);
++
++    await advance(REFRESH_MS);
++    expect(mocks.client.config).toHaveBeenCalledTimes(3);
++  });
++
++  it("cleans up the interval and visibility listener on unmount", async () => {
++    const view = renderProvider();
++    await settle();
++    expect(mocks.client.config).toHaveBeenCalledTimes(1);
++
++    view.unmount();
++    await advance(REFRESH_MS * 2);
++    dispatchVisibility("hidden");
++    dispatchVisibility("visible");
++    await settle();
++    expect(mocks.client.config).toHaveBeenCalledTimes(1);
++  });
++
++  it("does not poll when mounted hidden until the tab becomes visible", async () => {
++    setVisibility("hidden");
++    renderProvider();
++    await settle();
++    expect(mocks.client.config).not.toHaveBeenCalled();
++
++    await advance(REFRESH_MS * 2);
++    expect(mocks.client.config).not.toHaveBeenCalled();
++
++    dispatchVisibility("visible");
++    await settle();
++    expect(mocks.client.config).toHaveBeenCalledTimes(1);
++
++    await advance(REFRESH_MS);
++    expect(mocks.client.config).toHaveBeenCalledTimes(2);
++  });
++});
+diff --git a/app/src/state/registry.tsx b/app/src/state/registry.tsx
+index 395f235..eb95474 100644
+--- a/app/src/state/registry.tsx
++++ b/app/src/state/registry.tsx
+@@ -111,9 +111,23 @@ export function RegistryProvider({ account, children }: { account?: string; chil
+ 
+   useEffect(() => {
+     if (!cron) return;
+-    void refresh();
+-    const timer = setInterval(() => void refresh(), REFRESH_MS);
+-    return () => clearInterval(timer);
++    let lastVisibility = document.visibilityState;
++    const refreshIfVisible = () => {
++      if (document.visibilityState === "visible") void refresh();
++    };
++    refreshIfVisible();
++    const timer = setInterval(refreshIfVisible, REFRESH_MS);
++    const onVisibilityChange = () => {
++      const next = document.visibilityState;
++      if (next === lastVisibility) return;
++      lastVisibility = next;
++      if (next === "visible") void refresh();
++    };
++    document.addEventListener("visibilitychange", onVisibilityChange);
++    return () => {
++      clearInterval(timer);
++      document.removeEventListener("visibilitychange", onVisibilityChange);
++    };
+   }, [cron, refresh]);
+ 
+   return (
+-- 
+2.56.1
+

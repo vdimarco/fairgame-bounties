@@ -1,0 +1,994 @@
+===== baseline, before any change: npm test -- Overview Registry (exit 1, 1.3 s, network none)
+
+> test
+> npm test --workspaces --if-present Overview Registry
+
+
+> @sorocron/sdk@0.3.0 test
+> vitest run Overview Registry
+
+
+ RUN  v5.1.2 /work/packages/sdk
+
+ ✓ src/registryEvents.test.ts (4 tests) 19ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  19:44:22
+   Duration  288ms (import 75%, transform 16%, tests 8%, worker 1%)
+
+
+> @sorocron/react@0.3.0 test
+> vitest run Overview Registry
+
+
+ RUN  v5.1.2 /work/packages/react
+
+No test files found, exiting with code 1
+
+filter: Overview, Registry
+include: **/*.{test,spec}.?(c|m)[jt]s?(x)
+exclude:  **/node_modules/**, **/.git/**
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /work/packages/react
+npm error workspace @sorocron/react@0.3.0
+npm error location /work/packages/react
+npm error command failed
+npm error command sh -c vitest run Overview Registry
+
+
+> sorocron-keeper-bot@0.3.0 test
+> vitest run Overview Registry
+
+
+ RUN  v5.1.2 /work/keeper-bot
+
+No test files found, exiting with code 1
+
+filter: Overview, Registry
+include: **/*.{test,spec}.?(c|m)[jt]s?(x)
+exclude:  **/node_modules/**, **/.git/**
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /work/keeper-bot
+npm error workspace sorocron-keeper-bot@0.3.0
+npm error location /work/keeper-bot
+npm error command failed
+npm error command sh -c vitest run Overview Registry
+
+
+> sorocron-app@0.3.0 test
+> vitest run Overview Registry
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./vite.config" without a file extension (vitest.config.ts:2:24). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 /work/app
+
+No test files found, exiting with code 1
+
+filter: Overview, Registry
+include: **/*.{test,spec}.?(c|m)[jt]s?(x)
+exclude:  **/node_modules/**, **/.git/**
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /work/app
+npm error workspace sorocron-app@0.3.0
+npm error location /work/app
+npm error command failed
+npm error command sh -c vitest run Overview Registry
+
+
+===== baseline, before any change (repo default): npm test (exit 0, 4.2 s, network none)
+
+> test
+> npm test --workspaces --if-present
+
+
+> @sorocron/sdk@0.3.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /work/packages/sdk
+
+ ✓ src/schedule.test.ts (23 tests) 5ms
+ ✓ src/registryEvents.test.ts (4 tests) 8ms
+ ✓ src/auth.test.ts (3 tests) 7ms
+ ✓ src/args.test.ts (32 tests) 11ms
+ ✓ src/fees.test.ts (3 tests) 24ms
+ ✓ src/sdk.test.ts (17 tests) 9ms
+
+ Test Files  6 passed (6)
+      Tests  82 passed (82)
+   Start at  19:44:23
+   Duration  311ms (import 72%, transform 21%, tests 5%, worker 1%)
+
+
+> @sorocron/react@0.3.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /work/packages/react
+
+ ✓ src/hooks.test.tsx (8 tests) 569ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  19:44:24
+   Duration  1.18s (tests 51%, environment 26%, import 17%, transform 6%)
+
+
+> sorocron-keeper-bot@0.3.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /work/keeper-bot
+
+ ✓ src/alerts.test.ts (4 tests) 14ms
+ ✓ src/topup.test.ts (6 tests) 6ms
+ ✓ src/contractErrors.test.ts (5 tests) 4ms
+ ✓ src/fees.test.ts (6 tests) 5ms
+ ✓ src/endpoints.test.ts (10 tests) 7ms
+ ✓ src/retry.test.ts (5 tests) 7ms
+ ✓ src/upgrades.test.ts (2 tests) 5ms
+ ✓ src/logger.test.ts (2 tests) 3ms
+ ✓ src/channels.test.ts (5 tests) 27ms
+ ✓ src/metrics.test.ts (8 tests) 33ms
+ ✓ src/ownerAlerts.test.ts (6 tests) 14ms
+ ✓ src/views.test.ts (5 tests) 14ms
+ ✓ src/jobIndex.test.ts (6 tests) 7ms
+ ✓ src/watch.test.ts (5 tests) 3ms
+ ✓ src/tick.test.ts (21 tests) 18ms
+ ✓ src/cli.test.ts (7 tests) 4ms
+ ✓ src/balance.test.ts (5 tests) 3ms
+
+ Test Files  17 passed (17)
+      Tests  108 passed (108)
+   Start at  19:44:25
+   Duration  385ms (import 58%, transform 33%, tests 7%, worker 2%)
+
+
+> sorocron-app@0.3.0 test
+> vitest run
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./vite.config" without a file extension (vitest.config.ts:2:24). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 /work/app
+
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+ ✓ src/pages/JobStatus.test.tsx (10 tests) 226ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+ ✓ src/pages/Handover.test.tsx (7 tests) 393ms
+ ✓ src/pages/NewJob.test.tsx (6 tests) 440ms
+ ✓ src/components/a11y.test.tsx (6 tests) 526ms
+
+ Test Files  4 passed (4)
+      Tests  29 passed (29)
+   Start at  19:44:26
+   Duration  1.25s (tests 38%, environment 28%, import 24%, transform 10%)
+
+
+
+===== after round 2: npm test (exit 1, 4.3 s, network none)
+
+> test
+> npm test --workspaces --if-present
+
+
+> @sorocron/sdk@0.3.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /work/packages/sdk
+
+ ✓ src/schedule.test.ts (23 tests) 5ms
+ ✓ src/auth.test.ts (3 tests) 4ms
+ ✓ src/registryEvents.test.ts (4 tests) 8ms
+ ✓ src/args.test.ts (32 tests) 8ms
+ ✓ src/fees.test.ts (3 tests) 31ms
+ ✓ src/sdk.test.ts (17 tests) 8ms
+
+ Test Files  6 passed (6)
+      Tests  82 passed (82)
+   Start at  19:44:40
+   Duration  329ms (import 77%, transform 17%, tests 6%, worker 1%)
+
+
+> @sorocron/react@0.3.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /work/packages/react
+
+ ✓ src/hooks.test.tsx (8 tests) 579ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  19:44:40
+   Duration  1.19s (tests 51%, environment 25%, import 16%, transform 8%)
+
+
+> sorocron-keeper-bot@0.3.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /work/keeper-bot
+
+ ✓ src/fees.test.ts (6 tests) 3ms
+ ✓ src/endpoints.test.ts (10 tests) 4ms
+ ✓ src/upgrades.test.ts (2 tests) 4ms
+ ✓ src/logger.test.ts (2 tests) 4ms
+ ✓ src/retry.test.ts (5 tests) 7ms
+ ✓ src/topup.test.ts (6 tests) 4ms
+ ✓ src/contractErrors.test.ts (5 tests) 4ms
+ ✓ src/alerts.test.ts (4 tests) 17ms
+ ✓ src/metrics.test.ts (8 tests) 19ms
+ ✓ src/channels.test.ts (5 tests) 21ms
+ ✓ src/watch.test.ts (5 tests) 3ms
+ ✓ src/balance.test.ts (5 tests) 3ms
+ ✓ src/jobIndex.test.ts (6 tests) 7ms
+ ✓ src/views.test.ts (5 tests) 5ms
+ ✓ src/ownerAlerts.test.ts (6 tests) 4ms
+ ✓ src/tick.test.ts (21 tests) 21ms
+ ✓ src/cli.test.ts (7 tests) 4ms
+
+ Test Files  17 passed (17)
+      Tests  108 passed (108)
+   Start at  19:44:42
+   Duration  410ms (import 55%, transform 39%, tests 5%, worker 1%)
+
+
+> sorocron-app@0.3.0 test
+> vitest run
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./vite.config" without a file extension (vitest.config.ts:2:24). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 /work/app
+
+ ❯ src/pages/Overview.test.tsx (5 tests | 1 failed) 188ms
+   ❯ Overview (5)
+     ✓ summarises the fixture jobs 43ms
+     × lists the jobs that are due or scheduled next 75ms
+     ✓ shows the registry settings from the fixture config 27ms
+     ✓ shows a paused registry 17ms
+     ✓ shows placeholders while loading and without a config 25ms
+ ✓ src/pages/JobStatus.test.tsx (10 tests) 203ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+ ❯ src/pages/Registry.test.tsx (7 tests | 2 failed) 364ms
+   ❯ Registry (7)
+     × shows the admin settings from the fixture config 213ms
+     ✓ shows a pending upgrade and its details 42ms
+     ✓ says no upgrade is pending when there is none 15ms
+     ✓ hides the upgrade rows before v5 27ms
+     × handles a partial config without crashing 38ms
+     ✓ shows a paused registry 13ms
+     ✓ shows a loading placeholder without a config 15ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+ ✓ src/pages/NewJob.test.tsx (6 tests) 458ms
+ ✓ src/pages/Handover.test.tsx (7 tests) 473ms
+ ✓ src/components/a11y.test.tsx (6 tests) 570ms
+   ✓ no axe violations (3)
+     ✓ on every step of the New Job form 373ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/pages/Overview.test.tsx > Overview > lists the jobs that are due or scheduled next
+TestingLibraryElementError: Unable to find an element with the text: job1(). This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<section[39m
+  [33mclass[39m=[32m"card span-2"[39m
+[36m>[39m
+  [36m<header[39m
+    [33mclass[39m=[32m"card-head"[39m
+  [36m>[39m
+    [36m<h2>[39m
+      [0mNext up[0m
+    [36m</h2>[39m
+    [36m<a[39m
+      [33mclass[39m=[32m"card-link"[39m
+      [33mhref[39m=[32m"#/jobs"[39m
+    [36m>[39m
+      [0mAll jobs [0m
+      [36m<svg[39m
+        [33maria-hidden[39m=[32m"true"[39m
+        [33mclass[39m=[32m"icon "[39m
+        [33mfill[39m=[32m"none"[39m
+        [33mfocusable[39m=[32m"false"[39m
+        [33mheight[39m=[32m"14"[39m
+        [33mstroke[39m=[32m"currentColor"[39m
+        [33mstroke-linecap[39m=[32m"round"[39m
+        [33mstroke-linejoin[39m=[32m"round"[39m
+        [33mstroke-width[39m=[32m"1.7"[39m
+        [33mviewBox[39m=[32m"0 0 20 20"[39m
+        [33mwidth[39m=[32m"14"[39m
+      [36m>[39m
+        [36m<path[39m
+          [33md[39m=[32m"M4 10h12M11.5 5.5 16 10l-4.5 4.5"[39m
+        [36m/>[39m
+      [36m</svg>[39m
+    [36m</a>[39m
+  [36m</header>[39m
+  [36m<ul[39m
+    [33mclass[39m=[32m"list"[39m
+  [36m>[39m
+    [36m<li>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"list-row"[39m
+        [33mhref[39m=[32m"#/jobs/1"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"job-id"[39m
+        [36m>[39m
+          [0m#[0m
+          [0m1[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"mono grow"[39m
+        [36m>[39m
+          [0mjob1[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"muted-cell"[39m
+        [36m>[39m
+          [0mevery 1h[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"badge badge-green"[39m
+        [36m>[39m
+          [0mDue[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"muted-cell when"[39m
+        [36m>[39m
+          [0m10s ago[0m
+        [36m</span>[39m
+      [36m</a>[39m
+    [36m</li>[39m
+    [36m<li>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"list-row"[39m
+        [33mhref[39m=[32m"#/jobs/2"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"job-id"[39m
+        [36m>[39m
+          [0m#[0m
+          [0m2[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"mono grow"[39m
+        [36m>[39m
+          [0mjob2[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"muted-cell"[39m
+        [36m>[39m
+          [0mevery 1h[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"badge badge-blue"[39m
+        [36m>[39m
+          [0mScheduled[0m
+        [36m</span>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"muted-cell when"[39m
+        [36m>[39m
+          [0min 10m[0m
+        [36m</span>[39m
+      [36m</a>[39m
+    [36m</li>[39m
+  [36m</ul>[39m
+[36m</section>[39m
+ ❯ Object.getElementError ../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/pages/Overview.test.tsx:61:27
+     59|     const nextUp = screen.getByRole("heading", { name: "Next up" }).cl…
+     60|     expect(within(nextUp).getByText("#1")).toBeTruthy();
+     61|     expect(within(nextUp).getByText("job1()")).toBeTruthy();
+       |                           ^
+     62|     expect(within(nextUp).getByText("#2")).toBeTruthy();
+     63|     expect(within(nextUp).queryByText("#3")).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/pages/Registry.test.tsx > Registry > shows the admin settings from the fixture config
+TestingLibraryElementError: Found multiple elements with the text: Executor
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+[36m<dt>[39m
+  [0mExecutor[0m
+[36m</dt>[39m
+
+Ignored nodes: comments, script, style
+[36m<strong>[39m
+  [0mExecutor[0m
+[36m</strong>[39m
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<header[39m
+      [33mclass[39m=[32m"page-head"[39m
+    [36m>[39m
+      [36m<div>[39m
+        [36m<h1>[39m
+          [0mRegistry[0m
+        [36m</h1>[39m
+        [36m<p>[39m
+          [0mConfiguration, deployed contracts and reference for the SoroCron registry on testnet.[0m
+        [36m</p>[39m
+      [36m</div>[39m
+    [36m</header>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"bento"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"card span-2"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"card-head"[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0mConfiguration[0m
+          [36m</h2>[39m
+        [36m</header>[39m
+        [36m<dl[39m
+          [33mclass[39m=[32m"facts"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mStatus[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"badge badge-green"[39m
+              [36m>[39m
+                [0mRunning[0m
+              [36m</span>[39m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mInterface version[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0mv5[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mAdmin[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"address"[39m
+              [36m>[39m
+                [36m<a[39m
+                  [33mhref[39m=[32m"https://stellar.expert/explorer/testnet/account/GA3MGO7TF2Y4KIUEMD7CHD4KMHLVOF5WF7R2UBI4LTPVAG7KSDNVNF53"[39m
+                  [33mrel[39m=[32m"noreferrer"[39m
+                  [33mtarget[39m=[32m"_blank"[39m
+                [36m>[39m
+                  [0mGA3MGO…NVNF53[0m
+                [36m</a>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Copy address"[39m
+                  [33mclass[39m=[32m"icon-btn icon-btn-xs"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"icon "[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mfocusable[39m=[32m"false"[39m
+                    [33mheight[39m=[32m"13"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"1.7"[39m
+                    [33mviewBox[39m=[32m"0 0 20 20"[39m
+                    [33mwidth[39m=[32m"13"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M7 7h9v9H7zM4 13V4h9"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</button>[39m
+              [36m</span>[39m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mMinimum keeper stake[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0m10 XLM[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mUnbonding period[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0m1d[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mMinimum interval[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0m1m[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mMaximum arguments[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0m8[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mProtocol fee[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0m2.5% of each fee[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mAssigned keeper windows[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0m5m, misses recorded[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mPause after failures[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0m3 in a row[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mUnbonding epochs[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0mOff[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mExecutor[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"address"[39m
+              [36m>[39m
+                [36m<a[39m
+                  [33mhref[39m=[32m"https://stellar.expert/explorer/testnet/contract/CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"[39m
+                  [33mrel[39m=[32m"noreferrer"[39m
+                  [33mtarget[39m=[32m"_blank"[39m
+                [36m>[39m
+                  [0mCBIELT…XQDAMA[0m
+                [36m</a>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Copy address"[39m
+                  [33mclass[39m=[32m"icon-btn icon-btn-xs"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"icon "[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mfocusable[39m=[32m"false"[39m
+                    [33mheight[39m=[32m"13"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"1.7"[39m
+                    [33mviewBox[39m=[32m"0 0 20 20"[39m
+                    [33mwidth[39m=[32m"13"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M7 7h9v9H7zM4 13V4h9"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</button>[39m
+        ...
+ ❯ Object.getElementError ../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getElementError ../node_modules/@testing-library/dom/dist/query-helpers.js:20:35
+ ❯ getMultipleElementsFoundError ../node_modules/@testing-library/dom/dist/query-helpers.js:23:10
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:55:13
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ fact src/pages/Registry.test.tsx:43:40
+     41| afterEach(cleanup);
+     42|
+     43| const fact = (label: string) => screen.getByText(label).nextElementSib…
+       |                                        ^
+     44|
+     45| describe("Registry", () => {
+ ❯ src/pages/Registry.test.tsx:59:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/pages/Registry.test.tsx > Registry > handles a partial config without crashing
+TestingLibraryElementError: Found multiple elements with the text: Executor
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+[36m<dt>[39m
+  [0mExecutor[0m
+[36m</dt>[39m
+
+Ignored nodes: comments, script, style
+[36m<strong>[39m
+  [0mExecutor[0m
+[36m</strong>[39m
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<header[39m
+      [33mclass[39m=[32m"page-head"[39m
+    [36m>[39m
+      [36m<div>[39m
+        [36m<h1>[39m
+          [0mRegistry[0m
+        [36m</h1>[39m
+        [36m<p>[39m
+          [0mConfiguration, deployed contracts and reference for the SoroCron registry on testnet.[0m
+        [36m</p>[39m
+      [36m</div>[39m
+    [36m</header>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"bento"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"card span-2"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"card-head"[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0mConfiguration[0m
+          [36m</h2>[39m
+        [36m</header>[39m
+        [36m<dl[39m
+          [33mclass[39m=[32m"facts"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mStatus[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"badge badge-green"[39m
+              [36m>[39m
+                [0mRunning[0m
+              [36m</span>[39m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mInterface version[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0mv5[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mAdmin[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"address"[39m
+              [36m>[39m
+                [36m<a[39m
+                  [33mhref[39m=[32m"https://stellar.expert/explorer/testnet/account/GA3MGO7TF2Y4KIUEMD7CHD4KMHLVOF5WF7R2UBI4LTPVAG7KSDNVNF53"[39m
+                  [33mrel[39m=[32m"noreferrer"[39m
+                  [33mtarget[39m=[32m"_blank"[39m
+                [36m>[39m
+                  [0mGA3MGO…NVNF53[0m
+                [36m</a>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Copy address"[39m
+                  [33mclass[39m=[32m"icon-btn icon-btn-xs"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"icon "[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mfocusable[39m=[32m"false"[39m
+                    [33mheight[39m=[32m"13"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"1.7"[39m
+                    [33mviewBox[39m=[32m"0 0 20 20"[39m
+                    [33mwidth[39m=[32m"13"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M7 7h9v9H7zM4 13V4h9"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</button>[39m
+              [36m</span>[39m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mMinimum keeper stake[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0m10 XLM[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mUnbonding period[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0m1d[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mMinimum interval[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0mNone[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mMaximum arguments[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0mNo limit[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mProtocol fee[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0mNone[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mAssigned keeper windows[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0mOff[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mPause after failures[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0mNever[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mUnbonding epochs[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0mOff[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mExecutor[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0mNot connected[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mUpgrade delay[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0m1d[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mAnnounced upgrade[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0mNone[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+        [36m</dl>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"card fill-md"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"card-head"[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0mNetwork[0m
+          [36m</h2>[39m
+        [36m</header>[39m
+        [36m<dl[39m
+          [33mclass[39m=[32m"facts"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mNetwork[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0mStellar testnet[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mRPC[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"mono wrap"[39m
+              [36m>[39m
+                [0msoroban-testnet.stellar.org[0m
+              [36m</span>[39m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0mConnected to[0m
+...
+ ❯ Object.getElementError ../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getElementError ../node_modules/@testing-library/dom/dist/query-helpers.js:20:35
+ ❯ getMultipleElementsFoundError ../node_modules/@testing-library/dom/dist/query-helpers.js:23:10
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:55:13
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ fact src/pages/Registry.test.tsx:43:40
+     41| afterEach(cleanup);
+     42|
+     43| const fact = (label: string) => screen.getByText(label).nextElementSib…
+       |                                        ^
+     44|
+     45| describe("Registry", () => {
+ ❯ src/pages/Registry.test.tsx:103:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  3 failed | 38 passed (41)
+   Start at  19:44:42
+   Duration  1.32s (tests 37%, environment 30%, import 25%, transform 9%)
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /work/app
+npm error workspace sorocron-app@0.3.0
+npm error location /work/app
+npm error command failed
+npm error command sh -c vitest run
+
+
+===== after round 3: npm test (exit 0, 4.4 s, network none)
+
+> test
+> npm test --workspaces --if-present
+
+
+> @sorocron/sdk@0.3.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /work/packages/sdk
+
+ ✓ src/schedule.test.ts (23 tests) 6ms
+ ✓ src/registryEvents.test.ts (4 tests) 8ms
+ ✓ src/auth.test.ts (3 tests) 4ms
+ ✓ src/args.test.ts (32 tests) 10ms
+ ✓ src/fees.test.ts (3 tests) 23ms
+ ✓ src/sdk.test.ts (17 tests) 8ms
+
+ Test Files  6 passed (6)
+      Tests  82 passed (82)
+   Start at  19:44:48
+   Duration  359ms (import 76%, transform 18%, tests 5%, worker 1%)
+
+
+> @sorocron/react@0.3.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /work/packages/react
+
+ ✓ src/hooks.test.tsx (8 tests) 616ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  19:44:48
+   Duration  1.24s (tests 52%, environment 25%, import 15%, transform 8%)
+
+
+> sorocron-keeper-bot@0.3.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /work/keeper-bot
+
+ ✓ src/fees.test.ts (6 tests) 3ms
+ ✓ src/logger.test.ts (2 tests) 4ms
+ ✓ src/upgrades.test.ts (2 tests) 5ms
+ ✓ src/topup.test.ts (6 tests) 5ms
+ ✓ src/retry.test.ts (5 tests) 7ms
+ ✓ src/endpoints.test.ts (10 tests) 7ms
+ ✓ src/contractErrors.test.ts (5 tests) 3ms
+ ✓ src/alerts.test.ts (4 tests) 22ms
+ ✓ src/channels.test.ts (5 tests) 32ms
+ ✓ src/metrics.test.ts (8 tests) 37ms
+ ✓ src/watch.test.ts (5 tests) 6ms
+ ✓ src/cli.test.ts (7 tests) 7ms
+ ✓ src/jobIndex.test.ts (6 tests) 4ms
+ ✓ src/views.test.ts (5 tests) 3ms
+ ✓ src/tick.test.ts (21 tests) 23ms
+ ✓ src/ownerAlerts.test.ts (6 tests) 6ms
+ ✓ src/balance.test.ts (5 tests) 6ms
+
+ Test Files  17 passed (17)
+      Tests  108 passed (108)
+   Start at  19:44:50
+   Duration  443ms (import 55%, transform 37%, tests 6%, worker 2%)
+
+
+> sorocron-app@0.3.0 test
+> vitest run
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./vite.config" without a file extension (vitest.config.ts:2:24). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 /work/app
+
+ ✓ src/pages/Overview.test.tsx (5 tests) 137ms
+ ✓ src/pages/JobStatus.test.tsx (10 tests) 269ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+ ✓ src/pages/Registry.test.tsx (7 tests) 325ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+ ✓ src/pages/Handover.test.tsx (7 tests) 420ms
+ ✓ src/pages/NewJob.test.tsx (6 tests) 491ms
+ ✓ src/components/a11y.test.tsx (6 tests) 570ms
+   ✓ no axe violations (3)
+     ✓ on every step of the New Job form 362ms
+
+ Test Files  6 passed (6)
+      Tests  41 passed (41)
+   Start at  19:44:50
+   Duration  1.30s (tests 37%, environment 31%, import 25%, transform 7%)
+
