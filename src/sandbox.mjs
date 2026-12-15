@@ -101,7 +101,10 @@ export async function installDeps({ dir, stack, tag, timeoutMs }) {
   const image = `fairgame-attempt:${tag}`;
   const committed = started.timedOut ? { code: 1 } : await run("docker", ["commit", name, image], { timeoutMs: 600_000 });
   await run("docker", ["rm", "-f", name], { timeoutMs: 60_000 });
-  return { ok: !started.timedOut && committed.code === 0, installExit: started.code, timedOut: started.timedOut, image, out: started.out, ms: started.ms, envNames: env.map((e) => e.split("=")[0]) };
+  // A non-zero install is a failed install. The Expensify attempt proved why: npm refused on
+  // an engines mismatch, the container was still committed, and the test step then died with
+  // exit 127 on a binary that was never installed.
+  return { ok: !started.timedOut && committed.code === 0 && started.code === 0, installExit: started.code, timedOut: started.timedOut, image, out: started.out, ms: started.ms, envNames: env.map((e) => e.split("=")[0]) };
 }
 
 // Test step, no network. Returns { exit, timedOut, out, ms, network, envNames }.
