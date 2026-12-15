@@ -309,7 +309,25 @@ if (import.meta.url === pathToFileURL(process.argv[1] || "").href) {
     ...(latest.kept || []).map((l) => ({ ...l, from: "kept lead" })),
     ...(latest.nearMisses?.all || latest.nearMisses?.top || []).map((n) => ({ ...n, from: `near miss (failed ${n.check}: ${n.reason})` })),
   ];
-  const wanted = leadUrl ? all.filter((l) => l.url === leadUrl) : pool.slice(0, Number(opt("--top", 3)));
+  // A lead the watcher found may not be in the scout's run at all. --lead takes any
+  // public issue URL and builds the minimum a lead needs, so the scanner feeds the solver.
+  const fromUrl = async (url) => {
+    const m = String(url).match(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/issues\/(\d+)$/);
+    if (!m) return null;
+    const issue = await gh.get(`/repos/${m[1]}/issues/${m[2]}`).catch(() => null);
+    if (!issue) return null;
+    return { url, repo: m[1], number: Number(m[2]), title: issue.title || "", reward: null, from: "watch" };
+  };
+  let wanted;
+  if (leadUrl) {
+    wanted = all.filter((l) => l.url === leadUrl);
+    if (!wanted.length) {
+      const built = await fromUrl(leadUrl);
+      if (built) wanted = [built];
+    }
+  } else {
+    wanted = pool.slice(0, Number(opt("--top", 3)));
+  }
   const leads = opt("--redo", null) ? wanted : wanted.filter((l) => !solved.has(l.url));
   if (!leads.length) { console.log("No lead to attempt."); process.exit(1); }
   console.log(`Docker ${docker}. Model ${model}. ${leads.length} attempt(s), 20 minutes each at most.`);
