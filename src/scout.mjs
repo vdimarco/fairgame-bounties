@@ -3,7 +3,7 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname } from "node:path";
 import { repoOfIssue } from "./github.mjs";
-import { IDLE_DAYS, parseReward, checkRepo, checkIssue, countCrowd, checkCrowd, worthPerHour, winChance, PAID_LABEL, BOUNTY_LABEL } from "./checks.mjs";
+import { IDLE_DAYS, parseReward, checkRepo, checkIssue, countCrowd, checkCrowd, checkWorth, worthPerHour, winChance, oneLine, CHECKS, MIN_WORTH_PER_HOUR, PAID_LABEL, BOUNTY_LABEL } from "./checks.mjs";
 import { guildPayload } from "./guild.mjs";
 import { mapPool } from "./pool.mjs";
 import { writeBriefs } from "./briefs.mjs";
@@ -119,6 +119,7 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, crowdCon
     const repoCheck = checkRepo(facts.repo, facts.paidCount, now);
     const issueCheck = checkIssue(i);
     const drop = !repoCheck.ok ? repoCheck.reason : !issueCheck.ok ? issueCheck.reason : null;
+    const dropCheck = !repoCheck.ok ? "payer" : !issueCheck.ok ? "open" : null;
     return {
       ...i,
       paidCount: facts.paidCount,
@@ -126,6 +127,7 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, crowdCon
       reward: parseReward(i),
       crowd: { attempts: 0, claims: 0, openPrs: 0, mergedPrs: 0 },
       dropped: drop,
+      dropCheck,
       droppedAt: drop ? "cheap checks" : null,
     };
   });
@@ -143,7 +145,7 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, crowdCon
     lead.comments = (comments || []).filter((c) => c?.user?.type !== "Bot").map((c) => ({ user: c.user?.login || "?", body: String(c.body || "") }));
     lead.botComments = (comments || []).filter((c) => c?.user?.type === "Bot").map((c) => ({ user: c.user?.login || "?", body: String(c.body || "") }));
     const crowdCheck = checkCrowd(lead.crowd);
-    if (!crowdCheck.ok) { lead.dropped = crowdCheck.reason; lead.droppedAt = "crowding"; }
+    if (!crowdCheck.ok) { lead.dropped = crowdCheck.reason; lead.dropCheck = "open"; lead.droppedAt = "crowding"; }
   }, crowdConcurrency);
   mark("crowding", start);
 
@@ -151,21 +153,32 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, crowdCon
   const crowdUnread = survivors.filter((l) => !l.crowdKnown).length;
   const toModel = leads.filter((l) => !l.dropped);
   let modelNote = "skipped";
+  const modelStats = { calls: 0, validFirstTry: 0, validAfterRetry: 0, failed: 0, servedBy: [], msEach: [] };
   if (ranker?.ready && toModel.length) {
     const results = await ranker.rankAll(toModel);
     const servedBy = new Set();
     toModel.forEach((lead, i) => {
       const r = results[i];
+      modelStats.calls += 1;
       if (r?.servedBy) servedBy.add(r.servedBy);
-      if (!r?.ok) { lead.modelError = r?.error || "no answer"; return; }
+      if (r?.ms) modelStats.msEach.push(r.ms);
+      if (!r?.ok) { modelStats.failed += 1; lead.modelError = r?.error || "no answer"; return; }
+      if (r.retried) modelStats.validAfterRetry += 1; else modelStats.validFirstTry += 1;
       lead.verdict = r.verdict;
       if (!lead.reward && r.verdict.reward > 0 && r.verdict.currency) lead.reward = { amount: r.verdict.reward, currency: r.verdict.currency };
-      const no = ["payer_real", "still_open", "agent_can_do"].find((k) => r.verdict[k] === "no");
-      if (no) { lead.dropped = r.verdict.reason; lead.droppedAt = "model"; }
+      const no = [["payer_real", "payer"], ["still_open", "open"], ["agent_can_do", "agent"]].find(([k]) => r.verdict[k] === "no");
+      if (no) { lead.dropped = oneLine(r.verdict.reason); lead.dropCheck = no[1]; lead.droppedAt = "model"; }
     });
-    modelNote = `${toModel.length} calls, served by ${[...servedBy].join(", ") || "unknown"}`;
+    modelStats.servedBy = [...servedBy];
+    modelNote = `${toModel.length} calls, ${modelStats.validFirstTry + modelStats.validAfterRetry} valid JSON (${modelStats.validAfterRetry} after retry), ${modelStats.failed} failed, served by ${modelStats.servedBy.join(", ") || "unknown"}`;
   }
   mark("model", start);
+
+  // Worth it: needs a stated reward, and enough expected USD per hour once the model gives hours.
+  for (const l of leads.filter((x) => !x.dropped)) {
+    const w = checkWorth(l.reward, l.crowd, l.verdict?.effort_hours || null);
+    if (!w.ok) { l.dropped = w.reason; l.dropCheck = "worth"; l.droppedAt = "worth"; }
+  }
 
   const kept = leads.filter((l) => !l.dropped).map((l) => {
     const hours = l.verdict?.effort_hours || null;
@@ -173,10 +186,16 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, crowdCon
   });
   kept.sort((a, b) => (b.worthPerHour ?? -1) - (a.worthPerHour ?? -1) || (b.reward?.amount || 0) * b.winChance - (a.reward?.amount || 0) * a.winChance);
 
+  // Every drop is filed under one of the four checks, with a one-line reason.
+  const droppedLeads = leads.filter((x) => x.dropped);
+  for (const l of droppedLeads) { l.dropped = oneLine(l.dropped); l.dropCheck = l.dropCheck || "open"; }
   const dropCounts = {};
-  for (const l of leads.filter((x) => x.dropped)) {
-    const key = l.droppedAt === "model" ? "model: " + (l.verdict ? "judged not worth it" : "error") : l.dropped.replace(/ \d{4}-\d{2}-\d{2}$/, "").replace(/^copy of .*/, "copy of another repo (fork)").replace(/^assigned to .*/, "assigned to someone");
+  const checkCounts = Object.fromEntries(Object.values(CHECKS).map((c) => [c, 0]));
+  for (const l of droppedLeads) {
+    const general = l.droppedAt === "model" ? "model: " + l.dropCheck.replace("payer", "payer not real").replace("open", "not open").replace("agent", "too unclear or big for an agent") : l.dropped.replace(/ \d{4}-\d{2}-\d{2}$/, "").replace(/^copy of .*/, "copy of another repo (fork)").replace(/^assigned to .*/, "assigned to someone").replace(/^expected payout .*/, "expected payout below 5 USD (crowded or small)").replace(/^expected [0-9].*/, `expected USD/h below ${MIN_WORTH_PER_HOUR}`);
+    const key = `${CHECKS[l.dropCheck]}: ${general}`;
     dropCounts[key] = (dropCounts[key] || 0) + 1;
+    checkCounts[CHECKS[l.dropCheck]] += 1;
   }
 
   start = Date.now();
@@ -189,12 +208,14 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, crowdCon
     timingsMs: t,
     githubCalls: gh.calls(),
     model: modelNote,
+    modelStats,
     crowdUnread,
     counts: { collected: leads.length, kept: kept.length, dropped: leads.length - kept.length },
+    checkCounts,
     dropCounts,
     briefs,
     kept: kept.map(({ body, comments, botComments, ...rest }) => rest),
-    dropped: leads.filter((l) => l.dropped).map((l) => ({ url: l.url, title: l.title, reason: l.dropped, stage: l.droppedAt })),
+    dropped: droppedLeads.map((l) => ({ url: l.url, title: l.title, check: CHECKS[l.dropCheck], reason: l.dropped, stage: l.droppedAt })),
   };
   await writeJson(`${outDir}/run-${stamp}.json`, run);
   await writeJson(`${outDir}/latest.json`, run);

@@ -103,6 +103,41 @@ export function worthPerHour(reward, crowd, hours) {
   return Math.round(((reward.amount * rate * winChance(crowd)) / hours) * 100) / 100;
 }
 
+// The four checks every drop is filed under.
+export const CHECKS = {
+  payer: "real payer",
+  open: "still open",
+  agent: "agent can do it",
+  worth: "worth it",
+};
+
+// One plain line: no line breaks, at most 200 characters, never empty.
+export function oneLine(text, fallback = "no reason given") {
+  const s = String(text || "").replace(/\s+/g, " ").trim();
+  return (s || fallback).slice(0, 200);
+}
+
+// Worth-it check, run after the model step. Drops leads with no stated reward, and priced leads
+// whose expected USD per hour (reward x win chance / hours) is below the floor.
+export const MIN_WORTH_PER_HOUR = 10;
+export const MIN_EXPECTED_USD = 5;
+export function checkWorth(reward, crowd, hours) {
+  if (!reward) return { ok: false, reason: "no reward stated in the issue, labels or bounty bot comment" };
+  const rate = USD_RATE[reward.currency || ""];
+  if (rate != null) {
+    const chance = winChance(crowd);
+    const expected = Math.round(reward.amount * rate * chance * 100) / 100;
+    if (expected < MIN_EXPECTED_USD) {
+      return { ok: false, reason: `expected payout ${expected} USD (${reward.amount} ${reward.currency} x ${Math.round(chance * 100)}% win chance with ${crowd.attempts} trying and ${crowd.openPrs} open PRs), below ${MIN_EXPECTED_USD} USD` };
+    }
+  }
+  const perHour = worthPerHour(reward, crowd, hours);
+  if (perHour != null && perHour < MIN_WORTH_PER_HOUR) {
+    return { ok: false, reason: `expected ${perHour} USD/h (${reward.amount} ${reward.currency}, win chance ${Math.round(winChance(crowd) * 100)}%, ${hours} h), below ${MIN_WORTH_PER_HOUR} USD/h` };
+  }
+  return { ok: true, perHour };
+}
+
 // Payer score for the Guild gate (1 to 3).
 export function payerScore(paidCount) {
   if (paidCount >= 5) return 3;

@@ -42,7 +42,7 @@ export function issuePrompt(lead) {
 
 // Pull the first JSON object out of a reply, then check every field.
 export function parseVerdict(text) {
-  const raw = String(text || "").trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "");
+  const raw = String(text || "").replace(/<think>[\s\S]*?<\/think>/gi, "").replace(/^[\s\S]*<\/think>/i, "").trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "");
   const start = raw.indexOf("{");
   const end = raw.lastIndexOf("}");
   if (start < 0 || end <= start) return { ok: false, error: "no JSON object" };
@@ -83,12 +83,13 @@ export function makeRanker({ apiKey = process.env.FIREWORKS_API_KEY, model = pro
     const started = Date.now();
     let reply = await call(messages);
     let parsed = parseVerdict(reply.text);
+    const firstError = parsed.ok ? null : parsed.error;
     if (!parsed.ok) {
       messages.push({ role: "assistant", content: reply.text }, { role: "user", content: `That was not valid (${parsed.error}). Reply with the JSON object only.` });
       reply = await call(messages);
       parsed = parseVerdict(reply.text);
     }
-    return { ...parsed, servedBy: reply.servedBy, ms: Date.now() - started, usage: reply.usage };
+    return { ...parsed, retried: Boolean(firstError), firstError, servedBy: reply.servedBy, ms: Date.now() - started, usage: reply.usage };
   }
 
   return {

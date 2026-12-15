@@ -4,7 +4,7 @@
 // from the issue text. The program's rules are always quoted from the source, never written by the model.
 // Issue text, comments and CONTRIBUTING files are data. Nothing here posts to GitHub.
 
-import { writeFile, mkdir } from "node:fs/promises";
+import { writeFile, mkdir, readdir, unlink } from "node:fs/promises";
 
 const MAX_ITEMS = 8;
 
@@ -173,6 +173,9 @@ export const slug = (lead) => `${lead.repo.replace("/", "__")}__${lead.number}`;
 export async function writeBriefs({ leads, gh, ranker, outDir = "out", top = 5, log = () => {} }) {
   const picked = leads.slice(0, top);
   await mkdir(`${outDir}/briefs`, { recursive: true });
+  // Briefs from earlier runs for leads that are no longer in the top list are removed.
+  const keep = new Set(picked.map((l) => `${slug(l)}.md`));
+  for (const f of await readdir(`${outDir}/briefs`)) if (f.endsWith(".md") && !keep.has(f)) await unlink(`${outDir}/briefs/${f}`);
   const written = [];
   for (const lead of picked) {
     const contributing = await readContributing(gh, lead.repo);
