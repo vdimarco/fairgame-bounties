@@ -1,6 +1,6 @@
 {
   "capUsd": 10,
-  "totalUsd": 2.195,
+  "totalUsd": 2.6294,
   "runs": [
     {
       "at": "2026-12-15T06:15:13.694Z",
@@ -79,6 +79,72 @@
       "label": "solver auto https://github.com/arakoodev/EdgeChains/issues/273",
       "calls": 15,
       "costUsd": 0.0096
+    },
+    {
+      "at": "2026-12-15T15:06:41.814Z",
+      "label": "solver auto https://github.com/FreezingMoon/AncientBeast/issues/2704",
+      "calls": 2,
+      "costUsd": 0.0081
+    },
+    {
+      "at": "2026-12-15T15:06:48.410Z",
+      "label": "solver auto https://github.com/Scottcjn/Rustchain/issues/2239",
+      "calls": 2,
+      "costUsd": 0.0091
+    },
+    {
+      "at": "2026-12-15T15:07:22.825Z",
+      "label": "solver auto https://github.com/FreezingMoon/AncientBeast/issues/994",
+      "calls": 2,
+      "costUsd": 0.0051
+    },
+    {
+      "at": "2026-12-15T15:42:25.035Z",
+      "label": "solver auto https://github.com/Scottcjn/Rustchain/issues/2239",
+      "calls": 2,
+      "costUsd": 0.051
+    },
+    {
+      "at": "2026-12-15T15:46:01.652Z",
+      "label": "solver auto https://github.com/FreezingMoon/AncientBeast/issues/2704",
+      "calls": 2,
+      "costUsd": 0.0249
+    },
+    {
+      "at": "2026-12-15T15:46:04.822Z",
+      "label": "solver auto https://github.com/FreezingMoon/AncientBeast/issues/994",
+      "calls": 2,
+      "costUsd": 0.0223
+    },
+    {
+      "at": "2026-12-15T16:06:28.623Z",
+      "label": "solver auto https://github.com/Expensify/App/issues/103875",
+      "calls": 2,
+      "costUsd": 0.0752
+    },
+    {
+      "at": "2026-12-15T16:16:39.263Z",
+      "label": "solver auto https://github.com/Expensify/App/issues/103875",
+      "calls": 2,
+      "costUsd": 0.0743
+    },
+    {
+      "at": "2026-12-15T16:17:47.064Z",
+      "label": "solver auto https://github.com/cartiq-ai/cartiq-mcp/issues/12",
+      "calls": 4,
+      "costUsd": 0.0192
+    },
+    {
+      "at": "2026-12-15T16:23:24.028Z",
+      "label": "solver auto https://github.com/cryptuon/nklave/issues/44",
+      "calls": 4,
+      "costUsd": 0.0888
+    },
+    {
+      "at": "2026-12-15T16:23:41.191Z",
+      "label": "solver auto https://github.com/Soneso/stellar-agent-wallet/issues/1111",
+      "calls": 2,
+      "costUsd": 0.0564
     }
   ]
 }
