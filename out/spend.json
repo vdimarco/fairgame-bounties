@@ -1,0 +1,12 @@
+{
+  "capUsd": 10,
+  "totalUsd": 0.5379,
+  "runs": [
+    {
+      "at": "2026-12-15T06:15:13.694Z",
+      "label": "scout auto",
+      "calls": 77,
+      "costUsd": 0.5379
+    }
+  ]
+}

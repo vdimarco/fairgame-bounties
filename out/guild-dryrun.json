@@ -1,16 +1,26 @@
 {
-  "ranAt": "2026-12-15T03:41:14.923Z",
+  "ranAt": "2026-12-15T06:15:24.737Z",
   "guildSourceCommit": "6af982ef2caa25afcb62b5fc0ad97183e307ce68",
   "sent": false,
   "counts": {
-    "leads": 1,
+    "leads": 2,
     "accepted": 0,
-    "refused": 1
+    "refused": 2
   },
   "rows": [
     {
       "url": "https://github.com/FreezingMoon/AncientBeast/issues/2704",
       "title": "Undo Move mechanic [bounty: 222 XTR]",
+      "accepted": false,
+      "reason": "payer score below 2",
+      "payerScore": 1,
+      "platform": "",
+      "escrow": "",
+      "bountyMill": false
+    },
+    {
+      "url": "https://github.com/ergoplatform/ergo/issues/1318",
+      "title": "Unsupported HTTP method: HTTP method too long",
       "accepted": false,
       "reason": "payer score below 2",
       "payerScore": 1,

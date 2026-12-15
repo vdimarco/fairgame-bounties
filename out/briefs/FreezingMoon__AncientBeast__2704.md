@@ -9,25 +9,25 @@
 
 ## What to build
 
-Implement Undo Move on top of the existing snapshot system: capture a snapshot when the active unit's turn begins, before its first action, and restore it with Game.reconstructFromSnapshot() only while that same unit is still active; drop the slot when the turn ends so it cannot cross into another unit's turn. Enforce one undo per round, reset at round start, and do not expose undo for bot turns. Wire Ctrl+Z and swap the Delay Turn button to the backward-time icon once an action has occurred, keeping the two mutually exclusive. Still unclear: exact UI state transitions, whether undo should remove the last gamelog entry, and whether both move and ability actions mark undo as available.
+Implement Undo Move on top of the existing snapshot system in src/engine/GameSnapshot.ts and Game.serializeSnapshot()/reconstructFromSnapshot(), not by resetting the game or replaying the gamelog. Capture a snapshot when the active unit's turn begins, before its first action, and let Undo restore that snapshot only while the same unit remains active; drop the slot when the turn ends so it cannot cross a handoff. Wire the Delay button to switch to the backward-time icon after an action, add Ctrl+Z, and keep Undo and Delay mutually exclusive; bots should not use Undo. Still unclear is whether the limit is once per match round as the issue says or once per active-unit turn as the later design discussion implies, and exactly how the button should behave after an undo.
 
 ## Missing tests
 
-- Undo after a move restores the creature's position, remaining move, and other stats.
-- Undo after an ability restores energy, cooldowns, and ability usage state.
-- Undo is allowed only once per round and becomes available again at the start of the next round.
-- Undo cannot roll back across a turn handoff or affect another unit's turn.
-- Bot turns do not expose or trigger undo.
-- Ctrl+Z and the Delay Turn/Undo button are mutually exclusive and reflect enabled/disabled state correctly.
+- Undo restores the active unit's position, health, energy, remaining move, and ability usage to the turn-start snapshot.
+- Undo is unavailable after the active unit's turn ends and cannot roll back another unit's turn.
+- Undo can be used only once per round and the limit resets at the start of a new round.
+- Ctrl+Z triggers the same undo path as the button and does nothing when no undo slot is available.
+- The Delay button is replaced by the Undo button after an action and the two are mutually exclusive.
+- Bot-controlled units do not capture or use undo state.
 
 ## How to check the result
 
-- Run bun install to install dependencies.
-- Run bun test and confirm the new undo tests plus src/tests/snapshot-roundtrip.test.ts pass.
-- Run bun run build and confirm the project compiles.
-- In a local match, move a unit, press Ctrl+Z, and verify the unit returns to its prior hex with remaining move restored.
-- Try a second undo in the same round and verify it is blocked; end the turn and verify the slot resets.
-- Verify the Delay Turn button switches to the backward-time icon after an action and that bot turns show no undo option.
+- Run bun install and bun run build to confirm the project compiles.
+- Run the new undo tests with bun test and confirm they pass alongside src/tests/snapshot-roundtrip.test.ts.
+- Start a local match, move the active unit, press Ctrl+Z, and verify the unit returns to its pre-action hex with stats and move restored.
+- After an action, verify the Delay button shows the backward-time icon and that using Undo re-enables Delay.
+- End the turn, then verify Undo is unavailable and cannot affect the next unit's turn.
+- Use Undo once, then verify a second Undo is blocked until the next round resets the limit.
 
 ## The program's rules (quoted from the bounty bot, the issue and CONTRIBUTING)
 
