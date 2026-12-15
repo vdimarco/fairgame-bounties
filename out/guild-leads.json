@@ -1,4 +1,16 @@
 {
   "dryRun": true,
-  "leads": []
+  "leads": [
+    {
+      "url": "https://github.com/FreezingMoon/AncientBeast/issues/2704",
+      "title": "Undo Move mechanic [bounty: 222 XTR]",
+      "kind": "code_bounty",
+      "reward": "222 XTR posted reward",
+      "currency": "XTR",
+      "payer": "FreezingMoon/AncientBeast",
+      "payerScore": 1,
+      "platform": "",
+      "notes": "Real bounty from AncientBeast maintainer; prior PRs failed but a snapshot API now exists and domfelipe is actively working on it, so a newcomer may overlap. | crowd: 1 attempts, 1 open PRs"
+    }
+  ]
 }

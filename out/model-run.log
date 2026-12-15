@@ -1,35 +1,41 @@
-Collected 1000 open bounty issues from the saved sample.
-Checked 169 repos (0 new, 169 from cache).
+Collected 1533 open bounty issues from the saved sample.
+Checked 232 repos (0 new, 232 from cache).
 
-Kept 0 of 1000 in 5.8s.
+Kept 1 of 1533 in 21.8s.
 Time per stage:
   collect         0.0s
   repo checks     0.0s
-  crowding        1.7s
-  model step      4.0s
-  briefs          0.0s
-  total           5.8s
-Model step: 9 calls, 9 valid JSON (0 after retry), 0 failed, served by deepseek-v4p1-flash-1017-ultrafast, glm-5p3-flash, glm-5p3.
-Model use, verdicts and briefs: 9 calls, 0.0673 USD as reported by Fireworks.
+  crowding        4.1s
+  model step     15.2s
+  briefs          2.5s
+  total          21.8s
+Model step: 31 calls, 31 valid JSON (3 after retry), 0 failed, served by deepseek-v4p1-flash-1017-ultrafast, glm-5p3-flash, glm-5p3.
+Model use, verdicts and briefs: 35 calls, 0.2994 USD as reported by Fireworks.
 
 Dropped, by check:
-   978  real payer
-    16  still open
-     2  agent can do it
-     4  worth it
+  1477  real payer
+    40  still open
+     9  agent can do it
+     6  worth it
 
 Dropped, by reason:
-   836  real payer: no past paid bounties in the repo
-    87  real payer: no code pushed since
+   737  real payer: no past paid or completed bounties in the repo
+   378  real payer: bounty board (20+ open bounties, none paid)
+   154  real payer: no 💰 Rewarded issues and under 100 stars
+   131  real payer: no code pushed since
     46  real payer: archived repo
+    25  real payer: copy of another repo (fork)
     12  still open: bounty already paid (💰 Rewarded label)
-     9  real payer: copy of another repo (fork)
-     3  still open: model: not open
-     2  worth it: expected USD/h below 10
-     2  agent can do it: model: too unclear or big for an agent
-     2  worth it: expected payout below 0.5 USD (crowded or small)
-     1  still open: a linked pull request is already merged
+    10  still open: assigned to someone
+     9  agent can do it: model: too unclear or big for an agent
+     9  still open: a linked pull request is already merged
+     9  still open: model: not open
+     6  real payer: model: payer not real
+     3  worth it: expected USD/h below 10
+     3  worth it: expected payout below 0.5 USD (crowded or small)
 
 Kept, best first:
+  222 XTR          1 trying, 1 open PRs        https://github.com/FreezingMoon/AncientBeast/issues/2704
+                 Real bounty from AncientBeast maintainer; prior PRs failed but a snapshot API now exists and domfelipe is actively working on it, so a newcomer may overlap.
 
 Wrote out/latest.json, out/index.html (dashboard), out/briefs/ and out/guild-leads.json (Guild payload, dryRun true, not sent).
