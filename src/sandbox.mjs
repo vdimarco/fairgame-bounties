@@ -46,7 +46,10 @@ export function detectStack(dir) {
   if (has("package.json")) {
     const pkg = readJson(join(dir, "package.json")) || {};
     const hasTest = Boolean(pkg.scripts?.test) && !/no test specified/.test(pkg.scripts.test);
-    if (has("bun.lockb") || has("bun.lock")) node = { name: "bun", image: "oven/bun:1", install: "bun install", test: hasTest ? "bun run test" : "bun test" };
+    // Some repos pin the package manager in engines without a lockfile; Expensify refuses
+    // npm outright that way, so the pin decides the image before any lockfile does.
+    if (pkg.engines?.bun) node = { name: "bun", image: "oven/bun:1", install: "bun install", test: hasTest ? "bun run test" : "bun test" };
+    else if (has("bun.lockb") || has("bun.lock")) node = { name: "bun", image: "oven/bun:1", install: "bun install", test: hasTest ? "bun run test" : "bun test" };
     else if (has("pnpm-lock.yaml")) node = { name: "node-pnpm", image: "node:22-bookworm", install: "corepack enable && (pnpm install --frozen-lockfile || pnpm install)", test: hasTest ? "pnpm test" : null };
     else if (has("yarn.lock")) node = { name: "node-yarn", image: "node:22-bookworm", install: "corepack enable && (yarn install --frozen-lockfile || yarn install)", test: hasTest ? "yarn test" : null };
     else node = { name: "node-npm", image: "node:22-bookworm", install: has("package-lock.json") ? "npm ci || npm install" : "npm install", test: hasTest ? "npm test" : null };

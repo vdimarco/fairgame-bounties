@@ -63,6 +63,12 @@ test("detectStack reads the repo's files", async () => {
   assert.deepEqual([detectStack(dir).name, detectStack(dir).test], ["node-pnpm", "pnpm test"]);
 });
 
+test("detectStack honours an engines.bun pin without a lockfile", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "fg-stack-"));
+  await writeFile(join(dir, "package.json"), JSON.stringify({ scripts: { test: "jest" }, engines: { bun: "1.4.4", node: "26.12.1" } }));
+  assert.equal(detectStack(dir).name, "bun");
+});
+
 test("detectStack falls through a package.json with no test script to the repo's real language", async () => {
   const dir = await mkdtemp(join(tmpdir(), "fg-stack-"));
   await writeFile(join(dir, "package.json"), JSON.stringify({ name: "docs-site" }));
