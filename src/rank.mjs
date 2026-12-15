@@ -64,11 +64,11 @@ export function parseVerdict(text) {
 }
 
 export function makeRanker({ apiKey = process.env.FIREWORKS_API_KEY, model = process.env.FAIRGAME_MODEL || "auto", fetchImpl = fetch } = {}) {
-  async function call(messages) {
+  async function call(messages, { maxTokens = 400 } = {}) {
     const res = await fetchImpl(ENDPOINT, {
       method: "POST",
       headers: { "content-type": "application/json", authorization: "Bearer " + apiKey },
-      body: JSON.stringify({ model, messages, temperature: 0, max_tokens: 400 }),
+      body: JSON.stringify({ model, messages, temperature: 0, max_tokens: maxTokens }),
     });
     if (!res.ok) throw new Error(`Fireworks ${res.status}: ${(await res.text()).slice(0, 200)}`);
     const body = await res.json();

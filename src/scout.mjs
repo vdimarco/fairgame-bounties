@@ -6,6 +6,7 @@ import { repoOfIssue } from "./github.mjs";
 import { IDLE_DAYS, parseReward, checkRepo, checkIssue, countCrowd, checkCrowd, worthPerHour, winChance, PAID_LABEL, BOUNTY_LABEL } from "./checks.mjs";
 import { guildPayload } from "./guild.mjs";
 import { mapPool } from "./pool.mjs";
+import { writeBriefs } from "./briefs.mjs";
 
 // Algora's 💎 Bounty label first, then the plain "bounty" label to fill the sample.
 // One repo of machine-made tasks is left out to save calls.
@@ -91,7 +92,7 @@ export async function repoFacts(gh, names, cachePath, now = Date.now(), log = ()
   return { cache, fetched: todo.length };
 }
 
-export async function runScout({ gh, ranker, sample, saveSample, limit, crowdConcurrency = 8, cachePath = "data/repo-cache.json", outDir = "out", log = console.log, now = Date.now() }) {
+export async function runScout({ gh, ranker, sample, saveSample, limit, crowdConcurrency = 8, briefTop = 5, cachePath = "data/repo-cache.json", outDir = "out", log = console.log, now = Date.now() }) {
   const t = {};
   const mark = (k, start) => { t[k] = Date.now() - start; };
 
@@ -140,6 +141,7 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, crowdCon
     lead.crowd = countCrowd(comments || [], timeline || []);
     if (!lead.reward) for (const c of comments || []) { lead.reward = parseReward({ title: "", body: c?.user?.type === "Bot" ? c.body : "" }); if (lead.reward) break; }
     lead.comments = (comments || []).filter((c) => c?.user?.type !== "Bot").map((c) => ({ user: c.user?.login || "?", body: String(c.body || "") }));
+    lead.botComments = (comments || []).filter((c) => c?.user?.type === "Bot").map((c) => ({ user: c.user?.login || "?", body: String(c.body || "") }));
     const crowdCheck = checkCrowd(lead.crowd);
     if (!crowdCheck.ok) { lead.dropped = crowdCheck.reason; lead.droppedAt = "crowding"; }
   }, crowdConcurrency);
@@ -177,6 +179,10 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, crowdCon
     dropCounts[key] = (dropCounts[key] || 0) + 1;
   }
 
+  start = Date.now();
+  const briefs = briefTop > 0 ? await writeBriefs({ leads: kept, gh, ranker, outDir, top: briefTop, log }) : [];
+  mark("briefs", start);
+
   const stamp = new Date(now).toISOString().replace(/[:.]/g, "-");
   const run = {
     ranAt: new Date(now).toISOString(),
@@ -186,7 +192,8 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, crowdCon
     crowdUnread,
     counts: { collected: leads.length, kept: kept.length, dropped: leads.length - kept.length },
     dropCounts,
-    kept: kept.map(({ body, comments, ...rest }) => rest),
+    briefs,
+    kept: kept.map(({ body, comments, botComments, ...rest }) => rest),
     dropped: leads.filter((l) => l.dropped).map((l) => ({ url: l.url, title: l.title, reason: l.dropped, stage: l.droppedAt })),
   };
   await writeJson(`${outDir}/run-${stamp}.json`, run);

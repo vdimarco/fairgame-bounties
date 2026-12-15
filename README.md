@@ -18,7 +18,7 @@ node src/cli.mjs --sample data/sample-2026-12-14.json
 
 Flags: `--limit N`, `--sample FILE` (use a saved sample), `--save-sample FILE`, `--no-model`.
 
-Output: `out/latest.json` (every lead, kept or dropped, with reasons and timings) and `out/guild-leads.json` (the Guild payload, with `dryRun: true`; Fair Game does not send it).
+Output: `out/latest.json` (every lead, kept or dropped, with reasons and timings), `out/briefs/*.md` (top 5) and `out/guild-leads.json` (the Guild payload, with `dryRun: true`; Fair Game does not send it).
 
 ## Steps
 
@@ -28,6 +28,7 @@ Output: `out/latest.json` (every lead, kept or dropped, with reasons and timings
 4. **Crowding:** reads comments and the timeline of each survivor, eight issues at a time. Counts distinct people who posted `/attempt` or `/claim`, and linked pull requests. Drops an issue whose linked pull request is merged.
 5. **Model step:** one call per survivor to Fireworks Nexus Auto (model `auto`) at `https://api.fireworks.ai/inference/v1/chat/completions`, eight at a time. Returns JSON (real payer, still open, agent can do it, effort, reward, reason), checked field by field, with one retry. Issue text is passed as data inside `<issue>` tags.
 6. **Rank:** reward times chance of winning, divided by estimated hours. Chance of winning falls with each person and pull request already on the issue.
+7. **Briefs:** one Markdown brief per top-5 kept lead in `out/briefs/`: what to build, missing tests, how to check the result, the program's rules and Fair Game's own rules. With a Fireworks key the model (`auto`) drafts the first three as JSON, checked, with one retry; without one they come from the issue text. The program's rules are always quoted from the bounty bot comment, the issue and the repo's CONTRIBUTING file, never written by the model.
 
 ## First run (Dec 14, 2026, cheap checks only)
 

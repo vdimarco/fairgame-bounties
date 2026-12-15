@@ -1,12 +1,13 @@
 {
-  "ranAt": "2026-12-15T02:08:47.451Z",
+  "ranAt": "2026-12-15T02:10:26.256Z",
   "timingsMs": {
-    "collect": 22,
-    "repoChecks": 3,
-    "crowding": 1666,
-    "model": 1
+    "collect": 11,
+    "repoChecks": 7,
+    "crowding": 1665,
+    "model": 1,
+    "briefs": 1287
   },
-  "githubCalls": 20,
+  "githubCalls": 29,
   "model": "skipped",
   "crowdUnread": 0,
   "counts": {
@@ -22,6 +23,13 @@
     "a linked pull request is already merged": 1,
     "archived repo": 46
   },
+  "briefs": [
+    "out/briefs/go-gitea__gitea__1872.md",
+    "out/briefs/go-gitea__gitea__4898.md",
+    "out/briefs/onyx-dot-app__onyx__2281.md",
+    "out/briefs/arakoodev__EdgeChains__290.md",
+    "out/briefs/arakoodev__EdgeChains__279.md"
+  ],
   "kept": [
     {
       "url": "https://github.com/go-gitea/gitea/issues/1872",
