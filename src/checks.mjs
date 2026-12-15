@@ -120,7 +120,7 @@ export function oneLine(text, fallback = "no reason given") {
 // Worth-it check, run after the model step. Drops leads with no stated reward, and priced leads
 // whose expected USD per hour (reward x win chance / hours) is below the floor.
 export const MIN_WORTH_PER_HOUR = 10;
-export const MIN_EXPECTED_USD = 5;
+export const MIN_EXPECTED_USD = 0.5;
 export function checkWorth(reward, crowd, hours) {
   if (!reward) return { ok: false, reason: "no reward stated in the issue, labels or bounty bot comment" };
   const rate = USD_RATE[reward.currency || ""];

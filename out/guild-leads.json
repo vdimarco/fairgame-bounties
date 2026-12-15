@@ -1,38 +1,4 @@
 {
   "dryRun": true,
-  "leads": [
-    {
-      "url": "https://github.com/go-gitea/gitea/issues/1872",
-      "title": "Subgroups in Gitea",
-      "kind": "code_bounty",
-      "reward": "250 USD posted reward",
-      "currency": "USD",
-      "payer": "go-gitea/gitea",
-      "payerScore": 3,
-      "platform": "algora",
-      "notes": "crowd: 2 attempts, 0 open PRs"
-    },
-    {
-      "url": "https://github.com/go-gitea/gitea/issues/4898",
-      "title": "Add inline comments on commits",
-      "kind": "code_bounty",
-      "reward": "300 USD posted reward",
-      "currency": "USD",
-      "payer": "go-gitea/gitea",
-      "payerScore": 3,
-      "platform": "algora",
-      "notes": "crowd: 3 attempts, 0 open PRs"
-    },
-    {
-      "url": "https://github.com/onyx-dot-app/onyx/issues/2281",
-      "title": "Jira Service Management Connector",
-      "kind": "code_bounty",
-      "reward": "250 USD posted reward",
-      "currency": "USD",
-      "payer": "onyx-dot-app/onyx",
-      "payerScore": 2,
-      "platform": "algora",
-      "notes": "crowd: 39 attempts, 1 open PRs"
-    }
-  ]
+  "leads": []
 }

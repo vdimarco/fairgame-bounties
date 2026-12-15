@@ -63,38 +63,54 @@ export function parseVerdict(text) {
   return { ok: true, verdict: v };
 }
 
+// Nexus Auto may route to a reasoning model, which spends tokens thinking before it writes.
+// So the budget is generous, JSON mode is on, and reasoning effort is low.
+export const VERDICT_TOKENS = 2500;
+
 export function makeRanker({ apiKey = process.env.FIREWORKS_API_KEY, model = process.env.FAIRGAME_MODEL || "auto", fetchImpl = fetch } = {}) {
-  async function call(messages, { maxTokens = 400 } = {}) {
+  let costUsd = 0;
+  let calls = 0;
+  async function call(messages, { maxTokens = VERDICT_TOKENS } = {}) {
+    calls += 1;
     const res = await fetchImpl(ENDPOINT, {
       method: "POST",
       headers: { "content-type": "application/json", authorization: "Bearer " + apiKey },
-      body: JSON.stringify({ model, messages, temperature: 0, max_tokens: maxTokens }),
+      body: JSON.stringify({ model, messages, temperature: 0, max_tokens: maxTokens, reasoning_effort: "low", response_format: { type: "json_object" } }),
     });
     if (!res.ok) throw new Error(`Fireworks ${res.status}: ${(await res.text()).slice(0, 200)}`);
     const body = await res.json();
-    return { text: body?.choices?.[0]?.message?.content || "", servedBy: body?.model || model, usage: body?.usage || null };
+    if (Number.isFinite(body?.usage?.cost)) costUsd += body.usage.cost;
+    const choice = body?.choices?.[0] || {};
+    return { text: choice.message?.content || "", finish: choice.finish_reason || "", servedBy: body?.model || model, usage: body?.usage || null };
+  }
+
+  // One retry. If the reply ran out of tokens, retry with double the budget;
+  // otherwise show the model its answer and ask for the JSON object only.
+  async function ask(messages, parse, maxTokens) {
+    let reply = await call(messages, { maxTokens });
+    let parsed = parse(reply.text);
+    const firstError = parsed.ok ? null : (reply.finish === "length" ? "ran out of tokens" : parsed.error);
+    if (!parsed.ok) {
+      const retry = reply.finish === "length" || !reply.text
+        ? messages
+        : [...messages, { role: "assistant", content: reply.text }, { role: "user", content: `That was not valid (${parsed.error}). Reply with the JSON object only.` }];
+      reply = await call(retry, { maxTokens: reply.finish === "length" ? maxTokens * 2 : maxTokens });
+      parsed = parse(reply.text);
+    }
+    return { ...parsed, retried: Boolean(firstError), firstError, servedBy: reply.servedBy, usage: reply.usage };
   }
 
   async function rankOne(lead) {
-    const messages = [
-      { role: "system", content: SYSTEM_PROMPT },
-      { role: "user", content: issuePrompt(lead) },
-    ];
     const started = Date.now();
-    let reply = await call(messages);
-    let parsed = parseVerdict(reply.text);
-    const firstError = parsed.ok ? null : parsed.error;
-    if (!parsed.ok) {
-      messages.push({ role: "assistant", content: reply.text }, { role: "user", content: `That was not valid (${parsed.error}). Reply with the JSON object only.` });
-      reply = await call(messages);
-      parsed = parseVerdict(reply.text);
-    }
-    return { ...parsed, retried: Boolean(firstError), firstError, servedBy: reply.servedBy, ms: Date.now() - started, usage: reply.usage };
+    const r = await ask([{ role: "system", content: SYSTEM_PROMPT }, { role: "user", content: issuePrompt(lead) }], parseVerdict, VERDICT_TOKENS);
+    return { ...r, ms: Date.now() - started };
   }
 
   return {
     ready: Boolean(apiKey),
     call,
+    ask,
+    stats: () => ({ calls, costUsd: Math.round(costUsd * 10000) / 10000 }),
     rankAll: (leads, concurrency = 8) => mapPool(leads, rankOne, concurrency),
   };
 }

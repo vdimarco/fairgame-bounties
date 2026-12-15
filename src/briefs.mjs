@@ -7,6 +7,7 @@
 import { writeFile, mkdir, readdir, unlink } from "node:fs/promises";
 
 const MAX_ITEMS = 8;
+const BRIEF_TOKENS = 4000;
 
 // Fair Game's own limits, added to every brief.
 export const FAIRGAME_RULES = [
@@ -181,16 +182,10 @@ export async function writeBriefs({ leads, gh, ranker, outDir = "out", top = 5, 
     const contributing = await readContributing(gh, lead.repo);
     let brief = null;
     let source = "issue text";
-    if (ranker?.ready && ranker.call) {
+    if (ranker?.ready && ranker.ask) {
       const messages = [{ role: "system", content: BRIEF_SYSTEM }, { role: "user", content: briefPrompt(lead, contributing) }];
       try {
-        let reply = await ranker.call(messages, { maxTokens: 900 });
-        let parsed = parseBrief(reply.text);
-        if (!parsed.ok) {
-          messages.push({ role: "assistant", content: reply.text }, { role: "user", content: `That was not valid (${parsed.error}). Reply with the JSON object only.` });
-          reply = await ranker.call(messages, { maxTokens: 900 });
-          parsed = parseBrief(reply.text);
-        }
+        const parsed = await ranker.ask(messages, parseBrief, BRIEF_TOKENS);
         if (parsed.ok) { brief = parsed.brief; source = "model"; } else log(`Brief model answer for ${lead.url} failed (${parsed.error}); using the issue text.`);
       } catch (error) {
         log(`Brief model call for ${lead.url} failed (${error.message}); using the issue text.`);

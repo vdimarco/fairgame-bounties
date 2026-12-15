@@ -1,0 +1,35 @@
+Collected 1000 open bounty issues from the saved sample.
+Checked 169 repos (0 new, 169 from cache).
+
+Kept 0 of 1000 in 5.8s.
+Time per stage:
+  collect         0.0s
+  repo checks     0.0s
+  crowding        1.7s
+  model step      4.0s
+  briefs          0.0s
+  total           5.8s
+Model step: 9 calls, 9 valid JSON (0 after retry), 0 failed, served by deepseek-v4p1-flash-1017-ultrafast, glm-5p3-flash, glm-5p3.
+Model use, verdicts and briefs: 9 calls, 0.0673 USD as reported by Fireworks.
+
+Dropped, by check:
+   978  real payer
+    16  still open
+     2  agent can do it
+     4  worth it
+
+Dropped, by reason:
+   836  real payer: no past paid bounties in the repo
+    87  real payer: no code pushed since
+    46  real payer: archived repo
+    12  still open: bounty already paid (💰 Rewarded label)
+     9  real payer: copy of another repo (fork)
+     3  still open: model: not open
+     2  worth it: expected USD/h below 10
+     2  agent can do it: model: too unclear or big for an agent
+     2  worth it: expected payout below 0.5 USD (crowded or small)
+     1  still open: a linked pull request is already merged
+
+Kept, best first:
+
+Wrote out/latest.json, out/index.html (dashboard), out/briefs/ and out/guild-leads.json (Guild payload, dryRun true, not sent).

@@ -3,7 +3,7 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname } from "node:path";
 import { repoOfIssue } from "./github.mjs";
-import { IDLE_DAYS, parseReward, checkRepo, checkIssue, countCrowd, checkCrowd, checkWorth, worthPerHour, winChance, oneLine, CHECKS, MIN_WORTH_PER_HOUR, PAID_LABEL, BOUNTY_LABEL } from "./checks.mjs";
+import { IDLE_DAYS, parseReward, checkRepo, checkIssue, countCrowd, checkCrowd, checkWorth, worthPerHour, winChance, oneLine, CHECKS, MIN_WORTH_PER_HOUR, MIN_EXPECTED_USD, PAID_LABEL, BOUNTY_LABEL } from "./checks.mjs";
 import { guildPayload } from "./guild.mjs";
 import { mapPool } from "./pool.mjs";
 import { writeBriefs } from "./briefs.mjs";
@@ -192,7 +192,7 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, crowdCon
   const dropCounts = {};
   const checkCounts = Object.fromEntries(Object.values(CHECKS).map((c) => [c, 0]));
   for (const l of droppedLeads) {
-    const general = l.droppedAt === "model" ? "model: " + l.dropCheck.replace("payer", "payer not real").replace("open", "not open").replace("agent", "too unclear or big for an agent") : l.dropped.replace(/ \d{4}-\d{2}-\d{2}$/, "").replace(/^copy of .*/, "copy of another repo (fork)").replace(/^assigned to .*/, "assigned to someone").replace(/^expected payout .*/, "expected payout below 5 USD (crowded or small)").replace(/^expected [0-9].*/, `expected USD/h below ${MIN_WORTH_PER_HOUR}`);
+    const general = l.droppedAt === "model" ? "model: " + l.dropCheck.replace("payer", "payer not real").replace("open", "not open").replace("agent", "too unclear or big for an agent") : l.dropped.replace(/ \d{4}-\d{2}-\d{2}$/, "").replace(/^copy of .*/, "copy of another repo (fork)").replace(/^assigned to .*/, "assigned to someone").replace(/^expected payout .*/, `expected payout below ${MIN_EXPECTED_USD} USD (crowded or small)`).replace(/^expected [0-9].*/, `expected USD/h below ${MIN_WORTH_PER_HOUR}`);
     const key = `${CHECKS[l.dropCheck]}: ${general}`;
     dropCounts[key] = (dropCounts[key] || 0) + 1;
     checkCounts[CHECKS[l.dropCheck]] += 1;
@@ -201,6 +201,7 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, crowdCon
   start = Date.now();
   const briefs = briefTop > 0 ? await writeBriefs({ leads: kept, gh, ranker, outDir, top: briefTop, log }) : [];
   mark("briefs", start);
+  const modelUse = ranker?.stats ? ranker.stats() : { calls: 0, costUsd: 0 };
 
   const stamp = new Date(now).toISOString().replace(/[:.]/g, "-");
   const run = {
@@ -209,6 +210,7 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, crowdCon
     githubCalls: gh.calls(),
     model: modelNote,
     modelStats,
+    modelUse,
     crowdUnread,
     counts: { collected: leads.length, kept: kept.length, dropped: leads.length - kept.length },
     checkCounts,

@@ -36,6 +36,7 @@ const stages = [["collect", "collect"], ["repoChecks", "repo checks"], ["crowdin
 for (const [k, name] of stages) console.log(`  ${name.padEnd(12)} ${secs(run.timingsMs[k] || 0).padStart(7)}`);
 console.log(`  ${"total".padEnd(12)} ${secs(total).padStart(7)}`);
 console.log(`Model step: ${run.model}.`);
+if (run.modelUse?.calls) console.log(`Model use, verdicts and briefs: ${run.modelUse.calls} calls, ${run.modelUse.costUsd} USD as reported by Fireworks.`);
 if (run.crowdUnread) console.log(`Comments and pull request links could not be read for ${run.crowdUnread} issues, so crowding is not counted for them.`);
 console.log("");
 console.log("Dropped, by check:");

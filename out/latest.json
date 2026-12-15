@@ -1,154 +1,66 @@
 {
-  "ranAt": "2026-12-15T02:20:54.490Z",
+  "ranAt": "2026-12-15T02:54:13.694Z",
   "timingsMs": {
-    "collect": 7,
-    "repoChecks": 6,
-    "crowding": 1537,
-    "model": 0,
-    "briefs": 442
+    "collect": 10,
+    "repoChecks": 3,
+    "crowding": 1743,
+    "model": 4035,
+    "briefs": 2
   },
-  "githubCalls": 23,
-  "model": "skipped",
+  "githubCalls": 20,
+  "model": "9 calls, 9 valid JSON (0 after retry), 0 failed, served by deepseek-v4p1-flash-1017-ultrafast, glm-5p3-flash, glm-5p3",
   "modelStats": {
-    "calls": 0,
-    "validFirstTry": 0,
+    "calls": 9,
+    "validFirstTry": 9,
     "validAfterRetry": 0,
     "failed": 0,
-    "servedBy": [],
-    "msEach": []
+    "servedBy": [
+      "deepseek-v4p1-flash-1017-ultrafast",
+      "glm-5p3-flash",
+      "glm-5p3"
+    ],
+    "msEach": [
+      3143,
+      3242,
+      2380,
+      2754,
+      3260,
+      2130,
+      4031,
+      3189,
+      1570
+    ]
+  },
+  "modelUse": {
+    "calls": 9,
+    "costUsd": 0.0673
   },
   "crowdUnread": 0,
   "counts": {
     "collected": 1000,
-    "kept": 3,
-    "dropped": 997
+    "kept": 0,
+    "dropped": 1000
   },
   "checkCounts": {
     "real payer": 978,
-    "still open": 13,
-    "agent can do it": 0,
-    "worth it": 6
+    "still open": 16,
+    "agent can do it": 2,
+    "worth it": 4
   },
   "dropCounts": {
     "real payer: no code pushed since": 87,
-    "worth it: expected payout below 5 USD (crowded or small)": 6,
+    "worth it: expected USD/h below 10": 2,
+    "agent can do it: model: too unclear or big for an agent": 2,
     "real payer: no past paid bounties in the repo": 836,
     "still open: bounty already paid (💰 Rewarded label)": 12,
     "real payer: copy of another repo (fork)": 9,
+    "worth it: expected payout below 0.5 USD (crowded or small)": 2,
     "still open: a linked pull request is already merged": 1,
-    "real payer: archived repo": 46
+    "real payer: archived repo": 46,
+    "still open: model: not open": 3
   },
-  "briefs": [
-    "out/briefs/go-gitea__gitea__1872.md",
-    "out/briefs/go-gitea__gitea__4898.md",
-    "out/briefs/onyx-dot-app__onyx__2281.md"
-  ],
-  "kept": [
-    {
-      "url": "https://github.com/go-gitea/gitea/issues/1872",
-      "repo": "go-gitea/gitea",
-      "number": 1872,
-      "title": "Subgroups in Gitea",
-      "labels": [
-        "type/proposal",
-        "💎 Bounty",
-        "$250",
-        "$50",
-        "$500"
-      ],
-      "state": "open",
-      "assignees": [],
-      "comments_count": 129,
-      "updated_at": "2026-06-16T20:15:12Z",
-      "created_at": "2017-06-04T12:33:24Z",
-      "paidCount": 5,
-      "repoFacts": "Organization repo, 59632 stars, Go, last push 2026-12-14, 5 paid bounties",
-      "reward": {
-        "amount": 250,
-        "currency": "USD"
-      },
-      "crowd": {
-        "attempts": 2,
-        "claims": 0,
-        "openPrs": 0,
-        "mergedPrs": 0
-      },
-      "dropped": null,
-      "dropCheck": null,
-      "droppedAt": null,
-      "crowdKnown": true,
-      "winChance": 0.33,
-      "worthPerHour": null
-    },
-    {
-      "url": "https://github.com/go-gitea/gitea/issues/4898",
-      "repo": "go-gitea/gitea",
-      "number": 4898,
-      "title": "Add inline comments on commits",
-      "labels": [
-        "type/feature",
-        "issue/confirmed",
-        "💎 Bounty"
-      ],
-      "state": "open",
-      "assignees": [],
-      "comments_count": 121,
-      "updated_at": "2026-12-01T10:57:48Z",
-      "created_at": "2018-09-09T12:57:17Z",
-      "paidCount": 5,
-      "repoFacts": "Organization repo, 59632 stars, Go, last push 2026-12-14, 5 paid bounties",
-      "reward": {
-        "amount": 300,
-        "currency": "USD"
-      },
-      "crowd": {
-        "attempts": 3,
-        "claims": 0,
-        "openPrs": 0,
-        "mergedPrs": 0
-      },
-      "dropped": null,
-      "dropCheck": null,
-      "droppedAt": null,
-      "crowdKnown": true,
-      "winChance": 0.25,
-      "worthPerHour": null
-    },
-    {
-      "url": "https://github.com/onyx-dot-app/onyx/issues/2281",
-      "repo": "onyx-dot-app/onyx",
-      "number": 2281,
-      "title": "Jira Service Management Connector",
-      "labels": [
-        "enhancement",
-        "maintainer approved",
-        "💎 Bounty"
-      ],
-      "state": "open",
-      "assignees": [],
-      "comments_count": 217,
-      "updated_at": "2026-12-14T08:57:57Z",
-      "created_at": "2024-08-30T23:46:34Z",
-      "paidCount": 4,
-      "repoFacts": "Organization repo, 33789 stars, Python, last push 2026-12-14, 4 paid bounties",
-      "reward": {
-        "amount": 250,
-        "currency": "USD"
-      },
-      "crowd": {
-        "attempts": 39,
-        "claims": 8,
-        "openPrs": 1,
-        "mergedPrs": 0
-      },
-      "dropped": null,
-      "dropCheck": null,
-      "droppedAt": null,
-      "crowdKnown": true,
-      "winChance": 0.02,
-      "worthPerHour": null
-    }
-  ],
+  "briefs": [],
+  "kept": [],
   "dropped": [
     {
       "url": "https://github.com/speakers-in-tech/conference-data/issues/11",
@@ -175,15 +87,22 @@
       "url": "https://github.com/arakoodev/EdgeChains/issues/290",
       "title": "BOUNTY: integrate AWS Comprehend as a utility to redact data",
       "check": "worth it",
-      "reason": "expected payout 0.69 USD (50 USD x 1% win chance with 53 trying and 9 open PRs), below 5 USD",
+      "reason": "expected 0.09 USD/h (50 USD, win chance 1%, 8 h), below 10 USD/h",
       "stage": "worth"
     },
     {
       "url": "https://github.com/PG-AGI/toingg-jarvis/issues/13",
       "title": "[Feature]:  Cross-platform packaging and native installers for Windows, Linux, and macOS",
-      "check": "worth it",
-      "reason": "expected payout 0.1 USD (5 USD x 2% win chance with 21 trying and 15 open PRs), below 5 USD",
-      "stage": "worth"
+      "check": "agent can do it",
+      "reason": "Real repo bounty label, but funding/payout is unconfirmed and the full cross-platform installer scope is large and heavily contested.",
+      "stage": "model"
+    },
+    {
+      "url": "https://github.com/onyx-dot-app/onyx/issues/2281",
+      "title": "Jira Service Management Connector",
+      "check": "agent can do it",
+      "reason": "Real Onyx bounty, but it is a large new connector with many competing attempts and open PRs, no stated amount, and no maintainer assignment.",
+      "stage": "model"
     },
     {
       "url": "https://github.com/SecureBananaLabs/bug-bounty/issues/1735",
@@ -343,7 +262,7 @@
       "url": "https://github.com/arakoodev/EdgeChains/issues/279",
       "title": "BOUNTY: add support for Google Palm2 API in javascript/typescript",
       "check": "worth it",
-      "reason": "expected payout 0.53 USD (25 USD x 2% win chance with 34 trying and 6 open PRs), below 5 USD",
+      "reason": "expected 0.07 USD/h (25 USD, win chance 2%, 8 h), below 10 USD/h",
       "stage": "worth"
     },
     {
@@ -399,7 +318,7 @@
       "url": "https://github.com/highlight/highlight/issues/8032",
       "title": "document sveltekit backend instrumentation",
       "check": "worth it",
-      "reason": "expected payout 0.26 USD (20 USD x 1% win chance with 57 trying and 9 open PRs), below 5 USD",
+      "reason": "expected payout 0.26 USD (20 USD x 1% win chance with 57 trying and 9 open PRs), below 0.5 USD",
       "stage": "worth"
     },
     {
@@ -420,7 +339,7 @@
       "url": "https://github.com/arakoodev/EdgeChains/issues/273",
       "title": "BOUNTY: add support for qdrant vector database in javascript sdk",
       "check": "worth it",
-      "reason": "expected payout 0.35 USD (30 USD x 1% win chance with 57 trying and 14 open PRs), below 5 USD",
+      "reason": "expected payout 0.35 USD (30 USD x 1% win chance with 57 trying and 14 open PRs), below 0.5 USD",
       "stage": "worth"
     },
     {
@@ -655,6 +574,13 @@
       "stage": "cheap checks"
     },
     {
+      "url": "https://github.com/go-gitea/gitea/issues/4898",
+      "title": "Add inline comments on commits",
+      "check": "still open",
+      "reason": "Real Gitea bounty, but the feature is large, design is still contested, and an active PR plus multiple attempts already occupy it; no reward amount is stated.",
+      "stage": "model"
+    },
+    {
       "url": "https://github.com/lablab-ai/community-content/issues/490",
       "title": "Creating condensed Tutorial for GPT-4o",
       "check": "still open",
@@ -874,9 +800,9 @@
     {
       "url": "https://github.com/tscircuit/pcb-viewer/issues/163",
       "title": "Remove `disableAutoFocus` in favor of `focusOnHover={false}`",
-      "check": "worth it",
-      "reason": "expected payout 0.04 USD (3 USD x 1% win chance with 57 trying and 12 open PRs), below 5 USD",
-      "stage": "worth"
+      "check": "still open",
+      "reason": "Core migration already landed via #218; only a stale fixture rename remains, and many duplicate PRs are open.",
+      "stage": "model"
     },
     {
       "url": "https://github.com/ClankerNation/OpenAgents/issues/176",
@@ -3201,6 +3127,13 @@
       "check": "real payer",
       "reason": "copy of another repo (fork)",
       "stage": "cheap checks"
+    },
+    {
+      "url": "https://github.com/go-gitea/gitea/issues/1872",
+      "title": "Subgroups in Gitea",
+      "check": "still open",
+      "reason": "Large architectural feature with an active implementation PR (#37630) and maintainers requiring design work, so it is not a small newcomer task.",
+      "stage": "model"
     },
     {
       "url": "https://github.com/daytona/content/issues/11",
