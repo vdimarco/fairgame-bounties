@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, readFile } from "node:fs/promises";
+import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { discover, monitor, EXCLUDED_REPOS } from "../src/scout.mjs";
@@ -91,7 +91,7 @@ test("runScout merges discovery with repo polls and saves the universe for the n
     { number: 2, title: "polled $200", body: "", url: "https://github.com/o/r/issues/2", state: "OPEN", updatedAt: "2026-12-15T01:00:00Z", createdAt: "2026-12-01T00:00:00Z", repository: { nameWithOwner: "o/r" }, assignees: { nodes: [] }, labels: { nodes: [{ name: "bounty" }] }, comments: { totalCount: 0 } },
   ]);
   const run = await runScout({ gh, ranker: null, limit: 100, cachePath: join(dir, "cache.json"), outDir: dir, briefTop: 0, nearMissPass: 0, log: () => {}, now: NOW });
-  assert.equal(run.counts.collected, 1, "first run: the universe is empty, so discovery only");
+  assert.equal(run.counts.collected, 2, "the discovered repo is polled in the same run, so its backlog lands now");
   const universe = JSON.parse(await readFile(universePath, "utf8"));
   assert.deepEqual(universe.repos, ["o/r"]);
   assert.ok(universe.discoveredAt, "watermark saved");
@@ -105,8 +105,33 @@ test("a second run reuses the universe and re-finds polled issues without search
   ]);
   for (const pass of [1, 2]) {
     const run = await runScout({ gh, ranker: null, limit: 100, cachePath: join(dir, "cache.json"), outDir: dir, briefTop: 0, nearMissPass: 0, log: () => {}, now: NOW + pass * 60_000 });
-    assert.equal(run.counts.collected, pass === 1 ? 1 : 2, `pass ${pass}: polled issues join on the second run`);
+    assert.equal(run.counts.collected, 2, `pass ${pass}: the search hit and the polled issue, deduped`);
   }
   const universe = JSON.parse(await readFile(universePath, "utf8"));
   assert.equal(universe.repos.length, 1, "no duplicate repos in the universe");
+});
+
+test("archived repos and forks in the universe are not polled", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "fg-split-"));
+  const repo = (name, over = {}) => ({ full_name: name, archived: false, fork: false, pushed_at: "2026-12-10T00:00:00Z", owner: { login: "o", type: "Organization" }, ...over });
+  await writeFile(join(dir, "known-repos.json"), JSON.stringify({ repos: ["o/archived", "o/fork", "o/r"], discoveredAt: "2026-12-14T00:00:00Z" }));
+  await writeFile(join(dir, "cache.json"), JSON.stringify({
+    "o/archived": { repo: repo("o/archived", { archived: true }), paidCount: 3, doneCount: 0, checkedAt: NOW },
+    "o/fork": { repo: repo("o/fork", { fork: true }), paidCount: 3, doneCount: 0, checkedAt: NOW },
+    "o/r": { repo: repo("o/r"), paidCount: 3, doneCount: 0, checkedAt: NOW },
+  }));
+  const queries = [];
+  const gh = {
+    searchIssues: async () => ({ items: [], total_count: 0 }),
+    graphql: async (q) => { queries.push(q); return {}; },
+    comments: async () => [], timeline: async () => [], calls: () => 0,
+  };
+  await runScout({ gh, ranker: null, limit: 100, cachePath: join(dir, "cache.json"), outDir: dir, briefTop: 0, nearMissPass: 0, log: () => {}, now: NOW });
+  const monitorQuery = queries.find((q) => q.includes("m0:"));
+  assert.ok(monitorQuery, "the monitor ran");
+  assert.ok(monitorQuery.includes('name: "r"'), "the live repo is polled");
+  assert.ok(!monitorQuery.includes('name: "archived"'), "archived repos are skipped");
+  assert.ok(!monitorQuery.includes('name: "fork"'), "forks are skipped");
+  const universe = JSON.parse(await readFile(join(dir, "known-repos.json"), "utf8"));
+  assert.equal(universe.repos.length, 3, "the universe keeps them; discovery can bring a revived repo back");
 });

@@ -25,13 +25,15 @@ export const SYSTEM_PROMPT = [
 
 export function issuePrompt(lead) {
   const comments = (lead.comments || []).slice(-30).map((c) => `@${c.user}: ${c.body.slice(0, 800)}`).join("\n---\n");
+  const r = lead.crowd?.recent;
+  const recent = r ? ` (last 30 days: ${r.attempts} /attempt, ${r.claims} /claim, ${r.openPrs} open pull requests)` : "";
   return [
     "<issue>",
     `url: ${lead.url}`,
     `title: ${lead.title}`,
     `labels: ${lead.labels.join(", ")}`,
     `repo facts: ${lead.repoFacts}`,
-    `crowd counted from comments: ${lead.crowd.attempts} /attempt, ${lead.crowd.claims} /claim, ${lead.crowd.openPrs} open linked pull requests`,
+    `crowd counted from comments: ${lead.crowd.attempts} /attempt, ${lead.crowd.claims} /claim, ${lead.crowd.openPrs} open linked pull requests${recent}`,
     "body:",
     String(lead.body || "").slice(0, 6000),
     "comments (newest last):",

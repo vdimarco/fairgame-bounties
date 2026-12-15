@@ -308,14 +308,21 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, briefTop
     // Poll the union so a repo seen for the first time yields its whole open backlog now,
     // not on the next run; the search hits from this run are deduped below.
     const known = [...new Set([...universe.repos, ...disc.repos])].sort();
-    const polled = await monitor(gh, known, { log });
+    // Archived repos and forks cannot pay a bounty, so they are not polled. They stay in the
+    // universe: discovery brings a revived repo back through search if it matters again.
+    const repoCache = await readJson(cachePath, {});
+    const pollable = known.filter((n) => {
+      const r = repoCache[n]?.repo;
+      return !(r && (r.archived || r.fork));
+    });
+    const polled = await monitor(gh, pollable, { log });
     const byUrl = new Map();
     for (const i of [...disc.issues, ...polled]) if (!byUrl.has(i.url)) byUrl.set(i.url, i);
     issues = [...byUrl.values()];
     universe.repos = known;
     universe.discoveredAt = new Date(now).toISOString();
     await writeJson(universePath, universe);
-    log(`Discovery: ${disc.issues.length} issues from search (${since ? "updated since " + since : "full sweep"}); monitoring: ${polled.length} issues from ${known.length} known repos.`);
+    log(`Discovery: ${disc.issues.length} issues from search (${since ? "updated since " + since : "full sweep"}); monitoring: ${polled.length} issues from ${pollable.length} of ${known.length} known repos.`);
     if (saveSample) await writeJson(saveSample, { queries: DEFAULT_QUERIES, savedAt: new Date(now).toISOString(), issues });
   }
   mark("collect", start);
