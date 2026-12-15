@@ -1,0 +1,1036 @@
+===== baseline, before any change: npm test -- app/src/pages/NewJob.test.tsx (exit 1, 0.9 s, network none)
+
+> test
+> npm test --workspaces --if-present app/src/pages/NewJob.test.tsx
+
+
+> @sorocron/sdk@0.3.0 test
+> vitest run app/src/pages/NewJob.test.tsx
+
+
+ RUN  v5.1.2 /work/packages/sdk
+
+No test files found, exiting with code 1
+
+filter: app/src/pages/NewJob.test.tsx
+include: **/*.{test,spec}.?(c|m)[jt]s?(x)
+exclude:  **/node_modules/**, **/.git/**
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /work/packages/sdk
+npm error workspace @sorocron/sdk@0.3.0
+npm error location /work/packages/sdk
+npm error command failed
+npm error command sh -c vitest run app/src/pages/NewJob.test.tsx
+
+
+> @sorocron/react@0.3.0 test
+> vitest run app/src/pages/NewJob.test.tsx
+
+
+ RUN  v5.1.2 /work/packages/react
+
+No test files found, exiting with code 1
+
+filter: app/src/pages/NewJob.test.tsx
+include: **/*.{test,spec}.?(c|m)[jt]s?(x)
+exclude:  **/node_modules/**, **/.git/**
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /work/packages/react
+npm error workspace @sorocron/react@0.3.0
+npm error location /work/packages/react
+npm error command failed
+npm error command sh -c vitest run app/src/pages/NewJob.test.tsx
+
+
+> sorocron-keeper-bot@0.3.0 test
+> vitest run app/src/pages/NewJob.test.tsx
+
+
+ RUN  v5.1.2 /work/keeper-bot
+
+No test files found, exiting with code 1
+
+filter: app/src/pages/NewJob.test.tsx
+include: **/*.{test,spec}.?(c|m)[jt]s?(x)
+exclude:  **/node_modules/**, **/.git/**
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /work/keeper-bot
+npm error workspace sorocron-keeper-bot@0.3.0
+npm error location /work/keeper-bot
+npm error command failed
+npm error command sh -c vitest run app/src/pages/NewJob.test.tsx
+
+
+> sorocron-app@0.3.0 test
+> vitest run app/src/pages/NewJob.test.tsx
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./vite.config" without a file extension (vitest.config.ts:2:24). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 /work/app
+
+No test files found, exiting with code 1
+
+filter: app/src/pages/NewJob.test.tsx
+include: **/*.{test,spec}.?(c|m)[jt]s?(x)
+exclude:  **/node_modules/**, **/.git/**
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /work/app
+npm error workspace sorocron-app@0.3.0
+npm error location /work/app
+npm error command failed
+npm error command sh -c vitest run app/src/pages/NewJob.test.tsx
+
+
+===== baseline, before any change (repo default): npm test (exit 0, 4.3 s, network none)
+
+> test
+> npm test --workspaces --if-present
+
+
+> @sorocron/sdk@0.3.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /work/packages/sdk
+
+ ✓ src/schedule.test.ts (23 tests) 9ms
+ ✓ src/registryEvents.test.ts (4 tests) 8ms
+ ✓ src/args.test.ts (32 tests) 15ms
+ ✓ src/auth.test.ts (3 tests) 15ms
+ ✓ src/fees.test.ts (3 tests) 36ms
+ ✓ src/sdk.test.ts (17 tests) 9ms
+
+ Test Files  6 passed (6)
+      Tests  82 passed (82)
+   Start at  19:49:05
+   Duration  350ms (import 74%, transform 18%, tests 7%, worker 1%)
+
+
+> @sorocron/react@0.3.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /work/packages/react
+
+ ✓ src/hooks.test.tsx (8 tests) 574ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  19:49:05
+   Duration  1.23s (tests 49%, environment 26%, import 16%, transform 9%)
+
+
+> sorocron-keeper-bot@0.3.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /work/keeper-bot
+
+ ✓ src/alerts.test.ts (4 tests) 22ms
+ ✓ src/fees.test.ts (6 tests) 3ms
+ ✓ src/retry.test.ts (5 tests) 5ms
+ ✓ src/endpoints.test.ts (10 tests) 4ms
+ ✓ src/topup.test.ts (6 tests) 5ms
+ ✓ src/contractErrors.test.ts (5 tests) 3ms
+ ✓ src/logger.test.ts (2 tests) 4ms
+ ✓ src/upgrades.test.ts (2 tests) 5ms
+ ✓ src/metrics.test.ts (8 tests) 19ms
+ ✓ src/channels.test.ts (5 tests) 23ms
+ ✓ src/ownerAlerts.test.ts (6 tests) 5ms
+ ✓ src/watch.test.ts (5 tests) 6ms
+ ✓ src/jobIndex.test.ts (6 tests) 7ms
+ ✓ src/cli.test.ts (7 tests) 4ms
+ ✓ src/tick.test.ts (21 tests) 20ms
+ ✓ src/views.test.ts (5 tests) 13ms
+ ✓ src/balance.test.ts (5 tests) 3ms
+
+ Test Files  17 passed (17)
+      Tests  108 passed (108)
+   Start at  19:49:07
+   Duration  428ms (import 58%, transform 34%, tests 6%, worker 2%)
+
+
+> sorocron-app@0.3.0 test
+> vitest run
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./vite.config" without a file extension (vitest.config.ts:2:24). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 /work/app
+
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+ ✓ src/pages/JobStatus.test.tsx (10 tests) 285ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+ ✓ src/pages/Handover.test.tsx (7 tests) 403ms
+ ✓ src/pages/NewJob.test.tsx (6 tests) 462ms
+ ✓ src/components/a11y.test.tsx (6 tests) 492ms
+
+ Test Files  4 passed (4)
+      Tests  29 passed (29)
+   Start at  19:49:07
+   Duration  1.25s (tests 38%, environment 28%, import 23%, transform 11%)
+
+
+
+===== after round 2: npm test (exit 1, 4.8 s, network none)
+
+> test
+> npm test --workspaces --if-present
+
+
+> @sorocron/sdk@0.3.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /work/packages/sdk
+
+ ✓ src/schedule.test.ts (23 tests) 6ms
+ ✓ src/args.test.ts (32 tests) 8ms
+ ✓ src/auth.test.ts (3 tests) 4ms
+ ✓ src/fees.test.ts (3 tests) 22ms
+ ✓ src/registryEvents.test.ts (4 tests) 14ms
+ ✓ src/sdk.test.ts (17 tests) 14ms
+
+ Test Files  6 passed (6)
+      Tests  82 passed (82)
+   Start at  19:50:17
+   Duration  319ms (import 75%, transform 18%, tests 6%, worker 1%)
+
+
+> @sorocron/react@0.3.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /work/packages/react
+
+ ✓ src/hooks.test.tsx (8 tests) 563ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  19:50:18
+   Duration  1.14s (tests 52%, environment 25%, import 16%, transform 6%)
+
+
+> sorocron-keeper-bot@0.3.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /work/keeper-bot
+
+ ✓ src/endpoints.test.ts (10 tests) 6ms
+ ✓ src/fees.test.ts (6 tests) 8ms
+ ✓ src/retry.test.ts (5 tests) 4ms
+ ✓ src/contractErrors.test.ts (5 tests) 4ms
+ ✓ src/topup.test.ts (6 tests) 5ms
+ ✓ src/alerts.test.ts (4 tests) 16ms
+ ✓ src/upgrades.test.ts (2 tests) 5ms
+ ✓ src/logger.test.ts (2 tests) 4ms
+ ✓ src/channels.test.ts (5 tests) 23ms
+ ✓ src/metrics.test.ts (8 tests) 26ms
+ ✓ src/views.test.ts (5 tests) 3ms
+ ✓ src/jobIndex.test.ts (6 tests) 4ms
+ ✓ src/ownerAlerts.test.ts (6 tests) 4ms
+ ✓ src/cli.test.ts (7 tests) 5ms
+ ✓ src/tick.test.ts (21 tests) 19ms
+ ✓ src/watch.test.ts (5 tests) 4ms
+ ✓ src/balance.test.ts (5 tests) 3ms
+
+ Test Files  17 passed (17)
+      Tests  108 passed (108)
+   Start at  19:50:19
+   Duration  396ms (import 62%, transform 30%, tests 6%, worker 2%)
+
+
+> sorocron-app@0.3.0 test
+> vitest run
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./vite.config" without a file extension (vitest.config.ts:2:24). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 /work/app
+
+ ✓ src/pages/JobStatus.test.tsx (10 tests) 187ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+ ✓ src/pages/Handover.test.tsx (7 tests) 356ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+ ✓ src/components/a11y.test.tsx (6 tests) 461ms
+ ❯ src/pages/NewJob.test.tsx (11 tests | 1 failed) 1217ms
+   ❯ New job form (11)
+     ✓ won't continue past an invalid call 139ms
+     ✓ checks the schedule and funding 60ms
+     ✓ schedules the job it reviewed, with the right deposit 81ms
+     ✓ adds and removes jobs in the draft list and updates the total deposit 95ms
+     ✓ prevents adding more than 20 jobs 616ms
+     ✓ submits all draft jobs in one createJobs call 58ms
+     × maps a failed batch submission to every draft job and creates nothing 73ms
+     ✓ disables scheduling without a registry connection 25ms
+     ✓ suggests a fee from the call's cost and warns below what a keeper pays (#138) 26ms
+     ✓ still works when the call can't be simulated 20ms
+     ✓ asks for a wallet instead of scheduling without one 21ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/pages/NewJob.test.tsx > New job form > maps a failed batch submission to every draft job and creates nothing
+TestingLibraryElementError: Found multiple elements with the text: Insufficient balance
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+[36m<span[39m
+  [33mclass[39m=[32m"field-error"[39m
+  [33mrole[39m=[32m"alert"[39m
+[36m>[39m
+  [0mInsufficient balance[0m
+[36m</span>[39m
+
+Ignored nodes: comments, script, style
+[36m<span[39m
+  [33mclass[39m=[32m"field-error"[39m
+  [33mrole[39m=[32m"alert"[39m
+[36m>[39m
+  [0mInsufficient balance[0m
+[36m</span>[39m
+
+Ignored nodes: comments, script, style
+[36m<span>[39m
+  [0mInsufficient balance[0m
+[36m</span>[39m
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mstyle[39m=[32m"overflow: hidden;"[39m
+[36m>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"desktop-only"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"page-head"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<h1>[39m
+            [0mNew job[0m
+          [36m</h1>[39m
+          [36m<p>[39m
+            [0mSchedule a contract call. Keepers run it on time and are paid from the deposit.[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"wizard-progress"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"wizard-progress-text"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0mStep [0m
+          [0m4[0m
+          [0m of [0m
+          [0m4[0m
+        [36m</span>[39m
+        [36m<strong>[39m
+          [0mReview[0m
+        [36m</strong>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33maria-hidden[39m=[32m"true"[39m
+        [33mclass[39m=[32m"wizard-bars"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"on"[39m
+        [36m/>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"on"[39m
+        [36m/>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"on"[39m
+        [36m/>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"on"[39m
+        [36m/>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"wizard"[39m
+    [36m>[39m
+      [36m<nav[39m
+        [33maria-label[39m=[32m"Steps"[39m
+        [33mclass[39m=[32m"stepper"[39m
+      [36m>[39m
+        [36m<ol>[39m
+          [36m<li>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m" complete"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"step-n"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"icon "[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mfocusable[39m=[32m"false"[39m
+                  [33mheight[39m=[32m"13"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"1.7"[39m
+                  [33mviewBox[39m=[32m"0 0 20 20"[39m
+                  [33mwidth[39m=[32m"13"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M4.5 10.5 8 14l7.5-8"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+              [36m<span>[39m
+                [36m<strong>[39m
+                  [0mAction[0m
+                [36m</strong>[39m
+                [36m<small>[39m
+                  [0mWhat to call[0m
+                [36m</small>[39m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</li>[39m
+          [36m<li>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m" complete"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"step-n"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"icon "[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mfocusable[39m=[32m"false"[39m
+                  [33mheight[39m=[32m"13"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"1.7"[39m
+                  [33mviewBox[39m=[32m"0 0 20 20"[39m
+                  [33mwidth[39m=[32m"13"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M4.5 10.5 8 14l7.5-8"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+              [36m<span>[39m
+                [36m<strong>[39m
+                  [0mSchedule[0m
+                [36m</strong>[39m
+                [36m<small>[39m
+                  [0mWhen it runs[0m
+                [36m</small>[39m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</li>[39m
+          [36m<li>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m" complete"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"step-n"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"icon "[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mfocusable[39m=[32m"false"[39m
+                  [33mheight[39m=[32m"13"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"1.7"[39m
+                  [33mviewBox[39m=[32m"0 0 20 20"[39m
+                  [33mwidth[39m=[32m"13"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M4.5 10.5 8 14l7.5-8"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+              [36m<span>[39m
+                [36m<strong>[39m
+                  [0mFunding[0m
+                [36m</strong>[39m
+                [36m<small>[39m
+                  [0mWhat it pays[0m
+                [36m</small>[39m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</li>[39m
+          [36m<li>[39m
+            [36m<button[39m
+              [33maria-current[39m=[32m"step"[39m
+              [33mclass[39m=[32m"current "[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"step-n"[39m
+              [36m>[39m
+                [0m4[0m
+              [36m</span>[39m
+              [36m<span>[39m
+                [36m<strong>[39m
+                  [0mReview[0m
+                [36m</strong>[39m
+                [36m<small>[39m
+                  [0mSign and schedule[0m
+                [36m</small>[39m
+              [36m</span>[39m
+            [36m</button>[39m
+          [36m</li>[39m
+        [36m</ol>[39m
+      [36m</nav>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"card wizard-body"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"review"[39m
+        [36m>[39m
+          [36m<section[39m
+            [33mclass[39m=[32m"review-section"[39m
+          [36m>[39m
+            [36m<header>[39m
+              [36m<h2>[39m
+                [0mJobs in this batch[0m
+              [36m</h2>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"link-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mAdd another job[0m
+              [36m</button>[39m
+            [36m</header>[39m
+            [36m<ul[39m
+              [33maria-label[39m=[32m"Jobs in this batch"[39m
+              [33mclass[39m=[32m"batch-list"[39m
+            [36m>[39m
+              [36m<li[39m
+                [33mclass[39m=[32m"batch-item has-error"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"batch-index"[39m
+                [36m>[39m
+                  [0m1[0m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"batch-label mono"[39m
+                [36m>[39m
+                  [0mincrement on CDQPGH…[0m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"batch-deposit"[39m
+                [36m>[39m
+                  [0m5[0m
+                  [0m XLM[0m
+                [36m</span>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Remove job 1"[39m
+                  [33mclass[39m=[32m"icon-btn"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"icon "[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mfocusable[39m=[32m"false"[39m
+                    [33mheight[39m=[32m"16"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"1.7"[39m
+                    [33mviewBox[39m=[32m"0 0 20 20"[39m
+                    [33mwidth[39m=[32m"16"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M5 5l10 10M15 5 5 15"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"field-error"[39m
+                  [33mrole[39m=[32m"alert"[39m
+                [36m>[39m
+                  [0mInsufficient balance[0m
+                [36m</span>[39m
+              [36m</li>[39m
+              [36m<li[39m
+                [33mclass[39m=[32m"batch-item has-error"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"batch-index"[39m
+                [36m>[39m
+                  [0m2[0m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"batch-label mono"[39m
+                [36m>[39m
+                  [0mincrement on CDQPGH…[0m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"batch-deposit"[39m
+                [36m>[39m
+                  [0m5[0m
+                  [0m XLM[0m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"field-error"[39m
+                  [33mrole[39m=[32m"alert"[39m
+                [36m>[39m
+                  [0mInsufficient balance[0m
+                [36m</span>[39m
+              [36m</li>[39m
+            [36m</ul>[39m
+            [36m<dl[39m
+              [33mclass[39m=[32m"facts"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<dt>[39m
+                  [0mTotal deposit[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [36m<strong>[39m
+                    [0m10[0m
+                    [0m XLM[0m
+                  [36m</strong>[39m
+                [36m</dd>[39m
+              [36m</div>[39m
+            [36m</dl>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33mclass[39m=[32m"review-section"[39m
+          [36m>[39m
+            [36m<header>[39m
+              [36m<h2>[39m
+                [0mAction[0m
+              [36m</h2>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"link-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mEdit[0m
+              [36m</button>[39m
+            [36m</header>[39m
+            [36m<dl[39m
+              [33mclass[39m=[32m"facts"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<dt>[39m
+                  [0mContract[0m
+                [36m</dt>[39m
+                [36m<dd[39m
+                  [33mclass[39m=[32m"mono wrap"[39m
+                [36m>[39m
+                  [0mCDQPGH3YKV22VYFCZ4WUSOWFBM26PZDCTATCNBRUKLOUYAIJWDCQ6PE4[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div>[39m
+                [36m<dt>[39m
+                  [0mCall[0m
+                [36m</dt>[39m
+                [36m<dd[39m
+                  [33mclass[39m=[32m"mono"[39m
+                [36m>[39m
+                  [0mincrement[0m
+                  [0m([0m
+                  [0m0[0m
+                  [0m [0m
+                  [0marguments[0m
+                  [0m)[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+            [36m</dl>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33mclass[39m=[32m"review-section"[39m
+          [36m>[39m
+            [36m<header>[39m
+              [36m<h2>[39m
+                [0mSchedule[0m
+              [36m</h2>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"link-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mEdit[0m
+              [36m</button>[39m
+            [36m</header>[39m
+            [36m<dl[39m
+              [33mclass[39m=[32m"facts"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<dt>[39m
+                  [0mRuns[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0mEvery 1h[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div>[39m
+                [36m<dt>[39m
+                  [0mFirst run[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0mImmediately[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div>[39m
+                [36m<dt>[39m
+                  [0mEnds[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0mNo end date[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div>[39m
+                [36m<dt>[39m
+                  [0mLimit[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0mNo limit[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div>[39m
+                [36m<dt>[39m
+                  [0mCondition[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0mNone[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+            [36m</dl>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33mclass[39m=[32m"review-section"[39m
+          [36m>[39m
+            [36m<header>[39m
+              [36m<h2>[39m
+                [0mFunding[0m
+              [36m</h2>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"link-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mEdit[0m
+              [36m</button>[39m
+            [36m</header>[39m
+            [36m<dl[39m
+              [33mclass[39m=[32m"facts"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<dt>[39m
+                  [0mFee per run[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [0m0.5[0m
+                  [0m XLM[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+              [36m<div>[39m
+                [36m<dt>[39m
+                  [0mDeposit[0m
+                [36m</dt>[39m
+                [36m<dd>[39m
+                  [36m<strong>[39m
+                    [0m5[0m
+                    [0m XLM[0m
+                  [36m</strong>[39m
+                  [0m for [0m
+                  [0m10[0m
+                  [0m runs[0m
+                [36m</dd>[39m
+              [36m</div>[39m
+            [36m</dl>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+        [36m<footer[39m
+          [33mclass[39m=[32m"wizard-foot"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn btn-ghost  "[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"icon "[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mfocusable[39m=[32m"false"[39m
+              [33mheight[39m=[32m"16"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.7"[39m
+              [33mviewBox[39m=[32m"0 0 20 20"[39m
+              [33mwidth[39m=[32m"16"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M16 10H4M8.5 5.5 4 10l4.5 4.5"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0mBack[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"btn btn-primary  "[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mSchedule 2 jobs[0m
+          [36m</button>[39m
+        [36m</footer>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+  [36m<div[39m
+    [33mclass[39m=[32m"modal-root "[39m
+  [36m>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"modal-scrim"[39m
+    [36m/>[39m
+    [36m<div[39m
+      [33maria-describedby[39m=[32m"_r_79_"[39m
+      [33maria-labelledby[39m=[32m"_r_78_"[39m
+      [33maria-modal[39m=[32m"true"[39m
+      [33mclass[39m=[32m"modal modal-sm "[39m
+      [33mrole[39m=[32m"dialog"[39m
+      [33mtabindex[39m=[32m"-1"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"modal-head"[39m
+      [36m>[39m
+        [36m<div>[39m
+          [36m<h2[39m
+            [33mid[39m=[32m"_r_78_"[39m
+          [36m>[39m
+            [0mSchedule 2 jobs?[0m
+          [36m</h2>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"modal-desc"[39m
+            [33mid[39m=[32m"_r_79_"[39m
+          [36m>[39m
+            [0m10 XLM moves from your account into the registry's escrow. Cancel any time for a refund of what's left.[0m
+          [36m</p>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Close"[39m
+          [33mclass[39m=[32m"icon-btn"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"icon "[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mfocusable[39m=[32m"false"[39m
+            [33mheight[39m=[32m"18"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"1.7"[39m
+            [33mviewBox[39m=[32m"0 0 20 20"[39m
+            [33mwidth[39m=[32m"18"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M5 5l10 10M15 5 5 15"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"modal-body"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"tx-status tx-error"[39m
+          [33mrole[39m=[32m"alert"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"icon "[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mfocusable[39m=[32m"false"[39m
+            [33mheight[39m=[32m"18"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"1.7"[39m
+            [33mviewBox[39m=[32m"0 0 20 20"[39m
+            [33mwidth[39m=[32m"18"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M10 3 17.5 16.5h-15zM10 8.5v3.5M10 14.5h.01"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<div>[39m
+            [36m<strong>[39m
+              [0mTransaction not sent[0m
+            [36m</strong>[39m
+            [36m<span>[39m
+              [0mInsufficient balance[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"modal-foot"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"btn btn-ghost  "[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mCancel[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"btn btn-primary  "[39m
+          [33mdata-autofocus[39m=[32m"true"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mDeposit 10 XLM[0m
+        [36m</button>[39m
+      [36m</footer>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getElementError ../node_modules/@testing-library/dom/dist/query-helpers.js:20:35
+ ❯ getMultipleElementsFoundError ../node_modules/@testing-library/dom/dist/query-helpers.js:23:10
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:55:13
+ ❯ ../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/pages/NewJob.test.tsx:199:19
+    197|
+    198|     expect(createJobs).toHaveBeenCalledTimes(1);
+    199|     expect(screen.getByText("Insufficient balance")).toBeTruthy();
+       |                   ^
+    200|
+    201|     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 33 passed (34)
+   Start at  19:50:20
+   Duration  1.93s (tests 46%, environment 25%, import 23%, transform 6%)
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /work/app
+npm error workspace sorocron-app@0.3.0
+npm error location /work/app
+npm error command failed
+npm error command sh -c vitest run
+
+
+===== after round 3: npm test (exit 0, 5.0 s, network none)
+
+> test
+> npm test --workspaces --if-present
+
+
+> @sorocron/sdk@0.3.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /work/packages/sdk
+
+ ✓ src/schedule.test.ts (23 tests) 5ms
+ ✓ src/fees.test.ts (3 tests) 36ms
+ ✓ src/auth.test.ts (3 tests) 7ms
+ ✓ src/args.test.ts (32 tests) 8ms
+ ✓ src/registryEvents.test.ts (4 tests) 14ms
+ ✓ src/sdk.test.ts (17 tests) 14ms
+
+ Test Files  6 passed (6)
+      Tests  82 passed (82)
+   Start at  19:50:24
+   Duration  321ms (import 77%, transform 15%, tests 7%, worker 1%)
+
+
+> @sorocron/react@0.3.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /work/packages/react
+
+ ✓ src/hooks.test.tsx (8 tests) 564ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  19:50:25
+   Duration  1.17s (tests 51%, environment 25%, import 16%, transform 7%)
+
+
+> sorocron-keeper-bot@0.3.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /work/keeper-bot
+
+ ✓ src/endpoints.test.ts (10 tests) 4ms
+ ✓ src/fees.test.ts (6 tests) 4ms
+ ✓ src/alerts.test.ts (4 tests) 13ms
+ ✓ src/retry.test.ts (5 tests) 5ms
+ ✓ src/upgrades.test.ts (2 tests) 7ms
+ ✓ src/logger.test.ts (2 tests) 5ms
+ ✓ src/metrics.test.ts (8 tests) 30ms
+ ✓ src/contractErrors.test.ts (5 tests) 4ms
+ ✓ src/topup.test.ts (6 tests) 6ms
+ ✓ src/channels.test.ts (5 tests) 21ms
+ ✓ src/watch.test.ts (5 tests) 4ms
+ ✓ src/ownerAlerts.test.ts (6 tests) 4ms
+ ✓ src/jobIndex.test.ts (6 tests) 5ms
+ ✓ src/tick.test.ts (21 tests) 30ms
+ ✓ src/views.test.ts (5 tests) 3ms
+ ✓ src/cli.test.ts (7 tests) 4ms
+ ✓ src/balance.test.ts (5 tests) 5ms
+
+ Test Files  17 passed (17)
+      Tests  108 passed (108)
+   Start at  19:50:26
+   Duration  465ms (import 61%, transform 32%, tests 6%, worker 2%)
+
+
+> sorocron-app@0.3.0 test
+> vitest run
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./vite.config" without a file extension (vitest.config.ts:2:24). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 /work/app
+
+ ✓ src/pages/JobStatus.test.tsx (10 tests) 256ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+ ✓ src/pages/Handover.test.tsx (7 tests) 446ms
+ ✓ src/components/a11y.test.tsx (6 tests) 589ms
+   ✓ no axe violations (3)
+     ✓ on every step of the New Job form 380ms
+ ✓ src/pages/NewJob.test.tsx (11 tests) 1304ms
+   ✓ New job form (11)
+     ✓ prevents adding more than 20 jobs 633ms
+
+ Test Files  4 passed (4)
+      Tests  34 passed (34)
+   Start at  19:50:27
+   Duration  2.00s (tests 50%, environment 22%, import 20%, transform 8%)
+

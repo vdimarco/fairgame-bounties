@@ -1,0 +1,454 @@
+From 0d5276d05b19220e2d5be146d919459476c386fb Mon Sep 17 00:00:00 2001
+From: Vaughn DiMarco <v@ug.hn>
+Date: Tue, 15 Dec 2026 14:50:33 -0500
+Subject: [PATCH] feat(app): create several jobs in one transaction
+
+NewJob keeps a draft list (up to 20), shows the total deposit, and
+submits with createJobs, with per-job errors on failure and tests for
+the list and submission. Closes #236
+---
+ app/src/pages/NewJob.test.tsx | 125 +++++++++++++++++++++++---
+ app/src/pages/NewJob.tsx      | 164 ++++++++++++++++++++++++++++++----
+ 2 files changed, 259 insertions(+), 30 deletions(-)
+
+diff --git a/app/src/pages/NewJob.test.tsx b/app/src/pages/NewJob.test.tsx
+index baea8d8..b6acc6a 100644
+--- a/app/src/pages/NewJob.test.tsx
++++ b/app/src/pages/NewJob.test.tsx
+@@ -1,5 +1,5 @@
+ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
++import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+ import { TESTNET, describeSchedule, schedule } from "@sorocron/sdk";
+ import { NewJob } from "./NewJob";
+ 
+@@ -14,17 +14,17 @@ vi.mock("../state/registry", async () => {
+     NETWORK: TESTNET,
+     useRegistry: () => state.registry,
+     useNow: () => 1_800_000_000n,
+-    describe: (err: unknown) => String(err),
++    describe: (err: unknown) => (err instanceof Error ? err.message : String(err)),
+   };
+ });
+ vi.mock("../state/wallet", () => ({ useWallet: () => state.wallet }));
+ 
+ const TARGET = TESTNET.contracts.registry;
+-let createJob: ReturnType<typeof vi.fn>;
++let createJobs: ReturnType<typeof vi.fn>;
+ 
+ beforeEach(() => {
+-  createJob = vi.fn(async () => ({ hash: "abc", result: 42n }));
+-  state.registry = { cron: { createJob }, config: undefined, refresh: vi.fn() };
++  createJobs = vi.fn(async () => ({ hash: "abc", result: [42n] }));
++  state.registry = { cron: { createJobs }, config: undefined, refresh: vi.fn() };
+   state.wallet = { account: "GA3MGO7TF2Y4KIUEMD7CHD4KMHLVOF5WF7R2UBI4LTPVAG7KSDNVNF53", promptConnect: vi.fn() };
+ });
+ afterEach(cleanup);
+@@ -32,6 +32,18 @@ afterEach(cleanup);
+ const type = (label: string | RegExp, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
+ const next = () => fireEvent.click(screen.getByRole("button", { name: /^Continue/ }));
+ const onStep = (n: number) => screen.getByText(`Step ${n} of 4`);
++const totalDeposit = () => screen.getByText("Total deposit").parentElement!.textContent ?? "";
++
++/** Fills a valid job and lands on the review step. */
++const fillJob = (fn = "increment", fee = "0.5", prepaid = "10") => {
++  type("Contract", TARGET);
++  type("Function", fn);
++  next();
++  next();
++  type("Fee per run", fee);
++  type("Runs to prepay", prepaid);
++  next();
++};
+ 
+ describe("New job form", () => {
+   it("won't continue past an invalid call", () => {
+@@ -96,10 +108,10 @@ describe("New job form", () => {
+       fireEvent.click(screen.getByRole("button", { name: "Deposit 5 XLM" }));
+     });
+ 
+-    expect(createJob).toHaveBeenCalledTimes(1);
+-    const [params, deposit] = createJob.mock.calls[0];
+-    expect(deposit).toBe(50_000_000n);
+-    expect(params).toMatchObject({
++    expect(createJobs).toHaveBeenCalledTimes(1);
++    const [jobs, deposits] = createJobs.mock.calls[0];
++    expect(deposits).toEqual([50_000_000n]);
++    expect(jobs[0]).toMatchObject({
+       target: TARGET,
+       function: "increment",
+       interval: 7_200n,
+@@ -109,10 +121,97 @@ describe("New job form", () => {
+       start_at: 0n,
+       end_at: 0n,
+     });
+-    expect(params.args).toHaveLength(1);
++    expect(jobs[0].args).toHaveLength(1);
+     expect(await screen.findByText("Open job #42")).toBeTruthy();
+   });
+ 
++  it("adds and removes jobs in the draft list and updates the total deposit", () => {
++    render(<NewJob />);
++    fillJob("increment", "0.5", "10");
++    onStep(4);
++    expect(totalDeposit()).toContain("5 XLM");
++
++    fireEvent.click(screen.getByRole("button", { name: "Add another job" }));
++    onStep(1);
++    fillJob("increment", "0.5", "10");
++    onStep(4);
++    expect(totalDeposit()).toContain("10 XLM");
++    const list = screen.getByRole("list", { name: "Jobs in this batch" });
++    expect(within(list).getAllByRole("listitem")).toHaveLength(2);
++
++    fireEvent.click(screen.getByRole("button", { name: "Remove job 1" }));
++    expect(totalDeposit()).toContain("5 XLM");
++    expect(within(list).getAllByRole("listitem")).toHaveLength(1);
++  });
++
++  it("prevents adding more than 20 jobs", () => {
++    render(<NewJob />);
++    for (let i = 0; i < 19; i++) {
++      fillJob("increment", "0.5", "10");
++      fireEvent.click(screen.getByRole("button", { name: "Add another job" }));
++    }
++    fillJob("increment", "0.5", "10");
++    onStep(4);
++    const add = screen.getByRole("button", { name: "Add another job" }) as HTMLButtonElement;
++    expect(add.disabled).toBe(true);
++    expect(screen.getByText(/at most 20 jobs/)).toBeTruthy();
++  });
++
++  it("submits all draft jobs in one createJobs call", async () => {
++    createJobs = vi.fn(async () => ({ hash: "abc", result: [42n, 43n] }));
++    state.registry = { cron: { createJobs }, config: undefined, refresh: vi.fn() };
++    render(<NewJob />);
++    fillJob("increment", "0.5", "10");
++    fireEvent.click(screen.getByRole("button", { name: "Add another job" }));
++    fillJob("increment", "0.5", "10");
++    onStep(4);
++
++    fireEvent.click(screen.getByRole("button", { name: "Schedule 2 jobs" }));
++    await act(async () => {
++      fireEvent.click(screen.getByRole("button", { name: "Deposit 10 XLM" }));
++    });
++
++    expect(createJobs).toHaveBeenCalledTimes(1);
++    const [jobs, deposits] = createJobs.mock.calls[0];
++    expect(jobs).toHaveLength(2);
++    expect(deposits).toEqual([50_000_000n, 50_000_000n]);
++    expect(jobs[0]).toMatchObject({ target: TARGET, function: "increment", fee_per_run: 5_000_000n });
++    expect(await screen.findByText("2 jobs are live")).toBeTruthy();
++  });
++
++  it("maps a failed batch submission to every draft job and creates nothing", async () => {
++    createJobs = vi.fn(async () => {
++      throw new Error("Insufficient balance");
++    });
++    state.registry = { cron: { createJobs }, config: undefined, refresh: vi.fn() };
++    render(<NewJob />);
++    fillJob("increment", "0.5", "10");
++    fireEvent.click(screen.getByRole("button", { name: "Add another job" }));
++    fillJob("increment", "0.5", "10");
++    onStep(4);
++
++    fireEvent.click(screen.getByRole("button", { name: "Schedule 2 jobs" }));
++    await act(async () => {
++      fireEvent.click(screen.getByRole("button", { name: "Deposit 10 XLM" }));
++    });
++
++    expect(createJobs).toHaveBeenCalledTimes(1);
++    expect(screen.getAllByText("Insufficient balance").length).toBeGreaterThan(0);
++
++    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
++    const list = screen.getByRole("list", { name: "Jobs in this batch" });
++    expect(within(list).getAllByRole("alert")).toHaveLength(2);
++  });
++
++  it("disables scheduling without a registry connection", () => {
++    state.registry = { cron: undefined, config: undefined, refresh: vi.fn() };
++    render(<NewJob />);
++    fillJob("increment", "0.5", "10");
++    onStep(4);
++    const btn = screen.getByRole("button", { name: "Schedule job" }) as HTMLButtonElement;
++    expect(btn.disabled).toBe(true);
++  });
++
+   it("suggests a fee from the call's cost and warns below what a keeper pays (#138)", async () => {
+     const suggestFee = vi.fn(async () => ({
+       targetStroops: 7_609n,
+@@ -121,7 +220,7 @@ describe("New job form", () => {
+       breakEvenStroops: 2_000_000n,
+       suggestedStroops: 3_000_000n,
+     }));
+-    state.registry = { cron: { createJob, suggestFee }, config: undefined, refresh: vi.fn() };
++    state.registry = { cron: { createJobs, suggestFee }, config: undefined, refresh: vi.fn() };
+     render(<NewJob />);
+     type("Contract", TARGET);
+     type("Function", "increment");
+@@ -145,7 +244,7 @@ describe("New job form", () => {
+     const suggestFee = vi.fn(async () => {
+       throw new Error("Couldn't estimate what the call costs: HostError");
+     });
+-    state.registry = { cron: { createJob, suggestFee }, config: undefined, refresh: vi.fn() };
++    state.registry = { cron: { createJobs, suggestFee }, config: undefined, refresh: vi.fn() };
+     render(<NewJob />);
+     type("Contract", TARGET);
+     type("Function", "increment");
+@@ -166,6 +265,6 @@ describe("New job form", () => {
+     next();
+     fireEvent.click(screen.getByRole("button", { name: "Connect to schedule" }));
+     expect(state.wallet.promptConnect).toHaveBeenCalled();
+-    expect(createJob).not.toHaveBeenCalled();
++    expect(createJobs).not.toHaveBeenCalled();
+   });
+ });
+diff --git a/app/src/pages/NewJob.tsx b/app/src/pages/NewJob.tsx
+index 905fe57..9754788 100644
+--- a/app/src/pages/NewJob.tsx
++++ b/app/src/pages/NewJob.tsx
+@@ -1,4 +1,4 @@
+-import { useEffect, useMemo, useState } from "react";
++import { useEffect, useMemo, useRef, useState } from "react";
+ import {
+   depositFor,
+   describeSchedule,
+@@ -19,7 +19,7 @@ import { Modal, TxStatus, useTx } from "../components/Modal";
+ import { Select, type Option } from "../components/Select";
+ import { Button, Disclosure, Field, PageHeader, Segmented, Switch, TextInput } from "../components/ui";
+ import { Link } from "../router";
+-import { NETWORK, useRegistry } from "../state/registry";
++import { NETWORK, describe, useRegistry } from "../state/registry";
+ import { useWallet } from "../state/wallet";
+ 
+ type Template = "counter" | "guardian" | "custom";
+@@ -72,6 +72,15 @@ interface ArgRow {
+   value: string;
+ }
+ 
++const MAX_JOBS = 20;
++
++interface DraftJob {
++  id: number;
++  params: JobParams;
++  deposit: bigint;
++  label: string;
++}
++
+ export function NewJob() {
+   const { cron, config } = useRegistry();
+   const { account, promptConnect } = useWallet();
+@@ -103,7 +112,10 @@ export function NewJob() {
+   const [prepaid, setPrepaid] = useState("24");
+ 
+   const [submitOpen, setSubmitOpen] = useState(false);
+-  const [newId, setNewId] = useState<bigint>();
++  const [newIds, setNewIds] = useState<bigint[]>([]);
++  const [draft, setDraft] = useState<DraftJob[]>([]);
++  const [jobErrors, setJobErrors] = useState<Map<number, string>>(() => new Map());
++  const nextDraftId = useRef(1);
+   const tx = useTx();
+ 
+   // ---------------------------------------------------------- validation
+@@ -236,6 +248,53 @@ export function NewJob() {
+   };
+   const scheduleText = describeSchedule({ schedule: plan.schedule, interval: plan.period });
+ 
++  const currentJob: DraftJob = {
++    id: 0,
++    params,
++    deposit: funding.deposit,
++    label: `${action.fn} on ${action.target.slice(0, 6)}…`,
++  };
++  const allJobs = [...draft, currentJob].map((j) => ({ ...j, error: jobErrors.get(j.id) }));
++  const totalDeposit = allJobs.reduce((sum, j) => sum + j.deposit, 0n);
++
++  const resetForm = () => {
++    setTemplate("custom");
++    setTarget("");
++    setFn("");
++    setArgs([]);
++    setGuarded("");
++    setEvery("1");
++    setUnit("hours");
++    setStartAt(null);
++    setEndAt(null);
++    setLimitRuns(false);
++    setMaxRuns("");
++    setResolver("");
++    setCadence("interval");
++    setHour("12");
++    setMinute("0");
++    setWeekday("0");
++    setAfterJob("");
++    setRampFee(false);
++    setMaxFee("");
++    setFee("0.1");
++    setPrepaid("24");
++    setAttempted(false);
++    setStep(0);
++  };
++
++  const addToBatch = () => {
++    if (draft.length + 1 >= MAX_JOBS) return;
++    setDraft([...draft, { ...currentJob, id: nextDraftId.current++ }]);
++    setJobErrors(new Map());
++    resetForm();
++  };
++
++  const removeDraft = (id: number) => {
++    setDraft(draft.filter((j) => j.id !== id));
++    setJobErrors(new Map());
++  };
++
+   const next = () => {
+     if (!valid(step)) return setAttempted(true);
+     setAttempted(false);
+@@ -538,6 +597,54 @@ export function NewJob() {
+ 
+           {step === 3 && (
+             <div className="review">
++              <section className="review-section">
++                <header>
++                  <h2>Jobs in this batch</h2>
++                  <button
++                    type="button"
++                    className="link-btn"
++                    disabled={draft.length + 1 >= MAX_JOBS}
++                    onClick={addToBatch}
++                  >
++                    Add another job
++                  </button>
++                </header>
++                {draft.length + 1 >= MAX_JOBS && (
++                  <p className="field-hint">A batch can hold at most {MAX_JOBS} jobs.</p>
++                )}
++                <ul className="batch-list" aria-label="Jobs in this batch">
++                  {allJobs.map((j, i) => (
++                    <li key={j.id} className={`batch-item ${j.error ? "has-error" : ""}`}>
++                      <span className="batch-index">{i + 1}</span>
++                      <span className="batch-label mono">{j.label}</span>
++                      <span className="batch-deposit">{formatAmount(j.deposit)} XLM</span>
++                      {j.id !== 0 && (
++                        <button
++                          type="button"
++                          className="icon-btn"
++                          aria-label={`Remove job ${i + 1}`}
++                          onClick={() => removeDraft(j.id)}
++                        >
++                          <Icon name="close" size={16} />
++                        </button>
++                      )}
++                      {j.error && (
++                        <span className="field-error" role="alert">
++                          {j.error}
++                        </span>
++                      )}
++                    </li>
++                  ))}
++                </ul>
++                <dl className="facts">
++                  <div>
++                    <dt>Total deposit</dt>
++                    <dd>
++                      <strong>{formatAmount(totalDeposit)} XLM</strong>
++                    </dd>
++                  </div>
++                </dl>
++              </section>
+               <ReviewSection title="Action" onEdit={() => goTo(0)}>
+                 <dl className="facts">
+                   <div>
+@@ -617,14 +724,15 @@ export function NewJob() {
+             ) : account ? (
+               <Button
+                 variant="primary"
+-                disabled={!cron || ![0, 1, 2].every(valid)}
++                disabled={!cron || ![0, 1, 2].every(valid) || allJobs.length > MAX_JOBS}
+                 onClick={() => {
+                   tx.reset();
+-                  setNewId(undefined);
++                  setNewIds([]);
++                  setJobErrors(new Map());
+                   setSubmitOpen(true);
+                 }}
+               >
+-                Schedule job
++                {allJobs.length > 1 ? `Schedule ${allJobs.length} jobs` : "Schedule job"}
+               </Button>
+             ) : (
+               <Button variant="primary" icon="wallet" onClick={promptConnect}>
+@@ -640,17 +748,27 @@ export function NewJob() {
+         onClose={() => setSubmitOpen(false)}
+         locked={tx.phase === "pending"}
+         size="sm"
+-        title={tx.phase === "done" ? "Job scheduled" : "Schedule this job?"}
++        title={
++          tx.phase === "done"
++            ? allJobs.length > 1
++              ? "Jobs scheduled"
++              : "Job scheduled"
++            : allJobs.length > 1
++              ? `Schedule ${allJobs.length} jobs?`
++              : "Schedule this job?"
++        }
+         description={
+           tx.phase === "done"
+-            ? "Keepers will pick it up at its first run time."
+-            : `${formatAmount(funding.deposit)} XLM moves from your account into the registry's escrow. Cancel any time for a refund of what's left.`
++            ? allJobs.length > 1
++              ? "Keepers will pick them up at their first run times."
++              : "Keepers will pick it up at its first run time."
++            : `${formatAmount(totalDeposit)} XLM moves from your account into the registry's escrow. Cancel any time for a refund of what's left.`
+         }
+         footer={
+           tx.phase === "done" ? (
+-            newId !== undefined ? (
+-              <Link to={{ name: "job", id: newId }} className="btn btn-primary" onClick={() => setSubmitOpen(false)}>
+-                Open job #{newId.toString()}
++            newIds.length === 1 ? (
++              <Link to={{ name: "job", id: newIds[0] }} className="btn btn-primary" onClick={() => setSubmitOpen(false)}>
++                Open job #{newIds[0].toString()}
+               </Link>
+             ) : (
+               <Button variant="primary" onClick={() => setSubmitOpen(false)}>
+@@ -668,19 +786,31 @@ export function NewJob() {
+                 disabled={tx.phase === "pending"}
+                 onClick={() =>
+                   tx.run(async () => {
+-                    const sent = await cron!.createJob(params, funding.deposit);
+-                    setNewId(sent.result);
+-                    return sent;
++                    try {
++                      const sent = await cron!.createJobs(
++                        allJobs.map((j) => j.params),
++                        allJobs.map((j) => j.deposit),
++                      );
++                      setNewIds(sent.result);
++                      return sent;
++                    } catch (err) {
++                      const message = describe(err);
++                      setJobErrors(new Map(allJobs.map((j) => [j.id, message])));
++                      throw err;
++                    }
+                   })
+                 }
+               >
+-                {tx.phase === "pending" ? "Confirming…" : `Deposit ${formatAmount(funding.deposit)} XLM`}
++                {tx.phase === "pending" ? "Confirming…" : `Deposit ${formatAmount(totalDeposit)} XLM`}
+               </Button>
+             </>
+           )
+         }
+       >
+-        <TxStatus tx={tx} success={`Job #${newId ?? ""} is live`} />
++        <TxStatus
++          tx={tx}
++          success={newIds.length > 1 ? `${newIds.length} jobs are live` : `Job #${newIds[0] ?? ""} is live`}
++        />
+       </Modal>
+     </>
+   );
+-- 
+2.56.1
+

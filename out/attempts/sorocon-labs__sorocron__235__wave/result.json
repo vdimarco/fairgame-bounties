@@ -1,0 +1,124 @@
+{
+  "lead": "https://github.com/sorocon-labs/sorocron/issues/235",
+  "from": "watch",
+  "model": "auto",
+  "label": "wave",
+  "startedAt": "2026-12-15T19:47:47.488Z",
+  "limitMinutes": 20,
+  "commit": "9724ac5fa563abc5f688a169709eabebb854da9f",
+  "stack": {
+    "name": "node-npm",
+    "image": "node:22-bookworm",
+    "install": "npm ci || npm install",
+    "test": "npm test"
+  },
+  "install": {
+    "ok": true,
+    "exit": 0,
+    "timedOut": false,
+    "envNames": [
+      "HOME",
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+      "PIP_DISABLE_PIP_VERSION_CHECK",
+      "NO_COLOR",
+      "TERM",
+      "CI",
+      "PATH",
+      "NODE_VERSION",
+      "YARN_VERSION"
+    ],
+    "ms": 11862
+  },
+  "plan": "Inspect the My jobs page, job table, registry state, and existing app test setup to understand the job shape and UI conventions. Add a small CSV helper with escaping and formatting, wire an Export button to the current jobs list, and cover the helper and button behavior with unit tests. Run the focused app test file and the app typecheck/build afterward.",
+  "testCommand": "npm test",
+  "baseline": {
+    "exit": 0,
+    "timedOut": false,
+    "network": "none",
+    "envNames": [
+      "CI",
+      "HOME",
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+      "PIP_DISABLE_PIP_VERSION_CHECK",
+      "NO_COLOR",
+      "TERM",
+      "PATH",
+      "NODE_VERSION",
+      "YARN_VERSION"
+    ]
+  },
+  "summary": "Fixed the CSV test expectations to match the fixture's balance (10_000_000 stroops = 1 XLM) and used a 10 XLM balance where the test intends to check \"10\".",
+  "changedFiles": [
+    "app/src/components/Icon.tsx",
+    "app/src/lib/jobsCsv.test.ts",
+    "app/src/lib/jobsCsv.ts",
+    "app/src/pages/Jobs.tsx",
+    "app/src/pages/MyJobs.test.tsx"
+  ],
+  "finalTests": {
+    "exit": 0,
+    "timedOut": false,
+    "network": "none"
+  },
+  "status": "tests pass",
+  "totalMs": 52558,
+  "timings": {
+    "brief": 1635,
+    "clone": 540,
+    "install": 11862,
+    "baselineTests": 5261,
+    "testsRound3": 4674,
+    "testsRound4": 4513
+  },
+  "modelCalls": [
+    {
+      "what": "brief",
+      "ms": 1475,
+      "servedBy": "deepseek-v4p1-flash-1214-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0011
+    },
+    {
+      "what": "plan",
+      "ms": 2271,
+      "servedBy": "deepseek-v4p1-flash-1214-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0031
+    },
+    {
+      "what": "edit round 1",
+      "ms": 3927,
+      "servedBy": "deepseek-v4p1-flash-1214-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.009
+    },
+    {
+      "what": "edit round 2",
+      "ms": 5960,
+      "servedBy": "deepseek-v4p1-flash-1214-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.02
+    },
+    {
+      "what": "edit round 3",
+      "ms": 6910,
+      "servedBy": "deepseek-v4p1-flash-1214-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0326
+    },
+    {
+      "what": "edit round 4",
+      "ms": 2650,
+      "servedBy": "deepseek-v4p1-flash-1214-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0356
+    }
+  ],
+  "costUsd": 0.0356
+}

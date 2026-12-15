@@ -637,5 +637,63 @@
       "app/src/pages/JobDetail.tsx"
     ],
     "ranAt": "2026-12-15T19:46:38.385Z"
+  },
+  {
+    "lead": "https://github.com/sorocon-labs/sorocron/issues/235",
+    "from": "watch",
+    "model": "auto",
+    "servedBy": [
+      "deepseek-v4p1-flash-1214-ultrafast"
+    ],
+    "label": "wave",
+    "status": "tests pass",
+    "totalMs": 52558,
+    "timings": {
+      "brief": 1635,
+      "clone": 540,
+      "install": 11862,
+      "baselineTests": 5261,
+      "testsRound3": 4674,
+      "testsRound4": 4513
+    },
+    "costUsd": 0.0356,
+    "testCommand": "npm test",
+    "baselineExit": 0,
+    "changedFiles": [
+      "app/src/components/Icon.tsx",
+      "app/src/lib/jobsCsv.test.ts",
+      "app/src/lib/jobsCsv.ts",
+      "app/src/pages/Jobs.tsx",
+      "app/src/pages/MyJobs.test.tsx"
+    ],
+    "ranAt": "2026-12-15T19:47:47.488Z"
+  },
+  {
+    "lead": "https://github.com/sorocon-labs/sorocron/issues/236",
+    "from": "watch",
+    "model": "auto",
+    "servedBy": [
+      "deepseek-v4p1-flash-1214-ultrafast",
+      "glm-5p3"
+    ],
+    "label": "wave",
+    "status": "tests pass",
+    "totalMs": 104519,
+    "timings": {
+      "brief": 2422,
+      "clone": 450,
+      "install": 11109,
+      "baselineTests": 5827,
+      "testsRound2": 5010,
+      "testsRound3": 5188
+    },
+    "costUsd": 0.1274,
+    "testCommand": "npm test",
+    "baselineExit": 0,
+    "changedFiles": [
+      "app/src/pages/NewJob.test.tsx",
+      "app/src/pages/NewJob.tsx"
+    ],
+    "ranAt": "2026-12-15T19:48:44.891Z"
   }
 ]

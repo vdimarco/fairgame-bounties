@@ -1,6 +1,6 @@
 {
   "capUsd": 10,
-  "totalUsd": 3.76,
+  "totalUsd": 3.923,
   "runs": [
     {
       "at": "2026-12-15T06:15:13.694Z",
@@ -259,6 +259,18 @@
       "label": "solver auto https://github.com/sorocon-labs/sorocron/issues/232",
       "calls": 4,
       "costUsd": 0.0173
+    },
+    {
+      "at": "2026-12-15T19:48:40.046Z",
+      "label": "solver auto https://github.com/sorocon-labs/sorocron/issues/235",
+      "calls": 6,
+      "costUsd": 0.0356
+    },
+    {
+      "at": "2026-12-15T19:50:29.410Z",
+      "label": "solver auto https://github.com/sorocon-labs/sorocron/issues/236",
+      "calls": 7,
+      "costUsd": 0.1274
     }
   ]
 }

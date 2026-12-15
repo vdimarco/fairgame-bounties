@@ -1,0 +1,260 @@
+ app/src/components/Icon.tsx   |  1 +
+ app/src/lib/jobsCsv.test.ts   | 62 +++++++++++++++++++++++++++++++++++++++
+ app/src/lib/jobsCsv.ts        | 55 +++++++++++++++++++++++++++++++++++
+ app/src/pages/Jobs.tsx        | 18 +++++++++++-
+ app/src/pages/MyJobs.test.tsx | 67 +++++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 202 insertions(+), 1 deletion(-)
+
+diff --git c/app/src/components/Icon.tsx i/app/src/components/Icon.tsx
+index 8d85fad..84bd24a 100644
+--- c/app/src/components/Icon.tsx
++++ i/app/src/components/Icon.tsx
+@@ -12,6 +12,7 @@ const PATHS = {
+   clock: "M10 17.5a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15ZM10 6v4l2.5 1.5",
+   wallet: "M3 6.5h14v9H3zM3 6.5 13 3.5v3M13.5 11h.01",
+   copy: "M7 7h9v9H7zM4 13V4h9",
++  download: "M10 3v9M6.5 8.5 10 12l3.5-3.5M4 15.5h12",
+   check: "M4.5 10.5 8 14l7.5-8",
+   close: "M5 5l10 10M15 5 5 15",
+   chevronDown: "M5.5 8 10 12.5 14.5 8",
+diff --git c/app/src/lib/jobsCsv.test.ts i/app/src/lib/jobsCsv.test.ts
+new file mode 100644
+index 0000000..8d04b58
+--- /dev/null
++++ i/app/src/lib/jobsCsv.test.ts
+@@ -0,0 +1,62 @@
++import { describe, expect, it } from "vitest";
++import { JOBS_CSV_HEADER, csvField, jobsToCsv } from "./jobsCsv";
++import { NOW, job } from "../test/fixtures";
++
++const HEADER = "id,call,schedule,status,balance,runs,next run";
++
++describe("jobsToCsv", () => {
++  it("outputs only the header row when there are no jobs", () => {
++    expect(jobsToCsv([], NOW)).toBe(HEADER);
++  });
++
++  it("keeps the required column order and header names", () => {
++    expect(JOBS_CSV_HEADER).toEqual(["id", "call", "schedule", "status", "balance", "runs", "next run"]);
++    const [header] = jobsToCsv([job(1)], NOW).split("\n");
++    expect(header).toBe(HEADER);
++  });
++
++  it("writes one row per job with its status, schedule and next run", () => {
++    const csv = jobsToCsv([job(1), job(2, { next_run: NOW + 600n })], NOW);
++    const lines = csv.split("\n");
++    expect(lines).toHaveLength(3);
++    expect(lines[1]).toBe(
++      `1,job1,every 1h,Due,1,10,${new Date(Number(NOW - 10n) * 1000).toISOString()}`,
++    );
++    expect(lines[2]).toBe(
++      `2,job2,every 1h,Scheduled,1,10,${new Date(Number(NOW + 600n) * 1000).toISOString()}`,
++    );
++  });
++
++  it("escapes commas, quotes and newlines in job fields", () => {
++    expect(csvField("a,b")).toBe('"a,b"');
++    expect(csvField('say "hi"')).toBe('"say ""hi"""');
++    expect(csvField("line1\nline2")).toBe('"line1\nline2"');
++    expect(csvField(" padded ")).toBe('" padded "');
++    expect(csvField("plain")).toBe("plain");
++
++    const csv = jobsToCsv([job(1, { function: 'a,b "c"' })], NOW);
++    expect(csv.split("\n")[1].startsWith('1,"a,b ""c""",')).toBe(true);
++  });
++
++  it("leaves the next run empty when it is missing or null", () => {
++    const csv = jobsToCsv([job(1, { next_run: 0n }), job(2, { next_run: null as unknown as bigint })], NOW);
++    const lines = csv.split("\n");
++    expect(lines[1].endsWith(",")).toBe(true);
++    expect(lines[2].endsWith(",")).toBe(true);
++  });
++
++  it("formats balance and run counts consistently", () => {
++    const csv = jobsToCsv(
++      [
++        job(1, { balance: 1_500_000n, fee_per_run: 1_000_000n }),
++        job(2, { balance: 100_000_000n, fee_per_run: 1_000_000n, max_runs: 5, runs: 5 }),
++      ],
++      NOW,
++    );
++    const lines = csv.split("\n");
++    expect(lines[1].split(",")[4]).toBe("0.15");
++    expect(lines[1].split(",")[5]).toBe("1");
++    expect(lines[2].split(",")[4]).toBe("10");
++    expect(lines[2].split(",")[5]).toBe("0");
++  });
++});
+diff --git c/app/src/lib/jobsCsv.ts i/app/src/lib/jobsCsv.ts
+new file mode 100644
+index 0000000..d799346
+--- /dev/null
++++ i/app/src/lib/jobsCsv.ts
+@@ -0,0 +1,55 @@
++import { describeSchedule, formatAmount, jobStatus, runsRemaining, type Job, type JobStatus } from "@sorocron/sdk";
++
++/** Column order of the My jobs export. */
++export const JOBS_CSV_HEADER = ["id", "call", "schedule", "status", "balance", "runs", "next run"] as const;
++
++const STATUS_LABEL: Record<JobStatus, string> = {
++  due: "Due",
++  scheduled: "Scheduled",
++  underfunded: "Needs funds",
++  paused: "Paused",
++  failing: "Failing",
++  expired: "Expired",
++  completed: "Completed",
++};
++
++/**
++ * One CSV field (RFC 4180): quoted when it holds a comma, a quote, a line
++ * break or edge whitespace, with inner quotes doubled.
++ */
++export function csvField(value: string): string {
++  return /[",\r\n]|^\s|\s$/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
++}
++
++/** Unix seconds as an ISO 8601 UTC timestamp, or empty when unset. */
++function nextRun(job: Job): string {
++  const at = job.next_run as bigint | null | undefined;
++  if (at === undefined || at === null || at <= 0n) return "";
++  return new Date(Number(at) * 1000).toISOString();
++}
++
++/** Header row plus one row per job, newline separated. */
++export function jobsToCsv(jobs: Job[], now: bigint): string {
++  const rows = jobs.map((job) => [
++    job.id.toString(),
++    job.function,
++    describeSchedule(job),
++    STATUS_LABEL[jobStatus(job, now)],
++    formatAmount(job.balance),
++    runsRemaining(job).toString(),
++    nextRun(job),
++  ]);
++  return [JOBS_CSV_HEADER, ...rows].map((row) => row.map(csvField).join(",")).join("\n");
++}
++
++/** Hands the CSV to the browser as a file download. */
++export function downloadCsv(filename: string, csv: string): void {
++  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
++  const link = document.createElement("a");
++  link.href = url;
++  link.download = filename;
++  document.body.appendChild(link);
++  link.click();
++  link.remove();
++  URL.revokeObjectURL(url);
++}
+diff --git c/app/src/pages/Jobs.tsx i/app/src/pages/Jobs.tsx
+index a33e771..6e312cc 100644
+--- c/app/src/pages/Jobs.tsx
++++ i/app/src/pages/Jobs.tsx
+@@ -6,6 +6,7 @@ import { Button, Card, Empty, PageHeader, Segmented, Skeleton, Stat } from "../c
+ import { Link, navigate } from "../router";
+ import { useNow, useRegistry } from "../state/registry";
+ import { useWallet } from "../state/wallet";
++import { downloadCsv, jobsToCsv } from "../lib/jobsCsv";
+ 
+ type Filter = "all" | "due" | "scheduled" | "attention" | "inactive";
+ 
+@@ -125,10 +126,25 @@ export function MyJobs() {
+       New job
+     </Button>
+   );
++  const exportCsv = () => downloadCsv("sorocron-jobs.csv", jobsToCsv(mine, now));
+ 
+   return (
+     <>
+-      <PageHeader hideActionsOnMobile title="My jobs" description="Jobs owned by your connected account." actions={account && newJob} />
++      <PageHeader
++        hideActionsOnMobile
++        title="My jobs"
++        description="Jobs owned by your connected account."
++        actions={
++          account && (
++            <>
++              <Button icon="download" onClick={exportCsv}>
++                Export
++              </Button>
++              {newJob}
++            </>
++          )
++        }
++      />
+       {!account ? (
+         <section className="card">
+           <Empty
+diff --git c/app/src/pages/MyJobs.test.tsx i/app/src/pages/MyJobs.test.tsx
+new file mode 100644
+index 0000000..6198e5a
+--- /dev/null
++++ i/app/src/pages/MyJobs.test.tsx
+@@ -0,0 +1,67 @@
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { cleanup, fireEvent, render, screen } from "@testing-library/react";
++import { NOW, OWNER, job } from "../test/fixtures";
++import { MyJobs } from "./Jobs";
++
++const state = vi.hoisted(() => ({
++  registry: {} as Record<string, unknown>,
++  wallet: {} as Record<string, unknown>,
++  downloadCsv: vi.fn(),
++}));
++
++vi.mock("../state/registry", async () => {
++  const { TESTNET } = await import("@sorocron/sdk");
++  return {
++    NETWORK: TESTNET,
++    useRegistry: () => state.registry,
++    useNow: () => NOW,
++    describe: (err: unknown) => String(err),
++  };
++});
++vi.mock("../state/wallet", () => ({ useWallet: () => state.wallet }));
++vi.mock("../lib/jobsCsv", async (importOriginal) => {
++  const actual = await importOriginal<typeof import("../lib/jobsCsv")>();
++  return { ...actual, downloadCsv: state.downloadCsv };
++});
++
++afterEach(() => {
++  cleanup();
++  state.downloadCsv.mockClear();
++});
++
++describe("My jobs export", () => {
++  it("exports the current My jobs list as CSV", () => {
++    const mine = [job(1), job(2, { function: "a,b" })];
++    state.registry = {
++      jobs: [...mine, job(3, { owner: "GOTHEROWNER" })],
++      loading: false,
++      handovers: new Map(),
++    };
++    state.wallet = { account: OWNER, promptConnect: vi.fn() };
++    render(<MyJobs />);
++
++    fireEvent.click(screen.getByRole("button", { name: "Export" }));
++
++    expect(state.downloadCsv).toHaveBeenCalledTimes(1);
++    const [filename, csv] = state.downloadCsv.mock.calls[0];
++    expect(filename).toMatch(/\.csv$/);
++    const lines = csv.split("\n");
++    expect(lines[0]).toBe("id,call,schedule,status,balance,runs,next run");
++    expect(lines).toHaveLength(3);
++    expect(lines[1].startsWith("1,job1,")).toBe(true);
++    expect(lines[2]).toContain('"a,b"');
++  });
++
++  it("exports only the header row when there are no jobs", () => {
++    state.registry = { jobs: [], loading: false, handovers: new Map() };
++    state.wallet = { account: OWNER, promptConnect: vi.fn() };
++    render(<MyJobs />);
++
++    fireEvent.click(screen.getByRole("button", { name: "Export" }));
++
++    expect(state.downloadCsv).toHaveBeenCalledWith(
++      expect.stringMatching(/\.csv$/),
++      "id,call,schedule,status,balance,runs,next run",
++    );
++  });
++});
