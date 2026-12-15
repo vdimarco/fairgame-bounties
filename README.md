@@ -24,7 +24,7 @@ node src/cli.mjs --limit 2000 --save-sample data/new.json    # a fresh live samp
 npm run dashboard                                            # rebuild out/index.html from out/latest.json
 ```
 
-Flags: `--limit N`, `--sample FILE` (use a saved sample), `--save-sample FILE`, `--no-model` (no Fireworks calls, no cost).
+Flags: `--limit N`, `--sample FILE` (use a saved sample), `--save-sample FILE`, `--full-discovery` (ignore the watermark and sweep everything), `--no-model` (no Fireworks calls, no cost).
 
 The screen shows the time of each stage, how many model answers passed the JSON check, and the model cost that Fireworks reports.
 

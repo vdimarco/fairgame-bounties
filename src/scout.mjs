@@ -289,7 +289,7 @@ export async function readCrowdAll(gh, leads, { batch = CROWD_BATCH, log = () =>
   }
 }
 
-export async function runScout({ gh, ranker, sample, saveSample, limit, briefTop = 5, nearMissPass = 40, cachePath = "data/repo-cache.json", outDir = "out", log = console.log, now = Date.now() }) {
+export async function runScout({ gh, ranker, sample, saveSample, limit, fullDiscovery = false, briefTop = 5, nearMissPass = 40, cachePath = "data/repo-cache.json", outDir = "out", log = console.log, now = Date.now() }) {
   const t = {};
   const mark = (k, start) => { t[k] = Date.now() - start; };
 
@@ -303,7 +303,7 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, briefTop
     // Discovery finds repos and fresh issues in the search bucket; monitoring reads every known
     // repo in the points bucket. The universe file remembers the repos and the watermark.
     const universe = await readJson(universePath, { repos: [], discoveredAt: null });
-    const since = universe.discoveredAt ? String(universe.discoveredAt).slice(0, 10) : null;
+    const since = !fullDiscovery && universe.discoveredAt ? String(universe.discoveredAt).slice(0, 10) : null;
     const disc = await discover(gh, { limit, since });
     // Poll the union so a repo seen for the first time yields its whole open backlog now,
     // not on the next run; the search hits from this run are deduped below.

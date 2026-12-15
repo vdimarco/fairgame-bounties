@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Usage:
-//   node src/cli.mjs [--limit 200] [--save-sample data/sample.json] [--sample data/sample.json] [--no-model]
+//   node src/cli.mjs [--limit 200] [--save-sample data/sample.json] [--sample data/sample.json] [--full-discovery] [--no-model]
 // Needs GITHUB_TOKEN for GitHub. Needs FIREWORKS_API_KEY for the model step.
 
 import { makeGithub } from "./github.mjs";
@@ -28,6 +28,7 @@ const run = await runScout({
   sample: opt("--sample"),
   saveSample: opt("--save-sample"),
   limit: Number(opt("--limit", 200)),
+  fullDiscovery: args.includes("--full-discovery"),
 });
 const total = Date.now() - started;
 

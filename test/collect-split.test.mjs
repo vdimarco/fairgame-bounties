@@ -135,3 +135,19 @@ test("archived repos and forks in the universe are not polled", async () => {
   const universe = JSON.parse(await readFile(join(dir, "known-repos.json"), "utf8"));
   assert.equal(universe.repos.length, 3, "the universe keeps them; discovery can bring a revived repo back");
 });
+
+test("fullDiscovery ignores the watermark", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "fg-split-"));
+  await writeFile(join(dir, "known-repos.json"), JSON.stringify({ repos: ["o/r"], discoveredAt: "2026-12-14T00:00:00Z" }));
+  const seen = [];
+  const gh = {
+    searchIssues: async (q) => { seen.push(q); return { items: [searchIssue(1)], total_count: 1 }; },
+    graphql: async () => ({}), comments: async () => [], timeline: async () => [], calls: () => 0,
+  };
+  const base = { gh, ranker: null, limit: 100, cachePath: join(dir, "cache.json"), outDir: dir, briefTop: 0, nearMissPass: 0, log: () => {}, now: NOW };
+  await runScout(base);
+  assert.ok(seen.some((q) => q.includes("updated:>=2026-12-14")), "the watermark narrows a normal run");
+  seen.length = 0;
+  await runScout({ ...base, fullDiscovery: true });
+  assert.ok(seen.length > 0 && seen.every((q) => !q.includes("updated:>")), "full discovery sweeps everything");
+});
