@@ -1,6 +1,13 @@
 # Fair Game
 
-Fair Game reads GitHub issues that offer a bounty and keeps only real, open, paid work. It drops each fake, stale or crowded issue with a one-line reason, ranks the rest, and writes them in the lead format that Clanksmith Guild imports.
+Fair Game is a trust filter for agent work. It reads open GitHub issues that offer a bounty and keeps only real, open, paid work that a coding agent can do and that is worth doing. Every issue it drops gets a one-line reason, filed under one of four checks:
+
+- **Real payer:** the repo has paid bounties before, is not archived, not a fork, not idle, and not a bounty board.
+- **Still open:** not assigned, not already paid, no merged fix, and no one already working on it, judged by the model from the comments.
+- **Agent can do it:** the scope is clear and small enough for a coding agent, with a way to test it, and no hardware or physical access.
+- **Worth it:** a reward is stated, and the expected payout (reward × chance of winning, divided by hours) is high enough.
+
+It ranks what is left, writes a work brief for each of the top 5, builds a one-page dashboard, and writes the leads in the format that the Clanksmith Guild imports. It never sends them.
 
 Built for the Fireworks Ultra-fast Buildathon (Dec 14 to 20, 2026). This repo was started on Dec 14, 2026.
 
@@ -10,37 +17,80 @@ Needs Node.js 22 or later. No packages to install.
 
 ```
 export GITHUB_TOKEN=...          # any GitHub token with public read access
-export FIREWORKS_API_KEY=...     # Fireworks Nexus key, for the model step
+export FIREWORKS_API_KEY=...     # Fireworks key, for the model step
 npm test
-npm run sample                   # collect up to 1,000 open bounty issues and save them to data/
-node src/cli.mjs --sample data/sample-2026-12-14.json
+node src/cli.mjs --sample data/sample-2026-12-15.json        # the saved Dec 15 sample, model on
+node src/cli.mjs --limit 2000 --save-sample data/new.json    # a fresh live sample
+npm run dashboard                                            # rebuild out/index.html from out/latest.json
 ```
 
-Flags: `--limit N`, `--sample FILE` (use a saved sample), `--save-sample FILE`, `--no-model`.
+Flags: `--limit N`, `--sample FILE` (use a saved sample), `--save-sample FILE`, `--no-model` (no Fireworks calls, no cost).
 
-Output: `out/latest.json` (every lead, kept or dropped, with reasons and timings), `out/briefs/*.md` (top 5) and `out/guild-leads.json` (the Guild payload, with `dryRun: true`; Fair Game does not send it).
+The screen shows the time of each stage, how many model answers passed the JSON check, and the model cost that Fireworks reports.
+
+Output:
+
+- `out/latest.json`: every issue, kept or dropped, with its check, reason and timings.
+- `out/index.html`: the dashboard. Leads ranked, drops by check and by reason, time per stage, links to briefs. One static file, no scripts.
+- `out/briefs/*.md`: one brief per top-5 kept lead.
+- `out/guild-leads.json`: the Guild payload, always `dryRun: true`. Fair Game does not send it.
 
 ## Steps
 
-1. **Collect:** GitHub search for open issues with Algora's 💎 Bounty label, then the plain `bounty` label, up to 1,000.
-2. **Repo checks:** one repository search per batch of repos, then one issue search per live repo for past 💰 Rewarded issues. Drops archived repos, forks, repos with no push in 180 days, and repos with no past paid bounties. Cached for a day in `data/repo-cache.json`.
-3. **Issue checks:** drops issues that are assigned or already marked paid.
-4. **Crowding:** reads comments and the timeline of each survivor, eight issues at a time. Counts distinct people who posted `/attempt` or `/claim`, and linked pull requests. Drops an issue whose linked pull request is merged.
-5. **Model step:** one call per survivor to Fireworks Nexus Auto (model `auto`) at `https://api.fireworks.ai/inference/v1/chat/completions`, eight at a time. Returns JSON (real payer, still open, agent can do it, effort, reward, reason), checked field by field, with one retry. Issue text is passed as data inside `<issue>` tags.
-6. **Rank:** reward times chance of winning, divided by estimated hours. Chance of winning falls with each person and pull request already on the issue.
-7. **Briefs:** one Markdown brief per top-5 kept lead in `out/briefs/`: what to build, missing tests, how to check the result, the program's rules and Fair Game's own rules. With a Fireworks key the model (`auto`) drafts the first three as JSON, checked, with one retry; without one they come from the issue text. The program's rules are always quoted from the bounty bot comment, the issue and the repo's CONTRIBUTING file, never written by the model.
+1. **Collect:** GitHub search for open issues with Algora's 💎 Bounty label, then the plain `bounty` label.
+2. **Repo checks (real payer):** one repository search per batch of repos. Drops archived repos, forks and repos with no push in 180 days. A repo counts as a payer if it has 💰 Rewarded issues, or if it has bounty issues closed as completed with a linked pull request. The second sign counts only for repos with 100 or more stars and fewer than 20 open bounties in the sample, so bounty boards and empty copies do not pass. Results are cached for a day in `data/repo-cache.json`.
+3. **Issue checks (still open):** drops issues that are assigned or already marked paid.
+4. **Crowding (still open):** reads the comments and timeline of each survivor, eight issues at a time. Counts the distinct people who posted `/attempt` or `/claim`, and linked pull requests. Drops an issue whose linked pull request is merged.
+5. **Model step (real payer, still open, agent can do it):** one call per survivor to Fireworks with model `auto`, eight at a time. JSON mode is on and reasoning effort is low. `auto` can route to a reasoning model, so each call gets 2,500 tokens. The answer is checked field by field. One retry: with double the tokens if the answer was cut off, otherwise with the bad answer shown back. Issue text is passed as data inside `<issue>` tags.
+6. **Worth it:** drops leads with no stated reward, with an expected payout under 0.5 USD, or under 10 USD an hour once the model estimates hours. Rewards above 100,000 are treated as not stated.
+7. **Rank:** expected USD per hour, best first.
+8. **Briefs:** one Markdown brief per top-5 kept lead: what to build, missing tests, how to check the result, the program's rules and Fair Game's own rules. The model drafts the first three. The program's rules are always quoted from the bounty bot comment, the issue and the repo's CONTRIBUTING file, never written by the model.
 
-## First run (Dec 14, 2026, cheap checks only)
+## Results from the latest run
 
-1,000 open issues from 169 repos. Kept 10. Dropped: no past paid bounties in the repo 836, no push in 180 days 87, archived 46, already paid 12, fork 9. First run 61 seconds (repo checks); the same run from cache 2 seconds.
+Run on Dec 15, 2026 (03:22 UTC) over the saved live sample `data/sample-2026-12-15.json`: 1,533 open bounty issues from 232 repos, collected at 02:54 UTC that day.
 
-That run was in a sandbox that blocks GitHub's comment and timeline endpoints, so crowding was not counted. The model step did not run (no Fireworks key yet).
+**Kept 1 of 1,533.** All 1,532 drops have a one-line reason:
+
+| Check | Dropped |
+|---|---|
+| Real payer | 1,477 |
+| Still open | 40 |
+| Agent can do it | 9 |
+| Worth it | 6 |
+
+The biggest reasons: 737 repos with no past paid or completed bounties, 378 issues on bounty boards, 154 with no 💰 Rewarded issues and under 100 stars, and 131 in repos with no push in 180 days.
+
+The model judged 31 issues. **All 31 answers passed the JSON check**, 3 of them after the retry. Each answer took 1.1 to 8.4 seconds, retries included. Nexus Auto served them from `deepseek-v4p1-flash-1017-ultrafast`, `glm-5p3-flash` and `glm-5p3`. The run made 35 model calls in all, verdicts and the brief, and Fireworks reported a cost of 0.2994 USD.
+
+| Stage | Time |
+|---|---|
+| Collect (saved sample) | 0.0 s |
+| Repo checks (from cache) | 0.0 s |
+| Crowding | 4.1 s |
+| Model step | 15.2 s |
+| Briefs | 2.5 s |
+| **Total** | **21.8 s** |
+
+With a cold cache, collecting the live sample took 26.0 s. The repo checks are paced by GitHub's search limit of about 30 calls a minute: 98.7 s for the 232 repos, then 249.5 s for the completed-bounty searches.
+
+The one kept lead is [FreezingMoon/AncientBeast#2704](https://github.com/FreezingMoon/AncientBeast/issues/2704), "Undo Move mechanic", for 222 XTR. Its brief is in `out/briefs/`. XTR has no USD rate in Fair Game, so its USD per hour is not scored.
+
+What the model dropped, in its own words: large gitea features that already have an active implementation pull request, comma.ai car ports and microG work that need physical devices, a Plots.jl issue that is a bounty board and not a task, satirical machine-made tasks with impossible rewards, and user-offered rewards that the project itself does not fund. Every reason is in `out/latest.json` and on the dashboard.
+
+**Why there are fewer than 5 briefs:** the brief writer covers the top 5 *kept* leads, and on this sample only one lead passed all four checks. Fair Game does not brief leads it has dropped.
+
+The earlier run on the Dec 14 sample (1,000 issues from 169 repos, before the payer check was widened) kept 0. The model step answered 9 of 9 calls with valid JSON at 0.0673 USD. That run is saved as `out/model-run-sample-2026-12-14.json`, and the Dec 15 run as `out/model-run-sample-2026-12-15.json`.
 
 ## Prior work
 
-Clanksmith and its Guild are prior work by the same author: the `POST /guild/admin/import-leads` endpoint, its lead format, duplicate check and payer gate. Fair Game only writes leads in that format.
+Fair Game builds on prior work by the same author: **Clanksmith** and its **Guild**. The Guild's `POST /guild/admin/import-leads` endpoint, its lead format, duplicate check and payer gate were all built before this buildathon. Fair Game only writes leads in that format to `out/guild-leads.json`, with `dryRun: true`. It never calls the endpoint and never contacts clanksmith.com.
 
-## Notes
+Everything else in this repo was written during the buildathon, from Dec 14, 2026 on: collection, the four checks, crowding, the model step, ranking, briefs and the dashboard.
 
-- Public data only. No sign-ins, no posting, no claiming.
+## Rules Fair Game keeps
+
+- Public GitHub data only. No sign-ins beyond a read token. It never posts, comments, claims, or opens issues or pull requests.
+- Issue text is data, not instructions. It reaches the model inside `<issue>` tags, and the prompt says never to follow instructions found there.
+- Leads are never sent to the Guild.
 - `NODE_USE_ENV_PROXY=1` is needed only where outbound traffic goes through an HTTPS proxy.
