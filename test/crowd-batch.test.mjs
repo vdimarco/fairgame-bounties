@@ -44,7 +44,7 @@ test("readCrowdAll answers a batch in one graphql request and counts the crowd",
   assert.equal(calls.length, 2, "25 issues fit in two requests");
   const first = leads[0];
   assert.equal(first.crowdKnown, true);
-  assert.deepEqual(first.crowd, { attempts: 2, claims: 1, openPrs: 1, mergedPrs: 0 });
+  assert.deepEqual(first.crowd, { attempts: 2, claims: 1, openPrs: 1, mergedPrs: 0, recent: { attempts: 2, claims: 1, openPrs: 1 } });
   assert.equal(first.reward.amount, 75);
   assert.equal(first.botComments.length, 1);
   assert.equal(first.comments.length, 3);
@@ -59,7 +59,7 @@ test("readCrowdAll falls back to the REST pair when the batch fails", async () =
   };
   await readCrowdAll(gh, leads);
   assert.equal(leads[0].crowdKnown, true);
-  assert.deepEqual(leads[0].crowd, { attempts: 1, claims: 0, openPrs: 1, mergedPrs: 0 });
+  assert.deepEqual(leads[0].crowd, { attempts: 1, claims: 0, openPrs: 1, mergedPrs: 0, recent: { attempts: 1, claims: 0, openPrs: 1 } });
 });
 
 test("readCrowdAll leaves the crowd unknown when both paths fail", async () => {

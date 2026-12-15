@@ -70,29 +70,54 @@ export function checkIssue(issue) {
 
 // Crowding from comments and the timeline.
 // Counts distinct people who posted /attempt or /claim, and open pull requests that link the issue.
-export function countCrowd(comments = [], timeline = []) {
+// `recent` repeats the counts inside the freshness window (default 30 days): an attempt from two
+// years ago is history, not competition. Rows without a usable date fall back to counting in the
+// recent window, so older saved data behaves as before.
+export const CROWD_WINDOW_DAYS = 30;
+const DAY_MS = 86_400_000;
+
+export function countCrowd(comments = [], timeline = [], { now = Date.now(), windowDays = CROWD_WINDOW_DAYS } = {}) {
+  const cutoff = now - windowDays * DAY_MS;
+  const fresh = (iso) => {
+    const t = Date.parse(iso || "");
+    return Number.isFinite(t) ? t >= cutoff : true;
+  };
   const attempts = new Set();
   const claims = new Set();
+  const recentAttempts = new Set();
+  const recentClaims = new Set();
   for (const c of comments || []) {
     const who = c?.user?.login || "";
     if (!who || c?.user?.type === "Bot") continue;
     const body = String(c?.body || "");
-    if (/(^|\s)\/attempt\b/i.test(body)) attempts.add(who);
-    if (/(^|\s)\/claim\b/i.test(body)) claims.add(who);
+    const isAttempt = /(^|\s)\/attempt\b/i.test(body);
+    const isClaim = /(^|\s)\/claim\b/i.test(body);
+    if (isAttempt) attempts.add(who);
+    if (isClaim) claims.add(who);
+    if (fresh(c?.created_at)) {
+      if (isAttempt) recentAttempts.add(who);
+      if (isClaim) recentClaims.add(who);
+    }
   }
   const prs = new Map();
   for (const e of timeline || []) {
     if (e?.event !== "cross-referenced") continue;
     const src = e?.source?.issue;
     if (!src?.pull_request) continue;
-    prs.set(src.html_url, { url: src.html_url, state: src.state, merged: Boolean(src.pull_request?.merged_at) });
+    prs.set(src.html_url, { url: src.html_url, state: src.state, merged: Boolean(src.pull_request?.merged_at), created_at: src.created_at });
   }
   const list = [...prs.values()];
+  const open = list.filter((p) => p.state === "open");
   return {
     attempts: attempts.size,
     claims: claims.size,
-    openPrs: list.filter((p) => p.state === "open").length,
+    openPrs: open.length,
     mergedPrs: list.filter((p) => p.merged).length,
+    recent: {
+      attempts: recentAttempts.size,
+      claims: recentClaims.size,
+      openPrs: open.filter((p) => fresh(p.created_at)).length,
+    },
   };
 }
 
@@ -101,9 +126,11 @@ export function checkCrowd(crowd) {
   return { ok: true };
 }
 
-// Chance that one more agent wins. Each person already trying lowers it.
+// Chance that one more agent wins. Each person already trying lowers it, counting only the
+// people and pull requests inside the freshness window when that count is available.
 export function winChance(crowd) {
-  const rivals = Math.max(crowd.openPrs * 2, 0) + Math.max(crowd.attempts, crowd.claims);
+  const r = crowd.recent || { attempts: crowd.attempts, claims: crowd.claims, openPrs: crowd.openPrs };
+  const rivals = Math.max(r.openPrs * 2, 0) + Math.max(r.attempts, r.claims);
   return 1 / (1 + rivals);
 }
 

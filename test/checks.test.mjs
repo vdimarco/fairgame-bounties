@@ -49,8 +49,27 @@ test("countCrowd counts distinct people and linked pull requests, not bots", () 
     { event: "cross-referenced", source: { issue: { html_url: "p2", state: "closed", pull_request: { merged_at: null } } } },
     { event: "cross-referenced", source: { issue: { html_url: "i3", state: "open" } } },
   ];
-  assert.deepEqual(countCrowd(comments, timeline), { attempts: 2, claims: 1, openPrs: 1, mergedPrs: 0 });
+  assert.deepEqual(countCrowd(comments, timeline), { attempts: 2, claims: 1, openPrs: 1, mergedPrs: 0, recent: { attempts: 2, claims: 1, openPrs: 1 } });
   assert.equal(checkCrowd({ mergedPrs: 1 }).ok, false);
+});
+
+test("countCrowd keeps attempts and pull requests inside the freshness window only", () => {
+  const now = Date.parse("2026-12-15T00:00:00Z");
+  const comments = [
+    { user: { login: "old" }, body: "/attempt", created_at: "2024-03-01T00:00:00Z" },
+    { user: { login: "fresh" }, body: "/attempt #1", created_at: "2026-12-10T00:00:00Z" },
+    { user: { login: "nodate" }, body: "/claim" },
+  ];
+  const timeline = [
+    { event: "cross-referenced", source: { issue: { html_url: "p1", state: "open", pull_request: { merged_at: null }, created_at: "2025-01-01T00:00:00Z" } } },
+    { event: "cross-referenced", source: { issue: { html_url: "p2", state: "open", pull_request: { merged_at: null }, created_at: "2026-12-01T00:00:00Z" } } },
+  ];
+  const crowd = countCrowd(comments, timeline, { now });
+  assert.equal(crowd.attempts, 2, "totals keep every person");
+  assert.equal(crowd.openPrs, 2);
+  assert.deepEqual(crowd.recent, { attempts: 1, claims: 1, openPrs: 1 }, "the 2024 attempt and the 2025 PR fall out; the undated claim stays in");
+  assert.ok(winChance(crowd) > winChance({ ...crowd, recent: { attempts: 2, claims: 1, openPrs: 2 } }), "a stale rival does not lower the chance");
+  assert.equal(winChance({ attempts: 3, claims: 0, openPrs: 0 }), 0.25, "no recent counts falls back to the totals");
 });
 
 test("worth per hour falls as more people try", () => {

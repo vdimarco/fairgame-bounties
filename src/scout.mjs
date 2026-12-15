@@ -237,9 +237,9 @@ function crowdQueryBatch(leads) {
     const [owner, repo] = l.repo.split("/");
     return `c${i}: repository(owner: ${q(owner)}, name: ${q(repo)}) {
       issue(number: ${l.number}) {
-        comments(first: 100) { nodes { author { login __typename } body } }
+        comments(first: 100) { nodes { author { login __typename } body createdAt } }
         timelineItems(first: 100, itemTypes: [CROSS_REFERENCED_EVENT]) {
-          nodes { ... on CrossReferencedEvent { source { ... on PullRequest { url state mergedAt } } } }
+          nodes { ... on CrossReferencedEvent { source { ... on PullRequest { url state mergedAt createdAt } } } }
         }
       }
     }`;
@@ -251,6 +251,7 @@ export function crowdFromGql(issueNode) {
   const comments = (issueNode?.comments?.nodes || []).filter(Boolean).map((c) => ({
     user: { login: c.author?.login || "", type: c.author?.__typename || "" },
     body: String(c.body || ""),
+    created_at: c.createdAt,
   }));
   const timeline = (issueNode?.timelineItems?.nodes || []).filter(Boolean).map((e) => {
     const pr = e.source;
@@ -263,6 +264,7 @@ export function crowdFromGql(issueNode) {
         // REST puts the pull_request object on every cross-referenced PR, open or merged;
         // merged_at tells them apart. countCrowd needs the object present.
         pull_request: { merged_at: pr.mergedAt || null },
+        created_at: pr.createdAt,
       } },
     };
   }).filter(Boolean);
@@ -303,14 +305,17 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, briefTop
     const universe = await readJson(universePath, { repos: [], discoveredAt: null });
     const since = universe.discoveredAt ? String(universe.discoveredAt).slice(0, 10) : null;
     const disc = await discover(gh, { limit, since });
-    const polled = await monitor(gh, universe.repos, { log });
+    // Poll the union so a repo seen for the first time yields its whole open backlog now,
+    // not on the next run; the search hits from this run are deduped below.
+    const known = [...new Set([...universe.repos, ...disc.repos])].sort();
+    const polled = await monitor(gh, known, { log });
     const byUrl = new Map();
     for (const i of [...disc.issues, ...polled]) if (!byUrl.has(i.url)) byUrl.set(i.url, i);
     issues = [...byUrl.values()];
-    universe.repos = [...new Set([...universe.repos, ...disc.repos])].sort();
+    universe.repos = known;
     universe.discoveredAt = new Date(now).toISOString();
     await writeJson(universePath, universe);
-    log(`Discovery: ${disc.issues.length} issues from search (${since ? "updated since " + since : "full sweep"}); monitoring: ${polled.length} issues from ${universe.repos.length} known repos.`);
+    log(`Discovery: ${disc.issues.length} issues from search (${since ? "updated since " + since : "full sweep"}); monitoring: ${polled.length} issues from ${known.length} known repos.`);
     if (saveSample) await writeJson(saveSample, { queries: DEFAULT_QUERIES, savedAt: new Date(now).toISOString(), issues });
   }
   mark("collect", start);
