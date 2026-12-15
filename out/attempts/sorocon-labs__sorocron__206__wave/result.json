@@ -1,0 +1,97 @@
+{
+  "lead": "https://github.com/sorocon-labs/sorocron/issues/206",
+  "from": "watch",
+  "model": "auto",
+  "label": "wave",
+  "startedAt": "2026-12-15T19:33:16.670Z",
+  "limitMinutes": 20,
+  "commit": "9724ac5fa563abc5f688a169709eabebb854da9f",
+  "stack": {
+    "name": "node-npm",
+    "image": "node:22-bookworm",
+    "install": "npm ci || npm install",
+    "test": "npm test"
+  },
+  "install": {
+    "ok": true,
+    "exit": 0,
+    "timedOut": false,
+    "envNames": [
+      "CI",
+      "HOME",
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+      "PIP_DISABLE_PIP_VERSION_CHECK",
+      "NO_COLOR",
+      "TERM",
+      "PATH",
+      "NODE_VERSION",
+      "YARN_VERSION"
+    ],
+    "ms": 11625
+  },
+  "plan": "Inspect the keeper CLI's jobs list implementation and its existing tests, then check the SDK/cron client to confirm how jobsByOwner is exposed and how owner addresses are normalized. Update the --owner and --mine paths to resolve the owner and call jobsByOwner while preserving output/order, and add focused CLI tests asserting allJobs is not called. Run the keeper-bot test suite with the narrowest relevant command.",
+  "testCommand": "npm test --prefix keeper-bot -- src/cli.test.ts",
+  "baseline": {
+    "exit": 0,
+    "timedOut": false,
+    "network": "none",
+    "envNames": [
+      "CI",
+      "HOME",
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+      "PIP_DISABLE_PIP_VERSION_CHECK",
+      "NO_COLOR",
+      "TERM",
+      "PATH",
+      "NODE_VERSION",
+      "YARN_VERSION"
+    ]
+  },
+  "summary": "Added a small jobs-list helper that resolves the owner and uses cron.jobsByOwner(owner) plus getJob for owner/mine listings, preserving id ordering and status filtering. Updated the CLI jobs list action to use it, and added tests covering --owner, --mine, empty results, ordering, and status filtering without calling allJobs.",
+  "changedFiles": [
+    "keeper-bot/src/cli.ts",
+    "keeper-bot/src/jobsList.test.ts",
+    "keeper-bot/src/jobsList.ts"
+  ],
+  "finalTests": {
+    "exit": 0,
+    "timedOut": false,
+    "network": "none"
+  },
+  "status": "tests pass",
+  "totalMs": 25671,
+  "timings": {
+    "brief": 1805,
+    "clone": 768,
+    "install": 11625,
+    "baselineTests": 1104,
+    "testsRound1": 932
+  },
+  "modelCalls": [
+    {
+      "what": "brief",
+      "ms": 1520,
+      "servedBy": "deepseek-v4p1-flash-1214-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0014
+    },
+    {
+      "what": "plan",
+      "ms": 883,
+      "servedBy": "deepseek-v4p1-flash-1214-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0032
+    },
+    {
+      "what": "edit round 1",
+      "ms": 4772,
+      "servedBy": "deepseek-v4p1-flash-1214-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0172
+    }
+  ],
+  "costUsd": 0.0172
+}

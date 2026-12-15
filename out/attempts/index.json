@@ -369,5 +369,109 @@
       "contracts/examples/counter/src/lib.rs"
     ],
     "ranAt": "2026-12-15T19:24:26.102Z"
+  },
+  {
+    "lead": "https://github.com/sorocon-labs/sorocron/issues/201",
+    "from": "watch",
+    "model": "auto",
+    "servedBy": [
+      "deepseek-v4p1-flash-1214-ultrafast"
+    ],
+    "label": "wave",
+    "status": "tests pass",
+    "totalMs": 105262,
+    "timings": {
+      "brief": 2673,
+      "clone": 574,
+      "install": 51782,
+      "baselineTests": 12515,
+      "testsRound1": 11553
+    },
+    "costUsd": 0.0076,
+    "testCommand": "cargo test --offline --manifest-path contracts/examples/timelock-resolver/Cargo.toml",
+    "baselineExit": 0,
+    "changedFiles": [
+      "contracts/examples/timelock-resolver/src/lib.rs"
+    ],
+    "ranAt": "2026-12-15T19:26:32.793Z"
+  },
+  {
+    "lead": "https://github.com/sorocon-labs/sorocron/issues/194",
+    "from": "watch",
+    "model": "auto",
+    "servedBy": [
+      "deepseek-v4p1-flash-1214-ultrafast",
+      "glm-5p3"
+    ],
+    "label": "wave",
+    "status": "tests pass",
+    "totalMs": 101480,
+    "timings": {
+      "brief": 1811,
+      "clone": 701,
+      "install": 47437,
+      "baselineTests": 11127,
+      "testsRound1": 10956
+    },
+    "costUsd": 0.017,
+    "testCommand": "cargo test --offline --manifest-path contracts/examples/vesting/Cargo.toml",
+    "baselineExit": 0,
+    "changedFiles": [
+      "contracts/examples/vesting/src/lib.rs"
+    ],
+    "ranAt": "2026-12-15T19:28:36.249Z"
+  },
+  {
+    "lead": "https://github.com/sorocon-labs/sorocron/issues/187",
+    "from": "watch",
+    "model": "auto",
+    "servedBy": [
+      "deepseek-v4p1-flash-1214-ultrafast"
+    ],
+    "label": "wave",
+    "status": "tests fail",
+    "totalMs": 173713,
+    "timings": {
+      "brief": 2902,
+      "clone": 791,
+      "install": 52695,
+      "baselineTests": 9183,
+      "testsRound1": 9288,
+      "testsRound3": 9554
+    },
+    "costUsd": 0.1247,
+    "testCommand": "cargo test --offline --manifest-path contracts/executor/Cargo.toml",
+    "baselineExit": 0,
+    "changedFiles": [
+      "contracts/executor/src/lib.rs"
+    ],
+    "ranAt": "2026-12-15T19:30:20.260Z"
+  },
+  {
+    "lead": "https://github.com/sorocon-labs/sorocron/issues/206",
+    "from": "watch",
+    "model": "auto",
+    "servedBy": [
+      "deepseek-v4p1-flash-1214-ultrafast"
+    ],
+    "label": "wave",
+    "status": "tests pass",
+    "totalMs": 25671,
+    "timings": {
+      "brief": 1805,
+      "clone": 768,
+      "install": 11625,
+      "baselineTests": 1104,
+      "testsRound1": 932
+    },
+    "costUsd": 0.0172,
+    "testCommand": "npm test --prefix keeper-bot -- src/cli.test.ts",
+    "baselineExit": 0,
+    "changedFiles": [
+      "keeper-bot/src/cli.ts",
+      "keeper-bot/src/jobsList.test.ts",
+      "keeper-bot/src/jobsList.ts"
+    ],
+    "ranAt": "2026-12-15T19:33:16.670Z"
   }
 ]

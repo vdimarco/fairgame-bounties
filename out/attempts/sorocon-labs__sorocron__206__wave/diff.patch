@@ -1,0 +1,178 @@
+ keeper-bot/src/cli.ts           |  7 ++-
+ keeper-bot/src/jobsList.test.ts | 97 +++++++++++++++++++++++++++++++++++++++++
+ keeper-bot/src/jobsList.ts      | 38 ++++++++++++++++
+ 3 files changed, 138 insertions(+), 4 deletions(-)
+
+diff --git c/keeper-bot/src/cli.ts i/keeper-bot/src/cli.ts
+index 98c1f07..eaebe1e 100644
+--- c/keeper-bot/src/cli.ts
++++ i/keeper-bot/src/cli.ts
+@@ -30,6 +30,7 @@ import {
+ import { Alerter, type WebhookFormat } from "./alerts.js";
+ import { EXPLORER, connect, keypairFromEnv, networkConfig } from "./config.js";
+ import { details, table } from "./format.js";
++import { listJobs, ownerForList } from "./jobsList.js";
+ import { OwnerWatch } from "./ownerAlerts.js";
+ import { parseArgSpec, parseDaily, parseDuration, parseStatus, parseTime, parseWeekly } from "./parse.js";
+ import { planTopUp } from "./topup.js";
+@@ -105,11 +106,9 @@ jobs
+   .action(async (opts: { mine?: boolean; owner?: string; status?: string }) => {
+     const status = opts.status === undefined ? undefined : parseStatus(opts.status);
+     const cron = await client();
+-    const owner = opts.mine ? keypairFromEnv().publicKey() : opts.owner;
+-    let list: Job[] = await cron.allJobs();
+-    if (owner) list = list.filter((j) => j.owner === owner);
++    const owner = ownerForList(opts, () => keypairFromEnv().publicKey());
+     const t = now();
+-    if (status) list = list.filter((j) => jobStatus(j, t) === status);
++    const list = await listJobs(cron, { owner, status, now: t });
+     if (json()) return out(list.map((j) => jobView(j, t)), () => "");
+     if (list.length === 0) return console.log("No jobs.");
+     console.log(
+diff --git c/keeper-bot/src/jobsList.test.ts i/keeper-bot/src/jobsList.test.ts
+new file mode 100644
+index 0000000..346385d
+--- /dev/null
++++ i/keeper-bot/src/jobsList.test.ts
+@@ -0,0 +1,97 @@
++import { describe, expect, it, vi } from "vitest";
++import { jobStatus, type Job } from "@sorocron/sdk";
++import { listJobs, ownerForList, type JobsListSource } from "./jobsList.js";
++
++const job = (id: bigint, owner: string, overrides: Partial<Job> = {}): Job =>
++  ({
++    id,
++    owner,
++    target: "C",
++    function: "f",
++    args: [],
++    interval: 60n,
++    schedule: { tag: "Interval" },
++    next_run: 100n,
++    fee_per_run: 1n,
++    max_fee_per_run: 0n,
++    balance: 10n,
++    max_runs: 0,
++    runs: 0,
++    end_at: 0n,
++    active: true,
++    failures: 0,
++    ...overrides,
++  }) as Job;
++
++function source(jobs: Job[], ownerIds: Record<string, bigint[]> = {}) {
++  const allJobs = vi.fn(async () => jobs);
++  const jobsByOwner = vi.fn(async (owner: string) => ownerIds[owner] ?? []);
++  const getJob = vi.fn(async (id: bigint) => jobs.find((j) => j.id === id));
++  const cron: JobsListSource = { allJobs, jobsByOwner, getJob };
++  return { cron, allJobs, jobsByOwner, getJob };
++}
++
++describe("jobs list", () => {
++  it("uses jobsByOwner for --owner and does not call allJobs", async () => {
++    const jobs = [job(1n, "A"), job(2n, "B"), job(3n, "A")];
++    const { cron, allJobs, jobsByOwner, getJob } = source(jobs, { A: [3n, 1n] });
++
++    const list = await listJobs(cron, { owner: "A", now: 100n });
++
++    expect(list.map((j) => j.id)).toEqual([1n, 3n]);
++    expect(jobsByOwner).toHaveBeenCalledWith("A");
++    expect(getJob).toHaveBeenCalledWith(3n);
++    expect(getJob).toHaveBeenCalledWith(1n);
++    expect(allJobs).not.toHaveBeenCalled();
++  });
++
++  it("uses jobsByOwner for --mine with the resolved owner", async () => {
++    const jobs = [job(1n, "GOWNER"), job(2n, "OTHER")];
++    const { cron, allJobs, jobsByOwner } = source(jobs, { GOWNER: [1n] });
++    const owner = ownerForList({ mine: true }, () => "GOWNER");
++
++    const list = await listJobs(cron, { owner, now: 100n });
++
++    expect(list.map((j) => j.id)).toEqual([1n]);
++    expect(jobsByOwner).toHaveBeenCalledWith("GOWNER");
++    expect(allJobs).not.toHaveBeenCalled();
++  });
++
++  it("uses allJobs when no owner is given", async () => {
++    const jobs = [job(1n, "A"), job(2n, "B")];
++    const { cron, allJobs, jobsByOwner } = source(jobs);
++
++    const list = await listJobs(cron, { now: 100n });
++
++    expect(list.map((j) => j.id)).toEqual([1n, 2n]);
++    expect(allJobs).toHaveBeenCalledTimes(1);
++    expect(jobsByOwner).not.toHaveBeenCalled();
++  });
++
++  it("returns no jobs for an owner with none, without error", async () => {
++    const { cron, allJobs, jobsByOwner } = source([job(1n, "A")], { A: [1n] });
++
++    await expect(listJobs(cron, { owner: "NOBODY", now: 100n })).resolves.toEqual([]);
++    expect(jobsByOwner).toHaveBeenCalledWith("NOBODY");
++    expect(allJobs).not.toHaveBeenCalled();
++  });
++
++  it("filters by status after loading an owner's jobs", async () => {
++    const jobs = [job(1n, "A", { active: false }), job(2n, "A"), job(3n, "B", { active: false })];
++    const { cron, allJobs } = source(jobs, { A: [1n, 2n] });
++    const expected = jobs
++      .filter((j) => j.owner === "A" && jobStatus(j, 100n) === "paused")
++      .map((j) => j.id);
++
++    const list = await listJobs(cron, { owner: "A", status: "paused", now: 100n });
++
++    expect(list.map((j) => j.id)).toEqual(expected);
++    expect(allJobs).not.toHaveBeenCalled();
++  });
++
++  it("resolves --mine to the configured account and otherwise uses --owner", () => {
++    expect(ownerForList({ mine: true }, () => "GOWNER")).toBe("GOWNER");
++    expect(ownerForList({ owner: "GOTHER" }, () => "GOWNER")).toBe("GOTHER");
++    expect(ownerForList({}, () => "GOWNER")).toBeUndefined();
++  });
++});
+diff --git c/keeper-bot/src/jobsList.ts i/keeper-bot/src/jobsList.ts
+new file mode 100644
+index 0000000..472e271
+--- /dev/null
++++ i/keeper-bot/src/jobsList.ts
+@@ -0,0 +1,38 @@
++/** Listing jobs for the CLI, using the registry's owner index when filtering by owner. */
++import { jobStatus, type Job, type JobStatus } from "@sorocron/sdk";
++
++export interface JobsListSource {
++  allJobs(): Promise<Job[]>;
++  jobsByOwner(owner: string): Promise<bigint[]>;
++  getJob(jobId: bigint): Promise<Job | undefined>;
++}
++
++export interface JobsListOptions {
++  owner?: string;
++  status?: JobStatus;
++  now: bigint;
++}
++
++/** The owner to filter by: --mine uses the configured account, else --owner. */
++export function ownerForList(opts: { mine?: boolean; owner?: string }, configured: () => string): string | undefined {
++  return opts.mine ? configured() : opts.owner;
++}
++
++/**
++ * Jobs for `jobs list`. With an owner, asks the registry for that owner's
++ * job ids instead of reading every job and filtering in memory.
++ */
++export async function listJobs(cron: JobsListSource, opts: JobsListOptions): Promise<Job[]> {
++  let list: Job[];
++  if (opts.owner) {
++    const ids = await cron.jobsByOwner(opts.owner);
++    const jobs = await Promise.all(ids.map((id) => cron.getJob(id)));
++    list = jobs.filter((job): job is Job => job !== undefined);
++  } else {
++    list = await cron.allJobs();
++  }
++  // allJobs returns ids in order; keep that order for owner lookups too.
++  list = [...list].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
++  if (opts.status) list = list.filter((job) => jobStatus(job, opts.now) === opts.status);
++  return list;
++}

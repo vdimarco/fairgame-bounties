@@ -1,0 +1,93 @@
+===== baseline, before any change: cargo test --offline --manifest-path contracts/examples/timelock-resolver/Cargo.toml (exit 0, 12.1 s, network none)
+   Compiling libc v0.2.189
+   Compiling once_cell v1.21.4
+   Compiling ahash v0.8.12
+   Compiling getrandom v0.2.17
+   Compiling rand_core v0.6.4
+   Compiling rand_chacha v0.3.1
+   Compiling ff v0.13.1
+   Compiling crypto-bigint v0.5.5
+   Compiling signature v2.2.0
+   Compiling group v0.13.0
+   Compiling ed25519 v2.2.3
+   Compiling ed25519-dalek v2.2.0
+   Compiling rand v0.8.8
+   Compiling ark-std v0.5.0
+   Compiling ark-serialize v0.5.0
+   Compiling elliptic-curve v0.13.8
+   Compiling ark-ff v0.5.0
+   Compiling ecdsa v0.16.9
+   Compiling primeorder v0.13.6
+   Compiling p256 v0.13.2
+   Compiling k256 v0.13.4
+   Compiling ark-poly v0.5.0
+   Compiling ark-ec v0.5.0
+   Compiling ark-bls12-381 v0.5.0
+   Compiling ark-bn254 v0.5.0
+   Compiling soroban-env-host v30.0.1
+   Compiling soroban-ledger-snapshot v30.0.0
+   Compiling soroban-sdk v30.0.0
+   Compiling sorocron-registry v0.3.0 (/work/contracts/registry)
+   Compiling sorocron-executor v0.3.0 (/work/contracts/executor)
+   Compiling sorocron-testkit v0.3.0 (/work/contracts/testkit)
+   Compiling sorocron-example-timelock-resolver v0.3.0 (/work/contracts/examples/timelock-resolver)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.89s
+     Running unittests src/lib.rs (target/debug/build/sorocron-example-timelock-resolver/4e425f6377311941/out/sorocron_example_timelock_resolver-4e425f6377311941)
+
+running 3 tests
+test test::walks_through_queued_ready_and_expired ... ok
+test test::registration_rules ... ok
+test test::job_is_due_only_inside_the_window ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+
+===== after round 1: cargo test --offline --manifest-path contracts/examples/timelock-resolver/Cargo.toml (exit 0, 11.3 s, network none)
+   Compiling libc v0.2.189
+   Compiling once_cell v1.21.4
+   Compiling ahash v0.8.12
+   Compiling getrandom v0.2.17
+   Compiling rand_core v0.6.4
+   Compiling rand_chacha v0.3.1
+   Compiling ff v0.13.1
+   Compiling crypto-bigint v0.5.5
+   Compiling signature v2.2.0
+   Compiling ed25519 v2.2.3
+   Compiling group v0.13.0
+   Compiling ed25519-dalek v2.2.0
+   Compiling rand v0.8.8
+   Compiling ark-std v0.5.0
+   Compiling ark-serialize v0.5.0
+   Compiling elliptic-curve v0.13.8
+   Compiling ark-ff v0.5.0
+   Compiling ecdsa v0.16.9
+   Compiling primeorder v0.13.6
+   Compiling p256 v0.13.2
+   Compiling k256 v0.13.4
+   Compiling ark-poly v0.5.0
+   Compiling ark-ec v0.5.0
+   Compiling ark-bls12-381 v0.5.0
+   Compiling ark-bn254 v0.5.0
+   Compiling soroban-env-host v30.0.1
+   Compiling soroban-ledger-snapshot v30.0.0
+   Compiling soroban-sdk v30.0.0
+   Compiling sorocron-executor v0.3.0 (/work/contracts/executor)
+   Compiling sorocron-registry v0.3.0 (/work/contracts/registry)
+   Compiling sorocron-testkit v0.3.0 (/work/contracts/testkit)
+   Compiling sorocron-example-timelock-resolver v0.3.0 (/work/contracts/examples/timelock-resolver)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.93s
+     Running unittests src/lib.rs (target/debug/build/sorocron-example-timelock-resolver/4e425f6377311941/out/sorocron_example_timelock_resolver-4e425f6377311941)
+
+running 8 tests
+test test::walks_through_queued_ready_and_expired ... ok
+test test::registration_rules ... ok
+test test::rejects_execution_after_window ... ok
+test test::rejects_execution_before_eta ... ok
+test test::accepts_execution_at_eta ... ok
+test test::zero_length_window_is_never_ready ... ok
+test test::window_closes_at_eta_plus_window ... ok
+test test::job_is_due_only_inside_the_window ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+

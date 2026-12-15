@@ -1,0 +1,99 @@
+From 6911554553da6ed32b1ce8374602fedbf5e3b97f Mon Sep 17 00:00:00 2001
+From: Vaughn DiMarco <v@ug.hn>
+Date: Tue, 15 Dec 2026 14:28:27 -0500
+Subject: [PATCH] test(timelock-resolver): cover execution window edges
+
+Adds boundary tests at eta - 1, eta, eta + window and eta + window + 1,
+plus a zero-length window case, checking proposal state and job due-ness
+at each point. Closes #201
+---
+ .../examples/timelock-resolver/src/lib.rs     | 74 +++++++++++++++++++
+ 1 file changed, 74 insertions(+)
+
+diff --git a/contracts/examples/timelock-resolver/src/lib.rs b/contracts/examples/timelock-resolver/src/lib.rs
+index 0f4181b..a268322 100644
+--- a/contracts/examples/timelock-resolver/src/lib.rs
++++ b/contracts/examples/timelock-resolver/src/lib.rs
+@@ -217,5 +217,79 @@ mod test {
+         assert!(!r.should_run(&123));
+     }
+ 
++    fn bind_job(
++        h: &Harness,
++        r: &TimelockResolverClient<'_>,
++        proposal: &BytesN<32>,
++    ) -> u64 {
++        let governor = h.probe();
++        let mut p = h.params(&governor.address, "hit", vec![&h.env], 3_600);
++        p.resolver = Some(r.address.clone());
++        let job = h.create(&p);
++        r.bind(&job, proposal);
++        job
++    }
++
++    #[test]
++    fn rejects_execution_before_eta() {
++        let h = Harness::new();
++        let (r, proposal, eta) = setup(&h);
++        let job = bind_job(&h, &r, &proposal);
++        h.env.ledger().set_timestamp(eta - 1);
++        assert_eq!(r.state(&proposal), ProposalState::Queued);
++        assert!(!r.should_run(&job));
++        assert!(!h.is_due(job));
++    }
++
++    #[test]
++    fn accepts_execution_at_eta() {
++        let h = Harness::new();
++        let (r, proposal, eta) = setup(&h);
++        let job = bind_job(&h, &r, &proposal);
++        h.env.ledger().set_timestamp(eta);
++        assert_eq!(r.state(&proposal), ProposalState::Ready);
++        assert!(r.should_run(&job));
++        assert!(h.is_due(job));
++    }
++
++    #[test]
++    fn window_closes_at_eta_plus_window() {
++        // The window is exclusive: eta + window is already expired.
++        let h = Harness::new();
++        let (r, proposal, eta) = setup(&h);
++        let job = bind_job(&h, &r, &proposal);
++        h.env.ledger().set_timestamp(eta + 3 * DAY);
++        assert_eq!(r.state(&proposal), ProposalState::Expired);
++        assert!(!r.should_run(&job));
++        assert!(!h.is_due(job));
++    }
++
++    #[test]
++    fn rejects_execution_after_window() {
++        let h = Harness::new();
++        let (r, proposal, eta) = setup(&h);
++        let job = bind_job(&h, &r, &proposal);
++        h.env.ledger().set_timestamp(eta + 3 * DAY + 1);
++        assert_eq!(r.state(&proposal), ProposalState::Expired);
++        assert!(!r.should_run(&job));
++        assert!(!h.is_due(job));
++    }
++
++    #[test]
++    fn zero_length_window_is_never_ready() {
++        let h = Harness::new();
++        let (r, _, _) = setup(&h);
++        let proposal = BytesN::from_array(&h.env, &[7; 32]);
++        let eta = h.env.ledger().timestamp() + DAY;
++        r.register(&proposal, &eta, &0);
++        let job = bind_job(&h, &r, &proposal);
++        h.env.ledger().set_timestamp(eta - 1);
++        assert_eq!(r.state(&proposal), ProposalState::Queued);
++        assert!(!r.should_run(&job));
++        h.env.ledger().set_timestamp(eta);
++        assert_eq!(r.state(&proposal), ProposalState::Expired);
++        assert!(!r.should_run(&job));
++    }
++
+     use soroban_sdk::testutils::Ledger;
+ }
+-- 
+2.56.1
+

@@ -1,0 +1,85 @@
+ contracts/executor/src/lib.rs | 59 +++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 57 insertions(+), 2 deletions(-)
+
+diff --git c/contracts/executor/src/lib.rs i/contracts/executor/src/lib.rs
+index a0feae4..b56b83c 100644
+--- c/contracts/executor/src/lib.rs
++++ i/contracts/executor/src/lib.rs
+@@ -51,8 +51,8 @@ impl Executor {
+ mod test {
+     use super::{Executor, ExecutorClient};
+     use soroban_sdk::{
+-        contract, contractimpl, testutils::Address as _, vec, Address, Env, IntoVal, Symbol,
+-        TryFromVal, Val, Vec,
++        contract, contracterror, contractimpl, testutils::Address as _, vec, Address, Env,
++        InvokeError, IntoVal, Symbol, TryFromVal, Val, Vec,
+     };
+ 
+     #[contract]
+@@ -65,6 +65,33 @@ mod test {
+         }
+     }
+ 
++    #[contracterror]
++    #[derive(Copy, Clone, Debug, Eq, PartialEq, PartialOrd, Ord)]
++    #[repr(u32)]
++    pub enum TargetError {
++        Boom = 42,
++    }
++
++    #[contract]
++    pub struct Failing;
++
++    #[contractimpl]
++    impl Failing {
++        pub fn fail(_env: Env) -> Result<u32, TargetError> {
++            Err(TargetError::Boom)
++        }
++    }
++
++    #[contract]
++    pub struct Panicking;
++
++    #[contractimpl]
++    impl Panicking {
++        pub fn boom(_env: Env) -> u32 {
++            panic!("target panicked");
++        }
++    }
++
+     fn setup(env: &Env) -> (Address, ExecutorClient<'static>, Address) {
+         let registry = Address::generate(env);
+         let executor = ExecutorClient::new(env, &env.register(Executor, (registry.clone(),)));
+@@ -99,4 +126,32 @@ mod test {
+         let args: Vec<Val> = vec![&env, 7u32.into_val(&env)];
+         executor.execute(&echo, &Symbol::new(&env, "echo"), &args);
+     }
++
++    #[test]
++    fn propagates_target_contract_error() {
++        let env = Env::default();
++        env.mock_all_auths();
++        let (registry, executor, _) = setup(&env);
++        let failing = env.register(Failing, ());
++        let args: Vec<Val> = Vec::new(&env);
++
++        let result = executor.try_execute(&failing, &Symbol::new(&env, "fail"), &args);
++
++        assert!(matches!(result, Err(Err(InvokeError::Contract(42)))));
++        assert_eq!(executor.registry(), registry);
++    }
++
++    #[test]
++    fn propagates_target_panic() {
++        let env = Env::default();
++        env.mock_all_auths();
++        let (registry, executor, _) = setup(&env);
++        let panicking = env.register(Panicking, ());
++        let args: Vec<Val> = Vec::new(&env);
++
++        let result = executor.try_execute(&panicking, &Symbol::new(&env, "boom"), &args);
++
++        assert!(matches!(result, Err(Err(InvokeError::Abort))));
++        assert_eq!(executor.registry(), registry);
++    }
+ }

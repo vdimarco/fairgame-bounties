@@ -1,0 +1,122 @@
+{
+  "lead": "https://github.com/sorocon-labs/sorocron/issues/187",
+  "from": "watch",
+  "model": "auto",
+  "label": "wave",
+  "startedAt": "2026-12-15T19:30:20.260Z",
+  "limitMinutes": 20,
+  "commit": "9724ac5fa563abc5f688a169709eabebb854da9f",
+  "stack": {
+    "name": "rust",
+    "image": "rust:1-bookworm",
+    "install": "cargo fetch && (cargo build --tests || true)",
+    "test": "cargo test --offline"
+  },
+  "install": {
+    "ok": true,
+    "exit": 0,
+    "timedOut": false,
+    "envNames": [
+      "CI",
+      "HOME",
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+      "PIP_DISABLE_PIP_VERSION_CHECK",
+      "NO_COLOR",
+      "TERM",
+      "PATH",
+      "RUSTUP_HOME",
+      "CARGO_HOME",
+      "RUST_VERSION"
+    ],
+    "ms": 36218
+  },
+  "plan": "Inspect the executor contract and its existing tests to identify the mock-target and error-equality patterns already in use. Then add focused tests in contracts/executor/src/lib.rs covering a target returning a specific contract error and a panicking target, asserting try_execute propagates the error unchanged without altering the executor interface. Run the executor crate tests and formatting check.",
+  "testCommand": "cargo test --offline --manifest-path contracts/executor/Cargo.toml",
+  "baseline": {
+    "exit": 0,
+    "timedOut": false,
+    "network": "none",
+    "envNames": [
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+      "PIP_DISABLE_PIP_VERSION_CHECK",
+      "NO_COLOR",
+      "TERM",
+      "CI",
+      "HOME",
+      "PATH",
+      "RUSTUP_HOME",
+      "CARGO_HOME",
+      "RUST_VERSION"
+    ]
+  },
+  "summary": "Need to inspect the generated test snapshots to see the actual error value returned by try_execute.",
+  "changedFiles": [
+    "contracts/executor/src/lib.rs"
+  ],
+  "finalTests": {
+    "exit": 101,
+    "timedOut": false,
+    "network": "none"
+  },
+  "status": "tests fail",
+  "totalMs": 173713,
+  "timings": {
+    "brief": 2902,
+    "clone": 791,
+    "install": 52695,
+    "baselineTests": 9183,
+    "testsRound1": 9288,
+    "testsRound3": 9554
+  },
+  "modelCalls": [
+    {
+      "what": "brief",
+      "ms": 2747,
+      "servedBy": "deepseek-v4p1-flash-1214-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0021
+    },
+    {
+      "what": "plan",
+      "ms": 1786,
+      "servedBy": "deepseek-v4p1-flash-1214-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0039
+    },
+    {
+      "what": "edit round 1",
+      "ms": 16341,
+      "servedBy": "deepseek-v4p1-flash-1214-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.03
+    },
+    {
+      "what": "edit round 2",
+      "ms": 16653,
+      "servedBy": "deepseek-v4p1-flash-1214-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0511
+    },
+    {
+      "what": "edit round 3",
+      "ms": 17041,
+      "servedBy": "deepseek-v4p1-flash-1214-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0857
+    },
+    {
+      "what": "edit round 4",
+      "ms": 16535,
+      "servedBy": "deepseek-v4p1-flash-1214-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.1247
+    }
+  ],
+  "costUsd": 0.1247
+}

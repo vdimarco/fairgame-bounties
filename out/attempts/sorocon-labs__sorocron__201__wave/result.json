@@ -1,0 +1,97 @@
+{
+  "lead": "https://github.com/sorocon-labs/sorocron/issues/201",
+  "from": "watch",
+  "model": "auto",
+  "label": "wave",
+  "startedAt": "2026-12-15T19:26:32.793Z",
+  "limitMinutes": 20,
+  "commit": "9724ac5fa563abc5f688a169709eabebb854da9f",
+  "stack": {
+    "name": "rust",
+    "image": "rust:1-bookworm",
+    "install": "cargo fetch && (cargo build --tests || true)",
+    "test": "cargo test --offline"
+  },
+  "install": {
+    "ok": true,
+    "exit": 0,
+    "timedOut": false,
+    "envNames": [
+      "CI",
+      "HOME",
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+      "PIP_DISABLE_PIP_VERSION_CHECK",
+      "NO_COLOR",
+      "TERM",
+      "PATH",
+      "RUSTUP_HOME",
+      "CARGO_HOME",
+      "RUST_VERSION"
+    ],
+    "ms": 36967
+  },
+  "plan": "Read the timelock-resolver contract and its existing tests to understand the execution-window check and error codes. Then add four boundary tests at eta - 1, eta, eta + window, and eta + window + 1, plus a zero-window case if supported, and run the crate's tests.",
+  "testCommand": "cargo test --offline --manifest-path contracts/examples/timelock-resolver/Cargo.toml",
+  "baseline": {
+    "exit": 0,
+    "timedOut": false,
+    "network": "none",
+    "envNames": [
+      "CI",
+      "HOME",
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+      "PIP_DISABLE_PIP_VERSION_CHECK",
+      "NO_COLOR",
+      "TERM",
+      "PATH",
+      "RUSTUP_HOME",
+      "CARGO_HOME",
+      "RUST_VERSION"
+    ]
+  },
+  "summary": "Added boundary tests to the timelock-resolver test module covering eta - 1, eta, eta + window, eta + window + 1, and a zero-length window, asserting the contract's actual settled behavior (window is exclusive at eta + window).",
+  "changedFiles": [
+    "contracts/examples/timelock-resolver/src/lib.rs"
+  ],
+  "finalTests": {
+    "exit": 0,
+    "timedOut": false,
+    "network": "none"
+  },
+  "status": "tests pass",
+  "totalMs": 105262,
+  "timings": {
+    "brief": 2673,
+    "clone": 574,
+    "install": 51782,
+    "baselineTests": 12515,
+    "testsRound1": 11553
+  },
+  "modelCalls": [
+    {
+      "what": "brief",
+      "ms": 2378,
+      "servedBy": "deepseek-v4p1-flash-1214-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0013
+    },
+    {
+      "what": "plan",
+      "ms": 862,
+      "servedBy": "deepseek-v4p1-flash-1214-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.003
+    },
+    {
+      "what": "edit round 1",
+      "ms": 2893,
+      "servedBy": "deepseek-v4p1-flash-1214-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0076
+    }
+  ],
+  "costUsd": 0.0076
+}
