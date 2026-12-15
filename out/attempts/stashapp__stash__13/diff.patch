@@ -1,17 +1,164 @@
- pkg/scene/upload.go      | 132 ++++++++++++++++++++++++++++++++++++++++
- pkg/scene/upload_test.go | 153 +++++++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 285 insertions(+)
+ internal/api/routes_scene.go                       |   3 +
+ internal/api/routes_scene_upload.go                |  91 ++++++++++++++
+ internal/api/server.go                             |  13 ++
+ pkg/upload/upload.go                               | 129 +++++++++++++++++++
+ pkg/upload/upload_test.go                          | 138 +++++++++++++++++++++
+ .../components/Scenes/SceneDetails/SceneCreate.tsx |  65 ++++++++++
+ 6 files changed, 439 insertions(+)
 
-diff --git c/pkg/scene/upload.go i/pkg/scene/upload.go
+diff --git c/internal/api/routes_scene.go i/internal/api/routes_scene.go
+index 2905bd5..a8bfd7e 100644
+--- c/internal/api/routes_scene.go
++++ i/internal/api/routes_scene.go
+@@ -50,11 +50,14 @@ type sceneRoutes struct {
+ 	captionFinder     CaptionFinder
+ 	sceneMarkerFinder SceneMarkerFinder
+ 	tagFinder         SceneMarkerTagFinder
++	uploadPath        string
+ }
+ 
+ func (rs sceneRoutes) Routes() chi.Router {
+ 	r := chi.NewRouter()
+ 
++	r.Post("/upload", rs.Upload)
++
+ 	r.Route("/{sceneId}", func(r chi.Router) {
+ 		r.Use(rs.SceneCtx)
+ 
+diff --git c/internal/api/routes_scene_upload.go i/internal/api/routes_scene_upload.go
 new file mode 100644
-index 0000000..6824038
+index 0000000..93d4cd5
 --- /dev/null
-+++ i/pkg/scene/upload.go
-@@ -0,0 +1,132 @@
-+package scene
++++ i/internal/api/routes_scene_upload.go
+@@ -0,0 +1,91 @@
++package api
 +
 +import (
-+	"context"
++	"encoding/json"
++	"errors"
++	"fmt"
++	"io"
++	"net/http"
++
++	"github.com/stashapp/stash/internal/manager"
++	"github.com/stashapp/stash/internal/manager/config"
++	"github.com/stashapp/stash/pkg/upload"
++)
++
++// Upload handles multipart file uploads. Each uploaded file is saved to the
++// upload directory and a single scan is triggered so that the new scenes are
++// created.
++func (rs sceneRoutes) Upload(w http.ResponseWriter, r *http.Request) {
++	cfg := config.GetInstance()
++	maxSize := cfg.GetMaxUploadSize()
++
++	if rs.uploadPath == "" {
++		http.Error(w, "upload directory is not configured", http.StatusInternalServerError)
++		return
++	}
++
++	mr, err := r.MultipartReader()
++	if err != nil {
++		http.Error(w, "expected multipart form data", http.StatusBadRequest)
++		return
++	}
++
++	var paths []string
++	for {
++		part, err := mr.NextPart()
++		if errors.Is(err, io.EOF) {
++			break
++		}
++		if err != nil {
++			http.Error(w, err.Error(), http.StatusBadRequest)
++			return
++		}
++
++		if part.FileName() == "" {
++			_ = part.Close()
++			continue
++		}
++
++		name, err := upload.SanitizeFilename(part.FileName())
++		if err != nil {
++			_ = part.Close()
++			http.Error(w, err.Error(), http.StatusBadRequest)
++			return
++		}
++
++		if !upload.IsSupportedExtension(name, cfg.GetVideoExtensions(), cfg.GetImageExtensions()) {
++			_ = part.Close()
++			http.Error(w, fmt.Sprintf("unsupported file type: %s", name), http.StatusBadRequest)
++			return
++		}
++
++		path, err := upload.SaveFile(rs.uploadPath, name, part, maxSize)
++		_ = part.Close()
++		if err != nil {
++			status := http.StatusInternalServerError
++			if errors.Is(err, upload.ErrFileTooLarge) {
++				status = http.StatusRequestEntityTooLarge
++			}
++			http.Error(w, err.Error(), status)
++			return
++		}
++
++		paths = append(paths, path)
++	}
++
++	if len(paths) == 0 {
++		http.Error(w, "no files provided", http.StatusBadRequest)
++		return
++	}
++
++	// trigger a single scan for all uploaded files
++	if _, err := manager.GetInstance().Scan(r.Context(), manager.ScanMetadataInput{Paths: paths}); err != nil {
++		http.Error(w, err.Error(), http.StatusInternalServerError)
++		return
++	}
++
++	w.Header().Set("Content-Type", "application/json")
++	_ = json.NewEncoder(w).Encode(map[string]interface{}{
++		"paths": paths,
++	})
++}
+diff --git c/internal/api/server.go i/internal/api/server.go
+index c29cd2a..f5ca98b 100644
+--- c/internal/api/server.go
++++ i/internal/api/server.go
+@@ -365,9 +365,22 @@ func (s *Server) getSceneRoutes() chi.Router {
+ 		captionFinder:     repo.File,
+ 		sceneMarkerFinder: repo.SceneMarker,
+ 		tagFinder:         repo.Tag,
++		uploadPath:        getUploadPath(s.manager.Config),
+ 	}.Routes()
+ }
+ 
++// getUploadPath returns the directory that uploaded files are written to.
++// Uploads are placed in an "uploads" subdirectory of the first configured
++// stash library path so that they are picked up by the scanner.
++func getUploadPath(c *config.Config) string {
++	stashPaths := c.GetStashPaths()
++	if len(stashPaths) == 0 {
++		return ""
++	}
++
++	return filepath.Join(stashPaths[0].Path, "uploads")
++}
++
+ func (s *Server) getGalleryRoutes() chi.Router {
+ 	repo := s.manager.Repository
+ 	return galleryRoutes{
+diff --git c/pkg/upload/upload.go i/pkg/upload/upload.go
+new file mode 100644
+index 0000000..9f36974
+--- /dev/null
++++ i/pkg/upload/upload.go
+@@ -0,0 +1,129 @@
++// Package upload provides helpers for handling user-uploaded media files.
++package upload
++
++import (
 +	"errors"
 +	"fmt"
 +	"io"
@@ -23,279 +170,344 @@ index 0000000..6824038
 +)
 +
 +var (
-+	// ErrInvalidFilename is returned when an uploaded file has an empty or
-+	// otherwise unusable filename.
++	// ErrEmptyFilename is returned when the provided filename is empty.
++	ErrEmptyFilename = errors.New("filename is empty")
++	// ErrInvalidFilename is returned when the provided filename is not usable.
 +	ErrInvalidFilename = errors.New("invalid filename")
-+	// ErrUnsupportedFileType is returned when an uploaded file does not have
-+	// an accepted video extension.
-+	ErrUnsupportedFileType = errors.New("unsupported file type")
-+	// ErrFileTooLarge is returned when an uploaded file exceeds the configured
-+	// maximum size.
++	// ErrFileTooLarge is returned when an uploaded file exceeds the size limit.
 +	ErrFileTooLarge = errors.New("file exceeds maximum upload size")
 +)
 +
-+// UploadScanTrigger triggers a scan of a single uploaded file.
-+type UploadScanTrigger interface {
-+	ScanFile(ctx context.Context, path string) error
-+}
++// SanitizeFilename returns the base name of the provided filename, rejecting
++// names that would escape the destination directory.
++func SanitizeFilename(name string) (string, error) {
++	// normalise windows-style separators before taking the base name
++	name = strings.ReplaceAll(name, "\\", "/")
++	name = filepath.Base(name)
++	name = strings.TrimSpace(name)
 +
-+// UploadOptions configures how an uploaded file is saved.
-+type UploadOptions struct {
-+	// StagingDir is the directory that uploaded files are written to.
-+	StagingDir string
-+	// VideoExtensions is the list of accepted file extensions.
-+	VideoExtensions []string
-+	// MaxSize is the maximum accepted file size in bytes. Zero disables the
-+	// limit.
-+	MaxSize int64
-+}
-+
-+// Upload validates and saves an uploaded file to the staging directory, then
-+// triggers a scan of the saved file. The scan is only triggered if the file
-+// was saved successfully.
-+func Upload(ctx context.Context, r io.Reader, filename string, opts UploadOptions, trigger UploadScanTrigger) (string, error) {
-+	path, err := SaveUpload(r, filename, opts)
-+	if err != nil {
-+		return "", err
++	if name == "" || name == "." || name == ".." || name == string(filepath.Separator) {
++		return "", ErrEmptyFilename
 +	}
 +
-+	if trigger != nil {
-+		if err := trigger.ScanFile(ctx, path); err != nil {
-+			return path, fmt.Errorf("scanning uploaded file: %w", err)
++	// reject any remaining path separators or null bytes
++	if strings.ContainsAny(name, "/\\\x00") {
++		return "", ErrInvalidFilename
++	}
++
++	return name, nil
++}
++
++// IsSupportedExtension returns true if the filename has an extension matching
++// one of the provided video or image extensions.
++func IsSupportedExtension(name string, videoExtensions, imageExtensions []string) bool {
++	ext := strings.ToLower(strings.TrimPrefix(filepath.Ext(name), "."))
++	if ext == "" {
++		return false
++	}
++
++	for _, e := range videoExtensions {
++		if strings.ToLower(strings.TrimPrefix(e, ".")) == ext {
++			return true
 +		}
 +	}
 +
-+	return path, nil
-+}
-+
-+// SaveUpload validates the provided filename and writes the contents of r to
-+// the staging directory. It returns the path of the saved file.
-+func SaveUpload(r io.Reader, filename string, opts UploadOptions) (string, error) {
-+	if opts.StagingDir == "" {
-+		return "", errors.New("staging directory is not configured")
++	for _, e := range imageExtensions {
++		if strings.ToLower(strings.TrimPrefix(e, ".")) == ext {
++			return true
++		}
 +	}
 +
-+	name, err := sanitiseUploadFilename(filename, opts.VideoExtensions)
++	return false
++}
++
++// SaveFile writes the contents of r to destDir/filename, enforcing maxSize.
++// A maxSize of zero or less disables the size limit. The full path of the
++// written file is returned.
++func SaveFile(destDir, filename string, r io.Reader, maxSize int64) (string, error) {
++	name, err := SanitizeFilename(filename)
 +	if err != nil {
 +		return "", err
 +	}
 +
-+	if err := fsutil.EnsureDirAll(opts.StagingDir); err != nil {
-+		return "", fmt.Errorf("creating staging directory: %w", err)
++	if err := fsutil.EnsureDir(destDir); err != nil {
++		return "", fmt.Errorf("creating upload directory: %w", err)
 +	}
 +
-+	path := filepath.Join(opts.StagingDir, name)
++	dest := uniquePath(destDir, name)
 +
-+	f, err := os.OpenFile(path, os.O_CREATE|os.O_WRONLY|os.O_EXCL, 0666)
++	f, err := os.OpenFile(dest, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0644)
 +	if err != nil {
 +		return "", fmt.Errorf("creating upload file: %w", err)
 +	}
 +
-+	var src io.Reader = r
-+	if opts.MaxSize > 0 {
-+		// read one extra byte so that oversized files can be detected
-+		src = io.LimitReader(r, opts.MaxSize+1)
++	// read one extra byte so that oversized files can be detected
++	limit := maxSize
++	if limit > 0 {
++		limit++
 +	}
 +
-+	n, copyErr := io.Copy(f, src)
++	written, copyErr := io.Copy(f, io.LimitReader(r, limit))
 +	closeErr := f.Close()
 +
 +	if copyErr != nil {
-+		_ = os.Remove(path)
++		_ = os.Remove(dest)
 +		return "", fmt.Errorf("writing upload file: %w", copyErr)
 +	}
 +	if closeErr != nil {
-+		_ = os.Remove(path)
++		_ = os.Remove(dest)
 +		return "", fmt.Errorf("closing upload file: %w", closeErr)
 +	}
 +
-+	if opts.MaxSize > 0 && n > opts.MaxSize {
-+		_ = os.Remove(path)
++	if maxSize > 0 && written > maxSize {
++		_ = os.Remove(dest)
 +		return "", ErrFileTooLarge
 +	}
 +
-+	return path, nil
++	return dest, nil
 +}
 +
-+// sanitiseUploadFilename strips any directory components from the provided
-+// filename and sanitises the base name, preserving the original extension.
-+func sanitiseUploadFilename(filename string, videoExtensions []string) (string, error) {
-+	if strings.TrimSpace(filename) == "" {
-+		return "", ErrInvalidFilename
-+	}
-+
-+	// strip any directory components to prevent path traversal
-+	name := filepath.Base(filepath.Clean(filename))
-+	if name == "." || name == ".." || name == string(filepath.Separator) || name == "" {
-+		return "", ErrInvalidFilename
-+	}
-+
-+	if !fsutil.MatchExtension(name, videoExtensions) {
-+		return "", ErrUnsupportedFileType
++// uniquePath returns a path in dir that does not already exist, appending a
++// numeric suffix to the base name if necessary.
++func uniquePath(dir, name string) string {
++	dest := filepath.Join(dir, name)
++	if _, err := os.Stat(dest); errors.Is(err, os.ErrNotExist) {
++		return dest
 +	}
 +
 +	ext := filepath.Ext(name)
 +	base := strings.TrimSuffix(name, ext)
-+	base = fsutil.SanitiseBasename(base)
-+
-+	return base + ext, nil
++	for i := 1; ; i++ {
++		candidate := filepath.Join(dir, fmt.Sprintf("%s_%d%s", base, i, ext))
++		if _, err := os.Stat(candidate); errors.Is(err, os.ErrNotExist) {
++			return candidate
++		}
++	}
 +}
-diff --git c/pkg/scene/upload_test.go i/pkg/scene/upload_test.go
+diff --git c/pkg/upload/upload_test.go i/pkg/upload/upload_test.go
 new file mode 100644
-index 0000000..2b31ed9
+index 0000000..9ae718b
 --- /dev/null
-+++ i/pkg/scene/upload_test.go
-@@ -0,0 +1,153 @@
-+package scene
++++ i/pkg/upload/upload_test.go
+@@ -0,0 +1,138 @@
++package upload
 +
 +import (
-+	"context"
++	"bytes"
 +	"errors"
 +	"os"
 +	"path/filepath"
-+	"strings"
 +	"testing"
 +)
 +
-+type mockScanTrigger struct {
-+	called bool
-+	path   string
-+	err    error
-+}
++func TestSanitizeFilename(t *testing.T) {
++	tests := []struct {
++		name    string
++		input   string
++		want    string
++		wantErr bool
++	}{
++		{"plain", "video.mp4", "video.mp4", false},
++		{"unix traversal", "../../etc/passwd", "passwd", false},
++		{"windows traversal", `..\..\windows\system32\evil.exe`, "evil.exe", false},
++		{"nested", "dir/sub/video.mp4", "video.mp4", false},
++		{"empty", "", "", true},
++		{"dot", ".", "", true},
++		{"dotdot", "..", "", true},
++	}
 +
-+func (m *mockScanTrigger) ScanFile(ctx context.Context, path string) error {
-+	m.called = true
-+	m.path = path
-+	return m.err
-+}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			got, err := SanitizeFilename(tt.input)
++			if tt.wantErr {
++				if err == nil {
++					t.Fatalf("expected error, got %q", got)
++				}
++				return
++			}
 +
-+func testUploadOptions(t *testing.T) UploadOptions {
-+	t.Helper()
-+
-+	return UploadOptions{
-+		StagingDir:      t.TempDir(),
-+		VideoExtensions: []string{"mp4", "mkv"},
++			if err != nil {
++				t.Fatalf("unexpected error: %v", err)
++			}
++			if got != tt.want {
++				t.Errorf("got %q, want %q", got, tt.want)
++			}
++		})
 +	}
 +}
 +
-+func TestSaveUpload(t *testing.T) {
-+	opts := testUploadOptions(t)
++func TestIsSupportedExtension(t *testing.T) {
++	video := []string{"mp4", "mkv"}
++	image := []string{"jpg", "png"}
 +
-+	path, err := SaveUpload(strings.NewReader("hello"), "sample.mp4", opts)
++	tests := []struct {
++		name  string
++		input string
++		want  bool
++	}{
++		{"video", "video.mp4", true},
++		{"image", "image.PNG", true},
++		{"unsupported", "script.sh", false},
++		{"no extension", "video", false},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			if got := IsSupportedExtension(tt.input, video, image); got != tt.want {
++				t.Errorf("got %v, want %v", got, tt.want)
++			}
++		})
++	}
++}
++
++func TestSaveFile(t *testing.T) {
++	dir := t.TempDir()
++	content := []byte("hello world")
++
++	path, err := SaveFile(dir, "video.mp4", bytes.NewReader(content), 1024)
 +	if err != nil {
 +		t.Fatalf("unexpected error: %v", err)
-+	}
-+
-+	if filepath.Dir(path) != opts.StagingDir {
-+		t.Errorf("expected file in staging dir %q, got %q", opts.StagingDir, path)
-+	}
-+
-+	if !strings.HasSuffix(path, ".mp4") {
-+		t.Errorf("expected .mp4 extension, got %q", path)
 +	}
 +
 +	data, err := os.ReadFile(path)
 +	if err != nil {
 +		t.Fatalf("reading saved file: %v", err)
 +	}
-+
-+	if string(data) != "hello" {
-+		t.Errorf("expected contents %q, got %q", "hello", string(data))
++	if !bytes.Equal(data, content) {
++		t.Errorf("got %q, want %q", data, content)
 +	}
 +}
 +
-+func TestSaveUploadUnsupportedType(t *testing.T) {
-+	opts := testUploadOptions(t)
++func TestSaveFileSanitizesFilename(t *testing.T) {
++	dir := t.TempDir()
 +
-+	_, err := SaveUpload(strings.NewReader("hello"), "sample.txt", opts)
-+	if !errors.Is(err, ErrUnsupportedFileType) {
-+		t.Errorf("expected ErrUnsupportedFileType, got %v", err)
-+	}
-+}
-+
-+func TestSaveUploadEmptyFilename(t *testing.T) {
-+	opts := testUploadOptions(t)
-+
-+	_, err := SaveUpload(strings.NewReader("hello"), "   ", opts)
-+	if !errors.Is(err, ErrInvalidFilename) {
-+		t.Errorf("expected ErrInvalidFilename, got %v", err)
-+	}
-+}
-+
-+func TestSaveUploadPathTraversal(t *testing.T) {
-+	opts := testUploadOptions(t)
-+
-+	path, err := SaveUpload(strings.NewReader("hello"), "../../evil.mp4", opts)
++	path, err := SaveFile(dir, "../../evil.mp4", bytes.NewReader([]byte("x")), 1024)
 +	if err != nil {
 +		t.Fatalf("unexpected error: %v", err)
 +	}
 +
-+	if filepath.Dir(path) != opts.StagingDir {
-+		t.Errorf("expected file in staging dir %q, got %q", opts.StagingDir, path)
++	if filepath.Dir(path) != dir {
++		t.Errorf("file written outside destination directory: %s", path)
 +	}
-+
-+	if strings.Contains(filepath.Base(path), "..") {
-+		t.Errorf("expected sanitised basename, got %q", filepath.Base(path))
++	if filepath.Base(path) != "evil.mp4" {
++		t.Errorf("got base name %q, want %q", filepath.Base(path), "evil.mp4")
 +	}
 +}
 +
-+func TestSaveUploadTooLarge(t *testing.T) {
-+	opts := testUploadOptions(t)
-+	opts.MaxSize = 4
++func TestSaveFileTooLarge(t *testing.T) {
++	dir := t.TempDir()
 +
-+	_, err := SaveUpload(strings.NewReader("hello"), "sample.mp4", opts)
++	_, err := SaveFile(dir, "video.mp4", bytes.NewReader(make([]byte, 100)), 10)
 +	if !errors.Is(err, ErrFileTooLarge) {
-+		t.Errorf("expected ErrFileTooLarge, got %v", err)
++		t.Fatalf("got error %v, want %v", err, ErrFileTooLarge)
 +	}
 +
-+	entries, err := os.ReadDir(opts.StagingDir)
++	entries, err := os.ReadDir(dir)
 +	if err != nil {
-+		t.Fatalf("reading staging dir: %v", err)
++		t.Fatalf("reading directory: %v", err)
 +	}
-+
 +	if len(entries) != 0 {
 +		t.Errorf("expected oversized file to be removed, found %d entries", len(entries))
 +	}
 +}
 +
-+func TestUploadTriggersScan(t *testing.T) {
-+	opts := testUploadOptions(t)
-+	trigger := &mockScanTrigger{}
++func TestSaveFileUniqueNames(t *testing.T) {
++	dir := t.TempDir()
 +
-+	path, err := Upload(context.Background(), strings.NewReader("hello"), "sample.mp4", opts, trigger)
++	p1, err := SaveFile(dir, "video.mp4", bytes.NewReader([]byte("one")), 1024)
 +	if err != nil {
 +		t.Fatalf("unexpected error: %v", err)
 +	}
 +
-+	if !trigger.called {
-+		t.Error("expected scan to be triggered")
++	p2, err := SaveFile(dir, "video.mp4", bytes.NewReader([]byte("two")), 1024)
++	if err != nil {
++		t.Fatalf("unexpected error: %v", err)
 +	}
 +
-+	if trigger.path != path {
-+		t.Errorf("expected scan path %q, got %q", path, trigger.path)
-+	}
-+}
-+
-+func TestUploadDoesNotTriggerScanOnFailure(t *testing.T) {
-+	opts := testUploadOptions(t)
-+	trigger := &mockScanTrigger{}
-+
-+	_, err := Upload(context.Background(), strings.NewReader("hello"), "sample.txt", opts, trigger)
-+	if !errors.Is(err, ErrUnsupportedFileType) {
-+		t.Errorf("expected ErrUnsupportedFileType, got %v", err)
-+	}
-+
-+	if trigger.called {
-+		t.Error("expected scan not to be triggered")
++	if p1 == p2 {
++		t.Errorf("expected unique paths, got %q twice", p1)
 +	}
 +}
+diff --git c/ui/v2.5/src/components/Scenes/SceneDetails/SceneCreate.tsx i/ui/v2.5/src/components/Scenes/SceneDetails/SceneCreate.tsx
+index 928352e..39cacfd 100644
+--- c/ui/v2.5/src/components/Scenes/SceneDetails/SceneCreate.tsx
++++ i/ui/v2.5/src/components/Scenes/SceneDetails/SceneCreate.tsx
+@@ -9,6 +9,70 @@ import { LoadingIndicator } from "src/components/Shared/LoadingIndicator";
+ import { useToast } from "src/hooks/Toast";
+ import { PatchComponent } from "src/patch";
+ 
++const SceneUpload: React.FC = () => {
++  const history = useHistory();
++  const Toast = useToast();
++  const [files, setFiles] = useState<File[]>([]);
++  const [uploading, setUploading] = useState(false);
 +
-+func TestUploadScanError(t *testing.T) {
-+	opts := testUploadOptions(t)
-+	trigger := &mockScanTrigger{err: errors.New("scan failed")}
++  function onFileChange(e: React.ChangeEvent<HTMLInputElement>) {
++    setFiles(Array.from(e.target.files ?? []));
++  }
 +
-+	_, err := Upload(context.Background(), strings.NewReader("hello"), "sample.mp4", opts, trigger)
-+	if err == nil {
-+		t.Error("expected error from scan trigger")
-+	}
-+}
++  async function onUpload() {
++    if (files.length === 0) {
++      return;
++    }
++
++    setUploading(true);
++    try {
++      const formData = new FormData();
++      files.forEach((f) => formData.append("file", f, f.name));
++
++      const url = new URL("scene/upload", document.baseURI);
++      const response = await fetch(url.toString(), {
++        method: "POST",
++        body: formData,
++        credentials: "same-origin",
++      });
++
++      if (!response.ok) {
++        throw new Error(await response.text());
++      }
++
++      Toast.success("Upload complete");
++      history.push("/scenes");
++    } catch (e) {
++      Toast.error(e instanceof Error ? e.message : String(e));
++    } finally {
++      setUploading(false);
++    }
++  }
++
++  return (
++    <div className="scene-upload mb-4">
++      <h3>Upload scenes</h3>
++      <div className="form-group">
++        <input
++          type="file"
++          multiple
++          accept="video/*,image/*"
++          onChange={onFileChange}
++          disabled={uploading}
++        />
++      </div>
++      <button
++        type="button"
++        className="btn btn-primary"
++        onClick={onUpload}
++        disabled={uploading || files.length === 0}
++      >
++        {uploading ? "Uploading..." : "Upload"}
++      </button>
++    </div>
++  );
++};
++
+ const SceneCreate: React.FC = PatchComponent("SceneCreate", () => {
+   const history = useHistory();
+   const intl = useIntl();
+@@ -80,6 +144,7 @@ const SceneCreate: React.FC = PatchComponent("SceneCreate", () => {
+   return (
+     <div className="row new-view justify-content-center" id="create-scene-page">
+       <div className="col-md-8">
++        <SceneUpload />
+         <h2>
+           <FormattedMessage
+             id="actions.create_entity"

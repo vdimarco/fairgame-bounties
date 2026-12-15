@@ -1,0 +1,10 @@
+===== baseline, before any change: python -m pytest backend/onyx/connectors/jira_service_management/ backend/onyx/connectors/jira/ (exit 127, 0.1 s, network none)
+sh: 1: python: not found
+
+
+===== after round 2: python -m pytest backend/onyx/connectors/jira_service_management/ backend/onyx/connectors/jira/ (exit 127, 0.1 s, network none)
+sh: 1: python: not found
+
+
+===== after round 4: python -m pytest backend/onyx/connectors/jira_service_management/ backend/onyx/connectors/jira/ (exit 127, 0.2 s, network none)
+sh: 1: python: not found

@@ -3,15 +3,15 @@
   "from": "kept lead",
   "model": "auto",
   "label": "",
-  "startedAt": "2026-12-15T07:11:33.805Z",
+  "startedAt": "2026-12-15T14:57:36.653Z",
   "limitMinutes": 20,
   "commit": "c1a69f65df2228ce26b7d1c2360b472ef79fc55c",
   "stack": null,
   "status": "no test runner found",
-  "totalMs": 197818,
+  "totalMs": 3571,
   "timings": {
-    "brief": 195736,
-    "clone": 2082
+    "brief": 411,
+    "clone": 3158
   },
   "modelCalls": [],
   "costUsd": 0

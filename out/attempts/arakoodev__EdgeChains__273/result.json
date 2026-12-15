@@ -1,0 +1,32 @@
+{
+  "lead": "https://github.com/arakoodev/EdgeChains/issues/273",
+  "from": "near miss (failed worth it: expected payout 0.35 USD (30 USD x 1% win chance with 57 trying and 14 open PRs), below 0.5 USD)",
+  "model": "auto",
+  "label": "",
+  "startedAt": "2026-12-15T15:04:11.342Z",
+  "limitMinutes": 20,
+  "commit": "52724366623633ffdff6f0c4024241ccdec5c230",
+  "stack": {
+    "name": "node-npm",
+    "image": "node:22-bookworm",
+    "install": "npm install",
+    "test": null
+  },
+  "status": "no test runner found",
+  "totalMs": 5051,
+  "timings": {
+    "brief": 4095,
+    "clone": 955
+  },
+  "modelCalls": [
+    {
+      "what": "brief",
+      "ms": 3367,
+      "servedBy": "deepseek-v4p1-flash-1017-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0096
+    }
+  ],
+  "costUsd": 0.0096
+}

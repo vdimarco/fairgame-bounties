@@ -1,0 +1,443 @@
+ backend/onyx/configs/constants.py                  |   1 +
+ backend/onyx/connectors/jira/connector.py          |  10 +-
+ .../connectors/jira_service_management/__init__.py |   0
+ .../connectors/jira_service_management/config.py   |   6 +
+ .../jira_service_management/connector.py           | 143 +++++++++++++++++
+ .../test_jira_service_management.py                | 177 +++++++++++++++++++++
+ backend/onyx/connectors/registry.py                |   8 +
+ 7 files changed, 343 insertions(+), 2 deletions(-)
+
+diff --git c/backend/onyx/configs/constants.py i/backend/onyx/configs/constants.py
+index 0b14dd9..1ac5268 100644
+--- c/backend/onyx/configs/constants.py
++++ i/backend/onyx/configs/constants.py
+@@ -324,6 +324,7 @@ class DocumentSource(str, Enum):
+     OUTLINE = "outline"
+     CONFLUENCE = "confluence"
+     JIRA = "jira"
++    JIRA_SERVICE_MANAGEMENT = "jira_service_management"
+     SLAB = "slab"
+     PRODUCTBOARD = "productboard"
+     FILE = "file"
+diff --git c/backend/onyx/connectors/jira/connector.py i/backend/onyx/connectors/jira/connector.py
+index 9db305a..9fd5db0 100644
+--- c/backend/onyx/connectors/jira/connector.py
++++ i/backend/onyx/connectors/jira/connector.py
+@@ -353,6 +353,7 @@ def process_jira_issue(
+     comment_email_blacklist: tuple[str, ...] = (),
+     labels_to_skip: set[str] | None = None,
+     parent_hierarchy_raw_node_id: str | None = None,
++    source: DocumentSource = DocumentSource.JIRA,
+ ) -> Document | None:
+     issue_key: str = _issue_key(issue)
+     issue_labels: list[str] = get_issue_field(issue, _FIELD_LABELS) or []
+@@ -442,7 +443,7 @@ def process_jira_issue(
+     return Document(
+         id=page_url,
+         sections=[TextSection(link=page_url, text=ticket_content)],
+-        source=DocumentSource.JIRA,
++        source=source,
+         semantic_identifier=f"{issue_key}: {summary}",
+         title=f"{issue_key} {summary}",
+         doc_updated_at=time_str_to_utc(get_issue_field(issue, _FIELD_UPDATED)),
+@@ -472,6 +473,10 @@ class JiraConnector(
+ ):
+     slim_listing_honors_indexing_start = True
+ 
++    # The DocumentSource the connector writes on its documents. A subclass for
++    # a Jira-family source (e.g. Jira Service Management) overrides it.
++    document_source: DocumentSource = DocumentSource.JIRA
++
+     def __init__(
+         self,
+         jira_base_url: str,
+@@ -625,7 +630,7 @@ class JiraConnector(
+     def load_credentials(self, credentials: dict[str, Any]) -> dict[str, Any] | None:
+         self._source_operations = JiraSourceOperations(
+             credentials_provider=OnyxStaticCredentialsProvider(
+-                None, DocumentSource.JIRA.value, credentials
++                None, self.document_source.value, credentials
+             ),
+             connector_specific_config={
+                 "jira_base_url": self.jira_base,
+@@ -788,6 +793,7 @@ class JiraConnector(
+             comment_email_blacklist=self.comment_email_blacklist,
+             labels_to_skip=self.labels_to_skip,
+             parent_hierarchy_raw_node_id=parent_hierarchy_raw_node_id,
++            source=self.document_source,
+         ):
+             if include_permissions:
+                 document.external_access = self._get_project_permissions(
+diff --git c/backend/onyx/connectors/jira_service_management/__init__.py i/backend/onyx/connectors/jira_service_management/__init__.py
+new file mode 100644
+index 0000000..e69de29
+diff --git c/backend/onyx/connectors/jira_service_management/config.py i/backend/onyx/connectors/jira_service_management/config.py
+new file mode 100644
+index 0000000..011dcf7
+--- /dev/null
++++ i/backend/onyx/connectors/jira_service_management/config.py
+@@ -0,0 +1,6 @@
++from onyx.connectors.jira.config import JiraConnectorConfig
++
++
++class JiraServiceManagementConnectorConfig(JiraConnectorConfig):
++    """The Jira connector's config. A JSM connector indexes one service desk
++    project, which the connector validates against the project's type."""
+diff --git c/backend/onyx/connectors/jira_service_management/connector.py i/backend/onyx/connectors/jira_service_management/connector.py
+new file mode 100644
+index 0000000..a35fcf4
+--- /dev/null
++++ i/backend/onyx/connectors/jira_service_management/connector.py
+@@ -0,0 +1,143 @@
++"""Jira Service Management connector.
++
++A Jira Service Management (JSM) project is a Jira project of the
++``service_desk`` project type, so its tickets are Jira issues and the
++connector reuses the Jira connector's crawling, checkpointing and permission
++sync. It adds the JSM-specific parts: it validates that the configured
++project is a service desk, and it enriches each ticket with its Customer
++Portal URL.
++"""
++
++from collections.abc import Generator
++from typing import Any
++
++from typing_extensions import override
++
++from onyx.configs.constants import DocumentSource
++from onyx.connectors.capabilities import CredentialCapability
++from onyx.connectors.credentials_provider import OnyxStaticCredentialsProvider
++from onyx.connectors.exceptions import ConnectorValidationError
++from onyx.connectors.jira.connector import JiraConnector, JiraIssue
++from onyx.connectors.jira.source_operations import (
++    JiraSourceOperations,
++    _translate_errors,
++)
++from onyx.connectors.models import Document, HierarchyNode
++from onyx.connectors.source_operations import OperationConsumes, source_operation
++from onyx.utils.logger import setup_logger
++
++logger = setup_logger()
++
++# The ``projectType.key`` of a Jira Service Management project.
++SERVICE_DESK_PROJECT_TYPE = "service_desk"
++
++# The document metadata key that holds a ticket's Customer Portal URL.
++CUSTOMER_PORTAL_URL_KEY = "customer_portal_url"
++
++
++class JiraServiceManagementSourceOperations(JiraSourceOperations):
++    """The Jira gateway, plus the JSM service desk lookup."""
++
++    source = DocumentSource.JIRA_SERVICE_MANAGEMENT
++
++    @source_operation(
++        capabilities={CredentialCapability.INDEXING},
++        consumes=OperationConsumes.BOTH,
++    )
++    def get_service_desk_id(
++        self, *, project_key: str, fast: bool = False
++    ) -> int | None:
++        """The id of the service desk of a JSM project, or None when the
++        project has no service desk (``servicedeskapi/servicedesk``)."""
++        client = self._client(fast=fast)
++        with _translate_errors(fast=fast):
++            response = client._session.get(  # ty: ignore[unresolved-attribute]
++                f"{self._api_url()}/rest/servicedeskapi/servicedesk",
++                params={"projectKey": project_key},
++            )
++            response.raise_for_status()
++            payload: dict[str, Any] = response.json()
++        values: list[dict[str, Any]] = payload.get("values") or []
++        if not values:
++            return None
++        return int(values[0]["id"])
++
++
++class JiraServiceManagementConnector(JiraConnector):
++    """Indexes every ticket of one Jira Service Management project."""
++
++    document_source = DocumentSource.JIRA_SERVICE_MANAGEMENT
++
++    def __init__(self, *args: Any, **kwargs: Any) -> None:
++        super().__init__(*args, **kwargs)
++        self._service_desk_id: int | None = None
++        self._service_desk_id_resolved = False
++
++    @override
++    def load_credentials(self, credentials: dict[str, Any]) -> dict[str, Any] | None:
++        self._source_operations = JiraServiceManagementSourceOperations(
++            credentials_provider=OnyxStaticCredentialsProvider(
++                None, self.document_source.value, credentials
++            ),
++            connector_specific_config={
++                "jira_base_url": self.jira_base,
++                "scoped_token": self.scoped_token,
++            },
++        )
++        return None
++
++    @override
++    def validate_connector_settings(self) -> None:
++        if not self.jira_project:
++            raise ConnectorValidationError(
++                "A Jira Service Management project key is required."
++            )
++
++        project: dict[str, Any] = self.source_operations.get_project(
++            project_key=self.jira_project
++        )
++        project_type: Any = (project.get("projectType") or {}).get("key")
++        if project_type != SERVICE_DESK_PROJECT_TYPE:
++            raise ConnectorValidationError(
++                f"Project '{self.jira_project}' is not a Jira Service Management "
++                f"project (its project type is '{project_type}')."
++            )
++
++    def _customer_portal_url(self) -> str | None:
++        """The Customer Portal URL of the configured service desk, or None
++        when the service desk id could not be resolved."""
++        if not self._service_desk_id_resolved:
++            self._service_desk_id_resolved = True
++            if self.jira_project:
++                try:
++                    self._service_desk_id = self.source_operations.get_service_desk_id(
++                        project_key=self.jira_project
++                    )
++                except Exception:
++                    logger.warning(
++                        "Could not resolve the service desk id of project %s; "
++                        "tickets will not carry a Customer Portal URL.",
++                        self.jira_project,
++                        exc_info=True,
++                    )
++                    self._service_desk_id = None
++
++        if self._service_desk_id is None:
++            return None
++        return f"{self.jira_base}/servicedesk/customer/portal/{self._service_desk_id}"
++
++    @override
++    def _issue_to_items(
++        self,
++        issue: JiraIssue,
++        seen_hierarchy_node_ids: set[str],
++        include_permissions: bool,
++    ) -> Generator[Document | HierarchyNode, None, None]:
++        for item in super()._issue_to_items(
++            issue, seen_hierarchy_node_ids, include_permissions
++        ):
++            if isinstance(item, Document):
++                portal_url = self._customer_portal_url()
++                if portal_url is not None:
++                    item.metadata[CUSTOMER_PORTAL_URL_KEY] = portal_url
++            yield item
+diff --git c/backend/onyx/connectors/jira_service_management/test_jira_service_management.py i/backend/onyx/connectors/jira_service_management/test_jira_service_management.py
+new file mode 100644
+index 0000000..dc1574d
+--- /dev/null
++++ i/backend/onyx/connectors/jira_service_management/test_jira_service_management.py
+@@ -0,0 +1,177 @@
++import importlib
++from typing import Any
++
++import pytest
++
++from onyx.configs.constants import DocumentSource
++from onyx.connectors.exceptions import ConnectorValidationError
++from onyx.connectors.jira.connector import JiraConnectorCheckpoint
++from onyx.connectors.jira_service_management.connector import (
++    CUSTOMER_PORTAL_URL_KEY,
++    JiraServiceManagementConnector,
++)
++from onyx.connectors.models import Document
++
++BASE_URL = "https://example.atlassian.net"
++PROJECT_KEY = "SUPPORT"
++SERVICE_DESK_ID = 7
++
++
++def _issue(key: str, summary: str = "Help") -> dict[str, Any]:
++    return {
++        "key": key,
++        "fields": {
++            "summary": summary,
++            "description": "body",
++            "created": "2024-01-01T00:00:00.000+0000",
++            "updated": "2024-01-02T00:00:00.000+0000",
++            "project": {"key": PROJECT_KEY, "name": "Support"},
++            "status": {"name": "Open"},
++            "comment": {"comments": []},
++        },
++    }
++
++
++class _FakeSourceOperations:
++    """A Server / Data Center gateway: offset pages of raw issues."""
++
++    def __init__(
++        self,
++        issues: list[dict[str, Any]],
++        project: dict[str, Any] | None = None,
++        service_desk_id: int | None = SERVICE_DESK_ID,
++    ) -> None:
++        self.issues = issues
++        self.project = project or {
++            "key": PROJECT_KEY,
++            "projectType": {"key": "service_desk"},
++        }
++        self.service_desk_id = service_desk_id
++        self.search_calls: list[int] = []
++
++    def _is_cloud(self) -> bool:
++        return False
++
++    def search_issues(
++        self,
++        *,
++        jql: str,
++        start_at: int,
++        max_results: int,
++        fields: str | None = None,
++        fast: bool = False,
++    ) -> list[dict[str, Any]]:
++        self.search_calls.append(start_at)
++        return self.issues[start_at : start_at + max_results]
++
++    def get_project(self, *, project_key: str, fast: bool = False) -> dict[str, Any]:
++        return self.project
++
++    def get_service_desk_id(
++        self, *, project_key: str, fast: bool = False
++    ) -> int | None:
++        return self.service_desk_id
++
++
++def _connector(source_operations: _FakeSourceOperations) -> JiraServiceManagementConnector:
++    connector = JiraServiceManagementConnector(
++        jira_base_url=BASE_URL, project_key=PROJECT_KEY
++    )
++    connector._source_operations = source_operations  # ty: ignore[invalid-assignment]
++    return connector
++
++
++def _drain(
++    connector: JiraServiceManagementConnector, checkpoint: JiraConnectorCheckpoint
++) -> tuple[list[Any], JiraConnectorCheckpoint]:
++    """Every item of one checkpointed run, and the checkpoint it returns."""
++    output = connector.load_from_checkpoint(0, 1, checkpoint)
++    items: list[Any] = []
++    while True:
++        try:
++            items.append(next(output))
++        except StopIteration as stop:
++            return items, stop.value
++
++
++def test_service_desk_project_is_accepted() -> None:
++    _connector(_FakeSourceOperations([])).validate_connector_settings()
++
++
++def test_non_service_desk_project_is_rejected() -> None:
++    operations = _FakeSourceOperations(
++        [], project={"key": PROJECT_KEY, "projectType": {"key": "software"}}
++    )
++    with pytest.raises(ConnectorValidationError):
++        _connector(operations).validate_connector_settings()
++
++
++def test_missing_project_key_is_rejected() -> None:
++    connector = JiraServiceManagementConnector(jira_base_url=BASE_URL)
++    connector._source_operations = _FakeSourceOperations([])  # ty: ignore[invalid-assignment]
++    with pytest.raises(ConnectorValidationError):
++        connector.validate_connector_settings()
++
++
++def test_customer_portal_url_in_metadata() -> None:
++    connector = _connector(_FakeSourceOperations([_issue("SUPPORT-1")]))
++    items, _ = _drain(connector, JiraConnectorCheckpoint(has_more=True))
++    documents = [item for item in items if isinstance(item, Document)]
++    assert len(documents) == 1
++    assert documents[0].source == DocumentSource.JIRA_SERVICE_MANAGEMENT
++    assert (
++        documents[0].metadata[CUSTOMER_PORTAL_URL_KEY]
++        == f"{BASE_URL}/servicedesk/customer/portal/{SERVICE_DESK_ID}"
++    )
++
++
++def test_no_portal_url_when_service_desk_is_unknown() -> None:
++    connector = _connector(
++        _FakeSourceOperations([_issue("SUPPORT-1")], service_desk_id=None)
++    )
++    items, _ = _drain(connector, JiraConnectorCheckpoint(has_more=True))
++    documents = [item for item in items if isinstance(item, Document)]
++    assert len(documents) == 1
++    assert CUSTOMER_PORTAL_URL_KEY not in documents[0].metadata
++
++
++def test_pagination_over_tickets() -> None:
++    operations = _FakeSourceOperations(
++        [_issue(f"SUPPORT-{i}") for i in range(60)]
++    )
++    connector = _connector(operations)
++
++    checkpoint = JiraConnectorCheckpoint(has_more=True)
++    documents: list[Document] = []
++    while checkpoint.has_more:
++        items, checkpoint = _drain(connector, checkpoint)
++        documents.extend(item for item in items if isinstance(item, Document))
++
++    assert len(documents) == 60
++    assert operations.search_calls == [0, 50]
++
++
++def test_incremental_polling_resumes_from_checkpoint() -> None:
++    operations = _FakeSourceOperations(
++        [_issue(f"SUPPORT-{i}") for i in range(60)]
++    )
++    connector = _connector(operations)
++
++    _, checkpoint = _drain(connector, JiraConnectorCheckpoint(has_more=True))
++    assert checkpoint.has_more is True
++    assert checkpoint.offset == 50
++
++    operations.search_calls.clear()
++    items, checkpoint = _drain(connector, checkpoint)
++    assert operations.search_calls == [50]
++    assert checkpoint.has_more is False
++    assert len([item for item in items if isinstance(item, Document)]) == 10
++
++
++def test_registry_wiring_resolves_the_connector() -> None:
++    from onyx.connectors.registry import CONNECTOR_CLASS_MAP
++
++    mapping = CONNECTOR_CLASS_MAP[DocumentSource.JIRA_SERVICE_MANAGEMENT]
++    assert mapping.class_name == "JiraServiceManagementConnector"
++    module = importlib.import_module(mapping.module_path)
++    assert getattr(module, mapping.class_name) is JiraServiceManagementConnector
+diff --git c/backend/onyx/connectors/registry.py i/backend/onyx/connectors/registry.py
+index 8fb070f..e2716e6 100644
+--- c/backend/onyx/connectors/registry.py
++++ i/backend/onyx/connectors/registry.py
+@@ -39,6 +39,9 @@ from onyx.connectors.highspot.config import HighspotConnectorConfig
+ from onyx.connectors.hubspot.config import HubSpotConnectorConfig
+ from onyx.connectors.imap.config import ImapConnectorConfig
+ from onyx.connectors.jira.config import JiraConnectorConfig
++from onyx.connectors.jira_service_management.config import (
++    JiraServiceManagementConnectorConfig,
++)
+ from onyx.connectors.linear.config import LinearConnectorConfig
+ from onyx.connectors.loopio.config import LoopioConnectorConfig
+ from onyx.connectors.lumapps.config import LumAppsConnectorConfig
+@@ -132,6 +135,11 @@ CONNECTOR_CLASS_MAP: dict[DocumentSource, ConnectorMapping] = {
+         class_name="JiraConnector",
+         config_class=JiraConnectorConfig,
+     ),
++    DocumentSource.JIRA_SERVICE_MANAGEMENT: ConnectorMapping(
++        module_path="onyx.connectors.jira_service_management.connector",
++        class_name="JiraServiceManagementConnector",
++        config_class=JiraServiceManagementConnectorConfig,
++    ),
+     DocumentSource.PRODUCTBOARD: ConnectorMapping(
+         module_path="onyx.connectors.productboard.connector",
+         class_name="ProductboardConnector",

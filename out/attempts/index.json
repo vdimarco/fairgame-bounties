@@ -1,49 +1,5 @@
 [
   {
-    "lead": "https://github.com/ergoplatform/ergo/issues/1318",
-    "from": "kept lead",
-    "model": "auto",
-    "servedBy": [],
-    "label": "",
-    "status": "no test runner found",
-    "totalMs": 197818,
-    "timings": {
-      "brief": 195736,
-      "clone": 2082
-    },
-    "costUsd": 0,
-    "baselineExit": null,
-    "ranAt": "2026-12-15T07:11:33.805Z"
-  },
-  {
-    "lead": "https://github.com/stashapp/stash/issues/13",
-    "from": "near miss (failed worth it: expected 3.13 USD/h (50 USD, win chance 100%, 16 h), below 10 USD/h)",
-    "model": "auto",
-    "servedBy": [
-      "deepseek-v4p1-flash-1017-ultrafast"
-    ],
-    "label": "",
-    "status": "tests fail",
-    "totalMs": 184568,
-    "timings": {
-      "brief": 3127,
-      "clone": 1663,
-      "install": 26008,
-      "baselineTests": 8296,
-      "testsRound2": 7863,
-      "testsRound3": 37747,
-      "testsRound4": 36125
-    },
-    "costUsd": 0.1934,
-    "testCommand": "go test ./internal/api ./pkg/scene",
-    "baselineExit": 1,
-    "changedFiles": [
-      "pkg/scene/upload.go",
-      "pkg/scene/upload_test.go"
-    ],
-    "ranAt": "2026-12-15T07:15:06.743Z"
-  },
-  {
     "lead": "https://github.com/Scottcjn/Rustchain/issues/179",
     "from": "kept lead",
     "model": "auto",
@@ -73,5 +29,139 @@
       "tests/test_windows_miner_bundle.py"
     ],
     "ranAt": "2026-12-15T07:43:07.286Z"
+  },
+  {
+    "lead": "https://github.com/ergoplatform/ergo/issues/1318",
+    "from": "kept lead",
+    "model": "auto",
+    "servedBy": [],
+    "label": "",
+    "status": "no test runner found",
+    "totalMs": 3571,
+    "timings": {
+      "brief": 411,
+      "clone": 3158
+    },
+    "costUsd": 0,
+    "baselineExit": null,
+    "ranAt": "2026-12-15T14:57:36.653Z"
+  },
+  {
+    "lead": "https://github.com/stashapp/stash/issues/13",
+    "from": "near miss (failed worth it: expected 3.13 USD/h (50 USD, win chance 100%, 16 h), below 10 USD/h)",
+    "model": "auto",
+    "servedBy": [
+      "deepseek-v4p1-flash-1017-ultrafast"
+    ],
+    "label": "",
+    "status": "tests fail",
+    "totalMs": 138873,
+    "timings": {
+      "brief": 3429,
+      "clone": 3627,
+      "install": 55713,
+      "baselineTests": 4558,
+      "testsRound2": 4543,
+      "testsRound4": 38531
+    },
+    "costUsd": 0.1963,
+    "testCommand": "go test ./internal/api/...",
+    "baselineExit": 1,
+    "changedFiles": [
+      "internal/api/routes_scene.go",
+      "internal/api/routes_scene_upload.go",
+      "internal/api/server.go",
+      "pkg/upload/upload.go",
+      "pkg/upload/upload_test.go",
+      "ui/v2.5/src/components/Scenes/SceneDetails/SceneCreate.tsx"
+    ],
+    "ranAt": "2026-12-15T14:57:40.225Z"
+  },
+  {
+    "lead": "https://github.com/onyx-dot-app/onyx/issues/2281",
+    "from": "near miss (failed worth it: expected 0.37 USD/h (250 USD, win chance 2%, 16 h), below 10 USD/h)",
+    "model": "auto",
+    "servedBy": [
+      "glm-5p3",
+      "deepseek-v4p1-flash-1017-ultrafast"
+    ],
+    "label": "",
+    "status": "tests fail",
+    "totalMs": 163482,
+    "timings": {
+      "brief": 5782,
+      "clone": 32113,
+      "install": 55371,
+      "baselineTests": 2107,
+      "testsRound2": 2109,
+      "testsRound4": 1827
+    },
+    "costUsd": 0.372,
+    "testCommand": "python -m pytest backend/onyx/connectors/jira_service_management/ backend/onyx/connectors/jira/",
+    "baselineExit": 127,
+    "changedFiles": [
+      "backend/onyx/configs/constants.py",
+      "backend/onyx/connectors/jira/connector.py",
+      "backend/onyx/connectors/jira_service_management/__init__.py",
+      "backend/onyx/connectors/jira_service_management/config.py",
+      "backend/onyx/connectors/jira_service_management/connector.py",
+      "backend/onyx/connectors/jira_service_management/test_jira_service_management.py",
+      "backend/onyx/connectors/registry.py"
+    ],
+    "ranAt": "2026-12-15T14:59:59.098Z"
+  },
+  {
+    "lead": "https://github.com/highlight/highlight/issues/8032",
+    "from": "near miss (failed worth it: expected payout 0.26 USD (20 USD x 1% win chance with 57 trying and 9 open PRs), below 0.5 USD)",
+    "model": "auto",
+    "servedBy": [
+      "deepseek-v4p1-flash-1017-ultrafast"
+    ],
+    "label": "",
+    "status": "no test runner found",
+    "totalMs": 83665,
+    "timings": {
+      "brief": 3580,
+      "clone": 80084
+    },
+    "costUsd": 0.0081,
+    "baselineExit": null,
+    "ranAt": "2026-12-15T15:02:42.581Z"
+  },
+  {
+    "lead": "https://github.com/arakoodev/EdgeChains/issues/279",
+    "from": "near miss (failed worth it: expected 0.04 USD/h (25 USD, win chance 2%, 12 h), below 10 USD/h)",
+    "model": "auto",
+    "servedBy": [
+      "deepseek-v4p1-flash-1017-ultrafast"
+    ],
+    "label": "",
+    "status": "no test runner found",
+    "totalMs": 5094,
+    "timings": {
+      "brief": 3964,
+      "clone": 1130
+    },
+    "costUsd": 0.0101,
+    "baselineExit": null,
+    "ranAt": "2026-12-15T15:04:06.247Z"
+  },
+  {
+    "lead": "https://github.com/arakoodev/EdgeChains/issues/273",
+    "from": "near miss (failed worth it: expected payout 0.35 USD (30 USD x 1% win chance with 57 trying and 14 open PRs), below 0.5 USD)",
+    "model": "auto",
+    "servedBy": [
+      "deepseek-v4p1-flash-1017-ultrafast"
+    ],
+    "label": "",
+    "status": "no test runner found",
+    "totalMs": 5051,
+    "timings": {
+      "brief": 4095,
+      "clone": 955
+    },
+    "costUsd": 0.0096,
+    "baselineExit": null,
+    "ranAt": "2026-12-15T15:04:11.342Z"
   }
 ]

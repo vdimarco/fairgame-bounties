@@ -1,0 +1,32 @@
+{
+  "lead": "https://github.com/highlight/highlight/issues/8032",
+  "from": "near miss (failed worth it: expected payout 0.26 USD (20 USD x 1% win chance with 57 trying and 9 open PRs), below 0.5 USD)",
+  "model": "auto",
+  "label": "",
+  "startedAt": "2026-12-15T15:02:42.581Z",
+  "limitMinutes": 20,
+  "commit": "61b2287752997a54d2a48469f64b649883aa9f35",
+  "stack": {
+    "name": "node-yarn",
+    "image": "node:22-bookworm",
+    "install": "corepack enable && (yarn install --frozen-lockfile || yarn install)",
+    "test": null
+  },
+  "status": "no test runner found",
+  "totalMs": 83665,
+  "timings": {
+    "brief": 3580,
+    "clone": 80084
+  },
+  "modelCalls": [
+    {
+      "what": "brief",
+      "ms": 2869,
+      "servedBy": "deepseek-v4p1-flash-1017-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0081
+    }
+  ],
+  "costUsd": 0.0081
+}

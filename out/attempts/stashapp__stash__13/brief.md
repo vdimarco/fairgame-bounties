@@ -9,25 +9,25 @@
 
 ## What to build
 
-The thread settles on adding scene upload to the existing /scenes/new UI flow, backed by a POST /scene/upload endpoint and an automatic scan trigger after upload; draft PR #6960 implements this. It is still unclear whether a REST endpoint is the right API surface for a GraphQL-based app, where uploaded files should be staged, and how auth, validation, multi-file upload, and scan triggering should behave.
+Add scene upload to the existing /scenes/new UI path rather than a new page: an upload control that accepts one or more files, posts them to the backend, and triggers a scan/refresh so the new scenes appear. The draft PR #6960 proposes a POST /scene/upload REST endpoint plus the UI and automatic scan trigger, but the thread questions adding REST to a GraphQL-based app, so the transport (REST endpoint vs GraphQL mutation) and exact scan semantics remain unsettled. File storage location, supported media types, size limits, multi-file behaviour, and auth/permissions are also not resolved. Keep the change focused on this single feature and follow the repo's requirement for tests and manual verification notes.
 
 ## Missing tests
 
-- Handler tests for POST /scene/upload covering successful upload and missing/invalid file input
-- Authorization tests confirming unauthenticated or unauthorized uploads are rejected
-- File validation tests for unsupported types, size limits, and unsafe filenames/path traversal
-- Multiple-file upload tests including partial failure behavior
-- Tests that the scan trigger runs after successful upload and not after failed upload
-- UI test for the upload control on /scenes/new and the post-upload refresh/scan state
+- Upload endpoint accepts a multipart file and returns/creates the expected scene record
+- Upload endpoint rejects unsupported file types and oversized files with a clear error
+- Multiple-file upload creates or queues all files correctly
+- Upload triggers the scan/refresh exactly once and does not duplicate scenes
+- Upload endpoint enforces authentication/authorization and sanitizes filenames against path traversal
+- UI test for the /scenes/new upload control: file selection, submit, success and error states
 
 ## How to check the result
 
-- Run the relevant Go test packages for the scene upload handler and scan trigger.
-- Run the UI test suite for the scene creation page.
-- Build and start Stash, open /scenes/new, upload a file, and confirm the scene appears after the scan completes.
-- Call POST /scene/upload with curl -F file=@sample.mp4 and inspect the response status and body.
-- Verify the scan job/log is triggered after a successful upload and not after an invalid upload.
-- Check that unauthenticated and invalid-file uploads return the expected error responses.
+- Run the backend test suite, including the new upload endpoint tests.
+- Run the UI test/build commands and confirm the /scenes/new page renders the upload control.
+- Start Stash, open /scenes/new, upload a small image/video, and confirm the scene appears after the automatic scan.
+- Upload multiple files at once and verify each is processed and no duplicates are created.
+- POST a file directly to the upload endpoint (e.g. with curl multipart form data) and inspect the response and resulting scene.
+- Try an unsupported file type and an unauthenticated request to confirm proper rejection.
 
 ## The program's rules (quoted from the bounty bot, the issue and CONTRIBUTING)
 

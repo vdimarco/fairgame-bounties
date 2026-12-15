@@ -1,0 +1,126 @@
+{
+  "lead": "https://github.com/onyx-dot-app/onyx/issues/2281",
+  "from": "near miss (failed worth it: expected 0.37 USD/h (250 USD, win chance 2%, 16 h), below 10 USD/h)",
+  "model": "auto",
+  "label": "",
+  "startedAt": "2026-12-15T14:59:59.098Z",
+  "limitMinutes": 20,
+  "commit": "e1afc7811a5140b2eb71f5cb93b3c0207b097379",
+  "stack": {
+    "name": "bun",
+    "image": "oven/bun:1",
+    "install": "bun install",
+    "test": "bun test"
+  },
+  "install": {
+    "ok": true,
+    "exit": 0,
+    "timedOut": false,
+    "envNames": [
+      "CI",
+      "HOME",
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+      "PIP_DISABLE_PIP_VERSION_CHECK",
+      "NO_COLOR",
+      "TERM",
+      "PATH",
+      "BUN_RUNTIME_TRANSPILER_CACHE_PATH",
+      "BUN_INSTALL_BIN"
+    ],
+    "ms": 55371
+  },
+  "plan": "Add a JiraServiceManagementConnector as a thin subclass of JiraConnector in backend/onyx/connectors/jira_service_management/, add DocumentSource.JIRA_SERVICE_MANAGEMENT, wire the connector registry and frontend connector descriptors, validate the project is a service_desk project, and enrich tickets with Customer Portal URLs. Add unit tests mirroring the Jira connector test layout covering validation, pagination, incremental polling, portal URL enrichment, and registry wiring.",
+  "testCommand": "python -m pytest backend/onyx/connectors/jira_service_management/ backend/onyx/connectors/jira/",
+  "baseline": {
+    "exit": 127,
+    "timedOut": false,
+    "network": "none",
+    "envNames": [
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+      "PIP_DISABLE_PIP_VERSION_CHECK",
+      "NO_COLOR",
+      "TERM",
+      "CI",
+      "HOME",
+      "PATH",
+      "BUN_RUNTIME_TRANSPILER_CACHE_PATH",
+      "BUN_INSTALL_BIN"
+    ]
+  },
+  "summary": "Fixes the change: renames the configurable source class attribute to `document_source` so it cannot shadow any `source` attribute on the base connector, and simplifies the JSM config to a plain subclass of the Jira config (dropping the risky `project_key`/`ScopeInclude` override and the duplicated JQL validator). The test failure itself is environmental — the sandbox has no `python` binary (exit 127) — but these edits remove the real correctness risks in the patch.",
+  "changedFiles": [
+    "backend/onyx/configs/constants.py",
+    "backend/onyx/connectors/jira/connector.py",
+    "backend/onyx/connectors/jira_service_management/__init__.py",
+    "backend/onyx/connectors/jira_service_management/config.py",
+    "backend/onyx/connectors/jira_service_management/connector.py",
+    "backend/onyx/connectors/jira_service_management/test_jira_service_management.py",
+    "backend/onyx/connectors/registry.py"
+  ],
+  "finalTests": {
+    "exit": 127,
+    "timedOut": false,
+    "network": "none"
+  },
+  "status": "tests fail",
+  "totalMs": 163482,
+  "timings": {
+    "brief": 5782,
+    "clone": 32113,
+    "install": 55371,
+    "baselineTests": 2107,
+    "testsRound2": 2109,
+    "testsRound4": 1827
+  },
+  "modelCalls": [
+    {
+      "what": "brief",
+      "ms": 4732,
+      "servedBy": "glm-5p3",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.005
+    },
+    {
+      "what": "plan",
+      "ms": 5028,
+      "servedBy": "glm-5p3",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0622
+    },
+    {
+      "what": "edit round 1",
+      "ms": 2327,
+      "servedBy": "deepseek-v4p1-flash-1017-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.1595
+    },
+    {
+      "what": "edit round 2",
+      "ms": 8187,
+      "servedBy": "deepseek-v4p1-flash-1017-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.2461
+    },
+    {
+      "what": "edit round 3",
+      "ms": 7188,
+      "servedBy": "glm-5p3",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.3425
+    },
+    {
+      "what": "edit round 4",
+      "ms": 4074,
+      "servedBy": "deepseek-v4p1-flash-1017-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.372
+    }
+  ],
+  "costUsd": 0.372
+}

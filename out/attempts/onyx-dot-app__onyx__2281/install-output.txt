@@ -1,0 +1,6 @@
+bun install v1.4.5 (a7733435c)
+Saved lockfile
+
++ @typescript/native-preview@7.0.0-dev.20260707.2
+
+174 packages installed [54.97s]
