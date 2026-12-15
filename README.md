@@ -92,11 +92,28 @@ What the model dropped, in its own words: large gitea features that already have
 
 The earlier run on the Dec 14 sample (1,000 issues from 169 repos, before the payer check was widened) kept 0. The model step answered 9 of 9 calls with valid JSON at 0.0673 USD. That run is saved as `out/model-run-sample-2026-12-14.json`, and the Dec 15 run as `out/model-run-sample-2026-12-15.json`.
 
+## Guild dry run
+
+Run on Dec 15, 2026 over `out/guild-leads.json` (1 lead), using the vendored Guild code at commit `6af982e`. Nothing was sent. Result: **0 accepted, 1 refused.** The Guild refused [FreezingMoon/AncientBeast#2704](https://github.com/FreezingMoon/AncientBeast/issues/2704) with "payer score below 2". Fair Game scores the payer from 💰 Rewarded issues only. AncientBeast passed Fair Game's payer check on bounty issues that were completed with a linked pull request, so its Guild payer score is 1, and the issue is not on an escrow platform the Guild knows. The result is in `out/guild-dryrun.json` and on the dashboard.
+
+## Race clock
+
+How fast are bounties taken? `npm run race-clock` read the timelines of 600 closed 💎 Bounty issues on Dec 15, 2026: the most recently updated issues closed as completed, which were closed from 2023-03-18 to 2026-10-30. 416 had a bounty label event and a merged linked pull request. The other 184 had no merged linked pull request in the timeline and are left out. Times are counted in hours from when the bounty label was added:
+
+| From the bounty label to | Issues | Median | p10 | p25 | p75 | p90 |
+|---|---|---|---|---|---|---|
+| first linked pull request opened | 390 | **4.1 h** | 0.5 h | 1.4 h | 24.4 h | 199.6 h |
+| first linked pull request merged | 410 | **152.7 h** | 15.6 h | 46.5 h | 571.6 h | 1,998.5 h |
+
+26 issues had a pull request opened before the label, so they are left out of the first row. The run made 684 GitHub calls in 67.0 s. In half of these issues, a rival opened a pull request within about 4 hours of the bounty label. A racer has to have a tested patch ready inside that window.
+
 ## Prior work
 
 Fair Game builds on prior work by the same author: **Clanksmith** and its **Guild**. The Guild's `POST /guild/admin/import-leads` endpoint, its lead format, duplicate check and payer gate were all built before this buildathon. Fair Game only writes leads in that format to `out/guild-leads.json`, with `dryRun: true`. It never calls the endpoint and never contacts clanksmith.com.
 
-Everything else in this repo was written during the buildathon, from Dec 14, 2026 on: collection, the four checks, crowding, the model step, ranking, briefs and the dashboard.
+**Vendored Guild code.** `vendor/clanksmith/worker/guild/` holds an unchanged copy of the Guild's lead import code from the public repo [vdimarco/clanksmith](https://github.com/vdimarco/clanksmith) at commit `6af982ef2caa25afcb62b5fc0ad97183e307ce68` (MIT): `leads.mjs` and the four files it imports, `competition.mjs`, `test-mode.mjs`, `bounty.mjs` and `reward-floor.mjs`. This code was not written during the buildathon. `vendor/clanksmith/SOURCE.md` gives the details. Fair Game runs its `importLeads()` locally with an empty job store (`npm run guild-dryrun`), with `fetch` replaced by a function that throws.
+
+Everything else in this repo was written during the buildathon, from Dec 14, 2026 on: collection, the four checks, crowding, the model step, ranking, briefs, the dashboard, the Guild dry-run wrapper, near misses, the race clock and the solver.
 
 ## Rules Fair Game keeps
 
