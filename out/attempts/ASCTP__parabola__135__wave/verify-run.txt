@@ -1,0 +1,14 @@
+ [32m✓[39m tests/estimate.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m tests/runtime.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m tests/exports.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m tests/stellar.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 14580[2mms[22m[39m
+     [33m[2m✓[22m[39m retries once on a transient 'not enough allowance' error and then succeeds [33m 2008[2mms[22m[39m
+     [33m[2m✓[22m[39m retries once on a transient txBadSeq error and then succeeds [33m 2007[2mms[22m[39m
+     [33m[2m✓[22m[39m waits for the allowance to actually be readable before returning [33m 1504[2mms[22m[39m
+     [33m[2m✓[22m[39m throws a clear error if the allowance never reflects the approval [33m 9013[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m44 passed[39m[22m[90m (44)[39m
+[2m      Tests [22m [1m[32m516 passed[39m[22m[90m (516)[39m
+[2m   Start at [22m 19:42:59
+[2m   Duration [22m 15.17s[2m (transform 4.23s, setup 0ms, import 13.75s, tests 15.66s, environment 4ms)[22m
+

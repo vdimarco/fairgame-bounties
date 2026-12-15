@@ -1,0 +1,109 @@
+ contracts/examples/flag-resolver/src/lib.rs   | 77 ++++++++++++++++++++++++++-
+ contracts/interfaces/example_flag_resolver.rs |  1 +
+ 2 files changed, 77 insertions(+), 1 deletion(-)
+
+diff --git c/contracts/examples/flag-resolver/src/lib.rs i/contracts/examples/flag-resolver/src/lib.rs
+index 3598241..7cb9eab 100644
+--- c/contracts/examples/flag-resolver/src/lib.rs
++++ i/contracts/examples/flag-resolver/src/lib.rs
+@@ -28,7 +28,21 @@ impl FlagResolver {
+         env.storage().instance().extend_ttl(100_000, 500_000);
+     }
+ 
+-    pub fn should_run(env: Env, _job_id: u64) -> bool {
++    pub fn set_ready_for(env: Env, job_id: u64, ready: bool) {
++        let admin: Address = env.storage().instance().get(&ADMIN).unwrap();
++        admin.require_auth();
++        env.storage().instance().set(&(READY, job_id), &ready);
++        env.storage().instance().extend_ttl(100_000, 500_000);
++    }
++
++    pub fn should_run(env: Env, job_id: u64) -> bool {
++        if let Some(ready) = env
++            .storage()
++            .instance()
++            .get::<_, bool>(&(READY, job_id))
++        {
++            return ready;
++        }
+         env.storage().instance().get(&READY).unwrap_or(false)
+     }
+ }
+@@ -60,4 +74,65 @@ mod test {
+         let client = FlagResolverClient::new(&env, &env.register(FlagResolver, (admin,)));
+         client.set_ready(&true);
+     }
++
++    #[test]
++    #[should_panic]
++    fn only_admin_can_toggle_for() {
++        let env = Env::default();
++        let admin = Address::generate(&env);
++        let client = FlagResolverClient::new(&env, &env.register(FlagResolver, (admin,)));
++        client.set_ready_for(&1, &true);
++    }
++
++    #[test]
++    fn per_job_false_overrides_global_true() {
++        let env = Env::default();
++        env.mock_all_auths();
++        let admin = Address::generate(&env);
++        let client = FlagResolverClient::new(&env, &env.register(FlagResolver, (admin,)));
++
++        client.set_ready(&true);
++        client.set_ready_for(&1, &false);
++        assert!(!client.should_run(&1));
++        assert!(client.should_run(&2));
++    }
++
++    #[test]
++    fn per_job_true_overrides_global_false() {
++        let env = Env::default();
++        env.mock_all_auths();
++        let admin = Address::generate(&env);
++        let client = FlagResolverClient::new(&env, &env.register(FlagResolver, (admin,)));
++
++        client.set_ready(&false);
++        client.set_ready_for(&1, &true);
++        assert!(client.should_run(&1));
++        assert!(!client.should_run(&2));
++    }
++
++    #[test]
++    fn falls_back_to_global_flag() {
++        let env = Env::default();
++        env.mock_all_auths();
++        let admin = Address::generate(&env);
++        let client = FlagResolverClient::new(&env, &env.register(FlagResolver, (admin,)));
++
++        client.set_ready(&true);
++        assert!(client.should_run(&5));
++        client.set_ready(&false);
++        assert!(!client.should_run(&5));
++    }
++
++    #[test]
++    fn per_job_flags_are_independent() {
++        let env = Env::default();
++        env.mock_all_auths();
++        let admin = Address::generate(&env);
++        let client = FlagResolverClient::new(&env, &env.register(FlagResolver, (admin,)));
++
++        client.set_ready_for(&1, &true);
++        client.set_ready_for(&2, &false);
++        assert!(client.should_run(&1));
++        assert!(!client.should_run(&2));
++    }
+ }
+diff --git c/contracts/interfaces/example_flag_resolver.rs i/contracts/interfaces/example_flag_resolver.rs
+index e7b0838..6109ac4 100644
+--- c/contracts/interfaces/example_flag_resolver.rs
++++ i/contracts/interfaces/example_flag_resolver.rs
+@@ -5,6 +5,7 @@
+ #[soroban_sdk::contractclient(name = "Client")]
+ pub trait Contract {
+     fn set_ready(env: soroban_sdk::Env, ready: bool);
++    fn set_ready_for(env: soroban_sdk::Env, job_id: u64, ready: bool);
+     fn should_run(env: soroban_sdk::Env, job_id: u64) -> bool;
+     fn __constructor(env: soroban_sdk::Env, admin: soroban_sdk::Address);
+ }

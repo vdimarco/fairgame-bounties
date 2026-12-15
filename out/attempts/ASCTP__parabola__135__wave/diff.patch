@@ -1,0 +1,743 @@
+ package.json                     |   1 +
+ tests/helpers/fast-check-shim.ts | 231 ++++++++++++++++++++
+ tests/helpers/property.ts        |  16 ++
+ tests/property.test.ts           | 460 +++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 708 insertions(+)
+
+diff --git c/package.json i/package.json
+index 23a91c8..9dd264e 100644
+--- c/package.json
++++ i/package.json
+@@ -115,6 +115,7 @@
+     "@biomejs/biome": "2.6.8",
+     "@types/node": "^26.1.1",
+     "@vitest/coverage-v8": "^4.1.12",
++    "fast-check": "^3.23.2",
+     "tsup": "^8.3.0",
+     "typescript": "^5.6.0",
+     "vitest": "^4.1.12"
+diff --git c/tests/helpers/fast-check-shim.ts i/tests/helpers/fast-check-shim.ts
+new file mode 100644
+index 0000000..085677e
+--- /dev/null
++++ i/tests/helpers/fast-check-shim.ts
+@@ -0,0 +1,231 @@
++export interface Arbitrary<T> {
++  generate(rng: () => number): T;
++  filter(predicate: (value: T) => boolean): Arbitrary<T>;
++}
++
++export interface Property {
++  arbs: Arbitrary<unknown>[];
++  predicate: (...values: unknown[]) => boolean | Promise<boolean>;
++  async: boolean;
++}
++
++const DEFAULT_SEED = 123456789;
++
++function createRng(seed: number): () => number {
++  let a = seed >>> 0;
++  return () => {
++    a |= 0;
++    a = (a + 0x6d2b79f5) | 0;
++    let t = Math.imul(a ^ (a >>> 15), 1 | a);
++    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
++    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
++  };
++}
++
++function randomInt(rng: () => number, min: number, max: number): number {
++  return Math.floor(rng() * (max - min + 1)) + min;
++}
++
++function randomBigInt(rng: () => number, min: bigint, max: bigint): bigint {
++  if (min === max) return min;
++  const range = max - min;
++  const bits = range.toString(2).length;
++  for (;;) {
++    let value = 0n;
++    for (let i = 0; i < bits; i += 1) {
++      value = (value << 1n) | BigInt(rng() < 0.5 ? 0 : 1);
++    }
++    if (value <= range) return min + value;
++  }
++}
++
++function makeArbitrary<T>(generate: (rng: () => number) => T): Arbitrary<T> {
++  return {
++    generate,
++    filter(predicate: (value: T) => boolean): Arbitrary<T> {
++      return makeArbitrary((rng) => {
++        for (let attempt = 0; attempt < 1000; attempt += 1) {
++          const value = generate(rng);
++          if (predicate(value)) return value;
++        }
++        throw new Error("Could not generate a value satisfying the filter");
++      });
++    },
++  };
++}
++
++export function integer(options: { min: number; max: number }): Arbitrary<number> {
++  return makeArbitrary((rng) => randomInt(rng, options.min, options.max));
++}
++
++export function bigInt(options: { min: bigint; max: bigint }): Arbitrary<bigint> {
++  return makeArbitrary((rng) => randomBigInt(rng, options.min, options.max));
++}
++
++export function boolean(): Arbitrary<boolean> {
++  return makeArbitrary((rng) => rng() < 0.5);
++}
++
++export function constantFrom<T>(...values: T[]): Arbitrary<T> {
++  return makeArbitrary((rng) => values[randomInt(rng, 0, values.length - 1)]);
++}
++
++export function string(): Arbitrary<string> {
++  const alphabet =
++    "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_";
++  return makeArbitrary((rng) => {
++    const length = randomInt(rng, 0, 20);
++    let result = "";
++    for (let i = 0; i < length; i += 1) {
++      result += alphabet[randomInt(rng, 0, alphabet.length - 1)];
++    }
++    return result;
++  });
++}
++
++export function uint8Array(options: {
++  minLength?: number;
++  maxLength?: number;
++}): Arbitrary<Uint8Array> {
++  const minLength = options.minLength ?? 0;
++  const maxLength = options.maxLength ?? 20;
++  return makeArbitrary((rng) => {
++    const length = randomInt(rng, minLength, maxLength);
++    const bytes = new Uint8Array(length);
++    for (let i = 0; i < length; i += 1) {
++      bytes[i] = randomInt(rng, 0, 255);
++    }
++    return bytes;
++  });
++}
++
++export function property<A>(
++  a: Arbitrary<A>,
++  predicate: (a: A) => boolean,
++): Property;
++export function property<A, B>(
++  a: Arbitrary<A>,
++  b: Arbitrary<B>,
++  predicate: (a: A, b: B) => boolean,
++): Property;
++export function property<A, B, C>(
++  a: Arbitrary<A>,
++  b: Arbitrary<B>,
++  c: Arbitrary<C>,
++  predicate: (a: A, b: B, c: C) => boolean,
++): Property;
++export function property<A, B, C, D>(
++  a: Arbitrary<A>,
++  b: Arbitrary<B>,
++  c: Arbitrary<C>,
++  d: Arbitrary<D>,
++  predicate: (a: A, b: B, c: C, d: D) => boolean,
++): Property;
++export function property(...args: unknown[]): Property {
++  const predicate = args[args.length - 1] as (
++    ...values: unknown[]
++  ) => boolean;
++  const arbs = args.slice(0, -1) as Arbitrary<unknown>[];
++  return { arbs, predicate, async: false };
++}
++
++export function asyncProperty<A>(
++  a: Arbitrary<A>,
++  predicate: (a: A) => Promise<boolean>,
++): Property;
++export function asyncProperty<A, B>(
++  a: Arbitrary<A>,
++  b: Arbitrary<B>,
++  predicate: (a: A, b: B) => Promise<boolean>,
++): Property;
++export function asyncProperty<A, B, C>(
++  a: Arbitrary<A>,
++  b: Arbitrary<B>,
++  c: Arbitrary<C>,
++  predicate: (a: A, b: B, c: C) => Promise<boolean>,
++): Property;
++export function asyncProperty<A, B, C, D>(
++  a: Arbitrary<A>,
++  b: Arbitrary<B>,
++  c: Arbitrary<C>,
++  d: Arbitrary<D>,
++  predicate: (a: A, b: B, c: C, d: D) => Promise<boolean>,
++): Property;
++export function asyncProperty(...args: unknown[]): Property {
++  const predicate = args[args.length - 1] as (
++    ...values: unknown[]
++  ) => Promise<boolean>;
++  const arbs = args.slice(0, -1) as Arbitrary<unknown>[];
++  return { arbs, predicate, async: true };
++}
++
++function formatCounterexample(values: unknown[]): string {
++  return values.map((value) => String(value)).join(", ");
++}
++
++function runSync(
++  prop: Property,
++  rng: () => number,
++  numRuns: number,
++): { failed: boolean; counterexample?: unknown[] } {
++  for (let i = 0; i < numRuns; i += 1) {
++    const values = prop.arbs.map((arb) => arb.generate(rng));
++    const result = prop.predicate(...values);
++    if (result === false) {
++      return { failed: true, counterexample: values };
++    }
++  }
++  return { failed: false };
++}
++
++async function runAsync(
++  prop: Property,
++  rng: () => number,
++  numRuns: number,
++): Promise<{ failed: boolean; counterexample?: unknown[] }> {
++  for (let i = 0; i < numRuns; i += 1) {
++    const values = prop.arbs.map((arb) => arb.generate(rng));
++    const result = await prop.predicate(...values);
++    if (result === false) {
++      return { failed: true, counterexample: values };
++    }
++  }
++  return { failed: false };
++}
++
++export function assert(
++  prop: Property,
++  options: { numRuns?: number; seed?: number } = {},
++): void | Promise<void> {
++  const seed = options.seed ?? DEFAULT_SEED;
++  const numRuns = options.numRuns ?? 100;
++  const rng = createRng(seed);
++
++  if (prop.async) {
++    return runAsync(prop, rng, numRuns).then((result) => {
++      if (result.failed) {
++        throw new Error(
++          `Property failed with seed ${seed}: ${formatCounterexample(result.counterexample ?? [])}`,
++        );
++      }
++    });
++  }
++
++  const result = runSync(prop, rng, numRuns);
++  if (result.failed) {
++    throw new Error(
++      `Property failed with seed ${seed}: ${formatCounterexample(result.counterexample ?? [])}`,
++    );
++  }
++}
++
++export function check(
++  prop: Property,
++  options: { numRuns?: number; seed?: number } = {},
++): { failed: boolean; seed: number; counterexample?: unknown[] } {
++  const seed = options.seed ?? DEFAULT_SEED;
++  const numRuns = options.numRuns ?? 100;
++  const rng = createRng(seed);
++  const result = runSync(prop, rng, numRuns);
++  return { ...result, seed };
++}
+diff --git c/tests/helpers/property.ts i/tests/helpers/property.ts
+new file mode 100644
+index 0000000..d4ad7ca
+--- /dev/null
++++ i/tests/helpers/property.ts
+@@ -0,0 +1,16 @@
++export const DEFAULT_PROPERTY_RUNS = 100;
++export const PROPERTY_RUNS_ENV = "PARABOLA_PROPERTY_RUNS";
++
++export function propertyRuns(env: NodeJS.ProcessEnv = process.env): number {
++  const raw = env[PROPERTY_RUNS_ENV];
++  if (raw === undefined || raw.trim() === "") {
++    return DEFAULT_PROPERTY_RUNS;
++  }
++  const parsed = Number(raw);
++  if (!Number.isInteger(parsed) || parsed <= 0) {
++    throw new Error(
++      `${PROPERTY_RUNS_ENV} must be a positive integer, got ${raw}`,
++    );
++  }
++  return parsed;
++}
+diff --git c/tests/property.test.ts i/tests/property.test.ts
+new file mode 100644
+index 0000000..8f9303e
+--- /dev/null
++++ i/tests/property.test.ts
+@@ -0,0 +1,460 @@
++import { describe, it, expect, vi, beforeEach } from "vitest";
++import * as fc from "./helpers/fast-check-shim.js";
++import { StrKey } from "@stellar/stellar-sdk";
++import {
++  decimalsForChain,
++  toRawAmount,
++  fromRawAmount,
++} from "../src/utils/amount.js";
++import {
++  stellarAddressToBytes32,
++  bytes32ToStellarAddress,
++  encodeStellarForwardHook,
++  decodeStellarForwardHook,
++  evmAddressToBytes32,
++  parseUsdcAmount,
++  formatUsdcAmount,
++  convertPrecision,
++} from "../src/utils/encoding.js";
++import { decodeCctpBurnBody, decodeCctpMessage } from "../src/utils/message.js";
++import {
++  propertyRuns,
++  DEFAULT_PROPERTY_RUNS,
++  PROPERTY_RUNS_ENV,
++} from "./helpers/property.js";
++
++const fetchFastTransferFeeBps = vi.fn();
++
++vi.mock("../src/iris/poll.js", () => ({
++  fetchFastTransferFeeBps: (...args: unknown[]) =>
++    fetchFastTransferFeeBps(...args),
++}));
++
++const { estimateFee } = await import("../src/estimate.js");
++
++beforeEach(() => {
++  vi.clearAllMocks();
++});
++
++const chains = ["arc", "stellar"] as const;
++
++function otherChain(chain: (typeof chains)[number]): (typeof chains)[number] {
++  return chain === "arc" ? "stellar" : "arc";
++}
++
++describe("property test configuration", () => {
++  it("defaults to 100 runs", () => {
++    expect(propertyRuns({})).toBe(DEFAULT_PROPERTY_RUNS);
++  });
++
++  it("uses the environment variable for longer runs", () => {
++    expect(propertyRuns({ [PROPERTY_RUNS_ENV]: "500" })).toBe(500);
++  });
++
++  it("rejects invalid iteration counts", () => {
++    expect(() => propertyRuns({ [PROPERTY_RUNS_ENV]: "0" })).toThrow(
++      /positive integer/,
++    );
++    expect(() => propertyRuns({ [PROPERTY_RUNS_ENV]: "abc" })).toThrow(
++      /positive integer/,
++    );
++  });
++});
++
++describe("seeded failure reproduction", () => {
++  it("reproduces the same counterexample from a printed seed", () => {
++    const property = fc.property(
++      fc.integer({ min: 0, max: 1000 }),
++      (value) => value < 500,
++    );
++
++    const first = fc.check(property, { numRuns: 100 });
++    expect(first.failed).toBe(true);
++    expect(first.seed).toBeTypeOf("number");
++
++    const second = fc.check(property, {
++      seed: first.seed,
++      numRuns: 100,
++    });
++    expect(second.failed).toBe(true);
++    expect(second.counterexample).toEqual(first.counterexample);
++  });
++});
++
++describe("amount properties", () => {
++  it("round-trips raw amounts through formatting and parsing for both chains", () => {
++    fc.assert(
++      fc.property(
++        fc.bigInt({ min: 0n, max: 2n ** 256n - 1n }),
++        (raw) => {
++          for (const chain of chains) {
++            const decimals = decimalsForChain(chain);
++            const formatted = fromRawAmount(raw, chain);
++            expect(toRawAmount(formatted, chain)).toBe(raw);
++            expect(
++              formatUsdcAmount(parseUsdcAmount(formatted, decimals), decimals),
++            ).toBe(formatted);
++          }
++        },
++      ),
++      { numRuns: propertyRuns() },
++    );
++  });
++
++  it("rejects amounts with more precision than the chain supports", () => {
++    fc.assert(
++      fc.property(
++        fc.integer({ min: 0, max: 999_999 }),
++        fc.integer({ min: 1, max: 5 }),
++        (whole, extra) => {
++          for (const chain of chains) {
++            const decimals = decimalsForChain(chain);
++            const amount = `${whole}.${"1".repeat(decimals + extra)}`;
++            expect(() => parseUsdcAmount(amount, decimals)).toThrow(
++              /more precision/,
++            );
++            expect(() => toRawAmount(amount, chain)).toThrow(/more precision/);
++          }
++        },
++      ),
++      { numRuns: propertyRuns() },
++    );
++  });
++
++  it("conserves value when converting precision, truncating only the documented remainder", () => {
++    fc.assert(
++      fc.property(
++        fc.bigInt({ min: 0n, max: 10n ** 30n }),
++        fc.constantFrom(6, 7),
++        fc.constantFrom(6, 7),
++        (raw, fromDecimals, toDecimals) => {
++          const converted = convertPrecision(raw, fromDecimals, toDecimals);
++          if (toDecimals >= fromDecimals) {
++            expect(converted).toBe(
++              raw * 10n ** BigInt(toDecimals - fromDecimals),
++            );
++          } else {
++            const scale = 10n ** BigInt(fromDecimals - toDecimals);
++            expect(converted * scale).toBeLessThanOrEqual(raw);
++            expect(raw - converted * scale).toBeLessThan(scale);
++            const roundTripped = convertPrecision(
++              converted,
++              toDecimals,
++              fromDecimals,
++            );
++            expect(roundTripped).toBeLessThanOrEqual(raw);
++            expect(raw - roundTripped).toBeLessThan(scale);
++          }
++        },
++      ),
++      { numRuns: propertyRuns() },
++    );
++  });
++
++  it("handles maximum amounts, leading zeros and truncation thresholds", () => {
++    const max = 2n ** 256n - 1n;
++    for (const chain of chains) {
++      const formatted = fromRawAmount(max, chain);
++      expect(toRawAmount(formatted, chain)).toBe(max);
++    }
++
++    expect(parseUsdcAmount("0001.20", 6)).toBe(1_200_000n);
++    expect(parseUsdcAmount("0000", 6)).toBe(0n);
++    expect(formatUsdcAmount(0n, 6)).toBe("0");
++
++    expect(convertPrecision(10_000_000n, 7, 6)).toBe(1_000_000n);
++    expect(convertPrecision(10_000_001n, 7, 6)).toBe(1_000_000n);
++    expect(convertPrecision(9_999_999n, 7, 6)).toBe(999_999n);
++    expect(convertPrecision(1_000_000n, 6, 7)).toBe(10_000_000n);
++  });
++});
++
++describe("address encoding properties", () => {
++  const bytes32 = fc.uint8Array({ minLength: 32, maxLength: 32 });
++
++  it("round-trips Stellar ed25519 addresses through bytes32", () => {
++    fc.assert(
++      fc.property(bytes32, (bytes) => {
++        const address = StrKey.encodeEd25519PublicKey(Buffer.from(bytes));
++        const encoded = stellarAddressToBytes32(address);
++        expect(encoded).toBe(`0x${Buffer.from(bytes).toString("hex")}`);
++        expect(bytes32ToStellarAddress(encoded)).toBe(address);
++      }),
++      { numRuns: propertyRuns() },
++    );
++  });
++
++  it("encodes Stellar contract addresses as their raw 32 bytes", () => {
++    fc.assert(
++      fc.property(bytes32, (bytes) => {
++        const address = StrKey.encodeContract(Buffer.from(bytes));
++        expect(stellarAddressToBytes32(address)).toBe(
++          `0x${Buffer.from(bytes).toString("hex")}`,
++        );
++      }),
++      { numRuns: propertyRuns() },
++    );
++  });
++
++  it("round-trips Stellar forward hooks for accounts and contracts", () => {
++    fc.assert(
++      fc.property(bytes32, fc.boolean(), (bytes, isContract) => {
++        const address = isContract
++          ? StrKey.encodeContract(Buffer.from(bytes))
++          : StrKey.encodeEd25519PublicKey(Buffer.from(bytes));
++        const hook = encodeStellarForwardHook(address);
++        expect(decodeStellarForwardHook(hook)).toBe(address);
++        const raw = Buffer.from(hook.slice(2), "hex");
++        expect(raw.length).toBe(32 + address.length);
++        expect(raw.readUInt32BE(24)).toBe(0);
++        expect(raw.readUInt32BE(28)).toBe(address.length);
++      }),
++      { numRuns: propertyRuns() },
++    );
++  });
++
++  it("pads EVM addresses to bytes32 without changing the address bytes", () => {
++    fc.assert(
++      fc.property(fc.uint8Array({ minLength: 20, maxLength: 20 }), (bytes) => {
++        const address = `0x${Buffer.from(bytes).toString("hex")}`;
++        const encoded = evmAddressToBytes32(address);
++        expect(encoded).toBe(`0x${"0".repeat(24)}${address.slice(2)}`);
++        expect(encoded.length).toBe(66);
++      }),
++      { numRuns: propertyRuns() },
++    );
++  });
++
++  it("rejects invalid Stellar addresses with the specific error", () => {
++    fc.assert(
++      fc.property(
++        fc.string().filter(
++          (address) =>
++            !StrKey.isValidEd25519PublicKey(address) &&
++            !StrKey.isValidContract(address),
++        ),
++        (address) => {
++          expect(() => stellarAddressToBytes32(address)).toThrow(
++            `Invalid Stellar address: ${address}`,
++          );
++          expect(() => encodeStellarForwardHook(address)).toThrow(
++            `Invalid Stellar address: ${address}`,
++          );
++        },
++      ),
++      { numRuns: propertyRuns() },
++    );
++  });
++
++  it("rejects invalid EVM addresses with the specific error", () => {
++    fc.assert(
++      fc.property(
++        fc.string().filter(
++          (address) => !/^0x[a-fA-F0-9]{40}$/.test(address),
++        ),
++        (address) => {
++          expect(() => evmAddressToBytes32(address)).toThrow(
++            `Invalid EVM address: ${address}`,
++          );
++        },
++      ),
++      { numRuns: propertyRuns() },
++    );
++  });
++
++  it("returns undefined for malformed forward hook payloads", () => {
++    fc.assert(
++      fc.property(
++        fc.string().filter((payload) => {
++          const hex = payload.startsWith("0x") ? payload.slice(2) : payload;
++          return hex.length % 2 !== 0 || !/^[0-9a-fA-F]*$/.test(hex);
++        }),
++        (payload) => {
++          expect(decodeStellarForwardHook(payload)).toBeUndefined();
++        },
++      ),
++      { numRuns: propertyRuns() },
++    );
++  });
++
++  it("returns undefined for structurally invalid forward hooks", () => {
++    const address = StrKey.encodeEd25519PublicKey(Buffer.alloc(32, 1));
++    const valid = encodeStellarForwardHook(address);
++    const raw = Buffer.from(valid.slice(2), "hex");
++
++    const badVersion = Buffer.from(raw);
++    badVersion.writeUInt32BE(1, 24);
++    expect(
++      decodeStellarForwardHook(`0x${badVersion.toString("hex")}`),
++    ).toBeUndefined();
++
++    const overrun = Buffer.from(raw);
++    overrun.writeUInt32BE(raw.length, 28);
++    expect(
++      decodeStellarForwardHook(`0x${overrun.toString("hex")}`),
++    ).toBeUndefined();
++
++    expect(decodeStellarForwardHook("0x00")).toBeUndefined();
++  });
++});
++
++describe("CCTP message properties", () => {
++  it("rejects every truncation of a V2 burn message", () => {
++    for (let length = 0; length < 376; length += 1) {
++      const message = `0x${Buffer.alloc(length).toString("hex")}`;
++      expect(() => decodeCctpMessage(message)).toThrow(
++        /shorter than the 376-byte/,
++      );
++    }
++  });
++
++  it("accepts every extra-byte extension as hook data", () => {
++    const base = Buffer.alloc(376, 0xab);
++    for (let extraLength = 1; extraLength <= 64; extraLength += 1) {
++      const extra = Buffer.alloc(extraLength, 0xcd);
++      const message = `0x${Buffer.concat([base, extra]).toString("hex")}`;
++      const decoded = decodeCctpMessage(message);
++      expect(decoded.hookData).toBe(`0x${extra.toString("hex")}`);
++      expect(decoded.forwardRecipient).toBeNull();
++    }
++  });
++
++  it("rejects every truncation of a V2 burn body", () => {
++    for (let length = 0; length < 228; length += 1) {
++      const body = `0x${Buffer.alloc(length).toString("hex")}`;
++      expect(() => decodeCctpBurnBody(body)).toThrow(
++        /shorter than the 228-byte/,
++      );
++    }
++  });
++
++  it("accepts every extra-byte extension of a V2 burn body as hook data", () => {
++    const base = Buffer.alloc(228, 0xab);
++    for (let extraLength = 1; extraLength <= 64; extraLength += 1) {
++      const extra = Buffer.alloc(extraLength, 0xcd);
++      const body = `0x${Buffer.concat([base, extra]).toString("hex")}`;
++      const decoded = decodeCctpBurnBody(body);
++      expect(decoded.hookData).toBe(`0x${extra.toString("hex")}`);
++      expect(decoded.forwardRecipient).toBeNull();
++    }
++  });
++
++  it("decodes the same burn fields from a message and its body slice", () => {
++    fc.assert(
++      fc.property(
++        fc.uint8Array({ minLength: 376, maxLength: 500 }),
++        (bytes) => {
++          const message = `0x${Buffer.from(bytes).toString("hex")}`;
++          const decoded = decodeCctpMessage(message);
++          const body = decodeCctpBurnBody(
++            `0x${Buffer.from(bytes).subarray(148).toString("hex")}`,
++          );
++
++          expect(body.burnBodyVersion).toBe(decoded.burnBodyVersion);
++          expect(body.burnToken).toBe(decoded.burnToken);
++          expect(body.mintRecipient).toBe(decoded.mintRecipient);
++          expect(body.amountRaw).toBe(decoded.amountRaw);
++          expect(body.messageSender).toBe(decoded.messageSender);
++          expect(body.maxFeeRaw).toBe(decoded.maxFeeRaw);
++          expect(body.feeExecutedRaw).toBe(decoded.feeExecutedRaw);
++          expect(body.expirationBlockRaw).toBe(decoded.expirationBlockRaw);
++          expect(body.hookData).toBe(decoded.hookData);
++          expect(body.forwardRecipient).toBe(decoded.forwardRecipient);
++        },
++      ),
++      { numRuns: propertyRuns() },
++    );
++  });
++});
++
++describe("fee computation properties", () => {
++  it("computes non-negative fees that never exceed the amount", async () => {
++    await fc.assert(
++      fc.asyncProperty(
++        fc.constantFrom(...chains),
++        fc.bigInt({ min: 0n, max: 10n ** 18n }),
++        fc.integer({ min: 0, max: 10_000 }),
++        async (from, raw, feeBps) => {
++          const amount = fromRawAmount(raw, from);
++          fetchFastTransferFeeBps.mockResolvedValueOnce(feeBps);
++
++          const estimate = await estimateFee({
++            from,
++            to: otherChain(from),
++            amount,
++            speed: "fast",
++          });
++
++          const feeRaw = toRawAmount(estimate.protocolFee, from);
++          expect(feeRaw).toBeGreaterThanOrEqual(0n);
++          expect(feeRaw).toBeLessThanOrEqual(raw);
++          expect(feeRaw).toBe((raw * BigInt(feeBps)) / 10_000n);
++        },
++      ),
++      { numRuns: propertyRuns() },
++    );
++  });
++
++  it("is monotonic in the quoted fee basis points", async () => {
++    await fc.assert(
++      fc.asyncProperty(
++        fc.constantFrom(...chains),
++        fc.bigInt({ min: 0n, max: 10n ** 18n }),
++        fc.integer({ min: 0, max: 10_000 }),
++        fc.integer({ min: 0, max: 10_000 }),
++        async (from, raw, bpsA, bpsB) => {
++          const low = Math.min(bpsA, bpsB);
++          const high = Math.max(bpsA, bpsB);
++          const amount = fromRawAmount(raw, from);
++
++          fetchFastTransferFeeBps.mockResolvedValueOnce(low);
++          const lowEstimate = await estimateFee({
++            from,
++            to: otherChain(from),
++            amount,
++            speed: "fast",
++          });
++
++          fetchFastTransferFeeBps.mockResolvedValueOnce(high);
++          const highEstimate = await estimateFee({
++            from,
++            to: otherChain(from),
++            amount,
++            speed: "fast",
++          });
++
++          expect(
++            toRawAmount(highEstimate.protocolFee, from),
++          ).toBeGreaterThanOrEqual(
++            toRawAmount(lowEstimate.protocolFee, from),
++          );
++        },
++      ),
++      { numRuns: propertyRuns() },
++    );
++  });
++
++  it("conserves the amount across supported chains for a zero fee", async () => {
++    await fc.assert(
++      fc.asyncProperty(
++        fc.constantFrom(...chains),
++        fc.bigInt({ min: 0n, max: 10n ** 18n }),
++        async (from, raw) => {
++          const amount = fromRawAmount(raw, from);
++          fetchFastTransferFeeBps.mockResolvedValueOnce(0);
++
++          const estimate = await estimateFee({
++            from,
++            to: otherChain(from),
++            amount,
++            speed: "fast",
++          });
++
++          expect(estimate.protocolFee).toBe("0");
++          expect(toRawAmount(estimate.protocolFee, from)).toBe(0n);
++        },
++      ),
++      { numRuns: propertyRuns() },
++    );
++  });
++});

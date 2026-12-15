@@ -1,0 +1,52 @@
+Scope: all 4 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +337
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 337, reused 0, downloaded 45, added 44
+Progress: resolved 337, reused 0, downloaded 89, added 89
+Progress: resolved 337, reused 0, downloaded 124, added 124
+Progress: resolved 337, reused 0, downloaded 164, added 164
+Progress: resolved 337, reused 0, downloaded 197, added 197
+Progress: resolved 337, reused 0, downloaded 218, added 218
+Progress: resolved 337, reused 0, downloaded 237, added 237
+Progress: resolved 337, reused 0, downloaded 275, added 275
+Progress: resolved 337, reused 0, downloaded 304, added 304
+Progress: resolved 337, reused 0, downloaded 322, added 322
+Progress: resolved 337, reused 0, downloaded 329, added 329
+Progress: resolved 337, reused 0, downloaded 331, added 331
+Progress: resolved 337, reused 0, downloaded 332, added 331
+Progress: resolved 337, reused 0, downloaded 332, added 332
+Progress: resolved 337, reused 0, downloaded 333, added 333
+Progress: resolved 337, reused 0, downloaded 334, added 333
+Progress: resolved 337, reused 0, downloaded 334, added 334
+Progress: resolved 337, reused 0, downloaded 335, added 334
+Progress: resolved 337, reused 0, downloaded 335, added 335
+Progress: resolved 337, reused 0, downloaded 336, added 335
+Progress: resolved 337, reused 0, downloaded 336, added 336
+Progress: resolved 337, reused 0, downloaded 337, added 336
+Progress: resolved 337, reused 0, downloaded 337, added 337, done
+ WARN  Failed to create bin at /work/demos/wallet-transfer-demo/node_modules/.bin/parabola. ENOENT: no such file or directory, open '/work/dist/cli-entry.js'
+
+dependencies:
++ @stellar/stellar-sdk 17.4.0
++ viem 2.55.2
+
+devDependencies:
++ @biomejs/biome 2.6.8
++ @types/node 26.1.1
++ @vitest/coverage-v8 4.1.12
++ tsup 8.5.1
++ typescript 5.9.3
++ vitest 4.1.12
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: esbuild.                                            │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+ WARN  Failed to create bin at /work/demos/wallet-transfer-demo/node_modules/.bin/parabola. ENOENT: no such file or directory, open '/work/demos/wallet-transfer-demo/node_modules/@asctp/parabola/dist/cli-entry.js'
+Done in 28.6s using pnpm v10.9.0

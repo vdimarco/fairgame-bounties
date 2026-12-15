@@ -1,0 +1,204 @@
+===== baseline, before any change: pnpm test (exit 0, 15.8 s, network none)
+
+> @asctp/parabola@0.5.0 test /work
+> vitest run
+
+
+ RUN  v4.1.12 /work
+
+ ✓ tests/types.test.ts (12 tests) 7ms
+ ✓ tests/http-json.test.ts (31 tests) 11ms
+ ✓ tests/webhooks/signature.test.ts (12 tests) 7ms
+ ✓ tests/webhooks/file-store.test.ts (10 tests) 38ms
+ ✓ tests/indexer/cursor.test.ts (11 tests) 16ms
+ ✓ tests/execution/file-store.test.ts (16 tests) 61ms
+ ✓ tests/conformance/chain-adapter.test.ts (16 tests) 12ms
+ ✓ tests/worker.test.ts (8 tests) 15ms
+ ✓ tests/poll.test.ts (9 tests) 51ms
+ ✓ tests/execution/reconciler.test.ts (15 tests) 8ms
+ ✓ tests/execution/executor.test.ts (31 tests) 25ms
+ ✓ tests/arc.test.ts (6 tests) 9ms
+ ✓ tests/webhooks/memory-store.test.ts (6 tests) 12ms
+ ✓ tests/webhooks/dispatcher.test.ts (23 tests) 43ms
+ ✓ tests/execution/memory-store.test.ts (6 tests) 8ms
+ ✓ tests/webhooks/endpoint-file-store.test.ts (7 tests) 39ms
+ ✓ tests/observability.test.ts (6 tests) 6ms
+ ✓ tests/webhooks/endpoint-manager.test.ts (5 tests) 19ms
+ ✓ tests/kernel/state.test.ts (6 tests) 9ms
+ ✓ tests/webhooks/transfer-event.test.ts (4 tests) 5ms
+ ✓ tests/providers/registry.test.ts (5 tests) 8ms
+ ✓ tests/stores/remote-store.test.ts (15 tests) 113ms
+ ✓ tests/release-notes.test.ts (4 tests) 4ms
+ ✓ tests/webhooks/endpoint-memory-store.test.ts (3 tests) 13ms
+ ✓ tests/indexer/stellar-sync.test.ts (12 tests) 17ms
+ ✓ tests/indexer/stellar-burns.test.ts (12 tests) 35ms
+ ✓ tests/indexer/stellar-mints.test.ts (11 tests) 37ms
+ ✓ tests/encoding.test.ts (19 tests) 44ms
+ ✓ tests/indexer/arc-sync.test.ts (13 tests) 24ms
+ ✓ tests/indexer/arc-mints.test.ts (11 tests) 23ms
+ ✓ tests/indexer/default-readers.test.ts (8 tests) 10ms
+ ✓ tests/runtime-delegation.test.ts (3 tests) 4ms
+ ✓ tests/message.test.ts (11 tests) 5ms
+ ✓ tests/indexer/arc-burns.test.ts (9 tests) 15ms
+ ✓ tests/transfer.test.ts (35 tests) 26ms
+ ✓ tests/cli.test.ts (18 tests) 61ms
+ ✓ tests/kernel/kernel.test.ts (10 tests) 10ms
+ ✓ tests/runtime.test.ts (5 tests) 4ms
+ ✓ tests/estimate.test.ts (4 tests) 9ms
+ ✓ tests/api.test.ts (18 tests) 70ms
+ ✓ tests/amount.test.ts (8 tests) 5ms
+ ✓ tests/exports.test.ts (7 tests) 3ms
+ ✓ tests/stellar.test.ts (11 tests) 14583ms
+     ✓ retries once on a transient 'not enough allowance' error and then succeeds  2013ms
+     ✓ retries once on a transient txBadSeq error and then succeeds  2007ms
+     ✓ waits for the allowance to actually be readable before returning  1505ms
+     ✓ throws a clear error if the allowance never reflects the approval  9009ms
+
+ Test Files  43 passed (43)
+      Tests  492 passed (492)
+   Start at  19:40:07
+   Duration  15.29s (transform 4.22s, setup 0ms, import 14.83s, tests 15.53s, environment 4ms)
+
+
+
+===== after round 1: pnpm test (exit 1, 15.9 s, network none)
+
+> @asctp/parabola@0.5.0 test /work
+> vitest run
+
+
+ RUN  v4.1.12 /work
+
+ ❯ tests/property.test.ts (0 test)
+ ✓ tests/types.test.ts (12 tests) 6ms
+ ✓ tests/http-json.test.ts (31 tests) 10ms
+ ✓ tests/webhooks/file-store.test.ts (10 tests) 23ms
+ ✓ tests/indexer/cursor.test.ts (11 tests) 13ms
+ ✓ tests/execution/file-store.test.ts (16 tests) 38ms
+ ✓ tests/conformance/chain-adapter.test.ts (16 tests) 8ms
+ ✓ tests/execution/reconciler.test.ts (15 tests) 11ms
+ ✓ tests/worker.test.ts (8 tests) 14ms
+ ✓ tests/execution/executor.test.ts (31 tests) 28ms
+ ✓ tests/poll.test.ts (9 tests) 53ms
+ ✓ tests/webhooks/signature.test.ts (12 tests) 8ms
+ ✓ tests/arc.test.ts (6 tests) 9ms
+ ✓ tests/webhooks/memory-store.test.ts (6 tests) 20ms
+ ✓ tests/webhooks/dispatcher.test.ts (23 tests) 46ms
+ ✓ tests/execution/memory-store.test.ts (6 tests) 6ms
+ ✓ tests/observability.test.ts (6 tests) 7ms
+ ✓ tests/webhooks/endpoint-manager.test.ts (5 tests) 14ms
+ ✓ tests/webhooks/endpoint-file-store.test.ts (7 tests) 42ms
+ ✓ tests/webhooks/transfer-event.test.ts (4 tests) 5ms
+ ✓ tests/kernel/state.test.ts (6 tests) 8ms
+ ✓ tests/stores/remote-store.test.ts (15 tests) 110ms
+ ✓ tests/indexer/stellar-sync.test.ts (12 tests) 20ms
+ ✓ tests/providers/registry.test.ts (5 tests) 5ms
+ ✓ tests/webhooks/endpoint-memory-store.test.ts (3 tests) 11ms
+ ✓ tests/indexer/stellar-burns.test.ts (12 tests) 62ms
+ ✓ tests/release-notes.test.ts (4 tests) 4ms
+ ✓ tests/encoding.test.ts (19 tests) 32ms
+ ✓ tests/indexer/stellar-mints.test.ts (11 tests) 27ms
+ ✓ tests/message.test.ts (11 tests) 12ms
+ ✓ tests/indexer/default-readers.test.ts (8 tests) 6ms
+ ✓ tests/indexer/arc-sync.test.ts (13 tests) 9ms
+ ✓ tests/kernel/kernel.test.ts (10 tests) 9ms
+ ✓ tests/indexer/arc-mints.test.ts (11 tests) 21ms
+ ✓ tests/indexer/arc-burns.test.ts (9 tests) 21ms
+ ✓ tests/cli.test.ts (18 tests) 64ms
+ ✓ tests/transfer.test.ts (35 tests) 22ms
+ ✓ tests/runtime-delegation.test.ts (3 tests) 8ms
+ ✓ tests/runtime.test.ts (5 tests) 15ms
+ ✓ tests/api.test.ts (18 tests) 77ms
+ ✓ tests/estimate.test.ts (4 tests) 3ms
+ ✓ tests/exports.test.ts (7 tests) 5ms
+ ✓ tests/amount.test.ts (8 tests) 5ms
+ ✓ tests/stellar.test.ts (11 tests) 14566ms
+     ✓ retries once on a transient 'not enough allowance' error and then succeeds  2011ms
+     ✓ retries once on a transient txBadSeq error and then succeeds  2007ms
+     ✓ waits for the allowance to actually be readable before returning  1504ms
+     ✓ throws a clear error if the allowance never reflects the approval  9012ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/property.test.ts [ tests/property.test.ts ]
+Error: Cannot find package 'fast-check' imported from /work/tests/property.test.ts
+ ❯ tests/property.test.ts:2:1
+      1| import { describe, it, expect, vi, beforeEach } from "vitest";
+      2| import * as fc from "fast-check";
+       | ^
+      3| import { StrKey } from "@stellar/stellar-sdk";
+      4| import {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 43 passed (44)
+      Tests  492 passed (492)
+   Start at  19:41:02
+   Duration  15.34s (transform 4.54s, setup 0ms, import 13.97s, tests 15.48s, environment 6ms)
+
+ ELIFECYCLE  Test failed. See above for more details.
+
+
+===== after round 2: pnpm test (exit 0, 15.8 s, network none)
+
+> @asctp/parabola@0.5.0 test /work
+> vitest run
+
+
+ RUN  v4.1.12 /work
+
+ ✓ tests/types.test.ts (12 tests) 4ms
+ ✓ tests/http-json.test.ts (31 tests) 10ms
+ ✓ tests/webhooks/file-store.test.ts (10 tests) 35ms
+ ✓ tests/indexer/cursor.test.ts (11 tests) 27ms
+ ✓ tests/execution/reconciler.test.ts (15 tests) 8ms
+ ✓ tests/execution/file-store.test.ts (16 tests) 51ms
+ ✓ tests/worker.test.ts (8 tests) 11ms
+ ✓ tests/conformance/chain-adapter.test.ts (16 tests) 10ms
+ ✓ tests/execution/executor.test.ts (31 tests) 21ms
+ ✓ tests/poll.test.ts (9 tests) 53ms
+ ✓ tests/arc.test.ts (6 tests) 8ms
+ ✓ tests/webhooks/signature.test.ts (12 tests) 7ms
+ ✓ tests/webhooks/dispatcher.test.ts (23 tests) 32ms
+ ✓ tests/webhooks/memory-store.test.ts (6 tests) 17ms
+ ✓ tests/observability.test.ts (6 tests) 6ms
+ ✓ tests/execution/memory-store.test.ts (6 tests) 5ms
+ ✓ tests/webhooks/endpoint-file-store.test.ts (7 tests) 26ms
+ ✓ tests/webhooks/transfer-event.test.ts (4 tests) 8ms
+ ✓ tests/webhooks/endpoint-manager.test.ts (5 tests) 14ms
+ ✓ tests/kernel/state.test.ts (6 tests) 5ms
+ ✓ tests/stores/remote-store.test.ts (15 tests) 122ms
+ ✓ tests/providers/registry.test.ts (5 tests) 5ms
+ ✓ tests/webhooks/endpoint-memory-store.test.ts (3 tests) 8ms
+ ✓ tests/release-notes.test.ts (4 tests) 5ms
+ ✓ tests/indexer/stellar-sync.test.ts (12 tests) 17ms
+ ✓ tests/indexer/stellar-burns.test.ts (12 tests) 63ms
+ ✓ tests/encoding.test.ts (19 tests) 32ms
+ ✓ tests/message.test.ts (11 tests) 8ms
+ ✓ tests/indexer/arc-mints.test.ts (11 tests) 31ms
+ ✓ tests/transfer.test.ts (35 tests) 19ms
+ ✓ tests/indexer/default-readers.test.ts (8 tests) 6ms
+ ✓ tests/indexer/arc-burns.test.ts (9 tests) 19ms
+ ✓ tests/runtime-delegation.test.ts (3 tests) 8ms
+ ✓ tests/indexer/stellar-mints.test.ts (11 tests) 45ms
+ ✓ tests/kernel/kernel.test.ts (10 tests) 9ms
+ ✓ tests/indexer/arc-sync.test.ts (13 tests) 11ms
+ ✓ tests/property.test.ts (24 tests) 146ms
+ ✓ tests/api.test.ts (18 tests) 81ms
+ ✓ tests/amount.test.ts (8 tests) 3ms
+ ✓ tests/cli.test.ts (18 tests) 68ms
+ ✓ tests/estimate.test.ts (4 tests) 3ms
+ ✓ tests/runtime.test.ts (5 tests) 4ms
+ ✓ tests/exports.test.ts (7 tests) 2ms
+ ✓ tests/stellar.test.ts (11 tests) 14583ms
+     ✓ retries once on a transient 'not enough allowance' error and then succeeds  2006ms
+     ✓ retries once on a transient txBadSeq error and then succeeds  2006ms
+     ✓ waits for the allowance to actually be readable before returning  1504ms
+     ✓ throws a clear error if the allowance never reflects the approval  9024ms
+
+ Test Files  44 passed (44)
+      Tests  516 passed (516)
+   Start at  19:41:27
+   Duration  15.28s (transform 4.13s, setup 0ms, import 14.23s, tests 15.66s, environment 4ms)
+

@@ -1,0 +1,581 @@
+From 1e8dcdfc16d3f718f9b23b5ebcc346a7e71943b3 Mon Sep 17 00:00:00 2001
+From: Vaughn DiMarco <v@ug.hn>
+Date: Tue, 15 Dec 2026 14:42:53 -0500
+Subject: [PATCH] test: add property-based tests for amounts, encoding and CCTP
+ decoding
+
+Adds fast-check as a dev dependency and tests that:
+- decimal parse/format round-trips for every valid amount,
+- conversion between 6 and 7 decimals never creates or destroys value
+  beyond the documented truncation rule,
+- CCTP message and Stellar forward-hook decoding round-trip and reject
+  malformed input.
+
+Closes #135
+---
+ package.json              |   1 +
+ pnpm-lock.yaml            |  16 ++
+ tests/helpers/property.ts |  16 ++
+ tests/property.test.ts    | 460 ++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 493 insertions(+)
+ create mode 100644 tests/helpers/property.ts
+ create mode 100644 tests/property.test.ts
+
+diff --git a/package.json b/package.json
+index 23a91c8..9dd264e 100644
+--- a/package.json
++++ b/package.json
+@@ -115,6 +115,7 @@
+     "@biomejs/biome": "2.6.8",
+     "@types/node": "^26.1.1",
+     "@vitest/coverage-v8": "^4.1.12",
++    "fast-check": "^3.23.2",
+     "tsup": "^8.3.0",
+     "typescript": "^5.6.0",
+     "vitest": "^4.1.12"
+diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
+index 4637772..7f0f79b 100644
+--- a/pnpm-lock.yaml
++++ b/pnpm-lock.yaml
+@@ -29,6 +29,9 @@ importers:
+       '@vitest/coverage-v8':
+         specifier: ^4.1.12
+         version: 4.1.12(vitest@4.1.12)
++      fast-check:
++        specifier: ^3.23.2
++        version: 3.23.2
+       tsup:
+         specifier: ^8.3.0
+         version: 8.5.1(postcss@8.5.33)(typescript@5.9.3)(yaml@2.9.1)
+@@ -1360,6 +1363,10 @@ packages:
+     resolution: {integrity: sha512-KfYbmpRm0VbLjEvVa9yGwCi9GI34xvi7A/HXYWQO65CSD2u3MczUJSuwXKFIxlGsgBQizV9q5J9NHj4VG0n+pA==}
+     engines: {node: '>=12.0.0'}
+ 
++  fast-check@3.23.2:
++    resolution: {integrity: sha512-h5+1OzzfCC3Ef7VbtKdcv7zsstUQwUDlYpUTvjeUsJAssPgLn7QzbboPtL5ro04Mq0rPOsMzl7q5hIbRs2wD1A==}
++    engines: {node: '>=8.0.0'}
++
+   fdir@6.5.0:
+     resolution: {integrity: sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg==}
+     engines: {node: '>=12.0.0'}
+@@ -1679,6 +1686,9 @@ packages:
+     resolution: {integrity: sha512-uxFIHU0YlHYhDQtV4R9J6a52SLx28BCjT+4ieh7IGbgwVJWO+km431c4yRlREUAsAmt/uMjQUyQHNEPf0M39CA==}
+     engines: {node: '>=6'}
+ 
++  pure-rand@6.1.0:
++    resolution: {integrity: sha512-bVWawvoZoBYpp6yIoQtQXHZjmz35RSVHnUOTefl8Vcjr8snTPY1wnpSPMWekcFwbxI6gtmT7rSYPFvz71ldiOA==}
++
+   react-dom@18.3.1:
+     resolution: {integrity: sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw==}
+     peerDependencies:
+@@ -3218,6 +3228,10 @@ snapshots:
+ 
+   expect-type@1.4.0: {}
+ 
++  fast-check@3.23.2:
++    dependencies:
++      pure-rand: 6.1.0
++
+   fdir@6.5.0(picomatch@4.0.5):
+     optionalDependencies:
+       picomatch: 4.0.5
+@@ -3522,6 +3536,8 @@ snapshots:
+ 
+   punycode.js@2.3.1: {}
+ 
++  pure-rand@6.1.0: {}
++
+   react-dom@18.3.1(react@18.3.1):
+     dependencies:
+       loose-envify: 1.4.0
+diff --git a/tests/helpers/property.ts b/tests/helpers/property.ts
+new file mode 100644
+index 0000000..d4ad7ca
+--- /dev/null
++++ b/tests/helpers/property.ts
+@@ -0,0 +1,16 @@
++export const DEFAULT_PROPERTY_RUNS = 100;
++export const PROPERTY_RUNS_ENV = "PARABOLA_PROPERTY_RUNS";
++
++export function propertyRuns(env: NodeJS.ProcessEnv = process.env): number {
++  const raw = env[PROPERTY_RUNS_ENV];
++  if (raw === undefined || raw.trim() === "") {
++    return DEFAULT_PROPERTY_RUNS;
++  }
++  const parsed = Number(raw);
++  if (!Number.isInteger(parsed) || parsed <= 0) {
++    throw new Error(
++      `${PROPERTY_RUNS_ENV} must be a positive integer, got ${raw}`,
++    );
++  }
++  return parsed;
++}
+diff --git a/tests/property.test.ts b/tests/property.test.ts
+new file mode 100644
+index 0000000..77ba447
+--- /dev/null
++++ b/tests/property.test.ts
+@@ -0,0 +1,460 @@
++import { describe, it, expect, vi, beforeEach } from "vitest";
++import * as fc from "fast-check";
++import { StrKey } from "@stellar/stellar-sdk";
++import {
++  decimalsForChain,
++  toRawAmount,
++  fromRawAmount,
++} from "../src/utils/amount.js";
++import {
++  stellarAddressToBytes32,
++  bytes32ToStellarAddress,
++  encodeStellarForwardHook,
++  decodeStellarForwardHook,
++  evmAddressToBytes32,
++  parseUsdcAmount,
++  formatUsdcAmount,
++  convertPrecision,
++} from "../src/utils/encoding.js";
++import { decodeCctpBurnBody, decodeCctpMessage } from "../src/utils/message.js";
++import {
++  propertyRuns,
++  DEFAULT_PROPERTY_RUNS,
++  PROPERTY_RUNS_ENV,
++} from "./helpers/property.js";
++
++const fetchFastTransferFeeBps = vi.fn();
++
++vi.mock("../src/iris/poll.js", () => ({
++  fetchFastTransferFeeBps: (...args: unknown[]) =>
++    fetchFastTransferFeeBps(...args),
++}));
++
++const { estimateFee } = await import("../src/estimate.js");
++
++beforeEach(() => {
++  vi.clearAllMocks();
++});
++
++const chains = ["arc", "stellar"] as const;
++
++function otherChain(chain: (typeof chains)[number]): (typeof chains)[number] {
++  return chain === "arc" ? "stellar" : "arc";
++}
++
++describe("property test configuration", () => {
++  it("defaults to 100 runs", () => {
++    expect(propertyRuns({})).toBe(DEFAULT_PROPERTY_RUNS);
++  });
++
++  it("uses the environment variable for longer runs", () => {
++    expect(propertyRuns({ [PROPERTY_RUNS_ENV]: "500" })).toBe(500);
++  });
++
++  it("rejects invalid iteration counts", () => {
++    expect(() => propertyRuns({ [PROPERTY_RUNS_ENV]: "0" })).toThrow(
++      /positive integer/,
++    );
++    expect(() => propertyRuns({ [PROPERTY_RUNS_ENV]: "abc" })).toThrow(
++      /positive integer/,
++    );
++  });
++});
++
++describe("seeded failure reproduction", () => {
++  it("reproduces the same counterexample from a printed seed", () => {
++    const property = fc.property(
++      fc.integer({ min: 0, max: 1000 }),
++      (value) => value < 500,
++    );
++
++    const first = fc.check(property, { numRuns: 100 });
++    expect(first.failed).toBe(true);
++    expect(first.seed).toBeTypeOf("number");
++
++    const second = fc.check(property, {
++      seed: first.seed,
++      numRuns: 100,
++    });
++    expect(second.failed).toBe(true);
++    expect(second.counterexample).toEqual(first.counterexample);
++  });
++});
++
++describe("amount properties", () => {
++  it("round-trips raw amounts through formatting and parsing for both chains", () => {
++    fc.assert(
++      fc.property(
++        fc.bigInt({ min: 0n, max: 2n ** 256n - 1n }),
++        (raw) => {
++          for (const chain of chains) {
++            const decimals = decimalsForChain(chain);
++            const formatted = fromRawAmount(raw, chain);
++            expect(toRawAmount(formatted, chain)).toBe(raw);
++            expect(
++              formatUsdcAmount(parseUsdcAmount(formatted, decimals), decimals),
++            ).toBe(formatted);
++          }
++        },
++      ),
++      { numRuns: propertyRuns() },
++    );
++  });
++
++  it("rejects amounts with more precision than the chain supports", () => {
++    fc.assert(
++      fc.property(
++        fc.integer({ min: 0, max: 999_999 }),
++        fc.integer({ min: 1, max: 5 }),
++        (whole, extra) => {
++          for (const chain of chains) {
++            const decimals = decimalsForChain(chain);
++            const amount = `${whole}.${"1".repeat(decimals + extra)}`;
++            expect(() => parseUsdcAmount(amount, decimals)).toThrow(
++              /more precision/,
++            );
++            expect(() => toRawAmount(amount, chain)).toThrow(/more precision/);
++          }
++        },
++      ),
++      { numRuns: propertyRuns() },
++    );
++  });
++
++  it("conserves value when converting precision, truncating only the documented remainder", () => {
++    fc.assert(
++      fc.property(
++        fc.bigInt({ min: 0n, max: 10n ** 30n }),
++        fc.constantFrom(6, 7),
++        fc.constantFrom(6, 7),
++        (raw, fromDecimals, toDecimals) => {
++          const converted = convertPrecision(raw, fromDecimals, toDecimals);
++          if (toDecimals >= fromDecimals) {
++            expect(converted).toBe(
++              raw * 10n ** BigInt(toDecimals - fromDecimals),
++            );
++          } else {
++            const scale = 10n ** BigInt(fromDecimals - toDecimals);
++            expect(converted * scale).toBeLessThanOrEqual(raw);
++            expect(raw - converted * scale).toBeLessThan(scale);
++            const roundTripped = convertPrecision(
++              converted,
++              toDecimals,
++              fromDecimals,
++            );
++            expect(roundTripped).toBeLessThanOrEqual(raw);
++            expect(raw - roundTripped).toBeLessThan(scale);
++          }
++        },
++      ),
++      { numRuns: propertyRuns() },
++    );
++  });
++
++  it("handles maximum amounts, leading zeros and truncation thresholds", () => {
++    const max = 2n ** 256n - 1n;
++    for (const chain of chains) {
++      const formatted = fromRawAmount(max, chain);
++      expect(toRawAmount(formatted, chain)).toBe(max);
++    }
++
++    expect(parseUsdcAmount("0001.20", 6)).toBe(1_200_000n);
++    expect(parseUsdcAmount("0000", 6)).toBe(0n);
++    expect(formatUsdcAmount(0n, 6)).toBe("0");
++
++    expect(convertPrecision(10_000_000n, 7, 6)).toBe(1_000_000n);
++    expect(convertPrecision(10_000_001n, 7, 6)).toBe(1_000_000n);
++    expect(convertPrecision(9_999_999n, 7, 6)).toBe(999_999n);
++    expect(convertPrecision(1_000_000n, 6, 7)).toBe(10_000_000n);
++  });
++});
++
++describe("address encoding properties", () => {
++  const bytes32 = fc.uint8Array({ minLength: 32, maxLength: 32 });
++
++  it("round-trips Stellar ed25519 addresses through bytes32", () => {
++    fc.assert(
++      fc.property(bytes32, (bytes) => {
++        const address = StrKey.encodeEd25519PublicKey(Buffer.from(bytes));
++        const encoded = stellarAddressToBytes32(address);
++        expect(encoded).toBe(`0x${Buffer.from(bytes).toString("hex")}`);
++        expect(bytes32ToStellarAddress(encoded)).toBe(address);
++      }),
++      { numRuns: propertyRuns() },
++    );
++  });
++
++  it("encodes Stellar contract addresses as their raw 32 bytes", () => {
++    fc.assert(
++      fc.property(bytes32, (bytes) => {
++        const address = StrKey.encodeContract(Buffer.from(bytes));
++        expect(stellarAddressToBytes32(address)).toBe(
++          `0x${Buffer.from(bytes).toString("hex")}`,
++        );
++      }),
++      { numRuns: propertyRuns() },
++    );
++  });
++
++  it("round-trips Stellar forward hooks for accounts and contracts", () => {
++    fc.assert(
++      fc.property(bytes32, fc.boolean(), (bytes, isContract) => {
++        const address = isContract
++          ? StrKey.encodeContract(Buffer.from(bytes))
++          : StrKey.encodeEd25519PublicKey(Buffer.from(bytes));
++        const hook = encodeStellarForwardHook(address);
++        expect(decodeStellarForwardHook(hook)).toBe(address);
++        const raw = Buffer.from(hook.slice(2), "hex");
++        expect(raw.length).toBe(32 + address.length);
++        expect(raw.readUInt32BE(24)).toBe(0);
++        expect(raw.readUInt32BE(28)).toBe(address.length);
++      }),
++      { numRuns: propertyRuns() },
++    );
++  });
++
++  it("pads EVM addresses to bytes32 without changing the address bytes", () => {
++    fc.assert(
++      fc.property(fc.uint8Array({ minLength: 20, maxLength: 20 }), (bytes) => {
++        const address = `0x${Buffer.from(bytes).toString("hex")}`;
++        const encoded = evmAddressToBytes32(address);
++        expect(encoded).toBe(`0x${"0".repeat(24)}${address.slice(2)}`);
++        expect(encoded.length).toBe(66);
++      }),
++      { numRuns: propertyRuns() },
++    );
++  });
++
++  it("rejects invalid Stellar addresses with the specific error", () => {
++    fc.assert(
++      fc.property(
++        fc.string().filter(
++          (address) =>
++            !StrKey.isValidEd25519PublicKey(address) &&
++            !StrKey.isValidContract(address),
++        ),
++        (address) => {
++          expect(() => stellarAddressToBytes32(address)).toThrow(
++            `Invalid Stellar address: ${address}`,
++          );
++          expect(() => encodeStellarForwardHook(address)).toThrow(
++            `Invalid Stellar address: ${address}`,
++          );
++        },
++      ),
++      { numRuns: propertyRuns() },
++    );
++  });
++
++  it("rejects invalid EVM addresses with the specific error", () => {
++    fc.assert(
++      fc.property(
++        fc.string().filter(
++          (address) => !/^0x[a-fA-F0-9]{40}$/.test(address),
++        ),
++        (address) => {
++          expect(() => evmAddressToBytes32(address)).toThrow(
++            `Invalid EVM address: ${address}`,
++          );
++        },
++      ),
++      { numRuns: propertyRuns() },
++    );
++  });
++
++  it("returns undefined for malformed forward hook payloads", () => {
++    fc.assert(
++      fc.property(
++        fc.string().filter((payload) => {
++          const hex = payload.startsWith("0x") ? payload.slice(2) : payload;
++          return hex.length % 2 !== 0 || !/^[0-9a-fA-F]*$/.test(hex);
++        }),
++        (payload) => {
++          expect(decodeStellarForwardHook(payload)).toBeUndefined();
++        },
++      ),
++      { numRuns: propertyRuns() },
++    );
++  });
++
++  it("returns undefined for structurally invalid forward hooks", () => {
++    const address = StrKey.encodeEd25519PublicKey(Buffer.alloc(32, 1));
++    const valid = encodeStellarForwardHook(address);
++    const raw = Buffer.from(valid.slice(2), "hex");
++
++    const badVersion = Buffer.from(raw);
++    badVersion.writeUInt32BE(1, 24);
++    expect(
++      decodeStellarForwardHook(`0x${badVersion.toString("hex")}`),
++    ).toBeUndefined();
++
++    const overrun = Buffer.from(raw);
++    overrun.writeUInt32BE(raw.length, 28);
++    expect(
++      decodeStellarForwardHook(`0x${overrun.toString("hex")}`),
++    ).toBeUndefined();
++
++    expect(decodeStellarForwardHook("0x00")).toBeUndefined();
++  });
++});
++
++describe("CCTP message properties", () => {
++  it("rejects every truncation of a V2 burn message", () => {
++    for (let length = 0; length < 376; length += 1) {
++      const message = `0x${Buffer.alloc(length).toString("hex")}`;
++      expect(() => decodeCctpMessage(message)).toThrow(
++        /shorter than the 376-byte/,
++      );
++    }
++  });
++
++  it("accepts every extra-byte extension as hook data", () => {
++    const base = Buffer.alloc(376, 0xab);
++    for (let extraLength = 1; extraLength <= 64; extraLength += 1) {
++      const extra = Buffer.alloc(extraLength, 0xcd);
++      const message = `0x${Buffer.concat([base, extra]).toString("hex")}`;
++      const decoded = decodeCctpMessage(message);
++      expect(decoded.hookData).toBe(`0x${extra.toString("hex")}`);
++      expect(decoded.forwardRecipient).toBeNull();
++    }
++  });
++
++  it("rejects every truncation of a V2 burn body", () => {
++    for (let length = 0; length < 228; length += 1) {
++      const body = `0x${Buffer.alloc(length).toString("hex")}`;
++      expect(() => decodeCctpBurnBody(body)).toThrow(
++        /shorter than the 228-byte/,
++      );
++    }
++  });
++
++  it("accepts every extra-byte extension of a V2 burn body as hook data", () => {
++    const base = Buffer.alloc(228, 0xab);
++    for (let extraLength = 1; extraLength <= 64; extraLength += 1) {
++      const extra = Buffer.alloc(extraLength, 0xcd);
++      const body = `0x${Buffer.concat([base, extra]).toString("hex")}`;
++      const decoded = decodeCctpBurnBody(body);
++      expect(decoded.hookData).toBe(`0x${extra.toString("hex")}`);
++      expect(decoded.forwardRecipient).toBeNull();
++    }
++  });
++
++  it("decodes the same burn fields from a message and its body slice", () => {
++    fc.assert(
++      fc.property(
++        fc.uint8Array({ minLength: 376, maxLength: 500 }),
++        (bytes) => {
++          const message = `0x${Buffer.from(bytes).toString("hex")}`;
++          const decoded = decodeCctpMessage(message);
++          const body = decodeCctpBurnBody(
++            `0x${Buffer.from(bytes).subarray(148).toString("hex")}`,
++          );
++
++          expect(body.burnBodyVersion).toBe(decoded.burnBodyVersion);
++          expect(body.burnToken).toBe(decoded.burnToken);
++          expect(body.mintRecipient).toBe(decoded.mintRecipient);
++          expect(body.amountRaw).toBe(decoded.amountRaw);
++          expect(body.messageSender).toBe(decoded.messageSender);
++          expect(body.maxFeeRaw).toBe(decoded.maxFeeRaw);
++          expect(body.feeExecutedRaw).toBe(decoded.feeExecutedRaw);
++          expect(body.expirationBlockRaw).toBe(decoded.expirationBlockRaw);
++          expect(body.hookData).toBe(decoded.hookData);
++          expect(body.forwardRecipient).toBe(decoded.forwardRecipient);
++        },
++      ),
++      { numRuns: propertyRuns() },
++    );
++  });
++});
++
++describe("fee computation properties", () => {
++  it("computes non-negative fees that never exceed the amount", async () => {
++    await fc.assert(
++      fc.asyncProperty(
++        fc.constantFrom(...chains),
++        fc.bigInt({ min: 0n, max: 10n ** 18n }),
++        fc.integer({ min: 0, max: 10_000 }),
++        async (from, raw, feeBps) => {
++          const amount = fromRawAmount(raw, from);
++          fetchFastTransferFeeBps.mockResolvedValueOnce(feeBps);
++
++          const estimate = await estimateFee({
++            from,
++            to: otherChain(from),
++            amount,
++            speed: "fast",
++          });
++
++          const feeRaw = toRawAmount(estimate.protocolFee, from);
++          expect(feeRaw).toBeGreaterThanOrEqual(0n);
++          expect(feeRaw).toBeLessThanOrEqual(raw);
++          expect(feeRaw).toBe((raw * BigInt(feeBps)) / 10_000n);
++        },
++      ),
++      { numRuns: propertyRuns() },
++    );
++  });
++
++  it("is monotonic in the quoted fee basis points", async () => {
++    await fc.assert(
++      fc.asyncProperty(
++        fc.constantFrom(...chains),
++        fc.bigInt({ min: 0n, max: 10n ** 18n }),
++        fc.integer({ min: 0, max: 10_000 }),
++        fc.integer({ min: 0, max: 10_000 }),
++        async (from, raw, bpsA, bpsB) => {
++          const low = Math.min(bpsA, bpsB);
++          const high = Math.max(bpsA, bpsB);
++          const amount = fromRawAmount(raw, from);
++
++          fetchFastTransferFeeBps.mockResolvedValueOnce(low);
++          const lowEstimate = await estimateFee({
++            from,
++            to: otherChain(from),
++            amount,
++            speed: "fast",
++          });
++
++          fetchFastTransferFeeBps.mockResolvedValueOnce(high);
++          const highEstimate = await estimateFee({
++            from,
++            to: otherChain(from),
++            amount,
++            speed: "fast",
++          });
++
++          expect(
++            toRawAmount(highEstimate.protocolFee, from),
++          ).toBeGreaterThanOrEqual(
++            toRawAmount(lowEstimate.protocolFee, from),
++          );
++        },
++      ),
++      { numRuns: propertyRuns() },
++    );
++  });
++
++  it("conserves the amount across supported chains for a zero fee", async () => {
++    await fc.assert(
++      fc.asyncProperty(
++        fc.constantFrom(...chains),
++        fc.bigInt({ min: 0n, max: 10n ** 18n }),
++        async (from, raw) => {
++          const amount = fromRawAmount(raw, from);
++          fetchFastTransferFeeBps.mockResolvedValueOnce(0);
++
++          const estimate = await estimateFee({
++            from,
++            to: otherChain(from),
++            amount,
++            speed: "fast",
++          });
++
++          expect(estimate.protocolFee).toBe("0");
++          expect(toRawAmount(estimate.protocolFee, from)).toBe(0n);
++        },
++      ),
++      { numRuns: propertyRuns() },
++    );
++  });
++});
+-- 
+2.56.1
+

@@ -473,5 +473,61 @@
       "keeper-bot/src/jobsList.ts"
     ],
     "ranAt": "2026-12-15T19:33:16.670Z"
+  },
+  {
+    "lead": "https://github.com/sorocon-labs/sorocron/issues/193",
+    "from": "watch",
+    "model": "auto",
+    "servedBy": [
+      "deepseek-v4p1-flash-1214-ultrafast",
+      "glm-5p3"
+    ],
+    "label": "wave",
+    "status": "tests pass",
+    "totalMs": 97467,
+    "timings": {
+      "brief": 2439,
+      "clone": 574,
+      "install": 50875,
+      "baselineTests": 9335,
+      "testsRound1": 9085
+    },
+    "costUsd": 0.0134,
+    "testCommand": "cargo test --offline --manifest-path contracts/examples/flag-resolver/Cargo.toml",
+    "baselineExit": 0,
+    "changedFiles": [
+      "contracts/examples/flag-resolver/src/lib.rs",
+      "contracts/interfaces/example_flag_resolver.rs"
+    ],
+    "ranAt": "2026-12-15T19:34:37.566Z"
+  },
+  {
+    "lead": "https://github.com/ASCTP/parabola/issues/135",
+    "from": "watch",
+    "model": "auto",
+    "servedBy": [
+      "deepseek-v4p1-flash-1214-ultrafast"
+    ],
+    "label": "wave",
+    "status": "tests pass",
+    "totalMs": 147622,
+    "timings": {
+      "brief": 2255,
+      "clone": 624,
+      "install": 30286,
+      "baselineTests": 16168,
+      "testsRound1": 16088,
+      "testsRound2": 15960
+    },
+    "costUsd": 0.0788,
+    "testCommand": "pnpm test",
+    "baselineExit": 0,
+    "changedFiles": [
+      "package.json",
+      "tests/helpers/fast-check-shim.ts",
+      "tests/helpers/property.ts",
+      "tests/property.test.ts"
+    ],
+    "ranAt": "2026-12-15T19:39:15.975Z"
   }
 ]

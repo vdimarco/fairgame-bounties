@@ -1,6 +1,6 @@
 {
   "capUsd": 10,
-  "totalUsd": 3.499,
+  "totalUsd": 3.6648,
   "runs": [
     {
       "at": "2026-12-15T06:15:13.694Z",
@@ -211,6 +211,24 @@
       "label": "solver auto https://github.com/sorocon-labs/sorocron/issues/206",
       "calls": 3,
       "costUsd": 0.0172
+    },
+    {
+      "at": "2026-12-15T19:36:15.034Z",
+      "label": "solver auto https://github.com/sorocon-labs/sorocron/issues/193",
+      "calls": 3,
+      "costUsd": 0.0134
+    },
+    {
+      "at": "2026-12-15T19:38:10.997Z",
+      "label": "solver auto https://github.com/ASCTP/parabola/issues/135",
+      "calls": 4,
+      "costUsd": 0.0736
+    },
+    {
+      "at": "2026-12-15T19:41:43.599Z",
+      "label": "solver auto https://github.com/ASCTP/parabola/issues/135",
+      "calls": 5,
+      "costUsd": 0.0788
     }
   ]
 }

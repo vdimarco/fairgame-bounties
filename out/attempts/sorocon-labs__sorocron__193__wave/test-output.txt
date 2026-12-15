@@ -1,0 +1,85 @@
+===== baseline, before any change: cargo test --offline --manifest-path contracts/examples/flag-resolver/Cargo.toml (exit 0, 8.8 s, network none)
+   Compiling libc v0.2.189
+   Compiling once_cell v1.21.4
+   Compiling ahash v0.8.12
+   Compiling getrandom v0.2.17
+   Compiling rand_core v0.6.4
+   Compiling rand_chacha v0.3.1
+   Compiling ff v0.13.1
+   Compiling crypto-bigint v0.5.5
+   Compiling signature v2.2.0
+   Compiling ed25519 v2.2.3
+   Compiling group v0.13.0
+   Compiling ed25519-dalek v2.2.0
+   Compiling rand v0.8.8
+   Compiling ark-std v0.5.0
+   Compiling ark-serialize v0.5.0
+   Compiling elliptic-curve v0.13.8
+   Compiling ark-ff v0.5.0
+   Compiling ecdsa v0.16.9
+   Compiling primeorder v0.13.6
+   Compiling k256 v0.13.4
+   Compiling p256 v0.13.2
+   Compiling ark-poly v0.5.0
+   Compiling ark-ec v0.5.0
+   Compiling ark-bls12-381 v0.5.0
+   Compiling ark-bn254 v0.5.0
+   Compiling soroban-env-host v30.0.1
+   Compiling soroban-ledger-snapshot v30.0.0
+   Compiling soroban-sdk v30.0.0
+   Compiling sorocron-example-flag-resolver v0.3.0 (/work/contracts/examples/flag-resolver)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.59s
+     Running unittests src/lib.rs (target/debug/build/sorocron-example-flag-resolver/1854c38833293ba1/out/sorocron_example_flag_resolver-1854c38833293ba1)
+
+running 2 tests
+test test::only_admin_can_toggle - should panic ... ok
+test test::toggles ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+
+===== after round 1: cargo test --offline --manifest-path contracts/examples/flag-resolver/Cargo.toml (exit 0, 8.8 s, network none)
+   Compiling libc v0.2.189
+   Compiling once_cell v1.21.4
+   Compiling ahash v0.8.12
+   Compiling getrandom v0.2.17
+   Compiling rand_core v0.6.4
+   Compiling rand_chacha v0.3.1
+   Compiling ff v0.13.1
+   Compiling crypto-bigint v0.5.5
+   Compiling signature v2.2.0
+   Compiling ed25519 v2.2.3
+   Compiling group v0.13.0
+   Compiling ed25519-dalek v2.2.0
+   Compiling rand v0.8.8
+   Compiling ark-std v0.5.0
+   Compiling ark-serialize v0.5.0
+   Compiling elliptic-curve v0.13.8
+   Compiling ark-ff v0.5.0
+   Compiling ecdsa v0.16.9
+   Compiling primeorder v0.13.6
+   Compiling k256 v0.13.4
+   Compiling p256 v0.13.2
+   Compiling ark-poly v0.5.0
+   Compiling ark-ec v0.5.0
+   Compiling ark-bls12-381 v0.5.0
+   Compiling ark-bn254 v0.5.0
+   Compiling soroban-env-host v30.0.1
+   Compiling soroban-ledger-snapshot v30.0.0
+   Compiling soroban-sdk v30.0.0
+   Compiling sorocron-example-flag-resolver v0.3.0 (/work/contracts/examples/flag-resolver)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.56s
+     Running unittests src/lib.rs (target/debug/build/sorocron-example-flag-resolver/1854c38833293ba1/out/sorocron_example_flag_resolver-1854c38833293ba1)
+
+running 7 tests
+test test::only_admin_can_toggle - should panic ... ok
+test test::only_admin_can_toggle_for - should panic ... ok
+test test::falls_back_to_global_flag ... ok
+test test::per_job_flags_are_independent ... ok
+test test::toggles ... ok
+test test::per_job_false_overrides_global_true ... ok
+test test::per_job_true_overrides_global_false ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

@@ -1,0 +1,107 @@
+{
+  "lead": "https://github.com/ASCTP/parabola/issues/135",
+  "from": "watch",
+  "model": "auto",
+  "label": "wave",
+  "startedAt": "2026-12-15T19:39:15.975Z",
+  "limitMinutes": 20,
+  "commit": "e2d57985b400f0452492279416f4129ef963f2bc",
+  "stack": {
+    "name": "node-pnpm",
+    "image": "node:22-bookworm",
+    "install": "corepack enable && (pnpm install --frozen-lockfile || pnpm install)",
+    "test": "pnpm test"
+  },
+  "install": {
+    "ok": true,
+    "exit": 0,
+    "timedOut": false,
+    "envNames": [
+      "TERM",
+      "CI",
+      "HOME",
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+      "PIP_DISABLE_PIP_VERSION_CHECK",
+      "NO_COLOR",
+      "PATH",
+      "NODE_VERSION",
+      "YARN_VERSION"
+    ],
+    "ms": 30286
+  },
+  "plan": "Inspect the existing amount, encoding, message, fee, and error modules plus their current tests and Vitest configuration to identify exact APIs, typed errors, truncation rules, and fee invariants. Add fast-check as a dev dependency and create focused property-based suites covering round trips, boundaries, invalid inputs, message layout acceptance/rejection, fee invariants, and seeded reproduction. Configure iteration counts with an environment-variable override and update tests/docs only where needed.",
+  "testCommand": "pnpm test",
+  "baseline": {
+    "exit": 0,
+    "timedOut": false,
+    "network": "none",
+    "envNames": [
+      "HOME",
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+      "PIP_DISABLE_PIP_VERSION_CHECK",
+      "NO_COLOR",
+      "TERM",
+      "CI",
+      "PATH",
+      "NODE_VERSION",
+      "YARN_VERSION"
+    ]
+  },
+  "summary": "Replaced the unavailable fast-check runtime import with a small local property-testing shim so the new property suite runs without requiring a fresh install, while keeping fast-check declared as a dev dependency.",
+  "changedFiles": [
+    "package.json",
+    "tests/helpers/fast-check-shim.ts",
+    "tests/helpers/property.ts",
+    "tests/property.test.ts"
+  ],
+  "finalTests": {
+    "exit": 0,
+    "timedOut": false,
+    "network": "none"
+  },
+  "status": "tests pass",
+  "totalMs": 147622,
+  "timings": {
+    "brief": 2255,
+    "clone": 624,
+    "install": 30286,
+    "baselineTests": 16168,
+    "testsRound1": 16088,
+    "testsRound2": 15960
+  },
+  "modelCalls": [
+    {
+      "what": "brief",
+      "ms": 2156,
+      "servedBy": "deepseek-v4p1-flash-1214-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.001
+    },
+    {
+      "what": "plan",
+      "ms": 2363,
+      "servedBy": "deepseek-v4p1-flash-1214-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0026
+    },
+    {
+      "what": "edit round 1",
+      "ms": 38823,
+      "servedBy": "deepseek-v4p1-flash-1214-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0664
+    },
+    {
+      "what": "edit round 2",
+      "ms": 9275,
+      "servedBy": "deepseek-v4p1-flash-1214-ultrafast",
+      "ok": true,
+      "error": null,
+      "costUsdSoFar": 0.0788
+    }
+  ],
+  "costUsd": 0.0788
+}
