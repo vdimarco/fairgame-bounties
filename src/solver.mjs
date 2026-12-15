@@ -155,7 +155,17 @@ export async function attempt({ lead, gh, ranker, outRoot = "out/attempts", labe
   async function ask(messages, maxTokens, what) {
     guard(spentBefore, costOf() - costStart);
     const s = Date.now();
-    const reply = await ranker.call(messages, { maxTokens });
+    // A dropped connection is a failed call, not a failed attempt: record it and let the caller
+    // decide. The plan step falls back to the repo listing; edit rounds retry on the next round.
+    let reply;
+    try {
+      reply = await ranker.call(messages, { maxTokens });
+    } catch (error) {
+      const msg = `network: ${String(error?.message || error).slice(0, 200)}`;
+      modelCalls.push({ what, ms: Date.now() - s, servedBy: null, ok: false, error: msg, costUsdSoFar: Math.round((costOf() - costStart) * 10000) / 10000 });
+      log(`    model ${what}: failed after ${((Date.now() - s) / 1000).toFixed(1)} s, ${msg}`);
+      return { ok: false, error: msg, value: null };
+    }
     let parsed = parseJson(reply.text);
     if (!parsed.ok && reply.finish === "length") {
       const again = await ranker.call(messages, { maxTokens: maxTokens * 2 });
@@ -215,6 +225,7 @@ export async function attempt({ lead, gh, ranker, outRoot = "out/attempts", labe
     const listing = `<files count="${files.length}">\n${files.slice(0, 2500).join("\n")}\n</files>`;
     const messages = [{ role: "system", content: SOLVER_SYSTEM }, { role: "user", content: `${issueBlock}\n${listing}\nStack: ${stack.name}. Default test command: ${stack.test}\n\n${PLAN_ASK}` }];
     const plan = await ask(messages, 3000, "plan");
+    if (!plan.ok || !plan.value) plan.value = { files_to_read: [], plan: "" };
     const install = await installP;
     timings.install = install.ms;
     result.install = { ok: install.ok, exit: install.installExit, timedOut: install.timedOut, envNames: install.envNames, ms: install.ms };
