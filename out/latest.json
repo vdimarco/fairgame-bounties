@@ -1,10 +1,10 @@
 {
-  "ranAt": "2026-12-15T02:07:56.744Z",
+  "ranAt": "2026-12-15T02:08:47.451Z",
   "timingsMs": {
-    "collect": 13,
-    "repoChecks": 2,
-    "crowding": 8269,
-    "model": 0
+    "collect": 22,
+    "repoChecks": 3,
+    "crowding": 1666,
+    "model": 1
   },
   "githubCalls": 20,
   "model": "skipped",

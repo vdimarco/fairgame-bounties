@@ -25,7 +25,7 @@ Output: `out/latest.json` (every lead, kept or dropped, with reasons and timings
 1. **Collect:** GitHub search for open issues with Algora's 💎 Bounty label, then the plain `bounty` label, up to 1,000.
 2. **Repo checks:** one repository search per batch of repos, then one issue search per live repo for past 💰 Rewarded issues. Drops archived repos, forks, repos with no push in 180 days, and repos with no past paid bounties. Cached for a day in `data/repo-cache.json`.
 3. **Issue checks:** drops issues that are assigned or already marked paid.
-4. **Crowding:** reads comments and the timeline of each survivor. Counts distinct people who posted `/attempt` or `/claim`, and linked pull requests. Drops an issue whose linked pull request is merged.
+4. **Crowding:** reads comments and the timeline of each survivor, eight issues at a time. Counts distinct people who posted `/attempt` or `/claim`, and linked pull requests. Drops an issue whose linked pull request is merged.
 5. **Model step:** one call per survivor to Fireworks Nexus Auto (model `auto`) at `https://api.fireworks.ai/inference/v1/chat/completions`, eight at a time. Returns JSON (real payer, still open, agent can do it, effort, reward, reason), checked field by field, with one retry. Issue text is passed as data inside `<issue>` tags.
 6. **Rank:** reward times chance of winning, divided by estimated hours. Chance of winning falls with each person and pull request already on the issue.
 

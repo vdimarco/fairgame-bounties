@@ -1,6 +1,8 @@
 // Model step. One call per lead to Fireworks Nexus Auto (model "auto"), run in parallel.
 // The issue text is data. The model returns one JSON object, which is checked field by field.
 
+import { mapPool } from "./pool.mjs";
+
 export const ENDPOINT = "https://api.fireworks.ai/inference/v1/chat/completions";
 const TRI = new Set(["yes", "no", "unsure"]);
 
@@ -91,17 +93,7 @@ export function makeRanker({ apiKey = process.env.FIREWORKS_API_KEY, model = pro
 
   return {
     ready: Boolean(apiKey),
-    async rankAll(leads, concurrency = 8) {
-      const out = new Array(leads.length);
-      let next = 0;
-      async function worker() {
-        while (next < leads.length) {
-          const i = next++;
-          try { out[i] = await rankOne(leads[i]); } catch (error) { out[i] = { ok: false, error: String(error.message || error) }; }
-        }
-      }
-      await Promise.all(Array.from({ length: Math.min(concurrency, leads.length) }, worker));
-      return out;
-    },
+    call,
+    rankAll: (leads, concurrency = 8) => mapPool(leads, rankOne, concurrency),
   };
 }
