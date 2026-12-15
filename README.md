@@ -9,7 +9,7 @@ Fair Game is a trust filter for agent work. It reads open GitHub issues that off
 
 It ranks what is left, writes a work brief for each of the top 5, builds a one-page dashboard, and writes the leads in the format that the Clanksmith Guild imports. It never sends them.
 
-Built for the Fireworks Ultra-fast Buildathon (Dec 14 to 20, 2026). This repo was started on Dec 14, 2026. Submission materials: `DEMO.md` (a two-minute recording script) and `SUBMISSION.md` (the form copy).
+Built for the Fireworks Ultra-fast Buildathon (Dec 14 to 20, 2026). This repo was started on Dec 14, 2026. Submission materials: `DEMO.md` (a two-minute recording script) and `SUBMISSION.md` (the form copy). The landing page is `site/index.html`, self-contained with its fonts in `site/fonts/`; drop the `site/` folder into the Clanksmith site as `fairgame/` to merge it, or serve `site/` with GitHub Pages.
 
 ## Run it
 
