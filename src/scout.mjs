@@ -5,7 +5,6 @@ import { dirname, join } from "node:path";
 import { repoOfIssue } from "./github.mjs";
 import { IDLE_DAYS, parseReward, checkRepo, checkIssue, countCrowd, checkCrowd, checkWorth, worthPerHour, winChance, oneLine, CHECKS, MIN_WORTH_PER_HOUR, MIN_EXPECTED_USD, PAID_LABEL, BOUNTY_LABEL } from "./checks.mjs";
 import { guildPayload } from "./guild.mjs";
-import { mapPool } from "./pool.mjs";
 import { writeBriefs } from "./briefs.mjs";
 import { nearMisses, secondPassCandidates } from "./nearmiss.mjs";
 
@@ -211,11 +210,7 @@ export async function repoFacts(gh, names, cachePath, now = Date.now(), log = ()
 }
 
 // Comments and timeline of one issue: who is trying, linked pull requests, and a reward the bounty bot states.
-async function readCrowd(gh, lead) {
-  const [comments, timeline] = await Promise.all([
-    gh.comments(lead.repo, lead.number).catch(() => null),
-    gh.timeline(lead.repo, lead.number).catch(() => null),
-  ]);
+function applyCrowd(lead, comments, timeline) {
   lead.crowdKnown = Array.isArray(comments) && Array.isArray(timeline);
   lead.crowd = countCrowd(comments || [], timeline || []);
   if (!lead.reward) for (const c of comments || []) { lead.reward = parseReward({ title: "", body: c?.user?.type === "Bot" ? c.body : "" }); if (lead.reward) break; }
@@ -223,7 +218,76 @@ async function readCrowd(gh, lead) {
   lead.botComments = (comments || []).filter((c) => c?.user?.type === "Bot").map((c) => ({ user: c.user?.login || "?", body: String(c.body || "") }));
 }
 
-export async function runScout({ gh, ranker, sample, saveSample, limit, crowdConcurrency = 8, briefTop = 5, nearMissPass = 40, cachePath = "data/repo-cache.json", outDir = "out", log = console.log, now = Date.now() }) {
+// One REST call pair per issue. Used as the fallback when the batch below cannot answer.
+async function readCrowd(gh, lead) {
+  const [comments, timeline] = await Promise.all([
+    gh.comments(lead.repo, lead.number).catch(() => null),
+    gh.timeline(lead.repo, lead.number).catch(() => null),
+  ]);
+  applyCrowd(lead, comments, timeline);
+}
+
+// Crowding in one GraphQL request per CROWD_BATCH issues, the points bucket, instead of two REST
+// calls per issue. The cross-referenced pull requests come through the timeline the same way.
+// Any issue the batch cannot answer falls back to the REST pair.
+export const CROWD_BATCH = 20;
+
+function crowdQueryBatch(leads) {
+  const parts = leads.map((l, i) => {
+    const [owner, repo] = l.repo.split("/");
+    return `c${i}: repository(owner: ${q(owner)}, name: ${q(repo)}) {
+      issue(number: ${l.number}) {
+        comments(first: 100) { nodes { author { login __typename } body } }
+        timelineItems(first: 100, itemTypes: [CROSS_REFERENCED_EVENT]) {
+          nodes { ... on CrossReferencedEvent { source { ... on PullRequest { url state mergedAt } } } }
+        }
+      }
+    }`;
+  });
+  return `query { ${parts.join(" ")} }`;
+}
+
+export function crowdFromGql(issueNode) {
+  const comments = (issueNode?.comments?.nodes || []).filter(Boolean).map((c) => ({
+    user: { login: c.author?.login || "", type: c.author?.__typename || "" },
+    body: String(c.body || ""),
+  }));
+  const timeline = (issueNode?.timelineItems?.nodes || []).filter(Boolean).map((e) => {
+    const pr = e.source;
+    if (!pr?.url) return null;
+    return {
+      event: "cross-referenced",
+      source: { issue: {
+        html_url: pr.url,
+        state: String(pr.state || "").toLowerCase(),
+        // REST puts the pull_request object on every cross-referenced PR, open or merged;
+        // merged_at tells them apart. countCrowd needs the object present.
+        pull_request: { merged_at: pr.mergedAt || null },
+      } },
+    };
+  }).filter(Boolean);
+  return { comments, timeline };
+}
+
+export async function readCrowdAll(gh, leads, { batch = CROWD_BATCH, log = () => {} } = {}) {
+  const todo = leads.filter((l) => l.crowdKnown == null);
+  for (let i = 0; i < todo.length; i += batch) {
+    const slice = todo.slice(i, i + batch);
+    const data = typeof gh.graphql === "function" ? await gh.graphql(crowdQueryBatch(slice)).catch(() => null) : null;
+    for (const [idx, lead] of slice.entries()) {
+      const node = data?.[`c${idx}`]?.issue;
+      if (node) {
+        const { comments, timeline } = crowdFromGql(node);
+        applyCrowd(lead, comments, timeline);
+      } else {
+        await readCrowd(gh, lead);
+      }
+    }
+    log(`  crowd read for ${Math.min(i + batch, todo.length)} of ${todo.length} issues`);
+  }
+}
+
+export async function runScout({ gh, ranker, sample, saveSample, limit, briefTop = 5, nearMissPass = 40, cachePath = "data/repo-cache.json", outDir = "out", log = console.log, now = Date.now() }) {
   const t = {};
   const mark = (k, start) => { t[k] = Date.now() - start; };
 
@@ -285,11 +349,11 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, crowdCon
 
   start = Date.now();
   const survivors = leads.filter((l) => !l.dropped);
-  await mapPool(survivors, async (lead) => {
-    await readCrowd(gh, lead);
+  await readCrowdAll(gh, survivors, { log });
+  for (const lead of survivors) {
     const crowdCheck = checkCrowd(lead.crowd);
     if (!crowdCheck.ok) { lead.dropped = crowdCheck.reason; lead.dropCheck = "open"; lead.droppedAt = "crowding"; }
-  }, crowdConcurrency);
+  }
   mark("crowding", start);
 
   start = Date.now();
@@ -346,7 +410,7 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, crowdCon
   start = Date.now();
   const second = ranker?.ready && nearMissPass > 0 ? secondPassCandidates(leads, nearMissPass) : [];
   const needCrowd = second.filter((l) => l.crowdKnown == null);
-  await mapPool(needCrowd, (lead) => readCrowd(gh, lead), crowdConcurrency);
+  await readCrowdAll(gh, needCrowd, { log });
   const needModel = second.filter((l) => !l.verdict && l.crowdKnown);
   if (needModel.length) {
     const results = await ranker.rankAll(needModel);
