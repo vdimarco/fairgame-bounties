@@ -46,6 +46,16 @@ Output:
 7. **Rank:** expected USD per hour, best first.
 8. **Briefs:** one Markdown brief per top-5 kept lead: what to build, missing tests, how to check the result, the program's rules and Fair Game's own rules. The model drafts the first three. The program's rules are always quoted from the bounty bot comment, the issue and the repo's CONTRIBUTING file, never written by the model.
 
+## Sources
+
+GitHub issue search is the only lead source. Algora was checked on Dec 15, 2026 as a second source and skipped, because its open bounties need a sign-in:
+
+- `https://algora.io/bounties`, the list of all bounties, is in Algora's `:authenticated` session (`ensure_authenticated` in `lib/algora_web/router.ex` of the public algora-io/algora repo). Signed out, it returns 404.
+- The public org page, `https://algora.io/<org>/bounties`, shows completed bounties only, with or without `?status=open`. For tscircuit it listed 20 completed bounties while GitHub had 18 open 💎 Bounty issues for that org.
+- The public API, `https://console.algora.io/api/trpc/bounty.list`, answers without a sign-in but always returns an empty list. Its controller is hard-coded to `bounties: []`.
+
+Fair Game signs in nowhere, so Algora bounties reach it only through their 💎 Bounty label on GitHub. Every lead keeps `source: "github-search"`.
+
 ## Results from the latest run
 
 Run on Dec 15, 2026 (03:22 UTC) over the saved live sample `data/sample-2026-12-15.json`: 1,533 open bounty issues from 232 repos, collected at 02:54 UTC that day.

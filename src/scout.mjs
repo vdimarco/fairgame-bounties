@@ -38,6 +38,7 @@ export async function collect(gh, { queries = DEFAULT_QUERIES, limit = 200 } = {
     if (seen.size >= limit) break;
   }
   return [...seen.values()].slice(0, limit).map((i) => ({
+    source: "github-search",
     url: i.html_url,
     repo: repoOfIssue(i),
     number: i.number,
@@ -139,6 +140,7 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, crowdCon
     const dropCheck = !repoCheck.ok ? "payer" : !issueCheck.ok ? "open" : null;
     return {
       ...i,
+      source: i.source || "github-search",
       paidCount: facts.paidCount,
       doneCount: facts.doneCount || 0,
       repoFacts: facts.repo ? `${facts.repo.owner?.type || "?"} repo, ${facts.repo.stargazers_count || 0} stars, ${facts.repo.language || "unknown language"}, last push ${String(facts.repo.pushed_at || "").slice(0, 10)}, ${facts.paidCount} paid bounties (💰 Rewarded), ${facts.doneCount || 0} bounty issues closed as completed with a linked PR` : "repo not found",
@@ -235,7 +237,7 @@ export async function runScout({ gh, ranker, sample, saveSample, limit, crowdCon
     dropCounts,
     briefs,
     kept: kept.map(({ body, comments, botComments, ...rest }) => rest),
-    dropped: droppedLeads.map((l) => ({ url: l.url, title: l.title, check: CHECKS[l.dropCheck], reason: l.dropped, stage: l.droppedAt })),
+    dropped: droppedLeads.map((l) => ({ url: l.url, title: l.title, source: l.source, check: CHECKS[l.dropCheck], reason: l.dropped, stage: l.droppedAt })),
   };
   await writeJson(`${outDir}/run-${stamp}.json`, run);
   await writeJson(`${outDir}/latest.json`, run);

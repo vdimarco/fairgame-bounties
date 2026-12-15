@@ -62,6 +62,8 @@ test("every dropped lead names one of the four checks and has a one-line reason"
   assert.equal(byUrl.u6.check, CHECKS.worth);
   for (const d of run.dropped) { assert.ok(d.reason && !/\n/.test(d.reason)); assert.ok(Object.values(CHECKS).includes(d.check)); }
   assert.deepEqual(run.kept.map((k) => k.url), ["u4"]);
+  assert.equal(run.kept[0].source, "github-search", "every lead keeps its source");
+  assert.ok(run.dropped.every((d) => d.source === "github-search"));
   assert.equal(run.modelStats.validFirstTry, 4);
   assert.ok("briefs" in run.timingsMs);
 });
