@@ -107,6 +107,7 @@ export function makeRanker({ apiKey = process.env.FIREWORKS_API_KEY, model = pro
   }
 
   return {
+    model,
     ready: Boolean(apiKey),
     call,
     ask,

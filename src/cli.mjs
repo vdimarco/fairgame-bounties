@@ -7,6 +7,7 @@ import { makeGithub } from "./github.mjs";
 import { makeRanker } from "./rank.mjs";
 import { runScout } from "./scout.mjs";
 import { writeDashboard } from "./dashboard.mjs";
+import { readSpend, addSpend, STOP_AT_USD } from "./spend.mjs";
 
 const args = process.argv.slice(2);
 const opt = (name, fallback) => {
@@ -18,6 +19,8 @@ const gh = makeGithub({ log: (m) => console.log("  " + m) });
 const ranker = args.includes("--no-model") ? null : makeRanker();
 if (!args.includes("--no-model") && !ranker.ready) console.log("FIREWORKS_API_KEY is not set, so the model step is skipped.");
 
+const spentBefore = (await readSpend()).totalUsd;
+if (ranker?.ready && spentBefore >= STOP_AT_USD) { console.log(`Model spend for this goal is ${spentBefore} USD, at the stop line of ${STOP_AT_USD} USD. Stopping to ask.`); process.exit(2); }
 const started = Date.now();
 const run = await runScout({
   gh,
@@ -36,7 +39,11 @@ const stages = [["collect", "collect"], ["repoChecks", "repo checks"], ["crowdin
 for (const [k, name] of stages) console.log(`  ${name.padEnd(12)} ${secs(run.timingsMs[k] || 0).padStart(7)}`);
 console.log(`  ${"total".padEnd(12)} ${secs(total).padStart(7)}`);
 console.log(`Model step: ${run.model}.`);
-if (run.modelUse?.calls) console.log(`Model use, verdicts and briefs: ${run.modelUse.calls} calls, ${run.modelUse.costUsd} USD as reported by Fireworks.`);
+if (run.modelUse?.calls) {
+  console.log(`Model use, verdicts, near-miss pass and briefs: ${run.modelUse.calls} calls, ${run.modelUse.costUsd} USD as reported by Fireworks.`);
+  const total = await addSpend(`scout ${ranker.model}`, run.modelUse.costUsd, run.modelUse.calls);
+  console.log(`Running model spend for this goal: ${total.toFixed(4)} USD of 10 USD.`);
+}
 if (run.crowdUnread) console.log(`Comments and pull request links could not be read for ${run.crowdUnread} issues, so crowding is not counted for them.`);
 console.log("");
 console.log("Dropped, by check:");
