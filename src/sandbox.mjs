@@ -70,8 +70,11 @@ export function safeTestCommand(cmd, fallback) {
 
 const envArgs = () => Object.entries(SAFE_ENV).flatMap(([k, v]) => ["-e", `${k}=${v}`]);
 
+// Names base images ship for verifying their own downloads. Public values, no credential.
+const IMAGE_PUBLIC = new Set(["GPG_KEY", "GPG_KEYS"]);
+
 export function assertNoKeys(env) {
-  const bad = (env || []).map((e) => e.split("=")[0]).filter((k) => KEYISH.test(k));
+  const bad = (env || []).map((e) => e.split("=")[0]).filter((k) => KEYISH.test(k) && !IMAGE_PUBLIC.has(k));
   if (bad.length) throw new Error(`container environment has key-like names: ${bad.join(", ")}`);
 }
 

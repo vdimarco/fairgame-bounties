@@ -67,6 +67,8 @@ test("assertNoKeys refuses a container environment with key-like names", () => {
   assert.doesNotThrow(() => assertNoKeys(["CI=true", "PATH=/bin"]));
   assert.throws(() => assertNoKeys(["CI=true", "FIREWORKS_API_KEY=x"]), /FIREWORKS_API_KEY/);
   assert.throws(() => assertNoKeys(["GITHUB_TOKEN=x"]), /GITHUB_TOKEN/);
+  // GPG_KEY ships in the official python image to verify its own downloads; it is not a credential.
+  assert.doesNotThrow(() => assertNoKeys(["GPG_KEY=A035C8C19219BA821ECEA86B64E1CA139EE4FA31"]));
 });
 
 test("the spend guard stops before the cap", () => {
