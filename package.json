@@ -11,6 +11,7 @@
     "test": "node --test test/*.test.mjs",
     "scout": "node src/cli.mjs",
     "sample": "node src/cli.mjs --limit 1000 --save-sample data/sample.json --no-model",
-    "dashboard": "node src/dashboard.mjs out/latest.json out/index.html"
+    "dashboard": "node src/dashboard.mjs out/latest.json out/index.html",
+    "guild-dryrun": "node src/guild-dryrun.mjs out/guild-leads.json out/guild-dryrun.json"
   }
 }

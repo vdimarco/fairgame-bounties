@@ -24,4 +24,13 @@ test("dashboard ranks kept leads, links briefs, shows drops and stage times", ()
   assert.match(html, /13\.4 s/); // total of all stages
   assert.ok(!html.includes("<script>"), "issue text is escaped");
   assert.ok(!/<script|https?:\/\/(?!github\.com)[^"]*\.(js|css)/.test(html), "no scripts or outside assets");
+  assert.ok(!html.includes("Guild dry run"), "no Guild section without a dry run file");
+});
+
+test("dashboard shows the Guild dry run with each outcome and reason", () => {
+  const guild = { ranAt: "2026-12-15T04:00:00Z", guildSourceCommit: "6af982ef2c", counts: { accepted: 0, refused: 1 }, rows: [{ url: "https://github.com/o/r/issues/7", title: "Fix it", accepted: false, reason: "payer score below 2", payerScore: 1, escrow: "" }] };
+  const html = renderDashboard(run, { guild });
+  assert.match(html, /Guild dry run/);
+  assert.match(html, /refuse<\/td>.*payer score below 2/);
+  assert.match(html, /6af982e/);
 });

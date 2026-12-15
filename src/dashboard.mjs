@@ -3,14 +3,23 @@
 // Usage: node src/dashboard.mjs [out/latest.json] [out/index.html]
 
 import { readFile, writeFile } from "node:fs/promises";
-import { basename } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const secs = (ms) => ((ms || 0) / 1000).toFixed(1) + " s";
 const STAGES = [["collect", "Collect"], ["repoChecks", "Repo checks"], ["crowding", "Crowding"], ["model", "Model step"], ["briefs", "Briefs"]];
 
-export function renderDashboard(run) {
+// Extra sections, each read from its own file next to latest.json when it exists.
+function guildSection(g) {
+  if (!g) return "";
+  const rows = (g.rows || []).map((r) => `<tr><td>${r.accepted ? "accept" : "refuse"}</td><td><a href="${esc(r.url)}">${esc(r.title)}</a></td><td>${esc(r.reason)}</td><td class="n">${esc(r.payerScore)}</td><td>${esc(r.escrow || "none")}</td></tr>`).join("\n");
+  return `<h2>Guild dry run, on this computer</h2>
+<p class="t">out/guild-leads.json fed to the vendored Clanksmith Guild import code (commit ${esc(String(g.guildSourceCommit || "").slice(0, 7))}) with an empty job store. Nothing was sent. ${g.counts?.accepted ?? 0} accepted, ${g.counts?.refused ?? 0} refused. Run at ${esc(g.ranAt)}.</p>
+<table><thead><tr><th>Guild</th><th>Lead</th><th>Reason</th><th class="n">Payer score</th><th>Escrow</th></tr></thead><tbody>${rows || `<tr><td colspan="5">No leads in the payload.</td></tr>`}</tbody></table>`;
+}
+
+export function renderDashboard(run, extra = {}) {
   const briefFor = new Map((run.briefs || []).map((p) => [basename(p, ".md"), "briefs/" + basename(p)]));
   const slug = (l) => `${String(l.repo || "").replace("/", "__")}__${l.number}`;
   const total = STAGES.reduce((n, [k]) => n + (run.timingsMs?.[k] || 0), 0);
@@ -75,6 +84,8 @@ footer{color:var(--mute);font-size:13px;margin-top:36px}
 <p class="t">Model step: ${esc(run.model)}. GitHub calls: ${esc(run.githubCalls)}.</p></section>
 </div>
 
+${guildSection(extra.guild)}
+
 <h2>Every dropped issue and why</h2>
 ${dropLists}
 
@@ -85,7 +96,10 @@ ${dropLists}
 
 export async function writeDashboard(inPath = "out/latest.json", outPath = "out/index.html") {
   const run = JSON.parse(await readFile(inPath, "utf8"));
-  await writeFile(outPath, renderDashboard(run));
+  const dir = dirname(inPath);
+  const maybe = async (name) => { try { return JSON.parse(await readFile(join(dir, name), "utf8")); } catch { return null; } };
+  const extra = { guild: await maybe("guild-dryrun.json") };
+  await writeFile(outPath, renderDashboard(run, extra));
   return outPath;
 }
 
