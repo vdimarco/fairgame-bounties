@@ -9,7 +9,28 @@ Fair Game is a trust filter for agent work. It reads open GitHub issues that off
 
 It ranks what is left, writes a work brief for each of the top 5, builds a one-page dashboard, and writes the leads in the format that the Clanksmith Guild imports. It never sends them.
 
-Built for the Fireworks Ultra-fast Buildathon (Dec 14 to 20, 2026). This repo was started on Dec 14, 2026. Submission materials: `DEMO.md` (a two-minute recording script) and `SUBMISSION.md` (the form copy). The landing page is `site/index.html`, self-contained with its fonts in `site/fonts/`; drop the `site/` folder into the Clanksmith site as `fairgame/` to merge it, or serve `site/` with GitHub Pages.
+Built for the Fireworks Ultra-fast Buildathon (Dec 14 to 20, 2026). This repo was started on Dec 14, 2026. Submission materials: `DEMO.md` (the script for the demo video, recorded in the author's own voice) and `SUBMISSION.md` (the form copy). The landing page is `site/index.html`, self-contained with its fonts in `site/fonts/`; drop the `site/` folder into the Clanksmith site as `fairgame/` to merge it, or serve `site/` with GitHub Pages.
+
+## At a glance
+
+**Who it is for:** people who send coding agents after paid work, such as members of the Clanksmith Guild. GitHub has thousands of issues with a bounty label, and most are traps for an agent: repos that never paid anyone, work that is already done, and issues that several people are already racing for.
+
+**Why speed matters:** of 416 closed, paid 💎 Bounty issues, the first linked pull request came a median of 4.1 hours after the bounty label (`out/race-clock.json`). An agent has to pick the right issue, and have a tested patch, inside that window.
+
+**What it did on Dec 15, 2026** (saved run, `submission/2026-12-15/Fair-Game-run-2026-12-15.zip`):
+
+| | |
+|---|---|
+| Issues read | 1,533 open bounty issues from 232 repos |
+| Kept | 1 ([ergoplatform/ergo#1318](https://github.com/ergoplatform/ergo/issues/1318), 100 SIGUSD) |
+| Dropped, each with a reason | real payer 1,477, still open 43, agent can do it 8, worth it 4 |
+| Model verdicts | 28, all passed the JSON check (1 after a retry), served by Nexus Auto from two Ultra-fast DeepSeek models and GLM 5.3 |
+| Run time, repo cache warm | 53.7 s |
+| Cost reported by Fireworks | 0.5329 USD (verdicts, near misses and the brief) |
+
+**Solver:** 30 attempts on real bounty issues, saved in `out/attempts/`. 15 ended with their tests passing in Docker with no network and no keys, 4 with tests failing, 6 stopped because the tests already failed before any edit, 4 found no test runner, and 1 failed to install. 11 of the 15 passes are on one repo, sorocon-labs/sorocron, and 6 of the 15 ran the tests for one package or file rather than the whole suite.
+
+**How Nexus is used:** the code was written in Claude Code connected to Fireworks Nexus (`nexus claude --model auto`). Inside the tool, every verdict, brief and solver patch is a call to model `auto`, and Nexus picks the model for each call. Total model spend for the week so far: 4.00 USD over 47 runs, as Fireworks reported it (`out/spend.json`).
 
 ## Run it
 
@@ -72,6 +93,8 @@ Fair Game signs in nowhere, so Algora bounties reach it only through their 💎 
 
 ## Results from the latest run
 
+This section describes the Dec 15, 06:15 UTC run. The summary at the top of this README and the demo use the later Dec 15, 17:05 UTC run over the same sample, after the payer check and GraphQL batching changed. Its output is saved in `submission/2026-12-15/Fair-Game-run-2026-12-15.zip`.
+
 Run on Dec 15, 2026 (06:15 UTC) over the saved live sample `data/sample-2026-12-15.json`: 1,533 open bounty issues from 232 repos, collected at 02:54 UTC that day.
 
 That run predates the two-lane collection and GraphQL batching described above, so its stage times include long waits on GitHub burst limits. The same sample now needs about 20 GitHub requests; the Call budget section has the per-lane table.
@@ -111,7 +134,19 @@ The earlier run on the Dec 14 sample (1,000 issues from 169 repos, before the pa
 
 `npm run solve -- --top 3` takes the top 3 leads (kept leads first, then near misses that failed only on worth), clones the repo, and has the model write the fix and the missing tests from the brief. Dependencies install with network on. Then every test run happens with `--network none`, `--cap-drop ALL`, `--security-opt no-new-privileges`, `--pids-limit 2048` and `--memory 6g`, with no key or token in the container environment (`assertNoKeys` reads `docker inspect .Config.Env` first). 20 minutes per attempt. The diff, test output, install log and timings land in `out/attempts/<owner>__<repo>__<number>/`.
 
-Dec 15, 2026 run over the three leads:
+All 30 attempts saved in `out/attempts/`, by outcome:
+
+| Outcome | Attempts |
+|---|---|
+| Tests pass | 15 |
+| Tests fail | 4 |
+| Tests already failed before any edit | 6 |
+| No test runner found | 4 |
+| Install failed | 1 |
+
+11 of the 15 passes are on sorocon-labs/sorocron. 6 of the 15 ran the tests for one package or file rather than the whole suite. Each attempt folder holds its plan, diff, test output and cost.
+
+The first solver run, on Dec 15 over the three leads of the 06:15 UTC scout:
 
 | Lead | Outcome | Baseline test exit | Time | Model auto picked | USD |
 |---|---|---|---|---|---|
